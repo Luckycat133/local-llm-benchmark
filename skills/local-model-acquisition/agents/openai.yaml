@@ -1,0 +1,4 @@
+interface:
+  display_name: "本地模型获取"
+  short_description: "下载、续传、合并、导入、验证并安全清理大型本地模型权重文件"
+  default_prompt: "Use $local-model-acquisition to acquire and verify this local model artifact."

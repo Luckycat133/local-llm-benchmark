@@ -1,0 +1,4 @@
+interface:
+  display_name: "模型社区调研"
+  short_description: "结合官方资料与社区报告，调研模型版本、推理生态和跨硬件实测"
+  default_prompt: "Use $model-community-research to research current community and official model evidence."

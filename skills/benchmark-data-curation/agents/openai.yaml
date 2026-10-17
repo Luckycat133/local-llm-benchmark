@@ -1,0 +1,4 @@
+interface:
+  display_name: "评测数据整理"
+  short_description: "核验、复算、归档并打包多来源模型评测数据、图表和运行证据"
+  default_prompt: "Use $benchmark-data-curation to reconcile and package these benchmark results."

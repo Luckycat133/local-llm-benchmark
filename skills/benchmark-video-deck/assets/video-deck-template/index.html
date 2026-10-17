@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>本地模型评测演示</title>
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body>
+  <main class="deck" aria-live="polite">
+    <section class="scene is-active" data-name="开场" aria-hidden="false">
+      <div class="kicker">本地模型评测</div>
+      <h1>先给观众一个<br><em>可以复述的结论。</em></h1>
+      <p class="lead">用一项最强证据和一个真实限制建立整期视频的问题。</p>
+      <div class="metric">128K <small>示例数据，请替换</small></div>
+    </section>
+    <section class="scene" data-name="证据" aria-hidden="true" hidden>
+      <div class="kicker">本机实测</div>
+      <h1>一张图只讲<br><em>一个变化。</em></h1>
+      <div class="grid">
+        <article><b>Prefill</b><strong>读取提示词</strong><p>解释用户等待发生在哪里。</p></article>
+        <article><b>Decode</b><strong>生成回答</strong><p>展示随上下文变化的速度。</p></article>
+        <article><b>TTFT</b><strong>首字等待</strong><p>把体验问题翻译成秒或分钟。</p></article>
+      </div>
+    </section>
+    <section class="scene" data-name="选择" aria-hidden="true" hidden>
+      <div class="kicker">最终建议</div>
+      <h1>把结果变成<br><em>用户能做的选择。</em></h1>
+      <div class="grid">
+        <article><b>LOCAL</b><strong>本地</strong><p>隐私、高频、离线任务。</p></article>
+        <article><b>CLOUD</b><strong>云端</strong><p>低频、突发、最高能力。</p></article>
+        <article class="accent"><b>HYBRID</b><strong>混合</strong><p>按数据和任务自动分流。</p></article>
+      </div>
+    </section>
+  </main>
+
+  <div class="watermark">你的频道名</div>
+  <nav class="deck-controls" aria-label="演示控制">
+    <button id="prev" type="button">←</button>
+    <span><b id="current">1</b> / <span id="total">3</span></span>
+    <button id="next" type="button">→</button>
+    <button id="fullscreen" type="button">全屏</button>
+  </nav>
+  <script src="deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "评测视频演示"
+  short_description: "把模型评测证据制作成适合视频讲解的中文演示、网页和提词稿"
+  default_prompt: "Use $benchmark-video-deck to turn these benchmark results into a video-ready presentation."
