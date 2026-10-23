@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "require_canvas_visible": true,
+  "require_story_screenshots": true,
+  "source_checks": {
+    "realtime_scene": ["three|webgl|canvas", "requestAnimationFrame|setAnimationLoop"],
+    "scroll_driven_camera": ["scroll|wheel", "camera|position|progress"],
+    "miniature_train": ["train|locomotive|列车|火车"],
+    "bedroom_world": ["bedroom|desk|tabletop|卧室|桌面"],
+    "rainforest_world": ["rain|forest|jungle|雨林|森林"],
+    "deep_sea_world": ["ocean|underwater|deep.?sea|深海|水下"],
+    "cyber_city_world": ["cyber|city|neon|城市|霓虹"],
+    "space_world": ["space|star|planet|宇宙|星球"],
+    "world_transition": ["transition|morph|lerp|fade|blend|变形|过渡"],
+    "responsive_layout": ["@media|resize|innerWidth|devicePixelRatio"]
+  }
+}

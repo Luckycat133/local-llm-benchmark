@@ -1,0 +1,12 @@
+### Result
+{
+  "title": "Aura One 无线降噪耳机 | 声临其境，静界由我",
+  "innerWidth": 390,
+  "scrollWidth": 420,
+  "hasHorizontalOverflow": true,
+  "mobileBuyVisible": true
+}
+### Ran Playwright code
+```js
+await page.evaluate('() => (({title: document.title, innerWidth: innerWidth, scrollWidth: document.documentElement.scrollWidth, hasHorizontalOverflow: document.documentElement.scrollWidth > innerWidth, menuExpanded: document.querySelector(\'.nav-toggle\')?.getAttribute(\'aria-expanded\'), mobileBuyVisible: !![...document.querySelectorAll(\'*\')].find(el => getComputedStyle(el).position === \'fixed\' && el.getBoundingClientRect().bottom >= innerHeight - 2)}))');
+```

@@ -1,0 +1,50 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#04050a}
+body{
+  background:#04050a;color:#eaf2ff;overflow-x:hidden;
+  font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+}
+#space{height:720vh}
+#c{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:grab}
+#c:active{cursor:grabbing}
+.hud{position:fixed;z-index:10;pointer-events:none;user-select:none;-webkit-user-select:none}
+#title{top:22px;left:26px}
+#title h1{font-size:15px;letter-spacing:.4em;font-weight:600;opacity:.92}
+#title p{font-size:10px;letter-spacing:.26em;color:#8fa3c8;margin-top:7px}
+#world{top:50%;left:36px;transform:translateY(-50%)}
+#wInner{transition:opacity .36s ease,transform .36s ease}
+#wInner.hide{opacity:0;transform:translateY(14px)}
+#world .num{font-size:11px;letter-spacing:.42em;color:#8fa3c8}
+#world .name{font-size:clamp(30px,5.2vw,54px);font-weight:700;letter-spacing:.16em;text-shadow:0 2px 26px rgba(0,0,0,.65);margin-top:10px}
+#world .en{font-size:10px;letter-spacing:.52em;color:#8fa3c8;margin-top:10px}
+#world .desc{max-width:250px;font-size:12px;line-height:2;color:#a9b8d8;margin-top:16px}
+#hint{left:50%;bottom:92px;transform:translateX(-50%);font-size:12px;letter-spacing:.4em;color:#9fb2d6;text-align:center;transition:opacity .7s}
+#hint .chev{display:block;width:12px;height:12px;margin:12px auto 0;border-right:2px solid #9fb2d6;border-bottom:2px solid #9fb2d6;transform:rotate(45deg);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(45deg);opacity:.35}50%{transform:translateY(7px) rotate(45deg);opacity:1}}
+#bar{left:50%;bottom:30px;transform:translateX(-50%);width:min(680px,78vw)}
+#line{position:relative;height:2px;background:rgba(255,255,255,.14);border-radius:2px;margin:0 8px}
+#fill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#ffb066,#7dffb0,#4fd8ff,#ff54d7,#cfd6ff);box-shadow:0 0 12px rgba(120,200,255,.5)}
+.node{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:#0b0e18;border:2px solid rgba(255,255,255,.38);transition:background .4s,border-color .4s,box-shadow .4s}
+.node.on{background:#7ee0ff;border-color:#d9f4ff}
+.node.cur{box-shadow:0 0 14px #7ee0ff;background:#fff}
+.node span{position:absolute;top:13px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;color:#7185ad;white-space:nowrap;transition:color .4s}
+.node.on span{color:#d9e8ff}
+#ctl{top:22px;right:26px;display:flex;gap:10px;align-items:center;pointer-events:auto}
+#speed{font-size:11px;letter-spacing:.14em;color:#9fb2d6;background:rgba(10,16,30,.55);border:1px solid rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
+#ctl button{cursor:pointer;background:rgba(10,16,30,.55);border:1px solid rgba(255,255,255,.24);color:#eaf2ff;font-size:12px;letter-spacing:.18em;padding:9px 16px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:all .25s}
+#ctl button:hover{border-color:#fff;background:rgba(34,50,88,.7)}
+#ctl button.active{background:#7ee0ff;color:#04222e;border-color:#7ee0ff;box-shadow:0 0 16px rgba(126,224,255,.5)}
+#end{inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:radial-gradient(ellipse at center,rgba(4,4,14,.25),rgba(2,2,8,.8));opacity:0;pointer-events:none;transition:opacity 1.1s}
+#end.show{opacity:1;pointer-events:auto}
+#end .t{font-size:clamp(30px,5vw,48px);font-weight:700;letter-spacing:.3em;text-shadow:0 0 40px rgba(160,190,255,.6)}
+#end .s{font-size:12px;letter-spacing:.34em;color:#9fb2d6}
+#end button{cursor:pointer;margin-top:12px;background:transparent;border:1px solid rgba(255,255,255,.4);color:#eaf2ff;font-size:13px;letter-spacing:.24em;padding:12px 30px;border-radius:999px;transition:all .3s}
+#end button:hover{background:#fff;color:#04121c;box-shadow:0 0 24px rgba(255,255,255,.5)}
+@media (max-width:720px){
+  #world{left:20px}
+  #world .desc{display:none}
+  #title{left:16px;top:16px}
+  #ctl{right:12px;top:16px;flex-wrap:wrap;justify-content:flex-end;max-width:46vw}
+  #ctl button{padding:8px 12px;font-size:11px}
+  .node span{display:none}
+}

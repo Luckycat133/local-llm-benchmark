@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "require_canvas_visible": true,
+  "source_checks": {
+    "threejs_html_scene": ["THREE|from\\s+['\"]three", "WebGLRenderer|<canvas"],
+    "ocean_scene": ["ocean|water|sea|wave"],
+    "animated_rendering": ["requestAnimationFrame|setAnimationLoop", "time|clock|sin\\(|cos\\("],
+    "responsive_viewport": ["resize", "setSize|aspect"]
+  }
+}

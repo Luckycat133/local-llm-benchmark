@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AuraBuds Pro · 沉浸声学</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <script type="module">
+(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))n(e);new MutationObserver(e=>{for(let t of e)if(t.type===`childList`)for(let e of t.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&n(e)}).observe(document,{childList:!0,subtree:!0});function t(e){let t={};return e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),t.credentials=e.crossOrigin===`use-credentials`?`include`:e.crossOrigin===`anonymous`?`omit`:`same-origin`,t}function n(e){if(e.ep)return;e.ep=!0;let n=t(e);fetch(e.href,n)}})();var e=[{id:`midnight`,label:`Midnight Black`,primary:`#6366f1`,fill:`#1a1a2e`,accent:`#818cf8`,shell:`#16162a`,ring:`#2a2a4a`,glow:`rgba(99, 102, 241, 0.2)`},{id:`pearl`,label:`Pearl White`,primary:`#a855f7`,fill:`#f0f0f5`,accent:`#c084fc`,shell:`#e8e8f0`,ring:`#d0d0e0`,glow:`rgba(168, 85, 247, 0.2)`},{id:`sage`,label:`Sage Green`,primary:`#22c55e`,fill:`#0f2e1a`,accent:`#4ade80`,shell:`#0d2816`,ring:`#1a4a2a`,glow:`rgba(34, 197, 94, 0.2)`},{id:`rose`,label:`Rose Gold`,primary:`#ec4899`,fill:`#2a1020`,accent:`#f472b6`,shell:`#240d1a`,ring:`#4a1a30`,glow:`rgba(236, 72, 153, 0.2)`}],t=[{icon:`🎵`,iconClass:`purple`,title:`Immersive Sound`,desc:`Custom 11mm drivers with dual-layer diaphragms deliver studio-grade clarity across the entire frequency spectrum.`,metric:`11mm`,metricLabel:`Driver`},{icon:`🔇`,iconClass:`green`,title:`Adaptive ANC`,desc:`Real-time noise cancellation that adapts to your environment, reducing ambient noise by up to 42dB.`,metric:`-42dB`,metricLabel:`Noise Reduction`},{icon:`🔋`,iconClass:`amber`,title:`40H Battery Life`,desc:`10 hours per charge with 30 additional hours from the compact wireless charging case.`,metric:`40h`,metricLabel:`Total Playback`},{icon:`🌊`,iconClass:`cyan`,title:`IPX5 Waterproof`,desc:`Sweat and water resistant for intense workouts and unexpected weather conditions.`,metric:`IPX5`,metricLabel:`Rating`},{icon:`⚡`,iconClass:`pink`,title:`Low Latency`,desc:`Game-ready 60ms low-latency mode ensures perfectly synchronized audio for gaming and video.`,metric:`60ms`,metricLabel:`Latency`},{icon:`✨`,iconClass:`orange`,title:`Spatial Audio`,desc:`Head-tracking spatial audio with dynamic surround sound creates a cinematic listening experience.`,metric:`360°`,metricLabel:`Soundstage`}],n=[{icon:`📡`,label:`Connectivity`,value:`Bluetooth 5.3 · Multipoint`},{icon:`🎤`,label:`Microphones`,value:`6-mic array + AI noise suppression`},{icon:`📦`,label:`Case Charging`,value:`USB-C · Qi Wireless · 2h full charge`},{icon:`⚖️`,label:`Weight`,value:`4.8g per earbud · 48g case`},{icon:`🎛️`,label:`Codecs`,value:`LDAC · AAC · SBC · LC3`},{icon:`🔄`,label:`Compatibility`,value:`iOS · Android · Windows · macOS`}];function r(e,t=280){return`
+    <svg width="${t}" height="${t}" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Glow behind -->
+      <ellipse cx="140" cy="150" rx="90" ry="70" fill="${e.glow}" opacity="0.4">
+        <animate attributeName="opacity" values="0.3;0.6;0.3" dur="4s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- Case bottom shadow -->
+      <ellipse cx="140" cy="230" rx="60" ry="10" fill="rgba(0,0,0,0.3)" opacity="0.4"/>
+
+      <!-- Charging case -->
+      <rect x="90" y="165" width="100" height="65" rx="20" fill="${e.shell}" stroke="${e.ring}" stroke-width="1.5"/>
+      <rect x="95" y="170" width="90" height="55" rx="16" fill="${e.fill}" opacity="0.3"/>
+
+      <!-- Case LED -->
+      <circle cx="140" cy="215" r="4" fill="${e.accent}" opacity="0.8">
+        <animate attributeName="opacity" values="0.4;0.9;0.4" dur="2s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Left earbud -->
+      <g transform="translate(105, 80) rotate(-15)">
+        <ellipse cx="0" cy="0" rx="22" ry="30" fill="${e.shell}" stroke="${e.ring}" stroke-width="1.2"/>
+        <ellipse cx="0" cy="-4" rx="16" ry="22" fill="${e.fill}"/>
+        <ellipse cx="0" cy="-8" rx="8" ry="10" fill="${e.accent}" opacity="0.15"/>
+        <circle cx="0" cy="-18" r="3" fill="${e.accent}" opacity="0.6"/>
+      </g>
+
+      <!-- Right earbud -->
+      <g transform="translate(175, 80) rotate(15)">
+        <ellipse cx="0" cy="0" rx="22" ry="30" fill="${e.shell}" stroke="${e.ring}" stroke-width="1.2"/>
+        <ellipse cx="0" cy="-4" rx="16" ry="22" fill="${e.fill}"/>
+        <ellipse cx="0" cy="-8" rx="8" ry="10" fill="${e.accent}" opacity="0.15"/>
+        <circle cx="0" cy="-18" r="3" fill="${e.accent}" opacity="0.6"/>
+      </g>
+
+      <!-- Sound wave rings (left) -->
+      <circle cx="105" cy="80" r="35" stroke="${e.accent}" stroke-width="0.8" opacity="0" fill="none">
+        <animate attributeName="r" values="28;48;28" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.3;0;0.3" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="105" cy="80" r="35" stroke="${e.accent}" stroke-width="0.5" opacity="0" fill="none">
+        <animate attributeName="r" values="28;55;28" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.2;0;0.2" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Sound wave rings (right) -->
+      <circle cx="175" cy="80" r="35" stroke="${e.accent}" stroke-width="0.8" opacity="0" fill="none">
+        <animate attributeName="r" values="28;48;28" dur="3s" begin="1s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.3;0;0.3" dur="3s" begin="1s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="175" cy="80" r="35" stroke="${e.accent}" stroke-width="0.5" opacity="0" fill="none">
+        <animate attributeName="r" values="28;55;28" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.2;0;0.2" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+  `}var i=document.querySelector(`#app`);i.innerHTML=`
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">
+      <span class="nav-logo-icon">✦</span>
+      AuraBuds
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#specs">Specs</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#buy" class="nav-cta">Buy Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-bg-gradient"></div>
+      <div class="hero-bg-grid"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Available Now
+        </div>
+        <h1>Feel the<br><span class="highlight">Sound of Silence</span></h1>
+        <p>Introducing AuraBuds Pro — premium wireless earbuds with adaptive noise cancellation, spatial audio, and 40 hours of battery life. Engineered for pure immersion.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="document.getElementById('buy').scrollIntoView({behavior:'smooth'})">
+            Shop Now →</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+            Learn More
+          </button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-product-wrapper">
+          <div class="hero-product-glow"></div>
+          <div class="hero-product" id="heroProduct">${r(e[0],400)}</div>
+          <div class="float-element float-element-1">
+            <span class="float-icon green">✓</span>
+            40h Battery
+          </div>
+          <div class="float-element float-element-2">
+            <span class="float-icon blue">♪</span>
+            Spatial Audio
+          </div>
+          <div class="float-element float-element-3">
+            <span class="float-icon pink">⚡</span>
+            60ms Latency
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Color Switcher -->
+  <section class="section" id="colors">
+    <div class="container color-switcher">
+      <h2 class="section-title reveal">Choose Your Color</h2>
+      <p class="section-subtitle reveal">Four stunning finishes, each crafted to match your style.</p>
+      <div class="color-options" id="colorOptions">
+        ${e.map((e,t)=>`
+          <button class="color-option ${t===0?`active`:``}" data-color="${e.id}">
+            <div class="color-swatch">
+              <div class="color-swatch-inner" style="background: ${e.fill}; border: 2px solid ${e.accent}40"></div>
+            </div>
+            <span class="color-label">${e.label}</span>
+          </button>
+        `).join(``)}
+      </div>
+      <div class="product-display-container reveal-scale" id="colorDisplay">
+        ${e.map((e,t)=>`
+          <div class="product-color-view ${t===0?`active`:``}" data-color="${e.id}">
+            ${r(e,280)}
+          </div>
+        `).join(``)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <h2 class="section-title reveal">Engineered for Excellence</h2>
+      <p class="section-subtitle reveal">Every detail meticulously designed to elevate your audio experience.</p>
+      <div class="features-grid">
+        ${t.map((e,t)=>`
+          <div class="feature-card reveal" style="transition-delay: ${t*.08}s">
+            <div class="feature-icon ${e.iconClass}">${e.icon}</div>
+            <h3>${e.title}</h3>
+            <p>${e.desc}</p>
+            <div class="feature-metric">${e.metric}</div>
+          </div>
+        `).join(``)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Specs -->
+  <section class="section" id="specs">
+    <div class="container">
+      <h2 class="section-title reveal">Technical Specifications</h2>
+      <p class="section-subtitle reveal">Built with cutting-edge technology for uncompromising performance.</p>
+      <div class="specs-grid">
+        ${n.map((e,t)=>`
+          <div class="spec-item reveal" style="transition-delay: ${t*.06}s">
+            <div class="spec-icon">${e.icon}</div>
+            <div class="spec-info">
+              <div class="spec-label">${e.label}</div>
+              <div class="spec-value">${e.value}</div>
+            </div>
+          </div>
+        `).join(``)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="testimonial reveal-scale">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"The noise cancellation is absolutely incredible. I can finally focus on my music without any distractions. The spatial audio feels like I'm at a live concert. Best earbuds I've ever owned."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AL</div>
+            <div>
+              <div class="testimonial-name">Alex Liu</div>
+              <div class="testimonial-title">Audio Engineer, Tokyo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Buy -->
+  <section class="cta-section" id="buy">
+    <div class="container">
+      <div class="cta-content">
+        <h2 class="reveal">Start Your Journey</h2>
+        <p class="reveal">Free shipping · 30-day risk-free trial · 2-year warranty</p>
+        <div class="pricing reveal">
+          <span class="price-current">$199</span>
+          <span class="price-original">$249</span>
+          <span class="price-badge">Save 20%</span>
+        </div>
+        <div class="cta-buttons reveal">
+          <button class="btn btn-primary" id="buyBtn">Add to Cart →</button>
+          <button class="btn btn-secondary">Learn More</button>
+        </div>
+        <div class="trust-row reveal">
+          <span class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Free Shipping
+          </span>
+          <span class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            30-Day Trial
+          </span>
+          <span class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            2-Year Warranty
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 AuraBuds. All rights reserved. Designed for the discerning ear.</p>
+    </div>
+  </footer>
+`;function a(){let e=document.querySelectorAll(`.reveal, .reveal-left, .reveal-right, .reveal-scale`),t=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&&e.target.classList.add(`visible`)})},{threshold:.12,rootMargin:`0px 0px -40px 0px`});e.forEach(e=>t.observe(e))}function o(){let e=document.getElementById(`nav`);window.addEventListener(`scroll`,()=>{window.scrollY>60?e.classList.add(`scrolled`):e.classList.remove(`scrolled`)})}function s(){let e=document.getElementById(`menuToggle`),t=document.getElementById(`navLinks`);e.addEventListener(`click`,()=>{t.classList.toggle(`open`),e.textContent=t.classList.contains(`open`)?`✕`:`☰`}),t.querySelectorAll(`a`).forEach(n=>{n.addEventListener(`click`,()=>{t.classList.remove(`open`),e.textContent=`☰`})})}function c(){let t=document.querySelectorAll(`.color-option`),n=document.querySelectorAll(`.product-color-view`),i=document.getElementById(`heroProduct`);t.forEach(a=>{a.addEventListener(`click`,()=>{let o=a.dataset.color,s=e.find(e=>e.id===o);s&&(t.forEach(e=>e.classList.remove(`active`)),a.classList.add(`active`),n.forEach(e=>{e.classList.toggle(`active`,e.dataset.color===o)}),i.innerHTML=r(s,400))})})}function l(){document.getElementById(`buyBtn`).addEventListener(`click`,()=>{let e=document.createElement(`div`);e.textContent=`✓ Added to cart — thank you!`,Object.assign(e.style,{position:`fixed`,bottom:`32px`,left:`50%`,transform:`translateX(-50%)`,background:`rgba(34, 197, 94, 0.15)`,border:`1px solid rgba(34, 197, 94, 0.3)`,color:`#4ade80`,padding:`14px 28px`,borderRadius:`100px`,fontWeight:`600`,fontSize:`0.95rem`,backdropFilter:`blur(16px)`,zIndex:`9999`,opacity:`0`,transition:`opacity 0.4s ease, transform 0.4s ease`,transform:`translateX(-50%) translateY(20px)`}),document.body.appendChild(e),requestAnimationFrame(()=>{e.style.opacity=`1`,e.style.transform=`translateX(-50%) translateY(0)`}),setTimeout(()=>{e.style.opacity=`0`,e.style.transform=`translateX(-50%) translateY(20px)`,setTimeout(()=>e.remove(),400)},2500)})}a(),o(),s(),c(),l();
+</script>
+    <style>
+*,:before,:after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}body{color:#f0f0f5;background:#0a0a0f;font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}#app{min-height:100vh}img{max-width:100%;display:block}a{color:inherit;text-decoration:none}.container{max-width:1200px;margin:0 auto;padding:0 24px}.section{padding:100px 0}.section-title{letter-spacing:-.02em;margin-bottom:16px;font-size:clamp(2rem,5vw,3.5rem);font-weight:700;line-height:1.15}.section-subtitle{color:#ffffff80;max-width:560px;font-size:clamp(1rem,2vw,1.2rem);font-weight:400}.nav{z-index:1000;justify-content:space-between;align-items:center;padding:20px 24px;transition:background .4s,-webkit-backdrop-filter .4s,backdrop-filter .4s,padding .4s;display:flex;position:fixed;top:0;left:0;right:0}.nav.scrolled{-webkit-backdrop-filter:blur(20px)saturate(1.4);background:#0a0a0fd1;border-bottom:1px solid #ffffff0f;padding:14px 24px}.nav-logo{letter-spacing:-.02em;align-items:center;gap:10px;font-size:1.25rem;font-weight:700;display:flex}.nav-logo-icon{background:linear-gradient(135deg,#6366f1,#a855f7);border-radius:50%;justify-content:center;align-items:center;width:28px;height:28px;font-size:14px;display:flex}.nav-links{align-items:center;gap:32px;list-style:none;display:flex}.nav-links a{color:#fff9;font-size:.875rem;font-weight:500;transition:color .3s}.nav-links a:hover{color:#fff}.nav-cta{background:#fff;border-radius:100px;padding:10px 24px;font-size:.875rem;transition:transform .3s,box-shadow .3s;color:#0a0a0f!important;font-weight:600!important}.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px #ffffff26}.menu-toggle{color:#fff;cursor:pointer;z-index:1001;background:0 0;border:none;padding:4px;font-size:1.5rem;display:none}.hero{align-items:center;min-height:100vh;padding-top:80px;display:flex;position:relative;overflow:hidden}.hero-bg{z-index:0;position:absolute;inset:0}.hero-bg-gradient{background:radial-gradient(80% 60% at 50% 0,#6366f126,#0000),radial-gradient(60% 50% at 80% 80%,#a855f71a,#0000),radial-gradient(50% 40% at 20% 70%,#ec489914,#0000);position:absolute;inset:0}.hero-bg-grid{background-image:linear-gradient(#ffffff08 1px,#0000 1px),linear-gradient(90deg,#ffffff08 1px,#0000 1px);background-size:60px 60px;position:absolute;inset:0;-webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,#0000 70%);mask-image:radial-gradient(70% 60% at 50% 40%,#000,#0000 70%)}.hero-content{z-index:1;grid-template-columns:1fr 1fr;align-items:center;gap:60px;width:100%;max-width:1200px;margin:0 auto;padding:0 24px;display:grid;position:relative}.hero-text{opacity:0;animation:.8s .2s forwards fadeUp;transform:translateY(30px)}.hero-badge{color:#a5b4fc;background:#6366f11f;border:1px solid #6366f140;border-radius:100px;align-items:center;gap:8px;margin-bottom:24px;padding:6px 16px;font-size:.8rem;font-weight:500;display:inline-flex}.hero-badge-dot{background:#22c55e;border-radius:50%;width:6px;height:6px;animation:2s infinite pulse}.hero h1{letter-spacing:-.03em;margin-bottom:20px;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;line-height:1.05}.hero h1 .highlight{background:linear-gradient(135deg,#818cf8,#c084fc,#f472b6);-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text}.hero p{color:#ffffff8c;max-width:480px;margin-bottom:36px;font-size:clamp(1rem,2vw,1.2rem);line-height:1.7}.hero-actions{flex-wrap:wrap;gap:16px;display:flex}.btn{cursor:pointer;border:none;border-radius:100px;align-items:center;gap:8px;padding:14px 32px;font-family:inherit;font-size:.95rem;font-weight:600;transition:all .3s;display:inline-flex}.btn-primary{color:#fff;background:linear-gradient(135deg,#6366f1,#a855f7);box-shadow:0 4px 24px #6366f14d}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px #6366f173}.btn-secondary{color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:#ffffff0f;border:1px solid #ffffff1a}.btn-secondary:hover{background:#ffffff1f;transform:translateY(-2px)}.hero-visual{opacity:0;justify-content:center;align-items:center;animation:.8s .4s forwards fadeUp;display:flex;position:relative;transform:translateY(30px)}.hero-product-wrapper{aspect-ratio:1;width:100%;max-width:420px;position:relative}.hero-product{z-index:2;width:100%;height:100%;position:relative}.hero-product-glow{z-index:1;background:radial-gradient(circle,#6366f133,#0000 60%);width:140%;height:140%;animation:4s ease-in-out infinite glowPulse;position:absolute;top:-20%;left:-20%}.product-render{justify-content:center;align-items:center;width:100%;height:100%;display:flex}.product-render svg{filter:drop-shadow(0 20px 60px #6366f140);width:100%;height:100%}.float-element{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#ffffffb3;z-index:3;white-space:nowrap;background:#ffffff0a;border:1px solid #ffffff0f;border-radius:16px;align-items:center;gap:8px;padding:12px 16px;font-size:.75rem;animation:6s ease-in-out infinite float;display:flex;position:absolute}.float-element-1{animation-delay:0s;top:10%;right:-10%}.float-element-2{animation-delay:2s;bottom:15%;left:-12%}.float-element-3{animation-delay:4s;top:50%;left:-8%}.float-icon{border-radius:6px;justify-content:center;align-items:center;width:20px;height:20px;font-size:12px;display:flex}.float-icon.green{color:#4ade80;background:#22c55e26}.float-icon.blue{color:#818cf8;background:#6366f126}.float-icon.pink{color:#f472b6;background:#ec489926}.reveal{opacity:0;transition:opacity .7s,transform .7s;transform:translateY(50px)}.reveal.visible{opacity:1;transform:translateY(0)}.reveal-left{opacity:0;transition:opacity .7s,transform .7s;transform:translate(-50px)}.reveal-left.visible{opacity:1;transform:translate(0)}.reveal-right{opacity:0;transition:opacity .7s,transform .7s;transform:translate(50px)}.reveal-right.visible{opacity:1;transform:translate(0)}.reveal-scale{opacity:0;transition:opacity .7s,transform .7s;transform:scale(.9)}.reveal-scale.visible{opacity:1;transform:scale(1)}.color-switcher{text-align:center;padding:80px 0 40px}.color-switcher .section-subtitle{margin:0 auto 48px}.color-options{flex-wrap:wrap;justify-content:center;gap:24px;display:flex}.color-option{cursor:pointer;color:inherit;background:0 0;border:none;flex-direction:column;align-items:center;gap:12px;font-family:inherit;transition:transform .3s;display:flex}.color-option:hover{transform:translateY(-4px)}.color-swatch{border:2px solid #ffffff1a;border-radius:50%;width:56px;height:56px;transition:border-color .3s,box-shadow .3s;position:relative}.color-option.active .color-swatch{border-color:#fff;box-shadow:0 0 0 4px #ffffff1a,0 0 24px #ffffff14}.color-swatch-inner{border-radius:50%;width:100%;height:100%}.color-label{color:#ffffff80;font-size:.8rem;font-weight:500;transition:color .3s}.color-option.active .color-label{color:#fff}.product-display-container{aspect-ratio:1;width:100%;max-width:320px;margin:0 auto;position:relative}.product-color-view{opacity:0;justify-content:center;align-items:center;transition:opacity .5s,transform .5s;display:flex;position:absolute;inset:0;transform:scale(.85)}.product-color-view.active{opacity:1;transform:scale(1)}.product-color-view svg{filter:drop-shadow(0 20px 60px #0000004d);width:100%;height:100%}.features-grid{grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;display:grid}.feature-card{background:linear-gradient(#ffffff0a,#ffffff03);border:1px solid #ffffff0f;border-radius:20px;padding:40px 32px;transition:all .4s;position:relative;overflow:hidden}.feature-card:before{content:"";opacity:0;background:linear-gradient(90deg,#0000,#6366f166,#0000);height:2px;transition:opacity .4s;position:absolute;top:0;left:0;right:0}.feature-card:hover:before{opacity:1}.feature-card:hover{background:linear-gradient(#ffffff0f,#ffffff05);border-color:#ffffff1f;transform:translateY(-4px);box-shadow:0 20px 60px #0000004d}.feature-icon{border-radius:14px;justify-content:center;align-items:center;width:52px;height:52px;margin-bottom:20px;font-size:22px;display:flex}.feature-icon.purple{color:#818cf8;background:#6366f11f}.feature-icon.green{color:#4ade80;background:#22c55e1f}.feature-icon.amber{color:#fbbf24;background:#fbbf241f}.feature-icon.pink{color:#f472b6;background:#ec48991f}.feature-icon.cyan{color:#22d3ee;background:#06b6d41f}.feature-icon.orange{color:#fb923c;background:#f973161f}.feature-card h3{letter-spacing:-.01em;margin-bottom:10px;font-size:1.2rem;font-weight:600}.feature-card p{color:#ffffff80;font-size:.9rem;line-height:1.7}.feature-metric{letter-spacing:-.02em;background:linear-gradient(135deg,#818cf8,#c084fc);-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;margin-top:16px;font-size:1.8rem;font-weight:700}.specs-grid{grid-template-columns:repeat(2,1fr);gap:16px;margin-top:60px;display:grid}.spec-item{background:#ffffff08;border:1px solid #ffffff0d;border-radius:14px;align-items:center;gap:16px;padding:20px 24px;transition:background .3s;display:flex}.spec-item:hover{background:#ffffff0d}.spec-icon{background:#6366f11a;border-radius:10px;flex-shrink:0;justify-content:center;align-items:center;width:40px;height:40px;font-size:18px;display:flex}.spec-info{flex:1}.spec-label{color:#fff6;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;font-weight:500}.spec-value{margin-top:2px;font-size:1rem;font-weight:600}.testimonial{text-align:center;padding:80px 0}.testimonial-card{background:linear-gradient(#ffffff0a,#ffffff03);border:1px solid #ffffff0f;border-radius:24px;max-width:700px;margin:0 auto;padding:48px 40px}.testimonial-stars{color:#fbbf24;letter-spacing:4px;margin-bottom:20px;font-size:1.2rem}.testimonial-quote{color:#ffffffbf;margin-bottom:24px;font-size:1.15rem;font-style:italic;line-height:1.8}.testimonial-author{justify-content:center;align-items:center;gap:12px;display:flex}.testimonial-avatar{background:linear-gradient(135deg,#6366f1,#a855f7);border-radius:50%;justify-content:center;align-items:center;width:40px;height:40px;font-size:.85rem;font-weight:600;display:flex}.testimonial-name{font-size:.9rem;font-weight:600}.testimonial-title{color:#fff6;font-size:.8rem}.cta-section{text-align:center;padding:120px 0;position:relative}.cta-section:before{content:"";pointer-events:none;background:radial-gradient(60% 40%,#6366f114,#0000);position:absolute;inset:0}.cta-content{z-index:1;max-width:640px;margin:0 auto;position:relative}.cta-section h2{letter-spacing:-.02em;margin-bottom:16px;font-size:clamp(2rem,5vw,3.5rem);font-weight:700;line-height:1.15}.cta-section p{color:#ffffff80;margin-bottom:40px;font-size:1.1rem}.pricing{justify-content:center;align-items:center;gap:12px;margin-bottom:40px;display:flex}.price-current{letter-spacing:-.03em;font-size:3rem;font-weight:800}.price-original{color:#ffffff4d;font-size:1.5rem;text-decoration:line-through}.price-badge{color:#4ade80;background:#22c55e1f;border:1px solid #22c55e33;border-radius:100px;padding:4px 12px;font-size:.8rem;font-weight:600}.cta-buttons{flex-wrap:wrap;justify-content:center;gap:16px;display:flex}.cta-buttons .btn{justify-content:center;min-width:200px}.trust-row{flex-wrap:wrap;justify-content:center;gap:40px;margin-top:40px;display:flex}.trust-item{color:#fff6;align-items:center;gap:8px;font-size:.85rem;display:flex}.trust-item svg{flex-shrink:0}.footer{text-align:center;border-top:1px solid #ffffff0d;padding:40px 0}.footer p{color:#ffffff40;font-size:.8rem}@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}@keyframes glowPulse{0%,to{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}@keyframes pulse{0%,to{opacity:1}50%{opacity:.4}}@keyframes float{0%,to{transform:translateY(0)}50%{transform:translateY(-12px)}}@media (width<=1024px){.hero-content{text-align:center;grid-template-columns:1fr;gap:40px}.hero p{margin:0 auto 36px}.hero-actions{justify-content:center}.float-element-1{right:5%}.float-element-2{left:5%}.float-element-3{display:none}.features-grid{grid-template-columns:repeat(2,1fr)}.hero-product-wrapper{max-width:320px}}@media (width<=768px){.nav-links{-webkit-backdrop-filter:blur(24px);z-index:999;background:#0a0a0ff5;flex-direction:column;justify-content:center;gap:40px;display:none;position:fixed;inset:0}.nav-links.open{display:flex}.nav-links a{font-size:1.2rem}.menu-toggle{display:block}.section{padding:60px 0}.hero{min-height:auto;padding:120px 0 60px}.hero-content{gap:32px}.hero h1{font-size:clamp(2rem,8vw,2.8rem)}.float-element-1,.float-element-2{display:none}.features-grid{grid-template-columns:1fr;gap:16px}.feature-card{padding:28px 24px}.specs-grid{grid-template-columns:1fr}.color-options{gap:16px}.color-swatch{width:48px;height:48px}.pricing{flex-wrap:wrap;justify-content:center}.price-current{font-size:2.4rem}.cta-buttons .btn{min-width:160px}.trust-row{gap:20px}.testimonial-card{padding:32px 20px}}@media (width<=400px){.container{padding:0 16px}.hero-actions{flex-direction:column;align-items:center}.hero-actions .btn{justify-content:center;width:100%}.cta-buttons{flex-direction:column;align-items:center}.cta-buttons .btn{width:100%}}
+
+</style>
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

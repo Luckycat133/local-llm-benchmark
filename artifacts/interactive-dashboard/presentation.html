@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>DeepSeek V4 Flash · 视频讲解模式</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="presentation.css">
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="creator-watermark" aria-hidden="true">幸运的一只猫</div>
+  <div class="safe-guide" aria-hidden="true"><span></span></div>
+  <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+
+  <header class="presenter-head chrome-ui">
+    <a href="index.html" class="back-link"><span class="monogram">DS</span><span>数据报告</span></a>
+    <div class="scene-label"><span id="scene-kicker">开场</span><b id="scene-name">能力边界</b></div>
+    <div class="scene-count"><b id="scene-current">01</b><span>/</span><span id="scene-total">--</span></div>
+  </header>
+
+  <main id="deck" aria-live="polite">
+    <section class="scene opening active" data-name="能力边界" data-kicker="开场">
+      <div class="opening-copy">
+        <p class="overline">M2 Ultra · 76核 GPU · 192GB · Q8 本地运行</p>
+        <h1>一台 Mac，<br><em>摸到 355K。</em></h1>
+        <p class="lede">实测速度、输入边界和真实 Agent 表现。</p>
+      </div>
+      <div class="opening-orbit" aria-hidden="true">
+        <i></i><i></i><i></i>
+        <div><strong class="countup" data-target="355325">355,325</strong><span>已完成冷输入并开始输出</span></div>
+      </div>
+      <div class="opening-foot"><span>DeepSeek V4 Flash</span><span>Preview / Cloud / 0731</span><span>2026.08</span></div>
+    </section>
+
+    <section class="scene verdict" data-name="先说结论" data-kicker="结论">
+      <div class="scene-copy"><div class="scene-title"><p>先说结论</p><h2>这台 Mac 能跑，<br><em>还能完成真实工作。</em></h2></div><p class="plain-explanation">模型完整驻留后可以处理长上下文和 Coding Agent 任务；输入越长，等待、内存压力和 Swap 越明显。</p></div>
+      <div class="verdict-grid">
+        <article class="hero-metric"><small>实测成功下界</small><strong>355,325</strong><span>tokens · 冷输入 + 不限输出</span></article>
+        <article><small>短上下文 Decode</small><strong>19.61</strong><span>tok/s</span></article>
+        <article><small>256K Decode</small><strong>13.41</strong><span>tok/s</span></article>
+        <article><small>Coding Agent</small><strong>5 / 5</strong><span>Preview 与 0731 均通过</span></article>
+        <article><small>DSpark</small><strong>OFF</strong><span>现有数据是直接解码基线</span></article>
+      </div>
+    </section>
+
+    <section class="scene motive-scene local-value-scene" data-name="为什么本地化" data-kicker="意义">
+      <div class="scene-copy"><div class="scene-title compact"><p>01 / 为什么本地化</p><h2>192GB 内存，<br>换来一台<span>私人模型服务器。</span></h2></div><p class="plain-explanation">162GB 的 Q8 权重完整驻留后，Claude Code 仍能读写项目、调用工具，并把私密代码留在本机。</p></div>
+      <div class="local-value-layout">
+        <div class="residency-visual residency-zoom" aria-label="192GB 统一内存分配示意">
+          <div class="residency-title"><span>统一内存</span><strong>192GB</strong></div>
+          <div class="residency-bar"><div class="model-block"><b>162GB</b><span>DeepSeek 0731 Q8 权重</span></div><div class="runtime-block"><b>30GB</b><span>系统 · KV Cache · 运行时</span></div></div>
+          <p>完整权重驻留在这台 Mac 的统一内存中。</p>
+        </div>
+        <div class="local-value-grid">
+          <article><small>PRIVACY</small><strong>代码默认留在本机</strong><span>除非 Agent 主动调用联网工具。</span></article>
+          <article><small>OFFLINE</small><strong>断网仍能推理</strong><span>模型、运行时与项目都在本机。</span></article>
+          <article><small>AGENT</small><strong>Claude Code 可调用</strong><span>读写文件、运行命令、完成真实任务。</span></article>
+          <article><small>COST</small><strong>三题电费 ¥0.0722</strong><span>设备折旧另算，价值首先是控制权。</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene ecosystem-scene evidence-scene" data-name="开放权重生态" data-kicker="生态">
+      <div class="ecosystem-head"><div class="scene-title compact"><p>02 / 开放权重生态</p><h2>162GB 权重，<br>分成<span>五个模型文件。</span></h2></div><p class="plain-explanation">DeepSeek 发布权重，Unsloth 转成 GGUF，Hugging Face 分发五个分片，llama.cpp 合并后再交给 Ollama 运行。</p></div>
+      <div class="ecosystem-proof">
+        <figure class="browser-shot source-focus hf-files-focus"><img src="research/assets/translated-1920x1080/hf-q8-files-immersive-zh.png" alt="经沉浸式翻译显示为中文的 Hugging Face 0731 Q8 五个分片页面"><figcaption>放大仓库名与 5 个 Q8 分片：5.26MB + 49.2GB + 49.7GB + 49.5GB + 13.5GB</figcaption></figure>
+        <ol class="real-chain">
+          <li><b>1</b><div><strong>DeepSeek</strong><span>发布 0731 开放权重</span></div></li>
+          <li><b>2</b><div><strong>Unsloth + Hugging Face</strong><span>量化为 Q8，并拆成 5 个大文件分发</span></div></li>
+          <li><b>3</b><div><strong>llama.cpp</strong><span>把 5 个分片合并为一个 GGUF</span></div></li>
+          <li><b>4</b><div><strong>Ollama + crouter</strong><span>导入模型，再接入 Claude Code</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="scene community-scene community-evidence-scene" data-name="社区的 DSpark 说法" data-kicker="社区">
+      <div class="community-head"><div class="scene-title compact"><p>社区原帖 + 本机复测</p><h2>社区说最高 2×；<br>这台 Mac <span>只快 2.7%。</span></h2></div><p class="plain-explanation">DSpark 的收益取决于主模型、drafter 和 KV 能否一起留在高速显存中。</p></div>
+      <div class="community-evidence-layout">
+        <figure class="browser-shot community-proof-shot"><img src="research/assets/translated-1920x1080/hf-dspark-community-live-focus-zh.png" alt="通过沉浸式翻译实时生成的 Hugging Face DSpark 社区原帖高清中文截图"></figure>
+        <aside class="dspark-evidence-panel">
+          <div class="dspark-compare">
+            <article><small>社区示例 · 1× B200 / Q4</small><strong>62.6 → 119.7</strong><span>tok/s · 约 1.91×</span></article>
+            <article class="local"><small>本机复测 · M2 Ultra 192GB / Q8</small><strong>22.87 → 23.49</strong><span>tok/s · 平均 +2.7%</span></article>
+          </div>
+          <div class="dspark-takeaway"><small>本机结果</small><strong>B200 接近 2×，M2 Ultra 只有 +2.7%。</strong><p>本机把 drafter 的 3 层 MoE 专家放到 CPU 后才能运行；Decode 只快约 2.7%，Warm Prefill 从 95.38 降到 76.65 tok/s，因此不推荐默认开启。</p></div>
+          <a href="https://huggingface.co/unsloth/DeepSeek-V4-Flash-0731-GGUF/discussions/36">打开 Hugging Face 社区原帖 ↗</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="scene dspark-explainer-scene" data-name="DSpark 为什么挑设备" data-kicker="原理">
+      <div class="infographic-head"><div class="scene-title compact"><p>DSpark 怎么加速</p><h2>小模型先猜，<br>大模型<span>一次验证多个词。</span></h2></div><div class="local-verdict"><small>本机结论</small><strong>不推荐</strong><span>Q8 已占约 162GB；drafter 无法全部留在 Metal，CPU 回退抵消收益。</span></div></div>
+      <div class="speculative-stage">
+        <div class="speculative-flow">
+          <article class="draft-node"><small>① 小模型预测</small><strong>海 → 风 → 正 → 在</strong><span>先猜出一串候选 Token</span></article>
+          <i>→</i>
+          <article class="verify-node"><small>② 主模型并行验证</small><strong>一次前向计算</strong><span>同时判断多个候选是否正确</span></article>
+          <i>→</i>
+          <article class="accept-node"><small>③ 接受或回退</small><strong>✓ ✓ ✓ ×</strong><span>接受正确前缀，错误处重新生成</span></article>
+        </div>
+        <div class="speculative-hardware">
+          <article><small>理想状态</small><strong>主模型 + Drafter + 两套 KV Cache</strong><span>都留在 GPU，才有机会得到明显 Decode 加速。</span></article>
+          <article class="warning"><small>这台 M2 Ultra 192GB</small><strong>Drafter 被迫回退 CPU</strong><span>Decode 仅约 +2.7%，Warm Prefill 反而约 −19.6%。</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene deployment-scene real-run-scene" data-name="本地部署工程" data-kicker="部署">
+      <div class="scene-copy"><div class="scene-title compact"><p>03 / 本地部署工程</p><h2>真正的限制，<br>是<span>162GB 之后的余量。</span></h2></div><p class="plain-explanation">画面里模型正在跑前端 Agent：内存已到 181GB、GPU 100%、SoC 147W。权重虽然装得下，但上下文、KV Cache 和系统都要争剩余空间。</p></div>
+      <div class="real-run-layout">
+        <div class="telemetry-proof" aria-label="真实录屏中的本机遥测读数">
+          <header><span>真实录屏读数</span><b>DeepSeek V4 Flash 0731 Q8 · MAX effort</b></header>
+          <div class="telemetry-command">Mac Studio telemetry · mactop 1s samples</div>
+          <div class="telemetry-readout"><strong>GPU 100%</strong><i></i><strong>RAM 181GB</strong><i></i><strong>SoC 147W</strong><i></i><strong>Swap 0.7GB</strong></div>
+          <div class="memory-pressure"><span style="--used:94.27%"><b>181GB 已用</b></span><em>约 11GB 名义余量</em></div>
+          <p>这页要表达的只有一件事：模型能跑满 GPU，但 162GB 权重装入后，系统、上下文和 KV Cache 的空间已经很紧。</p>
+          <small>读数来源：0731-q8-02-product-waiting-power-1080p.mp4</small>
+        </div>
+        <div class="run-metrics">
+          <article><small>模型文件</small><strong>≈162GB</strong><span>UD-Q8_K_XL 五分片合并后的 GGUF</span></article>
+          <article><small>实测内存</small><strong>181GB</strong><span>此时只剩约 11GB 名义空间，长上下文会进一步推高压力</span></article>
+          <article><small>实测负载</small><strong>GPU 100%</strong><span>SoC 147W，说明主要计算确实落在本机 GPU</span></article>
+          <article><small>输入边界</small><strong>355,325 token</strong><span>模型已经完成冷输入并开始输出；393,216 档运行失败</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene quant-scene" data-name="为什么选择 Q8" data-kicker="量化">
+      <div class="scene-copy"><div class="scene-title compact"><p>Q8 / Q4 怎么选</p><h2>多占约 7GB，<br>我选择<span>完整精度 Q8。</span></h2></div><p class="plain-explanation">Unsloth 的 0731 模型页明确写明：UD-Q8_K_XL 约 162GB，只比 UD-Q4_K_XL 大约 7GB。对这台 192GB Mac，Q4 能多留一点内存，但节省幅度没有想象中大。</p></div>
+      <div class="quant-layout">
+        <div class="quant-scale" aria-label="Q4 和 Q8 文件大小比较">
+          <article class="q4"><header><span>UD-Q4_K_XL</span><b>约 155GB</b></header><div><i></i></div><p>多出约 7GB 余量<br>更适合极限上下文或额外 Drafter</p></article>
+          <article class="q8"><header><span>UD-Q8_K_XL</span><b>约 162GB</b></header><div><i></i></div><p>Unsloth 标注 full precision lossless<br>本次正式评测固定使用这一档</p></article>
+          <div class="quant-gap"><strong>仅约 7GB</strong><span>体积只减少约 4.3%</span></div>
+        </div>
+        <div class="quant-decision">
+          <article><small>为什么主测 Q8</small><strong>尽量保留模型质量</strong><span>重点观察 Mac 的运行边界、速度与 Agent 能力。</span></article>
+          <article><small>Q4 什么时候更合理</small><strong>更需要内存余量时</strong><span>想给长上下文、系统或 DSpark Drafter 腾空间，可以考虑 Q4；但那是另一组质量与速度实验。</span></article>
+          <a href="https://huggingface.co/unsloth/DeepSeek-V4-Flash-0731-GGUF">来源：Unsloth / Hugging Face 模型页 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene tutorial-scene download-scene download-real-scene" data-name="下载 0731" data-kicker="教程">
+      <div class="tutorial-head"><div class="scene-title compact"><p>04 / 下载、合并、导入</p><h2>五个分片，<br>最后合成<span>一个 GGUF。</span></h2></div><p class="plain-explanation">先用 Hugging Face CLI 下载五个分片，再用 llama.cpp 合并，最后写 Modelfile 导入 Ollama。</p></div>
+      <div class="download-real-layout download-flow-layout">
+        <div class="merge-visual" aria-label="五个模型分片合并后导入 Ollama">
+          <div class="merge-parts"><span><b>01</b><em>5.26MB</em></span><span><b>02</b><em>49.2GB</em></span><span><b>03</b><em>49.7GB</em></span><span><b>04</b><em>49.5GB</em></span><span><b>05</b><em>13.5GB</em></span></div>
+          <div class="merge-arrow"><span>llama-gguf-split --merge</span><i>↓</i></div>
+          <div class="merged-file"><small>合并结果</small><strong>DeepSeek-V4-Flash-0731<br>UD-Q8_K_XL.gguf</strong><b>≈162GB</b></div>
+          <div class="storage-warning"><b>磁盘坑</b><span>合并时五个分片和最终 GGUF 会同时存在，建议至少预留 330–400GB 可用空间。</span></div>
+          <div class="ollama-import"><span>Modelfile</span><i>→</i><strong>Ollama</strong><i>→</i><b>Claude Code</b></div>
+        </div>
+        <div class="command-stack compact-commands">
+          <article class="command-card"><header><span>1 · 下载五个分片</span><button class="copy-command" type="button" data-copy="export HF_HOME=/Volumes/Models/HuggingFace&#10;hf download unsloth/DeepSeek-V4-Flash-0731-GGUF --include &quot;UD-Q8_K_XL/*&quot;">复制</button></header><pre><code>export HF_HOME=/Volumes/Models/HuggingFace
+hf download unsloth/DeepSeek-V4-Flash-0731-GGUF \
+  --include "UD-Q8_K_XL/*"</code></pre></article>
+          <article class="command-card featured"><header><span>2 · 合并 GGUF</span><button class="copy-command" type="button" data-copy="llama-gguf-split --merge /Volumes/Models/HuggingFace/.../UD-Q8_K_XL/DeepSeek-V4-Flash-0731-UD-Q8_K_XL-00001-of-00005.gguf /Volumes/Models/DeepSeek-V4-Flash-0731-GGUF/DeepSeek-V4-Flash-0731-UD-Q8_K_XL.gguf">复制</button></header><pre><code>llama-gguf-split --merge \
+  .../UD-Q8_K_XL-00001-of-00005.gguf \
+  .../DeepSeek-V4-Flash-0731-UD-Q8_K_XL.gguf</code></pre></article>
+          <article class="command-card"><header><span>3 · 用 Modelfile 导入 Ollama</span><button class="copy-command" type="button" data-copy="ollama create deepseek-v4-flash:q8 -f /Volumes/Models/Modelfile-DeepSeek-V4-0731-Q8">复制</button></header><pre><code>ollama create deepseek-v4-flash:q8 \
+  -f /Volumes/Models/Modelfile-DeepSeek-V4-0731-Q8</code></pre></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene router-scene router-real-scene" data-name="Claude Code + crouter" data-kicker="接入">
+      <div class="router-head"><div class="scene-title compact"><p>06 / 接入 Claude Code</p><h2>为了解决 CC 和 Ollama，<br>我用了自己的<span> crouter。</span></h2></div><p class="plain-explanation">Claude Code 说 Anthropic Messages，Ollama 提供本地生成接口。crouter 把两边接起来，并专门处理本次测试遇到的长生成心跳、模型映射和纯文本模型图片请求。</p></div>
+      <div class="router-real-layout">
+        <div class="router-problem-panel">
+          <small>原始问题</small>
+          <article><b>Claude Code</b><span>使用 Anthropic Messages、工具调用与流式事件。</span></article>
+          <article><b>Ollama</b><span>提供本地生成接口，长请求还可能被客户端误判取消。</span></article>
+          <div class="bridge-line"><span>协议不同</span><i></i><strong>crouter</strong><i></i><span>统一入口</span></div>
+          <p>crouter 负责把 Claude Code 与本地 Ollama 稳定连接起来。</p>
+        </div>
+        <div class="router-solution">
+          <div class="solution-flow"><span>Claude Code</span><b>→</b><strong>crouter</strong><b>→</b><span>Ollama / DeepSeek</span></div>
+          <ul><li><b>长生成不再假死：</b>定期发送 SSE 心跳，避免客户端误判请求取消。</li><li><b>配置集中：</b>模型名、上下文上限、thinking 与 provider 都在一处管理。</li><li><b>工具兼容：</b>纯文本 GGUF 收到图片字段时回退为文字提示，避免 mmproj 500。</li></ul>
+          <article class="command-card"><header><span>安装后直接进入本地 Claude Code</span><button class="copy-command" type="button" data-copy="git clone https://github.com/Luckycat133/crouter.git&#10;cd crouter && ./install.sh&#10;crouter doctor ollama&#10;crouter ollama">复制</button></header><pre><code>git clone https://github.com/Luckycat133/crouter.git
+cd crouter && ./install.sh
+crouter doctor ollama
+crouter ollama</code></pre></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene stack-scene stack-real-scene" data-name="一次真实 Agent 运行" data-kicker="框架">
+      <div class="scene-copy"><div class="scene-title compact"><p>07 / 一次真实 Agent 运行</p><h2>你看到的是终端，<br>背后同时跑着<span>四层系统。</span></h2></div><p class="plain-explanation">这张录屏帧来自 Three.js 海洋任务。Claude Code 负责规划和调用工具，crouter 维持协议，Ollama 驱动 Metal，最底层才是 DeepSeek 权重。</p></div>
+      <div class="stack-real-layout">
+        <div class="terminal-transcript" aria-label="根据真实录屏逐行转录的 Claude Code 启动信息">
+          <header><i></i><i></i><i></i><span>Claude Code · Three.js 海洋任务</span></header>
+          <pre><code><b>$</b> claude-ollama
+<em>Model:</em> DeepSeek V4 Flash Q8
+<em>Task:</em> 用 three.js+html 生成海洋风景画，越真实越好。
+
+<strong>Claude Code</strong> 读取项目 → 编写 HTML / JS → 启动本地预览
+<strong>Tools</strong> Read · Edit · Grep · Glob · Bash
+<strong>Runtime</strong> crouter → Ollama → Metal</code></pre>
+          <footer>根据真实录屏整理的 Claude Code 运行过程</footer>
+        </div>
+        <div class="layer-legend">
+          <article><b>04</b><div><strong>Claude Code</strong><span>决定读什么、改什么、运行哪些命令</span></div></article>
+          <article><b>03</b><div><strong>crouter</strong><span>协议转换、心跳、模型与上下文配置</span></div></article>
+          <article><b>02</b><div><strong>Ollama + Metal</strong><span>装载权重、Prefill、Decode、KV Cache</span></div></article>
+          <article><b>01</b><div><strong>DeepSeek 0731 Q8</strong><span>提供推理、编码与工具调用能力</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene method-scene method-real-scene" data-name="评测方法" data-kicker="方法">
+      <div class="method-head"><div class="scene-title compact"><p>评测方法</p><h2>我主要回答五个，<br><span>普通用户真正在意的问题。</span></h2></div><p class="plain-explanation">同一台 M2 Ultra 192GB，一次只跑一个模型任务。每项测试都保存日志、Token、时间和系统状态，方便复现和回看。</p></div>
+      <ol class="method-steps compact-method-steps">
+        <li><b>01</b><div><strong>冷加载</strong><span><em>实测：</em>首轮 57.5 秒；系统文件缓存后重载约 8 秒。<br><em>回答：</em>模型从磁盘进入内存要等多久。</span></div></li>
+        <li><b>02</b><div><strong>上下文速度</strong><span><em>怎么测：</em>1K 到 256K 分档。<br><em>回答：</em>读入、首字、生成分别慢多少。</span></div></li>
+        <li><b>03</b><div><strong>输入边界</strong><span><em>怎么测：</em>冷输入且不限输出。<br><em>回答：</em>最多读入多少并真正开始回答。</span></div></li>
+        <li><b>04</b><div><strong>Coding Agent</strong><span><em>怎么测：</em>五道同题、独立测试评分。<br><em>回答：</em>能否定位、跨文件修改并通过测试。</span></div></li>
+        <li><b>05</b><div><strong>前端成品</strong><span><em>怎么测：</em>三句同提示词、三版本。<br><em>回答：</em>速度之外，最终质量损失多少。</span></div></li>
+      </ol>
+    </section>
+
+    <section class="scene context-scene" data-name="长上下文速度" data-kicker="速度">
+      <div class="scene-copy"><div class="scene-title compact"><p>09 / 长上下文速度</p><h2>越长越慢，<br>先慢在<span>“读”。</span></h2></div><p class="plain-explanation">Prefill 是读入提示词的速度，Decode 是回答速度，TTFT 是按下回车到第一个字出现的等待时间。</p></div>
+      <div class="context-visual">
+        <div class="metric-switch" id="present-metric-switch">
+          <button class="active" data-metric="prefill" type="button">Prefill</button>
+          <button data-metric="decode" type="button">Decode</button>
+          <button data-metric="ttft" type="button">TTFT</button>
+          <button data-metric="swap" type="button">Swap</button>
+        </div>
+        <div id="present-context-chart" class="present-chart"></div>
+        <div class="context-caption"><strong id="context-drop">−84%</strong><p id="context-explain">Prefill：262.55 → 40.90 tok/s</p></div>
+        <div class="slowdown-reasons"><span><b>①</b>更多 prompt token 需要 Prefill</span><span><b>②</b>上下文缓存与内存压力增长</span><span><b>③</b>128K 后 Swap 明显出现</span></div>
+      </div>
+    </section>
+
+    <section class="scene boundary-scene" data-name="输入边界" data-kicker="边界">
+      <div class="scene-copy"><div class="scene-title"><p>输入边界</p><h2>三个数字，<br><em>对应三种状态。</em></h2></div><p class="plain-explanation">355,325 已经成功开始输出，393,216 档运行失败；crouter 最后取 365K，作为更容易记忆的上下文配置。</p></div>
+      <div class="boundary-line">
+        <article class="bound good"><span>成功输出</span><strong>355,325</strong><p>完成冷输入<br>首 token 到达<br>继续不限量输出</p></article>
+        <div class="track"><i></i><b></b><i></i></div>
+        <article class="bound chosen"><span>实际配置</span><strong>365K</strong><p>写入 crouter<br>方便日常记忆与调用</p></article>
+        <div class="track"><i></i><b></b><i></i></div>
+        <article class="bound bad"><span>运行失败</span><strong>393,216</strong><p>请求没有完成<br>系统已越过可运行区间</p></article>
+      </div>
+    </section>
+
+    <section class="scene hardware-community-scene" data-name="社区设备实测" data-kicker="横向参考">
+      <div class="hardware-community-head"><div class="scene-title compact"><p>不同设备实际跑多快</p><h2>内存只是门票，<br><span>后端和显存带宽决定上限。</span></h2></div><p class="plain-explanation">社区已经在 Mac、B200、H200 和 RTX 工作站上跑通 0731。下面保留它们公开的单路 Decode 数字，用来直观看不同部署栈的速度区间。</p></div>
+      <div class="hardware-community-layout">
+        <div class="hardware-speed-chart" aria-label="不同社区设备的 DeepSeek V4 Flash 0731 解码速度">
+          <article class="ours"><div><strong>M2 Ultra 192GB</strong><span>本机 · Ollama Q8 + DSpark</span></div><i style="--speed:6.3%"></i><b>23.5 <small>tok/s</small></b></article>
+          <article><div><strong>M3 Ultra 512GB</strong><span>社区 Mac 实测</span></div><i style="--speed:10.6%"></i><b>39.8 <small>tok/s</small></b></article>
+          <article><div><strong>1× B200 180GB</strong><span>llama.cpp Q4 + DSpark</span></div><i style="--speed:31.9%"></i><b>119.7 <small>tok/s</small></b></article>
+          <article><div><strong>8× RTX PRO 6000</strong><span>vLLM + DSpark · 单路</span></div><i style="--speed:54.4%"></i><b>204 <small>tok/s</small></b></article>
+          <article><div><strong>4× RTX 4090 48GB</strong><span>定制 vLLM / FlashInfer</span></div><i style="--speed:97.8%"></i><b>367 <small>tok/s</small></b></article>
+          <article><div><strong>2× H200 SXM</strong><span>vLLM · 45K 输入 / 1K 输出</span></div><i style="--speed:100%"></i><b>375 <small>tok/s</small></b></article>
+        </div>
+        <aside class="hardware-community-summary">
+          <small>看懂这张图</small>
+          <strong>Mac 靠统一内存把模型装下；NVIDIA 多卡把速度拉开。</strong>
+          <p>M3 Ultra 的大内存提供更宽松的驻留空间；B200、H200 与大显存 RTX 工作站则通过更高带宽和成熟 CUDA 后端，把投机解码的收益真正释放出来。</p>
+          <div><span>Mac 最高公开点</span><b>39.8 tok/s</b></div>
+          <div><span>NVIDIA 单路公开点</span><b>最高约 375 tok/s</b></div>
+        </aside>
+      </div>
+      <footer class="community-source-strip">来源：Reddit M3 Ultra 实测 · Unsloth B200 · kaitakuai 双 H200 · vLLM-SM89 RTX 4090 · Helix RTX PRO 6000</footer>
+    </section>
+
+    <section class="scene agent-scene" data-name="五道编程题" data-kicker="编程">
+      <div class="scene-copy"><div class="scene-title compact"><p>五道 Coding Agent 题</p><h2>直接测<br><span>真实工程动作。</span></h2></div><p class="plain-explanation">五题分别覆盖定位缺陷、接口约束、跨文件追踪、安全修复和大仓库改动。两版都是 5/5；右侧同时解释每题为什么值得测。</p></div>
+      <div class="agent-layout">
+        <div class="agent-legend"><span class="preview">Preview Q8</span><span class="v0731">0731 Q8</span><small>单位：秒 · 越短越好</small></div>
+        <div id="present-agent-chart" class="agent-bars"></div>
+        <div class="agent-total"><small>TOTAL</small><div><b>24.8</b><span>min</span><i>→</i><b>17.2</b><span>min</span></div></div>
+      </div>
+    </section>
+
+    <section class="scene showcase-scene" data-name="三项目成品" data-kicker="成品">
+      <div class="showcase-head">
+        <div class="scene-copy"><div class="scene-title compact"><p>12 / 三项目成品</p><h2>三道题，<span>九份真实网页。</span></h2></div><p class="plain-explanation">上方切换海洋、产品页和仪表盘。每张卡片都能在当前标签页打开真实成品，浏览器返回即可回到讲解页。</p></div>
+        <div class="showcase-tabs" id="present-task-tabs"></div>
+      </div>
+      <div id="present-comparison" class="present-comparison"></div>
+    </section>
+
+    <section class="scene quality-scene" data-name="九份成品评分" data-kicker="评分">
+      <div class="scene-copy"><div class="scene-title compact"><p>13 / 九份成品评分</p><h2>三道题，<br><em>九份成品一起比较。</em></h2></div><p class="plain-explanation">人工视觉采用 10 分制，功能采用 100 分制：前者评价最终呈现，后者检查提示词中的规定功能。</p></div>
+      <div class="quality-layout">
+        <div id="present-quality-chart" class="quality-bars"></div>
+        <div class="quality-callout"><span>评分方式</span><strong>视觉 10 分 + 功能 100 分</strong><p>视觉分看完成度、构图、响应式和明显 Bug；功能分检查提示词要求是否实现。</p></div>
+      </div>
+    </section>
+
+    <section class="scene cost-scene cost-real-scene" data-name="API Token 成本" data-kicker="成本">
+      <div class="cost-head"><div class="scene-title compact"><p>API Token 成本</p><h2>31,235,065 Token，<br>账户实扣<span> ¥3.12。</span></h2></div><p class="plain-explanation">三次云端前端任务的大头是缓存命中输入。按本次账单对应的官方单价逐项计算，结果是 ¥3.1236，与账户按分显示的 ¥3.12 一致。</p></div>
+      <div class="cost-real-layout">
+        <figure class="browser-shot source-focus pricing-focus"><img src="research/assets/translated-1920x1080/deepseek-pricing-table-immersive-zh.png" alt="经沉浸式翻译显示为中文的 DeepSeek 官方 API Token 定价表"><figcaption>只放大官方定价表：缓存命中、未命中与输出三类 Token</figcaption></figure>
+        <div class="cost-calculation">
+          <article><span>缓存命中输入</span><strong>30.802688M × ¥0.05</strong><b>¥1.5401</b></article>
+          <article><span>未命中输入</span><strong>0.120731M × ¥1.50</strong><b>¥0.1811</b></article>
+          <article><span>输出</span><strong>0.311646M × ¥4.50</strong><b>¥1.4024</b></article>
+          <div class="cost-total"><small>三次云端任务合计</small><strong>¥3.1236</strong><span>账户按“分”显示为 ¥3.12</span></div>
+          <a href="https://api-docs.deepseek.com/quick_start/pricing/">打开 DeepSeek 官方定价页 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene economics-scene economics-real-scene" data-name="本地成本与碳排" data-kicker="经济账">
+      <div class="economics-head"><div class="scene-title compact"><p>本地成本与碳排</p><h2>用电几分钱，<br>真正昂贵的是<span>设备占用。</span></h2></div><p class="plain-explanation">用 Apple 中国大陆同配置 M2 Ultra 192GB / 1TB 官方翻新价 ¥58,199 做近似：若使用 5 年、25% 归因给 AI、每年 1,000 小时，折旧约 ¥2.91/AI 小时。</p></div>
+      <div class="economics-real-layout">
+        <figure class="browser-shot"><img src="research/assets/apple-refurb.png" alt="Apple 中国大陆 M2 Ultra 192GB 官方翻新机价格页面"><figcaption>价格参考：Apple 中国大陆官方翻新 · ¥58,199</figcaption></figure>
+        <div class="economics-cards">
+          <article><small>已经买了机器</small><strong>¥0.0722</strong><span>Preview 三题实测电费；108.914Wh，深圳居民电价近似。</span></article>
+          <article><small>把设备占用也算上</small><strong>约 ¥2.86</strong><span>三题运行 0.959 小时：折旧约 ¥2.79 + 电费 ¥0.0722。</span></article>
+          <article><small>运行碳排</small><strong>约 44g CO₂</strong><span>108.914Wh × 南方区域电网 0.4042kg CO₂/kWh。</span></article>
+          <article class="economics-conclusion"><small>怎么理解</small><strong>本地更像固定资产，API 更像按量租用。</strong><span>低频使用时 API 很便宜；高频、私密、离线任务才更能体现本地价值。</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene industry-scene" data-name="产业意义" data-kicker="产业">
+      <div class="industry-head"><div class="scene-title compact"><p>宏观产业叙事</p><h2>竞争已经扩展到<br><span>能力落地的整条链。</span></h2></div><p class="plain-explanation">开放权重让模型能力脱离单一 API，在不同硬件、运行时和应用之间迁移。真正的产业差距，越来越体现在“谁能把能力便宜、稳定地送到用户手里”。</p></div>
+      <div class="industry-shift">
+        <article><small>过去</small><strong>谁的 API 分数更高？</strong><span>能力集中在模型厂商与云端服务</span></article>
+        <i>→</i>
+        <article class="active"><small>现在</small><strong>谁能形成部署闭环？</strong><span>权重 · 量化 · 芯片 · 运行时 · Agent · 开发者</span></article>
+      </div>
+      <div class="industry-points">
+        <article><b>能力成为可迁移资产</b><span>同一权重可进入云、工作站和边缘设备，应用不必永远绑定一个 API。</span></article>
+        <article><b>创新从纵向变成协作</b><span>厂商训练模型，社区量化，运行时适配硬件，开发者完成最后一公里。</span></article>
+        <article><b>成本取决于使用方式</b><span>API 按量付费，本地承担设备成本；不同任务可以选择不同运行位置。</span></article>
+        <article class="caution"><b>真正落地需要完整工程栈</b><span>存储、内存、芯片、工具链与维护共同决定最终体验。</span></article>
+      </div>
+    </section>
+
+    <section class="scene choice-scene" data-name="本地、云端还是混合" data-kicker="选择">
+      <div class="choice-head"><div class="scene-title compact"><p>本地、云端还是混合</p><h2>最实际的答案是<br><span>按任务分流。</span></h2></div><p class="plain-explanation">API 按量付费的进入门槛很低，本地部署的价值主要在控制权。选择取决于数据边界、等待时间、使用频率和维护意愿。</p></div>
+      <div class="choice-matrix">
+        <article><small>LOCAL</small><strong>本地</strong><ul><li>隐私与离线优先</li><li>高频、持续、可排队任务</li><li>接受部署和较长 TTFT</li></ul></article>
+        <article><small>CLOUD</small><strong>云端</strong><ul><li>低频或突发使用</li><li>需要最快响应与最高能力</li><li>不想维护 162GB 模型</li></ul></article>
+        <article class="recommended"><small>HYBRID</small><strong>混合</strong><ul><li>日常与私密任务走本地</li><li>紧急、复杂任务切云</li><li>用路由器按任务选择模型</li></ul></article>
+      </div>
+      <div class="limits-strip"><b>本次测试环境</b><span>Mac Studio · M2 Ultra 76核 GPU · 192GB 统一内存 · DeepSeek V4 Flash 0731 UD-Q8_K_XL · Ollama 0.32.15 · Claude Code + crouter</span></div>
+    </section>
+
+    <section class="scene closing" data-name="视频结论" data-kicker="结论">
+      <div class="closing-head"><p>视频结论</p><h2>能用。<br><em>实际体验看完整链路。</em></h2><p class="plain-explanation">这台机器证明了大模型能在 Mac 本地完成真实工作。本地的核心价值是控制权、离线能力和可选择性。</p></div>
+      <ol class="takeaways">
+        <li><b>01</b><span><strong>边界：</strong>355,325 tokens 已成功；256K 可以用，但首字等待超过 100 分钟。</span></li>
+        <li><b>02</b><span><strong>Agent：</strong>0731 保持 5/5，同样五道编程题总耗时快约 30%。</span></li>
+        <li><b>03</b><span><strong>选择：</strong>API 已更便宜；低频用云，高频私密用本地，多数人采用混合方案。</span></li>
+      </ol>
+      <div class="closing-stamp"><span>DeepSeek V4 Flash</span><b>本地可用，也有边界。</b></div>
+    </section>
+  </main>
+
+  <footer class="presenter-controls chrome-ui">
+    <button id="prev-scene" type="button" aria-label="上一页">←</button>
+    <button id="next-scene" type="button" aria-label="下一页">下一页 <span>→</span></button>
+    <div class="control-hints"><span>← → / Space 翻页</span><span>F 全屏</span><span>H 隐藏控件</span><span>G 安全框</span><span>R 重播</span></div>
+    <button id="fullscreen" type="button">全屏</button>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="presentation.js"></script>
+</body>
+</html>

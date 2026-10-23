@@ -1,0 +1,111 @@
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body, #app { height: 100%; overflow: hidden; background: #04050a; }
+body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; color: #cfd8e3; }
+
+#scene { position: fixed; inset: 0; display: block; cursor: crosshair; }
+
+#vignette {
+  position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%);
+}
+
+#ui { position: fixed; inset: 0; pointer-events: none; }
+#ui .panel, #ui button { pointer-events: auto; }
+
+.panel {
+  background: rgba(8, 12, 20, 0.55);
+  border: 1px solid rgba(140, 170, 210, 0.14);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+  padding: 12px 16px;
+}
+
+header.panel {
+  position: absolute; top: 20px; left: 20px; max-width: 300px;
+}
+header h1 {
+  font-size: 19px; font-weight: 600; letter-spacing: 0.35em; color: #e8eef6;
+}
+header .sub { margin-top: 6px; font-size: 12px; color: #7d8b9e; letter-spacing: 0.08em; line-height: 1.7; }
+
+#status {
+  position: absolute; top: 20px; right: 20px; width: 264px;
+}
+#state-line { font-size: 14px; color: #dfe8f3; letter-spacing: 0.12em; }
+#dream-desc { margin-top: 6px; font-size: 12px; color: #8494a8; line-height: 1.7; min-height: 2.6em; }
+
+#depth { margin-top: 10px; height: 4px; border-radius: 2px; background: rgba(140,170,210,0.15); overflow: hidden; }
+#depth-bar {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #5a7ba6, #9fd0ff);
+  transition: width 0.3s linear;
+}
+#depth-label { margin-top: 5px; font-size: 11px; color: #67788e; letter-spacing: 0.1em; display: flex; justify-content: space-between; }
+#session-label { color: #55657a; }
+
+#wake-btn {
+  margin-top: 10px; width: 100%;
+  background: transparent; border: 1px solid rgba(140,170,210,0.25);
+  color: #9fb0c5; font-size: 12px; letter-spacing: 0.3em;
+  padding: 6px 0; border-radius: 6px; cursor: pointer;
+  transition: all 0.3s;
+}
+#wake-btn:hover { color: #e8f0fa; border-color: rgba(160,190,230,0.55); background: rgba(120,150,190,0.1); }
+
+#seeds {
+  position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+  text-align: center;
+}
+.seeds-title {
+  font-size: 11px; color: #5d6d82; letter-spacing: 0.5em; margin-right: -0.5em;
+}
+#seed-row { margin-top: 10px; display: flex; gap: 10px; }
+.seed {
+  display: flex; align-items: center; gap: 7px;
+  background: rgba(8, 12, 20, 0.55);
+  border: 1px solid rgba(140, 170, 210, 0.16);
+  color: #b9c6d6; font-size: 13px; letter-spacing: 0.15em;
+  padding: 8px 16px 8px 12px; border-radius: 999px; cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.35s;
+}
+.seed i { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 8px currentColor; }
+.seed:hover { border-color: rgba(180, 205, 240, 0.5); color: #eef4fb; transform: translateY(-2px); }
+.seed.active {
+  border-color: rgba(200, 220, 250, 0.7);
+  color: #ffffff;
+  background: rgba(30, 45, 70, 0.65);
+  box-shadow: 0 0 18px rgba(120, 160, 220, 0.25);
+}
+
+#dream-announce {
+  position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 44px; font-weight: 300; letter-spacing: 0.9em; margin-right: -0.9em;
+  color: rgba(235, 243, 252, 0.92);
+  text-shadow: 0 0 34px rgba(140, 180, 240, 0.6);
+  opacity: 0; white-space: nowrap;
+}
+#dream-announce.show { animation: dream-in 3.6s ease forwards; }
+@keyframes dream-in {
+  0%   { opacity: 0; letter-spacing: 1.6em; filter: blur(10px); }
+  18%  { opacity: 1; filter: blur(0); }
+  70%  { opacity: 0.85; }
+  100% { opacity: 0; letter-spacing: 0.7em; filter: blur(6px); }
+}
+
+#audio-hint {
+  position: absolute; bottom: 96px; left: 50%; transform: translateX(-50%);
+  font-size: 12px; color: #7c8ca0; letter-spacing: 0.2em;
+  background: rgba(8, 12, 20, 0.5); padding: 6px 14px; border-radius: 999px;
+  border: 1px solid rgba(140, 170, 210, 0.14);
+  transition: opacity 1s;
+}
+#audio-hint.hide { opacity: 0; }
+
+@media (max-width: 640px) {
+  header.panel { max-width: 210px; padding: 10px 12px; }
+  header h1 { font-size: 15px; }
+  #status { width: 200px; }
+  .seed { padding: 7px 11px; font-size: 12px; }
+  #dream-announce { font-size: 28px; }
+}

@@ -1,0 +1,105 @@
+"""No model requests: exercise real crouter provider/launcher with curl mocked."""
+import importlib.util
+import os
+import json
+import tempfile
+from unittest.mock import patch
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts/benchmark'))
+import quantization_agent_queue as queue
+
+
+class ContractTests(unittest.TestCase):
+    def test_recovery_rejects_wrong_task_before_loading(self):
+        with self.assertRaises(ValueError):
+            queue.recovery_metadata(ROOT / 'runs/other-task', 'bonsai', queue.TASKS[0])
+
+    def test_actual_agent_tools_fail_closed_before_model(self):
+        payload = {'tools': [{'function': {'name': name}} for name in ('Bash', 'Read', 'Edit')]}
+        with self.assertRaises(ValueError):
+            queue.validate_agent_tools(payload)
+        payload['tools'].append({'function': {'name': 'Write'}})
+        queue.validate_agent_tools(payload)
+
+    def test_nullable_stream_fields_and_real_usage(self):
+        chunks = [
+            {'choices': [{'delta': {'content': None, 'tool_calls': None, 'reasoning_content': 'thinking'}, 'finish_reason': None}]},
+            {'choices': [{'delta': {'content': 'READY', 'tool_calls': None}, 'finish_reason': 'stop'}]},
+            {'choices': None, 'usage': {'prompt_tokens': 20, 'completion_tokens': 4}}]
+        class Stream:
+            def __enter__(self): return self
+            def __exit__(self, *args): pass
+            def __iter__(self):
+                return iter([('data: '+json.dumps(c)+'\n').encode() for c in chunks] + [b'data: [DONE]\n'])
+        with tempfile.TemporaryDirectory() as folder, patch.object(queue.urllib.request, 'urlopen', return_value=Stream()):
+            result = queue.request(Path(folder), 'bonsai', 'test-model', [{'role': 'user', 'content': 'READY'}])
+        self.assertEqual(result['message']['content'], 'READY')
+        self.assertEqual(result['message']['reasoning_content'], 'thinking')
+        self.assertEqual(result['finish_reason'], 'stop')
+        self.assertEqual(result['usage']['completion_tokens'], 4)
+
+    def test_sanity_admission_is_twenty_minutes(self):
+        now = queue.datetime(2026, 10, 2, 20, 30)
+        self.assertTrue(queue.admitted(now, [], sanity_only=True)[0])
+        self.assertFalse(queue.admitted(now, [])[0])
+        self.assertFalse(queue.admitted(queue.datetime(2026, 10, 2, 20, 50), [], True)[0])
+
+    def test_default_metal_and_unlimited_thinking(self):
+        for model in ('bonsai', 'q2', 'q4', 'q8'):
+            env = queue.environment(model)
+            self.assertNotIn('MLX_MAX_OPS_PER_BUFFER', env)
+            self.assertNotIn('MLX_MAX_MB_PER_BUFFER', env)
+            self.assertNotIn('THINKING_BUDGET', env)
+            self.assertEqual(env['MLX_PROXY_PORT'], '11436')
+            self.assertEqual(env['MLX_UPSTREAM_PORT'], '8001')
+            self.assertEqual(env['MLX_VLM_BATCH_CACHE_EVAL_INTERVAL'], '1')
+            self.assertNotIn('CLAUDE_CODE_SIMPLE', env)
+
+    def test_no_bare_mode_tool_filter_in_agent_launchers(self):
+        for filename in ('quantization_agent_queue.py', 'quantization_engineering_agent.py'):
+            self.assertNotIn("'--bare'", (ROOT / 'scripts/benchmark' / filename).read_text())
+
+    def test_real_crouter_prestart_and_launcher_bind_owned_adapter(self):
+        script = r'''
+set -eu
+load_last_selected_model() { return 0; }
+remember_last_selected_model() { return 0; }
+die() { printf '%s\n' "$*" >&2; exit 71; }
+curl() {
+  case "$*" in
+    *127.0.0.1:8001/v1/models*) printf '%s' '{"data":[{"id":"test-model"}]}' ;;
+    *127.0.0.1:11436/health*) printf '%s' '{"service":"crouter-mlx-anthropic-adapter","upstream":"127.0.0.1:8001"}' ;;
+    *) die 'Unexpected endpoint; would contact another runtime' ;;
+  esac
+}
+ROOT_DIR=/Users/Shared/projects/crouter
+. "$ROOT_DIR/providers/ollama.sh"
+_main_model=qwen3.8-27b
+eval "$PRE_START"
+[ "$BASE_URL" = http://127.0.0.1:11436 ]
+[ -z "$POST_STOP" ] || :
+[ -z "$_MLX_PROXY_PID" ] || die 'PRE_START attempted to spawn another adapter'
+CLAUDE_BIN=/bin/sh
+EFFORT=
+AUTH_TOKEN=
+KEYPOOL_URL=
+MODEL_OPUS=qwen3.8-27b
+MODEL_SONNET=qwen3.8-27b
+MODEL_HAIKU=qwen3.8-27b
+MODEL_SUBAGENT=qwen3.8-27b
+. "$ROOT_DIR/lib/launch.sh"
+launch_claude qwen3.8-27b 0 -c 'printf "%s\n" "$ANTHROPIC_BASE_URL" "$ANTHROPIC_MODEL"'
+'''
+        result = subprocess.run(['/bin/sh', '-c', script], env=queue.environment('bonsai'),
+            text=True, capture_output=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.splitlines(), ['http://127.0.0.1:11436', 'qwen3.8-27b'])
+
+
+if __name__ == '__main__':
+    unittest.main()

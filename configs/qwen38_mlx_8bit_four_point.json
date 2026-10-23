@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "suite_name": "Qwen3.8-27B MLX 8-bit four-point context-decay benchmark",
+  "api_host": "10.211.55.2",
+  "api_port": 18080,
+  "model_path": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit",
+  "server_pid": 21881,
+  "model_context_limit": 262144,
+  "output_tokens": 2048,
+  "temperature": 0.0,
+  "seed": 20260906,
+  "resource_sample_seconds": 10,
+  "critical_memory_grace_seconds": 60,
+  "request_timeout_seconds": 43200,
+  "cases": [
+    {"point": "1k", "target_prompt_tokens": 1024, "repeats": 3},
+    {"point": "32k", "target_prompt_tokens": 32768, "repeats": 1},
+    {"point": "128k", "target_prompt_tokens": 131072, "repeats": 1},
+    {"point": "256k", "target_prompt_tokens": 253952, "repeats": 1}
+  ]
+}

@@ -1,0 +1,475 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "Mac Studio 本地 DeepSeek V4 Flash Q8 评测",
+    "description": "视频制作使用的可复核工程评测总结。",
+    "generatedAt": "2026-08-27T13:58:01.232552+00:00",
+    "cards": [
+      {
+        "id": "boundary_card",
+        "description": "已确认的最大成功冷输入。",
+        "dataset": "summary",
+        "sourceId": "benchmark_archive",
+        "metrics": [
+          {
+            "label": "成功输入下界",
+            "field": "stable_input",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "agent_card",
+        "description": "独立测试评分。",
+        "dataset": "summary",
+        "sourceId": "benchmark_archive",
+        "metrics": [
+          {
+            "label": "Coding Agent 成功率",
+            "field": "agent_success",
+            "format": "percent"
+          }
+        ]
+      },
+      {
+        "id": "energy_card",
+        "description": "三项本地前端任务。",
+        "dataset": "summary",
+        "sourceId": "frontend_archive",
+        "metrics": [
+          {
+            "label": "本地能耗 Wh",
+            "field": "local_energy_wh",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "cost_card",
+        "description": "用户提供的账户实际扣费。",
+        "dataset": "summary",
+        "sourceId": "frontend_archive",
+        "metrics": [
+          {
+            "label": "云端 API 实付 ¥",
+            "field": "cloud_cost",
+            "format": "number"
+          }
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "decode",
+        "title": "上下文增长时 Decode 速度下降",
+        "type": "line",
+        "dataset": "context",
+        "sourceId": "benchmark_archive",
+        "encodings": {
+          "x": {
+            "field": "prompt_k",
+            "type": "quantitative",
+            "label": "Ki tokens"
+          },
+          "y": {
+            "field": "decode_tps",
+            "type": "quantitative",
+            "label": "tok/s"
+          }
+        },
+        "layout": "full"
+      },
+      {
+        "id": "prefill",
+        "title": "上下文增长时 Prefill 吞吐下降",
+        "type": "line",
+        "dataset": "context",
+        "sourceId": "benchmark_archive",
+        "encodings": {
+          "x": {
+            "field": "prompt_k",
+            "type": "quantitative",
+            "label": "Ki tokens"
+          },
+          "y": {
+            "field": "prefill_tps",
+            "type": "quantitative",
+            "label": "tok/s"
+          }
+        },
+        "layout": "full"
+      },
+      {
+        "id": "swap",
+        "title": "长上下文开始明显占用 Swap",
+        "type": "line",
+        "dataset": "context",
+        "sourceId": "benchmark_archive",
+        "encodings": {
+          "x": {
+            "field": "prompt_k",
+            "type": "quantitative",
+            "label": "Ki tokens"
+          },
+          "y": {
+            "field": "swap_peak_gib",
+            "type": "quantitative",
+            "label": "GiB"
+          }
+        },
+        "layout": "full"
+      },
+      {
+        "id": "boundary",
+        "title": "冷输入边界区间",
+        "type": "bar",
+        "dataset": "boundary",
+        "sourceId": "benchmark_archive",
+        "encodings": {
+          "x": {
+            "field": "label",
+            "type": "nominal",
+            "label": "档位"
+          },
+          "y": {
+            "field": "tokens",
+            "type": "quantitative",
+            "label": "tokens"
+          }
+        },
+        "layout": "full"
+      },
+      {
+        "id": "frontend",
+        "title": "前端成品截图复核分数",
+        "type": "bar",
+        "dataset": "frontend_scores",
+        "sourceId": "benchmark_archive",
+        "encodings": {
+          "x": {
+            "field": "project",
+            "type": "nominal",
+            "label": "项目"
+          },
+          "y": {
+            "field": "score",
+            "type": "quantitative",
+            "label": "分数"
+          },
+          "color": {
+            "field": "series",
+            "type": "nominal",
+            "label": "配置"
+          }
+        },
+        "layout": "full"
+      },
+      {
+        "id": "cost",
+        "title": "三项前端任务的实测与折算成本",
+        "type": "bar",
+        "dataset": "costs",
+        "sourceId": "benchmark_archive",
+        "encodings": {
+          "x": {
+            "field": "mode",
+            "type": "nominal",
+            "label": "项目"
+          },
+          "y": {
+            "field": "cny",
+            "type": "quantitative",
+            "label": "人民币"
+          }
+        },
+        "layout": "full"
+      }
+    ],
+    "tables": [
+      {
+        "id": "context_table",
+        "title": "上下文性能明细",
+        "dataset": "context",
+        "sourceId": "benchmark_archive",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "prompt_tokens",
+            "label": "Prompt tokens",
+            "format": "number"
+          },
+          {
+            "field": "prefill_tps",
+            "label": "Prefill tok/s",
+            "format": "number"
+          },
+          {
+            "field": "decode_tps",
+            "label": "Decode tok/s",
+            "format": "number"
+          },
+          {
+            "field": "ttft_s",
+            "label": "首 chunk 秒",
+            "format": "number"
+          },
+          {
+            "field": "swap_peak_gib",
+            "label": "峰值 Swap GiB",
+            "format": "number"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "benchmark_archive",
+        "label": "本地 benchmark 归档的已复核快照",
+        "path": "provenance/benchmark_snapshot.sql"
+      },
+      {
+        "id": "frontend_archive",
+        "label": "前端 Agent 归档的已复核快照",
+        "path": "provenance/frontend_snapshot.sql"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# Mac Studio 本地 DeepSeek V4 Flash Q8 评测"
+      },
+      {
+        "id": "executive",
+        "type": "markdown",
+        "body": "## Executive Summary\n\nQ8 可完整驻留，真实 Agent Decode 约 21 tok/s；355,325 tokens 冷输入成功，393,216 目标档失败。五项 Coding Agent 最终 5/5。长上下文主要受 Prefill、TTFT 与 Swap 限制。"
+      },
+      {
+        "id": "metrics",
+        "type": "metric-strip",
+        "cardIds": [
+          "boundary_card",
+          "agent_card",
+          "energy_card",
+          "cost_card"
+        ]
+      },
+      {
+        "id": "chart_decode",
+        "type": "chart",
+        "chartId": "decode",
+        "layout": "full"
+      },
+      {
+        "id": "chart_prefill",
+        "type": "chart",
+        "chartId": "prefill",
+        "layout": "full"
+      },
+      {
+        "id": "chart_swap",
+        "type": "chart",
+        "chartId": "swap",
+        "layout": "full"
+      },
+      {
+        "id": "chart_boundary",
+        "type": "chart",
+        "chartId": "boundary",
+        "layout": "full"
+      },
+      {
+        "id": "chart_frontend",
+        "type": "chart",
+        "chartId": "frontend",
+        "layout": "full"
+      },
+      {
+        "id": "chart_cost",
+        "type": "chart",
+        "chartId": "cost",
+        "layout": "full"
+      },
+      {
+        "id": "detail",
+        "type": "table",
+        "tableId": "context_table",
+        "layout": "full"
+      },
+      {
+        "id": "next",
+        "type": "markdown",
+        "body": "## 视频重点\n\n展示 365K 工程配置、三项前端成品、Coding Agent 5/5、功耗与 API 成本。"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-27T13:58:01.232552+00:00",
+    "status": "ready",
+    "datasets": {
+      "summary": [
+        {
+          "stable_input": 355325,
+          "configured_context": 373760,
+          "agent_success": 1.0,
+          "local_energy_wh": 108.914,
+          "cloud_cost": 3.12
+        }
+      ],
+      "context": [
+        {
+          "prompt_tokens": 1077,
+          "prefill_tps": 262.552,
+          "decode_tps": 19.609,
+          "ttft_s": 61.64,
+          "swap_peak_gib": 0.73,
+          "memory_free_min_pct": 12,
+          "prompt_k": 1.052
+        },
+        {
+          "prompt_tokens": 8092,
+          "prefill_tps": 253.411,
+          "decode_tps": 21.381,
+          "ttft_s": 39.969,
+          "swap_peak_gib": 0.73,
+          "memory_free_min_pct": 13,
+          "prompt_k": 7.902
+        },
+        {
+          "prompt_tokens": 32096,
+          "prefill_tps": 158.242,
+          "decode_tps": 19.203,
+          "ttft_s": 210.834,
+          "swap_peak_gib": 0.73,
+          "memory_free_min_pct": 13,
+          "prompt_k": 31.344
+        },
+        {
+          "prompt_tokens": 64094,
+          "prefill_tps": 101.781,
+          "decode_tps": 18.157,
+          "ttft_s": 638.209,
+          "swap_peak_gib": 0.73,
+          "memory_free_min_pct": 13,
+          "prompt_k": 62.592
+        },
+        {
+          "prompt_tokens": 127968,
+          "prefill_tps": 57.996,
+          "decode_tps": 15.026,
+          "ttft_s": 2216.212,
+          "swap_peak_gib": 6.318,
+          "memory_free_min_pct": 5,
+          "prompt_k": 124.969
+        },
+        {
+          "prompt_tokens": 191920,
+          "prefill_tps": 45.617,
+          "decode_tps": 14.487,
+          "ttft_s": 4217.394,
+          "swap_peak_gib": 9.328,
+          "memory_free_min_pct": 4,
+          "prompt_k": 187.422
+        },
+        {
+          "prompt_tokens": 255873,
+          "prefill_tps": 40.896,
+          "decode_tps": 13.41,
+          "ttft_s": 6266.845,
+          "swap_peak_gib": 11.695,
+          "memory_free_min_pct": 6,
+          "prompt_k": 249.876
+        }
+      ],
+      "boundary": [
+        {
+          "label": "明确成功下界",
+          "tokens": 355325
+        },
+        {
+          "label": "失败目标档",
+          "tokens": 393216
+        }
+      ],
+      "frontend_scores": [
+        {
+          "project": "Three.js 海洋",
+          "series": "本地 Q8/high",
+          "score": 4.0
+        },
+        {
+          "project": "Three.js 海洋",
+          "series": "云端 Flash/max",
+          "score": 8.3
+        },
+        {
+          "project": "无线耳机落地页",
+          "series": "本地 Q8/high",
+          "score": 8.5
+        },
+        {
+          "project": "无线耳机落地页",
+          "series": "云端 Flash/max",
+          "score": 5.8
+        },
+        {
+          "project": "能源监控仪表盘",
+          "series": "本地 Q8/high",
+          "score": 8.7
+        },
+        {
+          "project": "能源监控仪表盘",
+          "series": "云端 Flash/max",
+          "score": 9.2
+        }
+      ],
+      "costs": [
+        {
+          "mode": "本地实测电费",
+          "cny": 0.0722
+        },
+        {
+          "mode": "本地 token 的 API 价格折算估值",
+          "cny": 0.35833055
+        },
+        {
+          "mode": "云端 API 实际扣费",
+          "cny": 3.12
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "benchmark_archive",
+      "query": {
+        "engine": "snapshot",
+        "description": "Reviewed benchmark JSONL and scorecards.",
+        "tables_used": [
+          "context",
+          "boundary",
+          "agent"
+        ]
+      }
+    },
+    {
+      "id": "frontend_archive",
+      "query": {
+        "engine": "snapshot",
+        "description": "Reviewed frontend run summaries, screenshots, logs, and cost note.",
+        "tables_used": [
+          "frontend",
+          "costs"
+        ]
+      }
+    }
+  ],
+  "package_info": {
+    "root": "deepseek-v4-evaluation-20260821",
+    "manifestPath": "artifact.json",
+    "snapshotPath": "artifact.json"
+  }
+}

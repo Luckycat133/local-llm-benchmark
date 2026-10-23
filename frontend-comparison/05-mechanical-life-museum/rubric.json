@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "require_canvas_visible": true,
+  "require_story_screenshots": true,
+  "source_checks": {
+    "realtime_exhibition": ["three|webgl|canvas", "requestAnimationFrame|setAnimationLoop"],
+    "mechanical_creatures": ["mechanical|machine|creature|organism|机械|生物"],
+    "breathing_behavior": ["breath|pulse|呼吸"],
+    "predation_behavior": ["hunt|predat|chase|捕食|追逐"],
+    "reproduction_behavior": ["reproduc|spawn|birth|繁殖|孵化"],
+    "aging_behavior": ["age|decay|old|衰老|老化"],
+    "visitor_interaction": ["pointer|mousemove|touch|raycaster|click", "addEventListener"],
+    "spatial_transition": ["transition|portal|morph|warp|空间|展厅"],
+    "multiple_exhibits": ["exhibit|gallery|specimen|展品|展区"],
+    "responsive_layout": ["@media|resize|innerWidth|devicePixelRatio"]
+  }
+}

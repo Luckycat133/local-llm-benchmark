@@ -1,0 +1,5 @@
+结果组	展示文件	规范化数据	原始run或入口	证据状态	生成脚本
+四模型速度	图表/输入处理速度.png;图表/输出生成速度.png;图表/首Token等待时间.png	数据/图表数据.json:speed	数据/图表数据.json:source_sha256	16个终态；输出完整性独立标注	scripts/report/quantization_comparison_charts.py
+输出完整性与Q2短题	图表/输出完整性与短题诊断.png	数据/图表数据.json:diagnostics;Q2短题诊断.md	runs/q2-short-diagnosis-20261002-1302-q2;runs/q2-short-diagnosis-followup-20261002-1310-q2;runs/q2-short-diagnosis-followup-20261002-1310-bonsai;runs/q2-short-diagnosis-followup-20261002-1310-q8	自然终态、失败和人工中断分别保留	scripts/report/quantization_comparison_charts.py
+MTP	图表/MTP开关测试状态.png	数据/图表数据.json:mtp	runs/q4-mtp-single-trim-pair-20261002-1737;runs/q8-mtp-single-trim-pair-20261002-1745	两组OFF/ON有效配对	scripts/report/quantization_comparison_charts.py
+DFlash跨量化	图表/DFlash跨量化生成速度.png;图表/DFlash跨量化接受效率.png	数据/DFlash跨量化数据.csv;数据/图表数据.json:dflash_cross_quant_8k	runs/qwen38-q2-dflash2-bounded-20261004-2228;runs/qwen38-q4-optiq-dflash2-bounded-20261004-2228;runs/qwen38-bonsai-dflash2-bounded-20261004-2235;runs/qwen38-q8-dflash2-long-context-20261004-134109	固定输出长度和逐token一致性门禁通过	scripts/report/quantization_comparison_charts.py

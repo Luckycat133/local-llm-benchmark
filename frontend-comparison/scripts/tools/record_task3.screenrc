@@ -1,0 +1,11 @@
+startup_message off
+defscrollback 20000
+hardstatus alwayslastline "%{= kW} DeepSeek V4 Flash 0731 Q8  |  MAX effort  |  03 Energy Dashboard  %=%{= kG}%H:%M "
+
+screen -t "Claude Code" 0 /bin/zsh -lc 'cd "$LOCAL_LLM_BENCHMARK_ROOT/frontend-comparison" && export ISOLATE_WORKSPACE=1 && ./scripts/run_queue.zsh 03-energy-dashboard; rc=$?; printf "\n\n任务结束，exit=%s。录屏和数据已保存。\n" "$rc"; exec /bin/zsh'
+split
+focus down
+screen -t "Mac telemetry" 1 /bin/zsh -lc 'cd "$LOCAL_LLM_BENCHMARK_ROOT/frontend-comparison"; clear; printf "Mac Studio telemetry · waiting for run\n"; while [[ ! -s .locks/frontend-agent-exclusive/run.id ]]; do sleep 0.2; done; run_id=$(<.locks/frontend-agent-exclusive/run.id); run_dir="runs/$run_id"; while true; do line=$(tail -n 1 "$run_dir/mactop.json" 2>/dev/null); clear; printf "Mac Studio telemetry · mactop 1s samples\n"; if [[ -n "$line" ]]; then printf "%s\n" "$line" | jq -r '\''"GPU  \(.soc_metrics.gpu_active|round)% @ \(.soc_metrics.gpu_freq_mhz|round) MHz  ·  \(.soc_metrics.gpu_temp|round) C   |   SoC \(.soc_metrics.total_power|round) W  ·  RAM \((.memory.used/1073741824)|round) GB  ·  Swap \((.memory.swap_used/1073741824*10)|round/10) GB"'\''; else printf "waiting for telemetry...\n"; fi; sleep 1; done'
+resize 13
+focus up
+select 0

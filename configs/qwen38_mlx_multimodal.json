@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "suite_name": "Qwen3.8-27B MLX 8-bit multimodal compact benchmark",
+  "run_id": "qwen38-mlx-8bit-multimodal-20260911",
+  "model_path": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit",
+  "runtime": "mlx-vlm==0.6.8",
+  "temperature": 0.0,
+  "max_tokens": 160,
+  "cases": [
+    {
+      "case_id": "ocr_receipt",
+      "kind": "ocr",
+      "prompt": "Read the image and return JSON only with keys order, total, and code. Preserve the text exactly."
+    },
+    {
+      "case_id": "spatial_shapes",
+      "kind": "spatial",
+      "prompt": "Inspect the image and return JSON only with keys red_circle_position, blue_square_position, green_triangle_position, and yellow_star_count. Use upper-left, center, lower-right for positions and an integer for the count."
+    },
+    {
+      "case_id": "chart_reading",
+      "kind": "chart",
+      "prompt": "Read the plotted values and return JSON only with numeric keys prefill_1k, prefill_256k, and decode_256k."
+    },
+    {
+      "case_id": "multi_image_compare",
+      "kind": "multi_image",
+      "prompt": "Compare image 1 and image 2. Return JSON only with keys image_with_more_fruit, fruit_count_difference, image_1_label, and image_2_label. Use 1 or 2 for image_with_more_fruit."
+    }
+  ]
+}

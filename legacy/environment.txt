@@ -1,0 +1,30 @@
+DeepSeek V4 Flash Q8 Benchmark Environment
+===========================================
+Date: 2026-08-08
+Hardware: Apple M2 Ultra
+Memory: 192GB Unified
+macOS: 26.6.1
+CPU: Apple M2 Ultra (arm64)
+Ollama version: 0.32.6
+Model: deepseek-v4-flash:q8
+Architecture: DeepSeek V4, 284.3B
+Quantization: Q8 via Unsloth UD-Q8_K_XL (MXFP4_MOE)
+Model size (Ollama PS): ~151 GB
+GPU offload: 100%
+Configured context: 262144
+Temperature: 0
+Seed: 42 (deterministic filler text)
+Test method: http.client direct to 127.0.0.1:11434 (bypasses sandbox proxy)
+Benchmark status: INCOMPLETE — 192K-248K, coding, stability pending
+
+Completed results (all verified from console output):
+- Short baseline 3×512tok: decode median=15.7 tok/s
+- Context scan 8K-160K: ALL PASSED, Needle BME 100%
+- 192K: interrupted (paused for sleep)
+
+Pending (resume tomorrow):
+- 192K, 224K, 240K, 248K context tests
+- Coding agent tests (32K + 64K)
+- Stability retest ×2 at max stable
+- Generate 6 charts
+- Generate REPORT.md + VIDEO_NOTES.md

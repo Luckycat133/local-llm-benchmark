@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数字生命实验室 · Digital Life Lab</title>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="vignette"></div>
+
+<header id="topbar">
+  <div class="brand">
+    <span class="orb"></span>
+    <div><h1>数字生命实验室</h1><em>DIGITAL&nbsp;LIFE&nbsp;LAB</em></div>
+  </div>
+  <div id="stats">
+    <span class="stat">个体<b id="st-pop">0</b></span>
+    <span class="stat">成体<b id="st-adult">0</b></span>
+    <span class="stat">细胞<b id="st-egg">0</b></span>
+    <span class="stat">世代<b id="st-gen">0</b></span>
+    <span class="stat">平均学习<b id="st-learn">0%</b></span>
+  </div>
+</header>
+
+<aside id="panel">
+  <h2>环境参数</h2>
+  <p class="sub">五项参数将写入基因 · 孵化独一无二的生命</p>
+
+  <div class="ctrl" style="--ac:#ffd479">
+    <div class="row"><label>☀ 光照</label><span class="val" id="val-light"></span></div>
+    <input type="range" id="sl-light" min="0" max="100" value="62">
+  </div>
+  <div class="ctrl" style="--ac:#ff8a5c">
+    <div class="row"><label>♨ 温度</label><span class="val" id="val-temp"></span></div>
+    <input type="range" id="sl-temp" min="0" max="100" value="48">
+  </div>
+  <div class="ctrl" style="--ac:#8fb7ff">
+    <div class="row"><label>◍ 重力</label><span class="val" id="val-gravity"></span></div>
+    <input type="range" id="sl-gravity" min="0" max="100" value="30">
+  </div>
+  <div class="ctrl" style="--ac:#c792ff">
+    <div class="row"><label>♪ 声场</label><span class="val" id="val-sound"></span></div>
+    <input type="range" id="sl-sound" min="0" max="100" value="42">
+  </div>
+  <div class="ctrl" style="--ac:#7df0d4">
+    <div class="row"><label>◷ 时间</label><span class="val" id="val-time"></span></div>
+    <input type="range" id="sl-time" min="0" max="100" value="50">
+  </div>
+
+  <h2>舱体预设</h2>
+  <div class="chips">
+    <button class="chip" data-p="nebula">星云</button>
+    <button class="chip" data-p="deepsea">深海</button>
+    <button class="chip" data-p="magma">熔岩</button>
+    <button class="chip" data-p="aurora">极光</button>
+  </div>
+
+  <h2>操作</h2>
+  <div class="btns">
+    <button id="btn-hatch" class="primary">✦ 孵化新细胞</button>
+    <div class="row2">
+      <button id="btn-clear">清空舱体</button>
+      <button id="btn-pause">暂停</button>
+    </div>
+    <button id="btn-audio">声纹:关</button>
+  </div>
+</aside>
+
+<div id="log"><div class="log-title">生命日志</div><ul id="log-list"></ul></div>
+<div id="hint">点击舱体发射声脉冲 · 生命捕食光尘、彼此成群、分裂繁衍 · 慢时间留下更长的轨迹</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AURA ONE 旗舰降噪无线耳机 — 沉浸声场 · 40 小时续航 · 轻盈无感" />
+    <title>AURA ONE · 无线降噪耳机</title>
+    <script type="module" crossorigin src="./assets/index-DGfPyfmh.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-tBvAqZqj.css">
+  </head>
+  <body>
+    <div id="app">
+
+      <!-- ============ 导航 ============ -->
+      <header class="nav" id="nav">
+        <a class="nav__logo" href="#hero" aria-label="AURA 首页">
+          <span class="nav__logo-mark">A</span>
+          <span class="nav__logo-text">AURA</span>
+        </a>
+        <nav class="nav__links" aria-label="主导航">
+          <a href="#features">亮点</a>
+          <a href="#specs">规格</a>
+          <a href="#gallery">细节</a>
+          <a href="#buy" class="nav__cta">立即购买</a>
+        </nav>
+        <div class="nav__switcher" role="group" aria-label="切换配色">
+          <button class="swatch" data-color="black" aria-label="曜石黑" style="--sw:#111"></button>
+          <button class="swatch" data-color="silver" aria-label="月光银" style="--sw:#c8cdd4"></button>
+          <button class="swatch" data-color="blue" aria-label="深海蓝" style="--sw:#2b4f8f"></button>
+          <button class="swatch" data-color="pink" aria-label="暮霞粉" style="--sw:#c98a9d"></button>
+        </div>
+        <button class="nav__burger" id="burger" aria-label="打开菜单" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </header>
+
+      <!-- ============ 移动端菜单 ============ -->
+      <div class="mobile-menu" id="mobileMenu" hidden>
+        <a href="#features">亮点</a>
+        <a href="#specs">规格</a>
+        <a href="#gallery">细节</a>
+        <a href="#buy" class="mobile-menu__cta">立即购买</a>
+      </div>
+
+      <main>
+        <!-- ============ 首屏 ============ -->
+        <section class="hero" id="hero">
+          <div class="hero__bg" aria-hidden="true"></div>
+          <div class="hero__inner">
+            <p class="hero__eyebrow reveal">AURA ONE · 旗舰系列</p>
+            <h1 class="hero__title reveal">听见<br />每一个细节</h1>
+            <p class="hero__sub reveal">
+              自适应主动降噪 · 40 小时续航 · 38g 轻盈机身<br class="hide-mobile" />
+              为纯粹的声音而生。
+            </p>
+            <div class="hero__actions reveal">
+              <a class="btn btn--primary" href="#buy">选购 AURA ONE</a>
+              <a class="btn btn--ghost" href="#features">了解亮点</a>
+            </div>
+            <p class="hero__note reveal">¥ 2,299 起 · 支持 12 期免息分期</p>
+          </div>
+
+          <div class="hero__product reveal" aria-hidden="false">
+            <div class="hero__halo"></div>
+            <!-- 耳机 SVG：颜色由 CSS 变量驱动，随主题切换 -->
+            <svg class="headphones" viewBox="0 0 420 420" role="img" aria-label="AURA ONE 头戴式无线耳机">
+              <defs>
+                <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="var(--hp-hi)" />
+                  <stop offset="1" stop-color="var(--hp-lo)" />
+                </linearGradient>
+                <linearGradient id="padGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="var(--hp-pad-hi)" />
+                  <stop offset="1" stop-color="var(--hp-pad-lo)" />
+                </linearGradient>
+              </defs>
+              <!-- 头梁 -->
+              <path d="M62 186 Q62 96 210 96 Q358 96 358 186" fill="none"
+                    stroke="url(#bodyGrad)" stroke-width="20" stroke-linecap="round" />
+              <path d="M62 186 Q62 96 210 96 Q358 96 358 186" fill="none"
+                    stroke="var(--hp-edge)" stroke-width="4" stroke-linecap="round" opacity="0.35" />
+              <!-- 滑轨 -->
+              <rect x="52" y="196" width="20" height="40" rx="8" fill="var(--hp-lo)" />
+              <rect x="348" y="196" width="20" height="40" rx="8" fill="var(--hp-lo)" />
+              <!-- 耳罩外壳 -->
+              <ellipse cx="64" cy="264" rx="52" ry="60" fill="url(#bodyGrad)" />
+              <ellipse cx="356" cy="264" rx="52" ry="60" fill="url(#bodyGrad)" />
+              <!-- 耳罩高光 -->
+              <ellipse cx="64" cy="252" rx="40" ry="42" fill="none" stroke="var(--hp-edge)" stroke-width="2" opacity="0.5" />
+              <ellipse cx="356" cy="252" rx="40" ry="42" fill="none" stroke="var(--hp-edge)" stroke-width="2" opacity="0.5" />
+              <!-- 耳垫 -->
+              <ellipse cx="64" cy="296" rx="44" ry="36" fill="url(#padGrad)" />
+              <ellipse cx="356" cy="296" rx="44" ry="36" fill="url(#padGrad)" />
+              <!-- 品牌点 -->
+              <circle cx="64" cy="242" r="5" fill="var(--hp-accent)" />
+              <circle cx="356" cy="242" r="5" fill="var(--hp-accent)" />
+            </svg>
+            <div class="hero__float-card hero__float-card--battery">
+              <span class="hero__float-icon">🔋</span>
+              <div>
+                <strong>40h</strong>
+                <small>超长续航</small>
+              </div>
+            </div>
+            <div class="hero__float-card hero__float-card--anc">
+              <span class="hero__float-icon">🎧</span>
+              <div>
+                <strong>-45dB</strong>
+                <small>自适应降噪</small>
+              </div>
+            </div>
+            <div class="hero__float-card hero__float-card--weight">
+              <span class="hero__float-icon">🪶</span>
+              <div>
+                <strong>38g</strong>
+                <small>轻盈无感</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 配色切换 ============ -->
+        <section class="colors" id="colors">
+          <h2 class="reveal">选择你的色彩</h2>
+          <p class="reveal">四种配色，四种气质。机身配色随主题实时联动。</p>
+          <div class="colors__picks reveal" role="group" aria-label="颜色选择">
+            <button class="pick" data-color="black">
+              <span class="pick__chip" style="--sw:#111"></span>曜石黑
+            </button>
+            <button class="pick" data-color="silver">
+              <span class="pick__chip" style="--sw:#c8cdd4"></span>月光银
+            </button>
+            <button class="pick" data-color="blue">
+              <span class="pick__chip" style="--sw:#2b4f8f"></span>深海蓝
+            </button>
+            <button class="pick" data-color="pink">
+              <span class="pick__chip" style="--sw:#c98a9d"></span>暮霞粉
+            </button>
+          </div>
+        </section>
+
+        <!-- ============ 产品亮点 ============ -->
+        <section class="features" id="features">
+          <h2 class="reveal">为发烧友而生</h2>
+          <p class="reveal section-lead">旗舰配置，只为还原声音的本真。</p>
+          <div class="features__grid">
+            <article class="feature reveal">
+              <span class="feature__icon">🎵</span>
+              <h3>40mm 镀铍振膜</h3>
+              <p>高刚性镀铍单元，解析力提升 60%，人声与乐器的每个气息都清晰可辨。</p>
+            </article>
+            <article class="feature reveal">
+              <span class="feature__icon">🌊</span>
+              <h3>自适应主动降噪</h3>
+              <p>8 颗麦克风实时采集环境声，最深 -45dB 降噪深度，一键进入静界。</p>
+            </article>
+            <article class="feature reveal">
+              <span class="feature__icon">⚡</span>
+              <h3>40 小时长续航</h3>
+              <p>充电 10 分钟，聆听 6 小时。Type-C 快充，告别电量焦虑。</p>
+            </article>
+            <article class="feature reveal">
+              <span class="feature__icon">🪶</span>
+              <h3>38g 轻盈机身</h3>
+              <p>航空级铝合金骨架，记忆棉耳垫，长时间佩戴依旧舒适无感。</p>
+            </article>
+            <article class="feature reveal">
+              <span class="feature__icon">📡</span>
+              <h3>蓝牙 5.4 · 双设备</h3>
+              <p>低至 60ms 延迟，可同时连接两台设备，娱乐办公无缝切换。</p>
+            </article>
+            <article class="feature reveal">
+              <span class="feature__icon">🔊</span>
+              <h3>空间音频</h3>
+              <p>头部追踪空间音频，影院级环绕声场，声随影动，如临现场。</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ 细节展示 ============ -->
+        <section class="gallery" id="gallery">
+          <h2 class="reveal">细节，见真章</h2>
+          <div class="gallery__row">
+            <figure class="gallery__item reveal">
+              <div class="gallery__visual gallery__visual--pad">
+                <svg viewBox="0 0 200 200" aria-hidden="true">
+                  <ellipse cx="100" cy="100" rx="78" ry="70" fill="url(#padGrad)" />
+                  <ellipse cx="100" cy="100" rx="58" ry="50" fill="none" stroke="var(--hp-edge)" stroke-width="2" opacity="0.5" />
+                </svg>
+              </div>
+              <figcaption>蛋白皮记忆棉耳垫 · 慢回弹贴合</figcaption>
+            </figure>
+            <figure class="gallery__item reveal">
+              <div class="gallery__visual gallery__visual--hinge">
+                <svg viewBox="0 0 200 200" aria-hidden="true">
+                  <rect x="30" y="80" width="30" height="70" rx="10" fill="var(--hp-lo)" />
+                  <rect x="140" y="80" width="30" height="70" rx="10" fill="var(--hp-lo)" />
+                  <rect x="60" y="92" width="80" height="14" rx="7" fill="var(--hp-accent)" />
+                </svg>
+              </div>
+              <figcaption>双轴折叠结构 · 收纳仅手掌大小</figcaption>
+            </figure>
+            <figure class="gallery__item reveal">
+              <div class="gallery__visual gallery__visual--mesh">
+                <svg viewBox="0 0 200 200" aria-hidden="true">
+                  <circle cx="100" cy="100" r="72" fill="var(--hp-pad-lo)" />
+                  <circle cx="100" cy="100" r="56" fill="none" stroke="var(--hp-pad-hi)" stroke-width="3" stroke-dasharray="3 7" />
+                  <circle cx="100" cy="100" r="38" fill="none" stroke="var(--hp-pad-hi)" stroke-width="3" stroke-dasharray="3 7" />
+                  <circle cx="100" cy="100" r="8" fill="var(--hp-accent)" />
+                </svg>
+              </div>
+              <figcaption>高密度声学网布 · 通气不闷耳</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ============ 规格 ============ -->
+        <section class="specs" id="specs">
+          <h2 class="reveal">技术规格</h2>
+          <table class="specs__table reveal">
+            <tbody>
+              <tr><th>单元</th><td>40mm 镀铍动圈</td></tr>
+              <tr><th>降噪</th><td>自适应 ANC，最深 -45dB</td></tr>
+              <tr><th>续航</th><td>降噪开 40h / 关 60h</td></tr>
+              <tr><th>充电</th><td>USB-C 快充，10 分钟 = 6 小时</td></tr>
+              <tr><th>连接</th><td>蓝牙 5.4 / 3.5mm / USB-C 音频</td></tr>
+              <tr><th>重量</th><td>38g（不含线材）</td></tr>
+              <tr><th>防护</th><td>IPX4 防汗防溅</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ============ 购买区域 ============ -->
+        <section class="buy" id="buy">
+          <div class="buy__card reveal">
+            <div class="buy__head">
+              <h2>AURA ONE</h2>
+              <p class="buy__price">¥2,299 <span>含税 · 顺丰包邮</span></p>
+            </div>
+
+            <div class="buy__colors">
+              <p>配色</p>
+              <div class="buy__swatches" role="radiogroup" aria-label="选择配色">
+                <button class="buy-swatch" data-color="black" role="radio" aria-label="曜石黑" style="--sw:#111"></button>
+                <button class="buy-swatch" data-color="silver" role="radio" aria-label="月光银" style="--sw:#c8cdd4"></button>
+                <button class="buy-swatch" data-color="blue" role="radio" aria-label="深海蓝" style="--sw:#2b4f8f"></button>
+                <button class="buy-swatch" data-color="pink" role="radio" aria-label="暮霞粉" style="--sw:#c98a9d"></button>
+              </div>
+              <span class="buy__selected-color" id="selectedColor">曜石黑</span>
+            </div>
+
+            <div class="buy__qty">
+              <p>数量</p>
+              <div class="qty">
+                <button id="qtyMinus" aria-label="减少数量">−</button>
+                <output id="qtyValue" aria-live="polite">1</output>
+                <button id="qtyPlus" aria-label="增加数量">+</button>
+              </div>
+              <span class="buy__total" id="totalPrice">¥2,299</span>
+            </div>
+
+            <button class="btn btn--primary btn--block" id="buyNow">加入购物车</button>
+            <p class="buy__perks">✔ 7 天无理由退换 &nbsp;·&nbsp; ✔ 12 期免息分期 &nbsp;·&nbsp; ✔ 2 年质保</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>© 2026 AURA Audio · 用心还原声音</p>
+        <p class="footer__links">
+          <a href="#hero">返回顶部</a> ·
+          <a href="#specs">规格</a> ·
+          <a href="#buy">购买</a>
+        </p>
+      </footer>
+
+      <!-- 购买成功浮层 -->
+      <div class="toast" id="toast" role="status" aria-live="polite">已加入购物车</div>
+    </div>
+  </body>
+</html>

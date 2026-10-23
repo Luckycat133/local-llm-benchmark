@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水滴之城 · Droplet City</title>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<header class="hud top-left">
+  <h1>水滴之城</h1>
+  <p>DROPLET CITY · 一滴水中的微型未来城市</p>
+</header>
+
+<div class="hud top-right">
+  <div class="chip"><span id="dayText">第 1 天</span><i class="dot" id="phaseDot"></i><span id="phaseText">荒地</span></div>
+  <div class="chip big" id="clockText">06:18</div>
+</div>
+
+<div class="hud panel">
+  <div class="row">
+    <label>昼夜时间<b id="clockSmall">06:18</b></label>
+    <input type="range" id="clockRange" min="0" max="24" step="0.05" value="6.3">
+    <div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+  </div>
+  <div class="row">
+    <label>时间流速</label>
+    <div class="seg" id="speedSeg">
+      <button data-s="0">⏸ 暂停</button>
+      <button data-s="0.5">0.5×</button>
+      <button data-s="1" class="on">1×</button>
+      <button data-s="2">2×</button>
+      <button data-s="4">4×</button>
+      <button data-s="8">8×</button>
+    </div>
+  </div>
+  <div class="row">
+    <label>天气<b id="weatherLabel">☀️ 晴</b></label>
+    <input type="range" id="weatherRange" min="0" max="100" step="1" value="0">
+    <div class="ticks"><span>晴</span><span>微雨</span><span>雨</span><span>暴风雨</span></div>
+  </div>
+  <div class="row btns">
+    <button id="stormBtn">⚡ 召唤暴风雨</button>
+    <button id="regrowBtn">🌱 重新生长</button>
+    <button id="rotateBtn" class="on">🔄 自动旋转</button>
+  </div>
+</div>
+
+<div class="hud hint">拖拽旋转 · 滚轮缩放（可探入水滴） · 双击重置视角</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

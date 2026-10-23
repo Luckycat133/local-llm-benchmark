@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source_checks": {
+    "energy_identity": ["energy|power|能源|电力|kwh|kw"],
+    "chart_visualization": ["canvas|svg|chart|polyline|path"],
+    "metric_cards": ["metric|stat|kpi|指标|card"],
+    "device_status": ["device|设备", "online|offline|status|正常|故障"],
+    "alert_list": ["alert|warning|告警|警报"],
+    "responsive_layout": ["@media|clamp\\(|minmax\\(|grid-template"],
+    "live_behavior": ["setInterval|requestAnimationFrame|Date\\(|random"],
+    "interactive_feedback": ["addEventListener|onclick|:hover|transition"]
+  }
+}

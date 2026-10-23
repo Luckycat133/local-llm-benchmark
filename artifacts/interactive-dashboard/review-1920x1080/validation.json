@@ -1,0 +1,1046 @@
+{
+  "demos": [
+    {
+      "name": "ocean-preview",
+      "title": "Three.js 海洋风景画",
+      "text": "",
+      "children": 1,
+      "background": "rgba(0, 0, 0, 0)",
+      "canvas": 1,
+      "errors": []
+    },
+    {
+      "name": "ocean-cloud",
+      "title": "海洋风景 · Three.js Ocean",
+      "text": "海洋风景画 · three.js 程序化生成\n拖拽旋转视角 · 滚轮缩放 · 右上角参数面板可调节\nFPS 22\n🌊 海洋参数\n时间\n时间流速\n暂停\n太阳\n高度角\n方位角\n强度\n云层\n云量\n云体尺度\n风速\n波浪\n浪高\n浪尖陡度\n白浪泡沫\n水体\n深海色\n浅海色\n泡沫色\n高光强度\n涟漪细节\n后期\n泛光强度\n泛光半径\n泛光",
+      "children": 2,
+      "background": "rgb(4, 16, 29)",
+      "canvas": 1,
+      "errors": []
+    },
+    {
+      "name": "ocean-0731",
+      "title": "Three.js Ocean Benchmark",
+      "text": "Ocean Settings\nWind Speed\nWave Height\nFoam Amount\nBloom Strength\nExposure",
+      "children": 2,
+      "background": "rgb(10, 21, 32)",
+      "canvas": 1,
+      "errors": []
+    },
+    {
+      "name": "product-preview",
+      "title": "AuraBuds Pro · 沉浸声学",
+      "text": "✦\nAuraBuds\nFeatures\nSpecs\nReviews\nBuy Now\nAvailable Now\nFeel the\nSound of Silence\n\nIntroducing AuraBuds Pro — premium wireless earbuds with adaptive noise cance",
+      "children": 1,
+      "background": "rgb(10, 10, 15)",
+      "canvas": 0,
+      "errors": []
+    },
+    {
+      "name": "product-cloud",
+      "title": "AURA ONE · 无线降噪耳机",
+      "text": "A\nAURA\n亮点\n规格\n细节\n立即购买\n亮点\n规格\n细节\n立即购买\n\nAURA ONE · 旗舰系列\n\n听见每一个细节\n\n自适应主动降噪 · 40 小时续航 · 38g 轻盈机身\n为纯粹的声音而生。\n\n选购 AURA ONE\n了解亮点\n\n¥ 2,299 起 · 支持 12 期免息分期\n\n🔋\n40h\n超长续航\n🎧\n",
+      "children": 1,
+      "background": "rgb(11, 12, 16)",
+      "canvas": 0,
+      "errors": []
+    },
+    {
+      "name": "product-0731",
+      "title": "Aura One 无线降噪耳机 | 声临其境，静界由我",
+      "text": "AURAONE\n产品亮点\n技术规格\n用户评价\n购买\n立即购买\n✦ 2026 新一代旗舰降噪耳机\n声临其境，静界由我\n\nAura One 旗舰无线降噪耳机 —— 自适应主动降噪、40mm 镀铍振膜与 40 小时续航， 把录音室级别的纯净声音，装进你的生活。\n\n立即购买\n探索亮点\n★★★★★\n4.9 · 2,300+ 条真",
+      "children": 1,
+      "background": "rgb(7, 7, 12)",
+      "canvas": 0,
+      "errors": []
+    },
+    {
+      "name": "dashboard-preview",
+      "title": "⚡ 能源监控仪表盘",
+      "text": "⚡\nEnergyMonitor\n📊\n总览仪表盘\n📈\n发电分析\n🔋\n储能管理\n🏭\n设备列表\n🔔\n告警中心\n⚙️\n系统设置\nv2.4.1 · 系统运行正常\n⚡ 能源监控仪表盘\n系统在线 · 数据实时更新\n总发电量\n⚡\n2,847MWh\n↑ 12.5%\n当前功率\n📊\n1,248MW\n↑ 3.2%\n太阳能输出\n☀️",
+      "children": 1,
+      "background": "rgb(10, 14, 23)",
+      "canvas": 1,
+      "errors": []
+    },
+    {
+      "name": "dashboard-cloud",
+      "title": "云闪能源 · 智能监控仪表盘",
+      "text": "云闪能源\nCloudFlash · EMS\n总览\n设备管理\n6\n告警中心\n3\n报表分析\n系统设置\n网关连接正常 · 12ms\nEMS v2.4.0\n能源监控总览\n\n云闪智能园区 · 数据每 2 秒自动刷新\n\n/\n21:54:49\n2026/08/27 · 周四\n管\n▲ 4.2%\n338.0\nkW\n当前总功率 · 较昨日",
+      "children": 1,
+      "background": "rgb(7, 11, 20)",
+      "canvas": 0,
+      "errors": []
+    },
+    {
+      "name": "dashboard-0731",
+      "title": "能量云 · 能源监控中心",
+      "text": "能量云\nENERGY CLOUD\n总览\n发电\n用电\n设备\n告警\n报表\n设置\n系统运行正常\nv2.4.1 · 演示环境\n能源监控总览\n实时\n更新于 21:54:49\n21:54:50\n2026-08-27 四\n管\n实时总功率\n1386\n4.2%\n较昨日同时段\n今日发电量\n443.7\n8.6%\n目标完成 78%\n本月发电量",
+      "children": 1,
+      "background": "rgb(7, 11, 20)",
+      "canvas": 3,
+      "errors": []
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "name": "能力边界",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 2,
+      "name": "先说结论",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 3,
+      "name": "为什么本地化",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 4,
+      "name": "开放权重生态",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": [
+        {
+          "src": "research/assets/translated-1920x1080/hf-q8-files-immersive-zh.png",
+          "alt": "经沉浸式翻译显示为中文的 Hugging Face 0731 Q8 五个分片页面",
+          "loaded": true,
+          "natural": [
+            1920,
+            1080
+          ],
+          "rendered": [
+            1375,
+            785
+          ],
+          "position": [
+            -44,
+            327
+          ],
+          "objectFit": "cover",
+          "objectPosition": "50% 0%",
+          "transform": "matrix(1.28, 0, 0, 1.28, 0, 0)",
+          "intentionalCrop": true,
+          "clippingAncestor": "browser-shot source-focus hf-files-focus",
+          "viewportVisibleRatio": 0.929,
+          "maxUpscale": 0.727
+        }
+      ]
+    },
+    {
+      "scene": 5,
+      "name": "本地部署工程",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 6,
+      "name": "为什么选择 Q8",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 7,
+      "name": "下载 0731",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 8,
+      "name": "Claude Code + crouter",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 9,
+      "name": "一次真实 Agent 运行",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 10,
+      "name": "评测方法",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 11,
+      "name": "长上下文速度",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 12,
+      "name": "输入边界",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 13,
+      "name": "社区设备实测",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 14,
+      "name": "社区的 DSpark 说法",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": [
+        {
+          "src": "research/assets/translated-1920x1080/hf-dspark-community-live-focus-zh.png",
+          "alt": "通过沉浸式翻译实时生成的 Hugging Face DSpark 社区原帖高清中文截图",
+          "loaded": true,
+          "natural": [
+            2100,
+            1440
+          ],
+          "rendered": [
+            905,
+            614
+          ],
+          "position": [
+            107,
+            446
+          ],
+          "objectFit": "cover",
+          "objectPosition": "50% 0%",
+          "transform": "none",
+          "intentionalCrop": false,
+          "clippingAncestor": "browser-shot community-proof-shot",
+          "viewportVisibleRatio": 1,
+          "maxUpscale": 0.431
+        }
+      ]
+    },
+    {
+      "scene": 15,
+      "name": "DSpark 为什么挑设备",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 16,
+      "name": "五道编程题",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 17,
+      "name": "三项目成品",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": [
+        {
+          "src": "../video-materials/stills/preview-local-q8/01-threejs-ocean-desktop-1440x900.png",
+          "alt": "Preview 本地 Q8 Three.js 海洋",
+          "loaded": true,
+          "natural": [
+            1440,
+            900
+          ],
+          "rendered": [
+            587,
+            367
+          ],
+          "position": [
+            59,
+            357
+          ],
+          "objectFit": "contain",
+          "objectPosition": "50% 50%",
+          "transform": "none",
+          "intentionalCrop": false,
+          "clippingAncestor": "p-shot",
+          "viewportVisibleRatio": 1,
+          "maxUpscale": 0.408
+        },
+        {
+          "src": "../video-materials/stills/cloud-flash/01-threejs-ocean-desktop-1440x900.png",
+          "alt": "云端 Flash Three.js 海洋",
+          "loaded": true,
+          "natural": [
+            1440,
+            900
+          ],
+          "rendered": [
+            587,
+            367
+          ],
+          "position": [
+            667,
+            357
+          ],
+          "objectFit": "contain",
+          "objectPosition": "50% 50%",
+          "transform": "none",
+          "intentionalCrop": false,
+          "clippingAncestor": "p-shot",
+          "viewportVisibleRatio": 1,
+          "maxUpscale": 0.408
+        },
+        {
+          "src": "../video-materials/stills/0731-local-q8/01-threejs-ocean-desktop-1440x900.png",
+          "alt": "0731 本地 Q8 Three.js 海洋",
+          "loaded": true,
+          "natural": [
+            1440,
+            900
+          ],
+          "rendered": [
+            587,
+            367
+          ],
+          "position": [
+            1275,
+            357
+          ],
+          "objectFit": "contain",
+          "objectPosition": "50% 50%",
+          "transform": "none",
+          "intentionalCrop": false,
+          "clippingAncestor": "p-shot",
+          "viewportVisibleRatio": 1,
+          "maxUpscale": 0.408
+        }
+      ]
+    },
+    {
+      "scene": 18,
+      "name": "九份成品评分",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 19,
+      "name": "API Token 成本",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": [
+        {
+          "src": "research/assets/translated-1920x1080/deepseek-pricing-table-immersive-zh.png",
+          "alt": "经沉浸式翻译显示为中文的 DeepSeek 官方 API Token 定价表",
+          "loaded": true,
+          "natural": [
+            1920,
+            1080
+          ],
+          "rendered": [
+            705,
+            693
+          ],
+          "position": [
+            604,
+            53
+          ],
+          "objectFit": "cover",
+          "objectPosition": "50% 0%",
+          "transform": "matrix(1.15, 0, 0, 1.15, 0, 0)",
+          "intentionalCrop": true,
+          "clippingAncestor": "browser-shot source-focus pricing-focus",
+          "viewportVisibleRatio": 1,
+          "maxUpscale": 0.642
+        }
+      ]
+    },
+    {
+      "scene": 20,
+      "name": "本地成本与碳排",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": [
+        {
+          "src": "research/assets/apple-refurb.png",
+          "alt": "Apple 中国大陆 M2 Ultra 192GB 官方翻新机价格页面",
+          "loaded": true,
+          "natural": [
+            1920,
+            1080
+          ],
+          "rendered": [
+            889,
+            603
+          ],
+          "position": [
+            107,
+            446
+          ],
+          "objectFit": "cover",
+          "objectPosition": "50% 0%",
+          "transform": "none",
+          "intentionalCrop": false,
+          "clippingAncestor": "browser-shot",
+          "viewportVisibleRatio": 1,
+          "maxUpscale": 0.558
+        }
+      ]
+    },
+    {
+      "scene": 21,
+      "name": "产业意义",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 22,
+      "name": "本地、云端还是混合",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    },
+    {
+      "scene": 23,
+      "name": "视频结论",
+      "tiny": [],
+      "overflow": {
+        "horizontal": false,
+        "vertical": false,
+        "scroll": [
+          1920,
+          1080
+        ],
+        "client": [
+          1920,
+          1080
+        ]
+      },
+      "media": []
+    }
+  ],
+  "interactionStates": {
+    "metrics": [
+      {
+        "scene": 11,
+        "index": 0,
+        "label": "Prefill",
+        "filename": "scene-11-metric-01-prefill.png",
+        "name": "长上下文速度",
+        "tiny": [],
+        "overflow": {
+          "horizontal": false,
+          "vertical": false,
+          "scroll": [
+            1920,
+            1080
+          ],
+          "client": [
+            1920,
+            1080
+          ]
+        },
+        "media": []
+      },
+      {
+        "scene": 11,
+        "index": 1,
+        "label": "Decode",
+        "filename": "scene-11-metric-02-decode.png",
+        "name": "长上下文速度",
+        "tiny": [],
+        "overflow": {
+          "horizontal": false,
+          "vertical": false,
+          "scroll": [
+            1920,
+            1080
+          ],
+          "client": [
+            1920,
+            1080
+          ]
+        },
+        "media": []
+      },
+      {
+        "scene": 11,
+        "index": 2,
+        "label": "TTFT",
+        "filename": "scene-11-metric-03-ttft.png",
+        "name": "长上下文速度",
+        "tiny": [],
+        "overflow": {
+          "horizontal": false,
+          "vertical": false,
+          "scroll": [
+            1920,
+            1080
+          ],
+          "client": [
+            1920,
+            1080
+          ]
+        },
+        "media": []
+      },
+      {
+        "scene": 11,
+        "index": 3,
+        "label": "Swap",
+        "filename": "scene-11-metric-04-swap.png",
+        "name": "长上下文速度",
+        "tiny": [],
+        "overflow": {
+          "horizontal": false,
+          "vertical": false,
+          "scroll": [
+            1920,
+            1080
+          ],
+          "client": [
+            1920,
+            1080
+          ]
+        },
+        "media": []
+      }
+    ],
+    "comparisons": [
+      {
+        "scene": 17,
+        "index": 0,
+        "label": "Three.js 海洋",
+        "filename": "scene-17.png",
+        "name": "三项目成品",
+        "tiny": [],
+        "overflow": {
+          "horizontal": false,
+          "vertical": false,
+          "scroll": [
+            1920,
+            1080
+          ],
+          "client": [
+            1920,
+            1080
+          ]
+        },
+        "media": [
+          {
+            "src": "../video-materials/stills/preview-local-q8/01-threejs-ocean-desktop-1440x900.png",
+            "alt": "Preview 本地 Q8 Three.js 海洋",
+            "loaded": true,
+            "natural": [
+              1440,
+              900
+            ],
+            "rendered": [
+              587,
+              367
+            ],
+            "position": [
+              59,
+              357
+            ],
+            "objectFit": "contain",
+            "objectPosition": "50% 50%",
+            "transform": "none",
+            "intentionalCrop": false,
+            "clippingAncestor": "p-shot",
+            "viewportVisibleRatio": 1,
+            "maxUpscale": 0.408
+          },
+          {
+            "src": "../video-materials/stills/cloud-flash/01-threejs-ocean-desktop-1440x900.png",
+            "alt": "云端 Flash Three.js 海洋",
+            "loaded": true,
+            "natural": [
+              1440,
+              900
+            ],
+            "rendered": [
+              587,
+              367
+            ],
+            "position": [
+              667,
+              357
+            ],
+            "objectFit": "contain",
+            "objectPosition": "50% 50%",
+            "transform": "none",
+            "intentionalCrop": false,
+            "clippingAncestor": "p-shot",
+            "viewportVisibleRatio": 1,
+            "maxUpscale": 0.408
+          },
+          {
+            "src": "../video-materials/stills/0731-local-q8/01-threejs-ocean-desktop-1440x900.png",
+            "alt": "0731 本地 Q8 Three.js 海洋",
+            "loaded": true,
+            "natural": [
+              1440,
+              900
+            ],
+            "rendered": [
+              587,
+              367
+            ],
+            "position": [
+              1275,
+              357
+            ],
+            "objectFit": "contain",
+            "objectPosition": "50% 50%",
+            "transform": "none",
+            "intentionalCrop": false,
+            "clippingAncestor": "p-shot",
+            "viewportVisibleRatio": 1,
+            "maxUpscale": 0.408
+          }
+        ]
+      },
+      {
+        "scene": 17,
+        "index": 1,
+        "label": "无线耳机落地页",
+        "filename": "scene-17-comparison-02-无线耳机落地页.png",
+        "name": "三项目成品",
+        "tiny": [],
+        "overflow": {
+          "horizontal": false,
+          "vertical": false,
+          "scroll": [
+            1920,
+            1080
+          ],
+          "client": [
+            1920,
+            1080
+          ]
+        },
+        "media": [
+          {
+            "src": "../video-materials/stills/preview-local-q8/02-product-landing-desktop-1440x900.png",
+            "alt": "Preview 本地 Q8 无线耳机落地页",
+            "loaded": true,
+            "natural": [
+              1440,
+              900
+            ],
+            "rendered": [
+              587,
+              367
+            ],
+            "position": [
+              59,
+              357
+            ],
+            "objectFit": "contain",
+            "objectPosition": "50% 50%",
+            "transform": "none",
+            "intentionalCrop": false,
+            "clippingAncestor": "p-shot",
+            "viewportVisibleRatio": 1,
+            "maxUpscale": 0.408
+          },
+          {
+            "src": "../video-materials/stills/cloud-flash/02-product-landing-desktop-1440x900.png",
+            "alt": "云端 Flash 无线耳机落地页",
+            "loaded": true,
+            "natural": [
+              1440,
+              900
+            ],
+            "rendered": [
+              587,
+              367
+            ],
+            "position": [
+              667,
+              357
+            ],
+            "objectFit": "contain",
+            "objectPosition": "50% 50%",
+            "transform": "none",
+            "intentionalCrop": false,
+            "clippingAncestor": "p-shot",
+            "viewportVisibleRatio": 1,
+            "maxUpscale": 0.408
+          },
+          {
+            "src": "../video-materials/stills/0731-local-q8/desktop-initial-1440x900.png",
+            "alt": "0731 本地 Q8 无线耳机落地页",
+            "loaded": true,
+            "natural": [
+              1440,
+              900
+            ],
+            "rendered": [
+              587,
+              367
+            ],
+            "position": [
+              1275,
+              357
+            ],
+            "objectFit": "contain",
+            "objectPosition": "50% 50%",
+            "transform": "none",
+            "intentionalCrop": false,
+            "clippingAncestor": "p-shot",
+            "viewportVisibleRatio": 1,
+            "maxUpscale": 0.408
+          }
+        ]
+      },
+      {
+        "scene": 17,
+        "index": 2,
+        "label": "能源监控仪表盘",
+        "filename": "scene-17-comparison-03-能源监控仪表盘.png",
+        "name": "三项目成品",
+        "tiny": [],
+        "overflow": {
+          "horizontal": false,
+          "vertical": false,
+          "scroll": [
+            1920,
+            1080
+          ],
+          "client": [
+            1920,
+            1080
+          ]
+        },
+        "media": [
+          {
+            "src": "../video-materials/stills/preview-local-q8/03-energy-dashboard-desktop-1440x900.png",
+            "alt": "Preview 本地 Q8 能源监控仪表盘",
+            "loaded": true,
+            "natural": [
+              1440,
+              900
+            ],
+            "rendered": [
+              587,
+              367
+            ],
+            "position": [
+              59,
+              357
+            ],
+            "objectFit": "contain",
+            "objectPosition": "50% 50%",
+            "transform": "none",
+            "intentionalCrop": false,
+            "clippingAncestor": "p-shot",
+            "viewportVisibleRatio": 1,
+            "maxUpscale": 0.408
+          },
+          {
+            "src": "../video-materials/stills/cloud-flash/03-energy-dashboard-desktop-1440x900.png",
+            "alt": "云端 Flash 能源监控仪表盘",
+            "loaded": true,
+            "natural": [
+              1440,
+              900
+            ],
+            "rendered": [
+              587,
+              367
+            ],
+            "position": [
+              667,
+              357
+            ],
+            "objectFit": "contain",
+            "objectPosition": "50% 50%",
+            "transform": "none",
+            "intentionalCrop": false,
+            "clippingAncestor": "p-shot",
+            "viewportVisibleRatio": 1,
+            "maxUpscale": 0.408
+          },
+          {
+            "src": "../video-materials/stills/0731-local-q8/03-energy-dashboard-desktop-1440x900.png",
+            "alt": "0731 本地 Q8 能源监控仪表盘",
+            "loaded": true,
+            "natural": [
+              1440,
+              900
+            ],
+            "rendered": [
+              587,
+              367
+            ],
+            "position": [
+              1275,
+              357
+            ],
+            "objectFit": "contain",
+            "objectPosition": "50% 50%",
+            "transform": "none",
+            "intentionalCrop": false,
+            "clippingAncestor": "p-shot",
+            "viewportVisibleRatio": 1,
+            "maxUpscale": 0.408
+          }
+        ]
+      }
+    ]
+  }
+}

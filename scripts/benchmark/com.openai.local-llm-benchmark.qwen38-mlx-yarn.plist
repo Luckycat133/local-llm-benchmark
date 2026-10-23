@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.openai.local-llm-benchmark.qwen38-mlx-yarn</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/jack/.local/share/uv/tools/mlx-lm/bin/python</string>
+		<string>/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/mlx_yarn_queue.py</string>
+		<string>run</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>/Users/Shared/projects/local-llm-benchmark</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<false/>
+	<key>ProcessType</key>
+	<string>Interactive</string>
+	<key>StandardOutPath</key>
+	<string>/Users/Shared/projects/local-llm-benchmark/runs/_qwen38-mlx-yarn/queue.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/Shared/projects/local-llm-benchmark/runs/_qwen38-mlx-yarn/queue.log</string>
+</dict>
+</plist>

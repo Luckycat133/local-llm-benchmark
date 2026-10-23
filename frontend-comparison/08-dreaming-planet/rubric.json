@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "require_canvas_visible": true,
+  "require_story_screenshots": true,
+  "source_checks": {
+    "realtime_planet": ["three|webgl|canvas", "requestAnimationFrame|setAnimationLoop"],
+    "planet_scene": ["planet|sphere|world|星球|行星"],
+    "dream_state_system": ["dream|state|mode|梦境|梦"],
+    "pointer_response": ["pointer|mousemove|touch", "addEventListener"],
+    "dwell_time_response": ["setTimeout|setInterval|elapsed|clock|停留|时间"],
+    "user_choice": ["button|select|choice|选择"],
+    "surface_variation": ["surface|terrain|material|地表|材质"],
+    "sky_variation": ["sky|atmosphere|star|天空|大气|星"],
+    "creature_variation": ["creature|organism|life|生物|生命"],
+    "sound_variation": ["audio|sound|oscillator|声音|音效"],
+    "responsive_layout": ["@media|resize|innerWidth|devicePixelRatio"]
+  }
+}

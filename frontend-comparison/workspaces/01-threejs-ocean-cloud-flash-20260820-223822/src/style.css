@@ -1,0 +1,78 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+  background: #04101d;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* ---------- 信息浮层 ---------- */
+#ui-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#ui-overlay .caption {
+  position: absolute;
+  left: 20px;
+  bottom: 18px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 8px rgba(0, 10, 25, 0.65);
+  user-select: none;
+}
+
+#ui-overlay .caption b {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#fps {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 6px rgba(0, 10, 25, 0.6);
+  user-select: none;
+}
+
+/* lil-gui 微调 */
+.lil-gui {
+  --background-color: rgba(10, 22, 38, 0.82);
+  --title-background-color: rgba(8, 18, 32, 0.9);
+  --widget-color: rgba(18, 38, 62, 0.9);
+  --number-color: rgba(130, 200, 255, 0.95);
+  --font-size: 12px;
+  --input-font-size: 12px;
+  backdrop-filter: blur(6px);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  user-select: none;
+}
+

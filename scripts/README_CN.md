@@ -1,0 +1,78 @@
+# 脚本
+
+- `report_generator.py`：从已确认的评测数据生成报告、图表、CSV 和离线 HTML。
+- `report/build_standalone_demos.mjs`：把九个 Vite 前端成品的 CSS/JS 内联为可直接双击打开的 `standalone.html`。
+- `report/validate_presentation.mjs`：用 1920×1080 浏览器逐个验证九个 Demo 和 23 页视频演示，输出截图与结构检查报告。
+
+## Qwen3.8 交付复现
+
+以下命令只读取现有原始证据，不启动模型：
+
+```bash
+.venv/bin/python scripts/report/qwen38_mlx_comparison_charts.py
+.venv/bin/python scripts/report/qwen38_yarn_quality_charts.py
+.venv/bin/python scripts/report/quantization_comparison_charts.py
+python3 scripts/report/update_qwen38_q8_manifest.py
+```
+
+输出按用途分层：
+
+- `artifacts/Qwen3.8-Q8完整评测/图表/`：Q8单模型图表。
+- `artifacts/Qwen3.8-Q8完整评测/前端成品/`：7个独立HTML。
+- `artifacts/Qwen3.8-Q8完整评测/数据与复现/`：工作簿、CSV/JSON、来源清单和SHA256。
+- `artifacts/Qwen3.8量化对比/图表/`：四模型对比图表。
+- `artifacts/Qwen3.8量化对比/数据与复现/`：对比工作簿、规范化JSON/CSV、来源清单和SHA256。
+
+具体证据边界和校验命令见两个交付目录中的`数据与复现/复现说明.md`。旧互动页面的九个 Demo 和23页演示仍由本节上方原脚本维护，与Qwen3.8的7个正式前端成品不是同一套产物。
+
+评测运行时脚本集中在 `scripts/benchmark/`；`runs/` 里的历史命令和复现流程统一从这里调用。
+
+## Qwen3.8 MLX 多模态紧凑测试
+
+`qwen38_mlx_multimodal_eval.py` 使用本地 `mlx-vlm 0.6.8`，加载同一份
+Qwen3.8-27B 8-bit 权重，依次测试 OCR、空间关系、图表读取和多图比较。
+测试结果保存在固定 run-id 的追加式 `results.jsonl`、`state.json`、
+`scorecard.json` 和原始回答中。
+
+```bash
+.venv/bin/python scripts/benchmark/qwen38_mlx_multimodal_eval.py --self-test
+scripts/benchmark/run_qwen38_mlx_multimodal.zsh
+```
+
+外层脚本只允许 09:00–21:00 启动，运行前临时卸载文本版 MLX 服务以避免重复
+加载模型，并在退出时恢复服务。完成后运行
+`.venv/bin/python scripts/report/qwen38_mlx_comparison_charts.py` 生成多模态图表。
+
+## Qwen3.8 YaRN 综合评测
+
+`yarn_context_eval.py` 使用同一个 Q8/MTP 模型文件，直接调用 Ollama 随附的
+`llama-server`，显式对比原生 256K、YaRN 2×/512K 和 YaRN 4×/1M。
+它不是每次只测一个小项目：每个上下文档位的一次请求会同时得到位置注意力、
+多跳推理、聚合、时间排序、抗提示注入、证据、持续输出、Prefill、TTFT、Decode、
+RAM、Swap、功耗、温度和能耗。
+
+只查看计划或验证生成器/评分器，不加载模型：
+
+```bash
+python3 scripts/benchmark/yarn_context_eval.py plan --matrix full
+python3 scripts/benchmark/yarn_context_eval.py self-test
+```
+
+完整测试共 16 次综合请求；快速测试共 9 次：
+
+```bash
+./scripts/benchmark/run_qwen38_yarn_suite.zsh full
+./scripts/benchmark/run_qwen38_yarn_suite.zsh quick
+```
+
+脚本不会给模型请求设置运行超时。中断后使用原运行 ID 恢复：
+
+```bash
+python3 scripts/benchmark/yarn_context_eval.py run \
+  --matrix full --run-id <原运行ID> --resume
+```
+
+输出位于 `runs/<运行ID>/`：`results.jsonl`、`state.json`、`summary.csv`、
+`comparisons.csv`、`scorecard.json`、`REPORT_CN.md`，以及压缩的提示词/回答、
+llama-server 日志、资源和 mactop 原始采样。若检测到另一个 Ollama 模型任务或
+`llama-server`，脚本会拒绝并发启动。

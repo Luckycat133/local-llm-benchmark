@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="一镜到底的电影式滚动体验：一列微型列车从卧室桌面出发，穿过暴雨森林、发光深海、赛博都市，驶向宇宙。">
+<title>一镜世界列车 · One-Take Worlds</title>
+</head>
+<body>
+<div id="space"></div>
+<canvas id="c"></canvas>
+
+<div class="hud" id="title">
+  <h1>一镜 · 世界列车</h1>
+  <p>ONE-TAKE WORLDS · 从桌面到星辰</p>
+</div>
+
+<div class="hud" id="world">
+  <div id="wInner">
+    <div class="num" id="wNum">01 / 05</div>
+    <div class="name" id="wName">卧室桌面</div>
+    <div class="en" id="wEn">THE DESK</div>
+    <div class="desc" id="wDesc">一切从书桌上的玩具轨道开始。</div>
+  </div>
+</div>
+
+<div class="hud" id="hint">
+  <span>滚动开始旅程</span>
+  <span class="chev"></span>
+</div>
+
+<div class="hud" id="bar">
+  <div id="line">
+    <div id="fill"></div>
+    <div class="node" style="left:1%"><span>桌面</span></div>
+    <div class="node" style="left:22%"><span>雨林</span></div>
+    <div class="node" style="left:51%"><span>深海</span></div>
+    <div class="node" style="left:76%"><span>赛博</span></div>
+    <div class="node" style="left:97%"><span>太空</span></div>
+  </div>
+</div>
+
+<div class="hud" id="ctl">
+  <div id="speed">0 km/h</div>
+  <button id="btnAuto">▶ 自动行驶</button>
+  <button id="btnReset">⟲ 回到起点</button>
+</div>
+
+<div class="hud" id="end">
+  <div class="t">旅程终点</div>
+  <div class="s">星尘站台 · 微光仍在车灯里</div>
+  <button id="btnAgain">⟲ 重新出发</button>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

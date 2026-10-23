@@ -1,0 +1,24 @@
+### Page
+- Page URL: http://127.0.0.1:4173/
+- Page Title: Three.js Ocean Benchmark
+### Snapshot
+```yaml
+- generic [ref=e4]:
+  - button "▾ Ocean Settings" [expanded] [ref=e5] [cursor=pointer]
+  - generic [ref=e6]:
+    - generic [ref=e7]:
+      - generic [ref=e8]: Wind Speed
+      - textbox "Wind Speed" [ref=e12]: "0.85"
+    - generic [ref=e13]:
+      - generic [ref=e14]: Wave Height
+      - textbox "Wave Height" [ref=e18]: "1"
+    - generic [ref=e19]:
+      - generic [ref=e20]: Foam Amount
+      - textbox "Foam Amount" [ref=e24]: "0.55"
+    - generic [ref=e25]:
+      - generic [ref=e26]: Bloom Strength
+      - textbox "Bloom Strength" [ref=e30]: "0.18"
+    - generic [ref=e31]:
+      - generic [ref=e32]: Exposure
+      - textbox "Exposure" [ref=e36]: "1.1"
+```

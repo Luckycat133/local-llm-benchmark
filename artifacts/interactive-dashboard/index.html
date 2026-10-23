@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <meta name="color-scheme" content="dark light">
+  <title>DeepSeek V4 Flash · Mac Studio 实测数据台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-mark">DS</span>
+      <span>V4 FLASH / MAC LAB</span>
+    </a>
+    <nav aria-label="页面导航">
+      <a href="presentation.html">演示模式 ▶</a>
+      <a href="#capacity">能力边界</a>
+      <a href="#agent">Agent A/B</a>
+      <a href="#showcase">三版本成品</a>
+      <a href="#cost">成本</a>
+    </nav>
+    <button id="theme-toggle" class="icon-button" type="button" aria-label="切换明暗主题">◐</button>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">M2 ULTRA · 192GB UNIFIED MEMORY · Q8</p>
+        <h1>一台 Mac，<br><span>摸到 355K。</span></h1>
+        <p class="hero-lede">本页把上下文边界、速度衰减、Agent 同题 A/B、三版前端成品和真实成本放在同一条可核对的数据线上。</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#showcase">看三版本成品</a>
+          <a class="text-link" href="#method">查看测试方法 ↘</a>
+        </div>
+      </div>
+      <div class="hero-instrument reveal" aria-label="关键指标">
+        <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="hero-number">
+          <span class="countup" data-value="355325">0</span>
+          <small>tokens</small>
+        </div>
+        <p>已证实冷输入成功，并进入不限 token 输出</p>
+        <div class="instrument-grid">
+          <div><b>13.41</b><span>tok/s @ 256K</span></div>
+          <div><b>5 / 5</b><span>Agent 同题通过</span></div>
+          <div><b>¥0.072</b><span>三前端实测电费</span></div>
+          <div><b>393K</b><span>首个失败目标档</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="评测摘要">
+      <div><span>DECODE</span> 19.61 → 13.41 tok/s</div>
+      <div><span>PREFILL</span> 262.55 → 40.90 tok/s</div>
+      <div><span>SWAP</span> 0.73 → 11.70 GiB</div>
+      <div><span>AGENT</span> Preview 与 0731 均 5/5</div>
+    </section>
+
+    <section id="capacity" class="section-shell report-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">01 / CAPACITY</p>
+        <h2>上下文越长，<br><span>读完提示词的等待越明显。</span></h2>
+        <p>从约 1K 到 256K，Decode 下降约 32%，Prefill 下降约 84%，TTFT 拉长到 104 分钟。</p>
+      </div>
+
+      <div class="chart-card reveal">
+        <div class="chart-header">
+          <div>
+            <p class="chart-kicker">CONTEXT SWEEP</p>
+            <h3 id="context-chart-title">上下文长度 → Decode</h3>
+          </div>
+          <div class="segmented" id="context-metric" role="group" aria-label="选择上下文指标">
+            <button class="active" data-metric="decode" type="button">Decode</button>
+            <button data-metric="prefill" type="button">Prefill</button>
+            <button data-metric="ttft" type="button">TTFT</button>
+            <button data-metric="swap" type="button">Swap</button>
+          </div>
+        </div>
+        <div id="context-chart" class="svg-chart" aria-label="上下文性能交互图"></div>
+        <div class="chart-foot">
+          <span id="context-unit">单位：tokens/s</span>
+          <span>悬停或触摸数据点查看精确值</span>
+        </div>
+      </div>
+
+      <div class="boundary-grid reveal">
+        <article class="boundary-card success">
+          <span>已证实成功下界</span>
+          <strong>355,325</strong>
+          <p>冷输入完成，首 token 到达，并进入不限 token 输出。</p>
+        </article>
+        <article class="boundary-card config">
+          <span>工程配置</span>
+          <strong>365K</strong>
+          <p>crouter 的日常配置值，位于成功档与失败档之间。</p>
+        </article>
+        <article class="boundary-card fail">
+          <span>首个失败目标档</span>
+          <strong>393,216</strong>
+          <p>该目标档运行失败，作为本机输入边界的上界。</p>
+        </article>
+      </div>
+
+      <div class="data-table-card reveal">
+        <div class="table-heading">
+          <div><p class="chart-kicker">EXACT VALUES</p><h3>上下文性能原始表</h3></div>
+          <button class="ghost-button" id="copy-context-table" type="button">复制 CSV</button>
+        </div>
+        <div class="table-scroll"><table id="context-table"></table></div>
+      </div>
+    </section>
+
+    <section id="agent" class="section-shell report-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">02 / AGENT A/B</p>
+        <h2>0731 没改变通过率，<br>但把总耗时<span>压低了 30%。</span></h2>
+        <p>同一套五道原题、同一 Claude Code 外壳、同一 Q8 量化。Preview 和 0731 都是 5/5；0731 总用时从 24.8 分钟降到 17.2 分钟，但并非每一道都更快。</p>
+      </div>
+      <div class="split-layout">
+        <div class="chart-card reveal">
+          <div class="chart-header">
+            <div><p class="chart-kicker">SAME TASKS · SAME HARNESS</p><h3>五道 Coding Agent 用时</h3></div>
+            <div class="legend"><span class="preview-dot">Preview</span><span class="v0731-dot">0731</span></div>
+          </div>
+          <div id="agent-chart" class="bar-chart" aria-label="Preview 与 0731 Agent 耗时对比"></div>
+        </div>
+        <aside class="finding-stack reveal">
+          <article><small>总耗时</small><strong>24.8 → 17.2 min</strong><p>0731 合计快约 30.3%。</p></article>
+          <article><small>最大改进</small><strong>大型仓库改动</strong><p>897.6s → 393.5s，快约 56%。</p></article>
+          <article class="warning"><small>单题回退</small><strong>跨文件流程</strong><p>0731 为 244.2s，Preview 为 124.1s。</p></article>
+        </aside>
+      </div>
+    </section>
+
+    <section id="showcase" class="showcase-section">
+      <div class="section-shell">
+        <div class="section-heading light reveal">
+          <p class="eyebrow">03 / THREE-WAY SHOWCASE</p>
+          <h2>同一句话，<br><span>三种模型状态。</span></h2>
+          <p>切换任务与视口，直接比较 Preview 本地 Q8、云端 Flash 和 0731 本地 Q8 的最终页面、耗时、输出与评分。</p>
+        </div>
+        <div class="showcase-controls reveal">
+          <div class="task-tabs" id="task-tabs" role="tablist" aria-label="选择前端任务"></div>
+          <div class="viewport-toggle" id="viewport-toggle" role="group" aria-label="选择截图视口">
+            <button class="active" data-view="desktop" type="button">桌面 1440×900</button>
+            <button data-view="mobile" type="button">手机 390×844</button>
+          </div>
+        </div>
+      </div>
+      <div class="comparison-stage reveal">
+        <div id="comparison-grid" class="comparison-grid"></div>
+      </div>
+    </section>
+
+    <section id="frontend-data" class="section-shell report-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">04 / FRONTEND DATA</p>
+        <h2>九份成品，<br><span>功能与视觉一起看。</span></h2>
+        <p>三道题、三个版本都提供最终页面与视觉评分；功能分检查提示词要求，视觉分评价布局、质感、响应式和明显 Bug。</p>
+      </div>
+      <div class="frontend-chart-grid">
+        <div class="chart-card reveal">
+          <div class="chart-header"><div><p class="chart-kicker">VISUAL REVIEW / 10</p><h3>已完成视觉复核的成品</h3></div></div>
+          <div id="visual-score-chart" class="bar-chart"></div>
+        </div>
+        <div class="chart-card reveal">
+          <div class="chart-header"><div><p class="chart-kicker">OUTPUT VOLUME</p><h3>正式运行生成 tokens</h3></div></div>
+          <div id="output-chart" class="bar-chart"></div>
+        </div>
+      </div>
+      <div class="data-table-card reveal">
+        <div class="table-heading"><div><p class="chart-kicker">RESULT MATRIX</p><h3>三版本成绩表</h3></div></div>
+        <div class="table-scroll"><table id="frontend-table"></table></div>
+      </div>
+    </section>
+
+    <section id="cost" class="section-shell report-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">05 / COST</p>
+        <h2>三项任务电费 ¥0.0722，<br><span>硬件占用更值得考虑。</span></h2>
+        <p>Preview 本地三项前端任务共耗电 108.914Wh，按深圳居民第一档平期电价计算仅 ¥0.0722。云端三项实际扣费为用户提供的 ¥3.12。</p>
+      </div>
+      <div class="cost-layout">
+        <div class="cost-rings reveal">
+          <div class="cost-ring local"><strong>¥0.0722</strong><span>本地实测电费</span></div>
+          <div class="cost-ring equivalent"><strong>¥0.3583</strong><span>按本次 API 单价折算</span></div>
+          <div class="cost-ring cloud"><strong>¥3.12</strong><span>云端 API 实际扣费</span></div>
+        </div>
+        <div class="cost-note reveal">
+          <p class="chart-kicker">WHAT IT MEANS</p>
+          <h3>完成相同三项 Agent 工作</h3>
+          <p>按本次账单对应的单价逐类计算：缓存命中 ¥0.05/百万、未命中 ¥1.5/百万、输出 ¥4.5/百万，合计 <b>¥3.1236379</b>，账户按分显示 <b>¥3.12</b>。</p>
+          <dl><div><dt>本地实测电费</dt><dd>¥0.0722</dd></div><div><dt>本地 Token API 折算</dt><dd>¥0.3583</dd></div><div><dt>云端计算值</dt><dd>¥3.1236</dd></div><div><dt>云端实际扣费</dt><dd>¥3.12</dd></div></dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section-shell methodology reveal">
+      <p class="eyebrow">HOW IT WAS TESTED</p>
+      <h2>测试方法</h2>
+      <div class="method-grid">
+        <article><b>上下文性能</b><p>从约 1K 跑到 256K，同时记录实际 Prompt tokens、Prefill、TTFT、Decode、内存与 Swap。</p></article>
+        <article><b>输入边界</b><p>使用冷输入与不限输出逐档逼近；355,325 tokens 成功，393,216 目标档失败，日常配置取 365K。</p></article>
+        <article><b>Coding Agent</b><p>Preview 与 0731 使用同一套五道原题、Claude Code 外壳和独立测试评分。</p></article>
+        <article><b>前端与成本</b><p>三句相同提示词生成九份成品，结合截图、功能、视觉、Token、功耗和 API 账单比较。</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><span class="brand-mark">DS</span><b>DeepSeek V4 Flash · Mac Studio 实测数据台</b></div>
+    <p>数据快照：2026-08-25 · 本地归档生成 · 成品演示不依赖网络</p>
+  </footer>
+
+  <dialog id="lightbox">
+    <button id="lightbox-close" class="icon-button" type="button" aria-label="关闭大图">×</button>
+    <img id="lightbox-image" alt="放大的项目截图">
+    <p id="lightbox-caption"></p>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

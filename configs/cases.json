@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "logic_schedule",
+      "kind": "logic",
+      "evidence": "PROJECT SCHEDULING RECORD: Atlas finishes before Birch. Cedar finishes after Delta. Birch finishes before Cedar. Delta finishes after Atlas but before Birch.",
+      "question": "Which project finishes second?",
+      "answer": "Delta"
+    },
+    {
+      "id": "logic_dependency",
+      "kind": "logic",
+      "evidence": "DEPENDENCY RECORD: service-red imports service-blue. service-blue imports service-green. service-green imports service-gold. service-silver imports service-red. No other imports exist.",
+      "question": "Starting at service-silver, what is the third service reached after following imports?",
+      "answer": "service-green"
+    },
+    {
+      "id": "logic_inventory",
+      "kind": "logic",
+      "evidence": "INVENTORY RECORD: Bin A has twice as many parts as Bin B. Bin C has 7 fewer parts than Bin A. Bin B has 12 parts. Bin D has 5 more parts than Bin C.",
+      "question": "How many parts are in Bin D? Return only the integer in the answer field.",
+      "answer": "22"
+    },
+    {
+      "id": "code_off_by_one",
+      "kind": "code",
+      "evidence": "BUG RECORD:\n```python\ndef total_prices(prices):\n    total = 0\n    for i in range(len(prices) - 1):\n        total += prices[i]\n    return total\n```",
+      "question": "Give the corrected range expression only.",
+      "answer": "range(len(prices))"
+    },
+    {
+      "id": "code_mutable_default",
+      "kind": "code",
+      "evidence": "BUG RECORD:\n```python\ndef collect(value, bucket=[]):\n    bucket.append(value)\n    return bucket\n```",
+      "question": "What should the default value of bucket be to avoid sharing state between calls?",
+      "answer": "None"
+    },
+    {
+      "id": "code_boolean_parse",
+      "kind": "code",
+      "evidence": "BUG RECORD:\n```python\ndef enabled(value):\n    return bool(value)\n```\nThe input value is a string such as 'true' or 'false'.",
+      "question": "What exact Python expression should replace bool(value) for case-insensitive true parsing?",
+      "answer": "value.lower() == \"true\""
+    }
+  ]
+}
+

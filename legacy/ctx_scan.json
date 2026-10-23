@@ -1,0 +1,169 @@
+[
+  {
+    "t": "BL-1",
+    "decode_tok_s": 22.6,
+    "output_tokens": 1219
+  },
+  {
+    "t": "BL-2",
+    "decode_tok_s": 22.6,
+    "output_tokens": 1219
+  },
+  {
+    "t": "BL-3",
+    "decode_tok_s": 22.6,
+    "output_tokens": 1219
+  },
+  {
+    "t": "C-8K",
+    "tokens": 2756,
+    "prefill": 299.9,
+    "decode": 22.4,
+    "wall": 62.8,
+    "b": true,
+    "m": true,
+    "e": true,
+    "nia": true,
+    "swap": 1.14,
+    "cache_hit": 0.008,
+    "alive": true,
+    "markers": [
+      "ZX91_A",
+      "BQ24_B",
+      "CT13_C"
+    ]
+  },
+  {
+    "t": "C-16K",
+    "tokens": 8071,
+    "prefill": 263.5,
+    "decode": 21.3,
+    "wall": 93.9,
+    "b": true,
+    "m": true,
+    "e": true,
+    "nia": true,
+    "swap": 1.14,
+    "cache_hit": 0.341,
+    "alive": true,
+    "markers": [
+      "ZX91_A",
+      "BQ24_B",
+      "CT13_C"
+    ]
+  },
+  {
+    "t": "C-32K",
+    "tokens": 18687,
+    "prefill": 199.0,
+    "decode": 20.0,
+    "wall": 145.4,
+    "b": true,
+    "m": true,
+    "e": true,
+    "nia": true,
+    "swap": 1.14,
+    "cache_hit": 0.432,
+    "alive": true,
+    "markers": [
+      "ZX91_A",
+      "BQ24_B",
+      "CT13_C"
+    ]
+  },
+  {
+    "t": "C-64K",
+    "tokens": 39967,
+    "prefill": 133.5,
+    "decode": 18.5,
+    "wall": 361.3,
+    "b": true,
+    "m": true,
+    "e": true,
+    "nia": true,
+    "swap": 1.15,
+    "cache_hit": 0.468,
+    "alive": true,
+    "markers": [
+      "ZX91_A",
+      "BQ24_B",
+      "CT13_C"
+    ]
+  },
+  {
+    "t": "C-96K",
+    "tokens": 71867,
+    "prefill": 83.8,
+    "decode": 14.9,
+    "wall": 913.5,
+    "b": true,
+    "m": true,
+    "e": true,
+    "nia": true,
+    "swap": 1.16,
+    "cache_hit": 0.556,
+    "alive": true,
+    "markers": [
+      "ZX91_A",
+      "BQ24_B",
+      "CT13_C"
+    ]
+  },
+  {
+    "t": "C-128K",
+    "tokens": 114465,
+    "prefill": 58.6,
+    "decode": 15.5,
+    "wall": 2017.8,
+    "b": true,
+    "m": true,
+    "e": true,
+    "nia": true,
+    "swap": 1.22,
+    "cache_hit": 0.628,
+    "alive": true,
+    "markers": [
+      "ZX91_A",
+      "BQ24_B",
+      "CT13_C"
+    ]
+  },
+  {
+    "t": "C-160K",
+    "tokens": 53389,
+    "prefill": 104.3,
+    "decode": 17.8,
+    "wall": 520.0,
+    "b": true,
+    "m": true,
+    "e": true,
+    "nia": true,
+    "swap": 1.22,
+    "cache_hit": null,
+    "alive": true,
+    "markers": [
+      "ZX91_A",
+      "BQ24_B",
+      "CT13_C"
+    ]
+  },
+  {
+    "t": "C-192K",
+    "tokens": 64036,
+    "prefill": 94.0,
+    "decode": 7.9,
+    "wall": 699.2,
+    "b": true,
+    "m": true,
+    "e": true,
+    "nia": true,
+    "swap": 1.2,
+    "cache_hit": 0.834,
+    "alive": true,
+    "markers": [
+      "ZX91_A",
+      "BQ24_B",
+      "CT13_C"
+    ]
+  }
+]

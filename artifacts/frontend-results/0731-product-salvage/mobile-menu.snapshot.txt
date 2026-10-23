@@ -1,0 +1,312 @@
+### Page
+- Page URL: http://127.0.0.1:4174/
+- Page Title: Aura One 无线降噪耳机 | 声临其境，静界由我
+### Snapshot
+```yaml
+- generic [ref=e2]:
+  - navigation [ref=e3]:
+    - generic [ref=e4]:
+      - link "Aura One 首页" [ref=e5] [cursor=pointer]:
+        - /url: "#top"
+        - text: AURAONE
+      - generic [ref=e6]:
+        - link "产品亮点" [ref=e7] [cursor=pointer]:
+          - /url: "#features"
+        - link "技术规格" [ref=e8] [cursor=pointer]:
+          - /url: "#specs"
+        - link "用户评价" [ref=e9] [cursor=pointer]:
+          - /url: "#reviews"
+        - link "购买" [ref=e10] [cursor=pointer]:
+          - /url: "#buy"
+        - link "立即购买" [ref=e11] [cursor=pointer]:
+          - /url: "#buy"
+      - button "打开菜单" [expanded] [active] [ref=e372] [cursor=pointer]
+  - banner [ref=e12]:
+    - generic [ref=e13]:
+      - generic [ref=e14]:
+        - generic [ref=e15]: ✦ 2026 新一代旗舰降噪耳机
+        - heading "声临其境，静界由我" [level=1] [ref=e16]
+        - paragraph [ref=e17]: Aura One 旗舰无线降噪耳机 —— 自适应主动降噪、40mm 镀铍振膜与 40 小时续航， 把录音室级别的纯净声音，装进你的生活。
+        - generic [ref=e18]:
+          - link "立即购买" [ref=e19] [cursor=pointer]:
+            - /url: "#buy"
+          - link "探索亮点" [ref=e20] [cursor=pointer]:
+            - /url: "#features"
+        - generic [ref=e21]:
+          - generic [ref=e22]: ★★★★★
+          - generic [ref=e23]: 4.9 · 2,300+ 条真实评价
+          - generic [ref=e25]: 两年质保
+      - generic [ref=e26]:
+        - generic [ref=e45]: 40h 超长续航
+        - generic [ref=e47]: "-48dB 深度降噪"
+        - generic [ref=e49]: Hi-Res 金标认证
+        - generic [ref=e51]: 45ms 低延迟
+    - generic [ref=e53]:
+      - paragraph [ref=e54]: 选择配色
+      - group "选择耳机颜色" [ref=e55]:
+        - button "曜石黑" [ref=e56] [cursor=pointer]
+        - button "月光银" [ref=e58] [cursor=pointer]
+        - button "极光蓝" [pressed] [ref=e60] [cursor=pointer]
+        - button "玫瑰金" [ref=e62] [cursor=pointer]
+      - paragraph [ref=e64]: 极光蓝
+  - generic [ref=e69]:
+    - generic [ref=e70]:
+      - generic [ref=e71]: 深度降噪 -48dB
+      - generic [ref=e72]: ✦
+      - generic [ref=e73]: 40 小时续航
+      - generic [ref=e74]: ✦
+      - generic [ref=e75]: Hi-Res 金标认证
+      - generic [ref=e76]: ✦
+      - generic [ref=e77]: 45ms 超低延迟
+      - generic [ref=e78]: ✦
+      - generic [ref=e79]: LDAC 高解析传输
+      - generic [ref=e80]: ✦
+      - generic [ref=e81]: 无线充电
+      - generic [ref=e82]: ✦
+      - generic [ref=e83]: IPX4 防汗防水
+      - generic [ref=e84]: ✦
+      - generic [ref=e85]: 蓝牙 5.4
+      - generic [ref=e86]: ✦
+    - generic [ref=e87]:
+      - generic [ref=e88]: 深度降噪 -48dB
+      - generic [ref=e89]: ✦
+      - generic [ref=e90]: 40 小时续航
+      - generic [ref=e91]: ✦
+      - generic [ref=e92]: Hi-Res 金标认证
+      - generic [ref=e93]: ✦
+      - generic [ref=e94]: 45ms 超低延迟
+      - generic [ref=e95]: ✦
+      - generic [ref=e96]: LDAC 高解析传输
+      - generic [ref=e97]: ✦
+      - generic [ref=e98]: 无线充电
+      - generic [ref=e99]: ✦
+      - generic [ref=e100]: IPX4 防汗防水
+      - generic [ref=e101]: ✦
+      - generic [ref=e102]: 蓝牙 5.4
+      - generic [ref=e103]: ✦
+  - generic [ref=e105]:
+    - generic [ref=e106]:
+      - paragraph [ref=e107]: PRODUCT HIGHLIGHTS
+      - heading "为沉浸而生的每一处细节" [level=2] [ref=e108]
+      - paragraph [ref=e109]: 从降噪到音质，从续航到佩戴，Aura One 在每个环节都追求极致。
+    - generic [ref=e110]:
+      - article [ref=e111]:
+        - heading "深度主动降噪" [level=3] [ref=e116]
+        - paragraph [ref=e117]: 最高 -48dB 混合降噪，每秒 800 次实时自适应调节，地铁、机场、办公室瞬间安静。
+      - article [ref=e118]:
+        - heading "40 小时超长续航" [level=3] [ref=e123]
+        - paragraph [ref=e124]: 单次充电畅听一整天，配合充电盒最长 60 小时，出差旅行无需焦虑电量。
+      - article [ref=e125]:
+        - heading "Hi-Res 金标音质" [level=3] [ref=e131]
+        - paragraph [ref=e132]: 40mm 镀铍振膜 + LDAC 990kbps 传输，高解析度无损音质，还原每一个细节。
+      - article [ref=e133]:
+        - heading "45ms 超低延迟" [level=3] [ref=e137]
+        - paragraph [ref=e138]: 游戏影音专属低延迟模式，声画同步无感体验，吃鸡听声辨位快人一步。
+      - article [ref=e139]:
+        - heading "无线充电" [level=3] [ref=e145]
+        - paragraph [ref=e146]: 兼容 Qi 无线充电协议，随手一放即充；快充 10 分钟，畅听 8 小时。
+      - article [ref=e147]:
+        - heading "仅重 298g" [level=3] [ref=e152]
+        - paragraph [ref=e153]: 轻量化航空铝材与记忆海绵耳罩，长时间佩戴依旧轻盈舒适，无压迫感。
+  - generic [ref=e155]:
+    - generic [ref=e156]:
+      - generic [ref=e157]:
+        - generic [ref=e376]: 01 · 主动降噪
+        - heading "静界， 由你掌控" [level=3] [ref=e158]: 静界，由你掌控
+        - paragraph [ref=e159]: 前后双馈麦克风阵列与定制降噪芯片协同工作，每秒 800 次采样并反向消除环境噪声。戴上 Aura One 的瞬间，喧嚣世界与你无关。
+        - list [ref=e160]:
+          - listitem [ref=e161]: 最高 -48dB 混合主动降噪
+          - listitem [ref=e162]: 自适应环境识别，通勤 / 办公 / 飞行场景智能切换
+          - listitem [ref=e163]: 一键通透模式，交谈无需摘下耳机
+      - generic [ref=e165]:
+        - generic [ref=e166]: "-48dB"
+        - paragraph [ref=e172]: 最大降噪深度 · 行业标杆
+    - generic [ref=e173]:
+      - generic [ref=e174]:
+        - generic [ref=e377]: 02 · 高解析音质
+        - heading "听见， 未见之美" [level=3] [ref=e175]: 听见，未见之美
+        - paragraph [ref=e176]: 40mm 镀铍振膜带来更轻、更刚、更快的响应；LDAC 高解析传输最高支持 990kbps，采样细节毫发毕现，声音通透而富有情感。
+        - list [ref=e177]:
+          - listitem [ref=e178]: Hi-Res Audio 金标认证
+          - listitem [ref=e179]: LDAC / AAC / SBC 全格式支持
+          - listitem [ref=e180]: 360° 空间音频，临场感拉满
+      - generic [ref=e182]:
+        - generic [ref=e183]: Hi-RES
+        - paragraph [ref=e192]: 高解析无损 · 金标认证
+    - generic [ref=e193]:
+      - generic [ref=e194]:
+        - generic [ref=e378]: 03 · 持久续航
+        - heading "电量， 超乎想象" [level=3] [ref=e195]: 电量，超乎想象
+        - paragraph [ref=e196]: 一次充电 40 小时连续播放，通勤、差旅、周末郊游全程在线。快充 10 分钟即可回血 8 小时，电量焦虑从此与你无关。
+        - list [ref=e197]:
+          - listitem [ref=e198]: ANC 开启 40h / 关闭 60h 续航
+          - listitem [ref=e199]: 快充 10 分钟 ≈ 8 小时聆听
+          - listitem [ref=e200]: 支持 Qi 无线充电与 USB-C 快充
+      - generic [ref=e202]:
+        - generic [ref=e203]: 40h
+        - paragraph [ref=e209]: 单次充电 · 畅听一周
+  - generic [ref=e211]:
+    - generic [ref=e212]:
+      - paragraph [ref=e213]: TECH SPECS
+      - heading "硬核参数，一目了然" [level=2] [ref=e214]
+    - generic [ref=e215]:
+      - generic [ref=e216]:
+        - generic [ref=e217]:
+          - text: "40"
+          - emphasis [ref=e218]: h
+        - paragraph [ref=e219]: 综合续航
+      - generic [ref=e220]:
+        - generic [ref=e221]:
+          - text: "-48"
+          - emphasis [ref=e222]: dB
+        - paragraph [ref=e223]: 最大降噪深度
+      - generic [ref=e224]:
+        - generic [ref=e225]:
+          - text: "45"
+          - emphasis [ref=e226]: ms
+        - paragraph [ref=e227]: 全链路延迟
+      - generic [ref=e228]:
+        - generic [ref=e229]:
+          - text: "298"
+          - emphasis [ref=e230]: g
+        - paragraph [ref=e231]: 整机重量
+    - generic [ref=e232]:
+      - generic [ref=e233]:
+        - generic [ref=e234]: 驱动单元
+        - strong [ref=e235]: 40mm 镀铍振膜
+      - generic [ref=e236]:
+        - generic [ref=e237]: 蓝牙版本
+        - strong [ref=e238]: 5.4 · 双设备连接
+      - generic [ref=e239]:
+        - generic [ref=e240]: 音频编解码
+        - strong [ref=e241]: LDAC / AAC / SBC
+      - generic [ref=e242]:
+        - generic [ref=e243]: 降噪方式
+        - strong [ref=e244]: 混合主动降噪
+      - generic [ref=e245]:
+        - generic [ref=e246]: 充电接口
+        - strong [ref=e247]: USB-C · Qi 无线
+      - generic [ref=e248]:
+        - generic [ref=e249]: 防水等级
+        - strong [ref=e250]: IPX4 防汗防水
+      - generic [ref=e251]:
+        - generic [ref=e252]: 麦克风
+        - strong [ref=e253]: 6 麦克风通话降噪
+      - generic [ref=e254]:
+        - generic [ref=e255]: 操控方式
+        - strong [ref=e256]: 触控 · 手势自定义
+  - generic [ref=e258]:
+    - generic [ref=e259]:
+      - paragraph [ref=e260]: REVIEWS
+      - heading "他们都在听" [level=2] [ref=e261]
+      - paragraph [ref=e262]: 来自音乐人、通勤族与玩家的真实反馈。
+    - generic [ref=e263]:
+      - article [ref=e264]:
+        - generic [ref=e265]: ★★★★★
+        - paragraph [ref=e266]: “降噪开启的一瞬间，世界安静得不可思议。声音细节丰富、声场开阔，是我用过最接近现场感的无线耳机。”
+        - generic [ref=e267]:
+          - generic [ref=e268]: 陈
+          - generic [ref=e269]:
+            - strong [ref=e270]: 陈屿
+            - text: 音乐制作人
+      - article [ref=e271]:
+        - generic [ref=e272]: ★★★★★
+        - paragraph [ref=e273]: “每天两小时地铁通勤，Aura One 让我彻底告别了嘈杂。佩戴轻巧，戴一整天也没有压迫感，降噪效果远超预期。”
+        - generic [ref=e274]:
+          - generic [ref=e275]: 林
+          - generic [ref=e276]:
+            - strong [ref=e277]: 林晚
+            - text: 都市通勤族
+      - article [ref=e278]:
+        - generic [ref=e279]: ★★★★★
+        - paragraph [ref=e280]: “45ms 延迟几乎无感，脚步声定位精准，游戏体验直接拉满。40 小时续航，一周充一次电就够了。”
+        - generic [ref=e281]:
+          - generic [ref=e282]: 苏
+          - generic [ref=e283]:
+            - strong [ref=e284]: 苏航
+            - text: 电竞玩家
+  - generic [ref=e286]:
+    - generic [ref=e287]:
+      - paragraph [ref=e288]: BUY NOW
+      - heading "把 Aura One 带回家" [level=2] [ref=e289]
+    - generic [ref=e290]:
+      - generic [ref=e291]: ¥1,999
+      - generic [ref=e309]:
+        - generic [ref=e310]: 官方直营 · 正品保障
+        - heading "Aura One 旗舰降噪耳机" [level=3] [ref=e311]
+        - generic [ref=e312]:
+          - generic [ref=e313]: ★★★★★
+          - text: 4.9 · 2,300+ 条评价
+        - generic [ref=e314]:
+          - strong [ref=e315]: ¥1,999
+          - generic [ref=e316]: ¥2,499
+          - generic [ref=e317]: 立省 ¥500
+        - paragraph [ref=e318]: 支持 12 期免息分期，每期约 ¥167
+        - generic [ref=e319]:
+          - paragraph [ref=e320]: 颜色：极光蓝
+          - group "选择耳机颜色" [ref=e321]:
+            - button "曜石黑" [ref=e322] [cursor=pointer]
+            - button "月光银" [ref=e324] [cursor=pointer]
+            - button "极光蓝" [pressed] [ref=e326] [cursor=pointer]
+            - button "玫瑰金" [ref=e328] [cursor=pointer]
+        - generic [ref=e330]:
+          - button "加入购物车" [ref=e331] [cursor=pointer]
+          - button "立即购买" [ref=e332] [cursor=pointer]
+        - list [ref=e333]:
+          - listitem [ref=e334]: ✓ 顺丰包邮
+          - listitem [ref=e335]: ✓ 7 天无理由退换
+          - listitem [ref=e336]: ✓ 两年质保
+          - listitem [ref=e337]: ✓ 免费开票
+        - paragraph [ref=e338]: 支持支付：支付宝 · 微信支付 · 花呗分期 · 银联云闪付
+  - generic [ref=e340]:
+    - generic [ref=e341]:
+      - heading "订阅新品与专属优惠" [level=3] [ref=e342]
+      - paragraph [ref=e343]: 第一时间获取 Aura 新品发布、会员福利与限量配色信息。
+    - generic [ref=e344]:
+      - textbox "邮箱地址" [ref=e345]:
+        - /placeholder: 输入你的邮箱
+      - button "订阅" [ref=e346] [cursor=pointer]
+  - contentinfo [ref=e347]:
+    - generic [ref=e348]:
+      - generic [ref=e349]:
+        - link "AURAONE" [ref=e350] [cursor=pointer]:
+          - /url: "#top"
+        - paragraph [ref=e351]: 为纯粹声音而生。Aura Audio 致力于将录音室级音质带给每一个热爱聆听的人。
+      - generic [ref=e352]:
+        - heading "产品" [level=4] [ref=e353]
+        - link "Aura One" [ref=e354] [cursor=pointer]:
+          - /url: "#buy"
+        - link "Aura Pro" [ref=e355] [cursor=pointer]:
+          - /url: "#buy"
+        - link "配件" [ref=e356] [cursor=pointer]:
+          - /url: "#buy"
+      - generic [ref=e357]:
+        - heading "支持" [level=4] [ref=e358]
+        - link "常见问题" [ref=e359] [cursor=pointer]:
+          - /url: "#features"
+        - link "联系客服" [ref=e360] [cursor=pointer]:
+          - /url: "#buy"
+        - link "质保政策" [ref=e361] [cursor=pointer]:
+          - /url: "#buy"
+      - generic [ref=e362]:
+        - heading "关注我们" [level=4] [ref=e363]
+        - link "微博" [ref=e364] [cursor=pointer]:
+          - /url: "#top"
+        - link "微信" [ref=e365] [cursor=pointer]:
+          - /url: "#top"
+        - link "小红书" [ref=e366] [cursor=pointer]:
+          - /url: "#top"
+    - generic [ref=e367]:
+      - generic [ref=e368]: © 2026 Aura Audio. 保留所有权利。
+      - generic [ref=e369]: 隐私政策 · 服务条款 · 京ICP备2026000000号
+  - generic [ref=e379]:
+    - generic [ref=e380]:
+      - strong [ref=e381]: ¥1,999
+      - generic [ref=e382]: ¥2,499
+    - generic [ref=e383]:
+      - button [ref=e384] [cursor=pointer]
+      - link [ref=e388] [cursor=pointer]:
+        - /url: "#buy"
+        - text: 立即购买
+  - status: ✓ 订阅成功
+```

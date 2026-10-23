@@ -1,0 +1,563 @@
+/* ============================================================
+   AURA ONE — 无线耳机产品落地页
+   设计系统：深色高级感 · CSS 变量主题 · 响应式
+   ============================================================ */
+
+/* ---------- 主题变量 ---------- */
+:root {
+  --bg: #0b0c10;
+  --bg-soft: #12141b;
+  --card: #171a23;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f2f3f7;
+  --text-dim: #9aa0b0;
+  --accent: #7aa2ff;
+  --accent-soft: rgba(122, 162, 255, 0.14);
+  --radius: 18px;
+
+  /* 耳机配色（随主题切换） */
+  --hp-hi: #3a3d46;
+  --hp-lo: #14161c;
+  --hp-edge: #6b7080;
+  --hp-pad-hi: #23262f;
+  --hp-pad-lo: #101218;
+  --hp-accent: #7aa2ff;
+
+  --nav-h: 68px;
+}
+
+/* 每种配色的主题映射 */
+.theme-black {
+  --hp-hi: #43464f; --hp-lo: #15171d; --hp-edge: #6b7080;
+  --hp-pad-hi: #262a33; --hp-pad-lo: #101218; --hp-accent: #8a91a5;
+}
+.theme-silver {
+  --hp-hi: #e8ecf2; --hp-lo: #a9b1bd; --hp-edge: #f6f8fb;
+  --hp-pad-hi: #c3cad4; --hp-pad-lo: #8f98a6; --hp-accent: #3b4250;
+}
+.theme-blue {
+  --hp-hi: #4a6fb8; --hp-lo: #1e3363; --hp-edge: #89a6e0;
+  --hp-pad-hi: #2b437d; --hp-pad-lo: #141f3f; --hp-accent: #9fc3ff;
+}
+.theme-pink {
+  --hp-hi: #d39aab; --hp-lo: #8e5467; --hp-edge: #ecc7d1;
+  --hp-pad-hi: #a96c7f; --hp-pad-lo: #59313f; --hp-accent: #ffd9e2;
+}
+
+/* ---------- 基础 ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
+
+html, body, #app { min-height: 100%; margin: 0; }
+
+body {
+  font-family: "PingFang SC", "HarmonicOS Sans", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background 0.5s ease;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+h1, h2, h3 { margin: 0; line-height: 1.25; }
+
+section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 96px 24px;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+
+.section-lead { color: var(--text-dim); margin-top: 10px; font-size: 17px; }
+
+/* ---------- 滚动入场动效 ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--d, 0s);
+  will-change: opacity, transform;
+}
+.reveal.in-view { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { transition: none; opacity: 1; transform: none; }
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.btn--primary {
+  background: var(--text);
+  color: var(--bg);
+}
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255, 255, 255, 0.16); }
+.btn--ghost {
+  border-color: var(--line);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+}
+.btn--ghost:hover { border-color: rgba(255, 255, 255, 0.3); transform: translateY(-2px); }
+.btn--block { width: 100%; margin-top: 26px; }
+
+/* ---------- 导航 ---------- */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 clamp(16px, 4vw, 48px);
+  background: rgba(11, 12, 16, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.nav.scrolled { border-bottom-color: var(--line); background: rgba(11, 12, 16, 0.82); }
+
+.nav__logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.18em; font-size: 15px; }
+.nav__logo-mark {
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  background: var(--text); color: var(--bg);
+  font-size: 16px; letter-spacing: 0;
+}
+
+.nav__links { display: flex; align-items: center; gap: 32px; font-size: 14.5px; color: var(--text-dim); }
+.nav__links a { transition: color 0.2s ease; }
+.nav__links a:hover { color: var(--text); }
+.nav__links .nav__cta {
+  color: var(--bg);
+  background: var(--text);
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.nav__switcher { display: flex; align-items: center; gap: 10px; }
+
+.swatch, .buy-swatch {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  background: var(--sw, #666);
+  padding: 0;
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.swatch:hover { transform: scale(1.15); }
+.swatch.active { border-color: #fff; transform: scale(1.12); }
+.swatch.active::after {
+  content: "";
+  position: absolute; inset: -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.nav__burger { display: none; flex-direction: column; gap: 5px; background: none; border: 0; padding: 8px; }
+.nav__burger span {
+  width: 22px; height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.nav__burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__burger.open span:nth-child(2) { opacity: 0; }
+.nav__burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- 移动端菜单 ---------- */
+.mobile-menu {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0; right: 0;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px 24px;
+  background: rgba(11, 12, 16, 0.96);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+  animation: menuIn 0.3s ease;
+}
+.mobile-menu a { padding: 13px 8px; font-size: 16px; border-radius: 10px; color: var(--text-dim); }
+.mobile-menu a:hover { background: var(--bg-soft); color: var(--text); }
+.mobile-menu .mobile-menu__cta { color: var(--bg); background: var(--text); text-align: center; font-weight: 600; }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 首屏 ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  max-width: none;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 24px;
+  padding: calc(var(--nav-h) + 40px) clamp(24px, 5vw, 80px) 60px;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(900px 500px at 85% 10%, var(--accent-soft), transparent 60%),
+    radial-gradient(700px 500px at 8% 90%, rgba(255, 255, 255, 0.05), transparent 60%),
+    var(--bg);
+  transition: background 0.5s ease;
+  pointer-events: none;
+}
+/* 背景渐隐网格 */
+.hero__bg::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, black, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, black, transparent 70%);
+}
+
+.hero__inner { position: relative; z-index: 2; }
+
+.hero__eyebrow {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 7px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.hero__title {
+  font-size: clamp(44px, 7vw, 88px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.06;
+}
+.hero__title br { display: none; }
+
+.hero__sub { color: var(--text-dim); font-size: clamp(15px, 1.6vw, 18px); margin: 22px 0 34px; }
+
+.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.hero__note { color: var(--text-dim); font-size: 13.5px; margin-top: 22px; }
+
+/* ---------- 首屏产品（耳机 + 浮层） ---------- */
+.hero__product { position: relative; z-index: 2; }
+
+.hero__halo {
+  position: absolute;
+  inset: 8% 4% 6% 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--hp-hi), transparent 68%);
+  opacity: 0.55;
+  filter: blur(30px);
+  transition: background 0.5s ease;
+  pointer-events: none;
+}
+
+.headphones {
+  width: min(440px, 88vw);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.45));
+  animation: float 5.5s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+/* 首屏悬浮数据卡 */
+.hero__float-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(20, 22, 30, 0.72);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  animation: float 5.5s ease-in-out infinite;
+}
+.hero__float-card strong { display: block; font-size: 17px; line-height: 1.2; }
+.hero__float-card small { color: var(--text-dim); font-size: 11.5px; }
+.hero__float-icon { font-size: 20px; }
+
+.hero__float-card--battery { top: 12%; left: 2%; animation-delay: 0.4s; }
+.hero__float-card--anc { top: 30%; right: 0; animation-delay: 1.1s; }
+.hero__float-card--weight { bottom: 10%; left: 10%; animation-delay: 1.9s; }
+
+/* ---------- 配色区 ---------- */
+.colors { text-align: center; }
+.colors p { color: var(--text-dim); margin: 10px 0 36px; }
+
+.colors__picks { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
+.pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 14.5px;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.pick:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, 0.28); }
+.pick.active { border-color: var(--hp-accent); background: var(--accent-soft); }
+.pick__chip {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--sw, #666);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- 亮点 ---------- */
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 44px;
+}
+.feature {
+  padding: 30px 26px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+.feature:hover {
+  transform: translateY(-6px);
+  border-color: var(--hp-accent);
+  background: var(--bg-soft);
+}
+.feature__icon {
+  display: grid;
+  place-items: center;
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+.feature h3 { font-size: 18px; margin-bottom: 8px; }
+.feature p { color: var(--text-dim); font-size: 14.5px; margin: 0; }
+
+/* ---------- 细节展示 ---------- */
+.gallery__row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 44px;
+}
+.gallery__item { margin: 0; }
+.gallery__visual {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 40%, var(--accent-soft), transparent 65%),
+    var(--card);
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+.gallery__item:hover .gallery__visual { transform: scale(1.02); }
+.gallery__visual svg { width: 55%; height: 55%; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.4)); }
+.gallery__item figcaption {
+  margin-top: 12px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 13.5px;
+}
+
+/* ---------- 规格 ---------- */
+.specs { max-width: 860px; }
+.specs__table {
+  width: 100%;
+  margin-top: 36px;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card);
+}
+.specs__table th, .specs__table td {
+  padding: 16px 22px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.specs__table tr:last-child th, .specs__table tr:last-child td { border-bottom: 0; }
+.specs__table th {
+  width: 34%;
+  color: var(--text-dim);
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ---------- 购买区域 ---------- */
+.buy { max-width: 640px; }
+.buy__card {
+  padding: clamp(26px, 5vw, 44px);
+  border-radius: 24px;
+  background:
+    radial-gradient(400px 240px at 90% 0%, var(--accent-soft), transparent 65%),
+    var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+.buy__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.buy__price { font-size: 30px; font-weight: 800; margin: 0; }
+.buy__price span { font-size: 13px; color: var(--text-dim); font-weight: 400; }
+
+.buy__colors, .buy__qty {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.buy__colors p, .buy__qty p { margin: 0; color: var(--text-dim); font-size: 14px; width: 56px; }
+
+.buy__swatches { display: flex; gap: 12px; }
+.buy-swatch { width: 32px; height: 32px; }
+.buy-swatch.active { border-color: #fff; transform: scale(1.1); }
+.buy-swatch.active::after {
+  content: "";
+  position: absolute; inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.buy__selected-color { color: var(--text-dim); font-size: 13.5px; }
+
+.qty {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.qty button {
+  width: 42px; height: 42px;
+  background: none;
+  border: 0;
+  color: var(--text);
+  font-size: 18px;
+  transition: background 0.2s ease;
+}
+.qty button:hover { background: rgba(255, 255, 255, 0.08); }
+.qty output {
+  min-width: 44px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+.buy__total { margin-left: auto; font-size: 20px; font-weight: 800; }
+.buy__perks { text-align: center; color: var(--text-dim); font-size: 13px; margin: 18px 0 0; }
+
+/* ---------- 页脚 ---------- */
+.footer {
+  text-align: center;
+  padding: 44px 20px;
+  border-top: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: 13.5px;
+}
+.footer__links { margin: 8px 0 0; }
+.footer__links a { margin: 0 6px; }
+.footer__links a:hover { color: var(--text); }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 36px;
+  transform: translate(-50%, 20px);
+  z-index: 200;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 14.5px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width: 960px) {
+  .features__grid, .gallery__row { grid-template-columns: repeat(2, 1fr); }
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: calc(var(--nav-h) + 24px); gap: 48px; }
+  .hero__actions { justify-content: center; }
+  .hero__product { order: -1; }
+  .hero__float-card--battery { left: 4%; }
+  .hero__float-card--anc { right: 2%; }
+  .hero__float-card--weight { left: 8%; }
+  .headphones { width: min(380px, 82vw); }
+}
+
+@media (max-width: 640px) {
+  section { padding: 72px 20px; }
+  .nav__links, .nav__switcher { display: none; }
+  .nav__burger { display: flex; }
+  .features__grid, .gallery__row { grid-template-columns: 1fr; }
+  .hide-mobile { display: none; }
+  .hero__title br { display: inline; }
+  .hero__float-card { padding: 8px 12px; }
+  .hero__float-card strong { font-size: 15px; }
+  .hero__float-icon { font-size: 17px; }
+  .hero__float-card--anc { top: 26%; right: 0; }
+  .hero__float-card--battery { top: 8%; left: 0; }
+  .hero__float-card--weight { bottom: 6%; left: 4%; }
+  .specs__table th { width: 40%; }
+  .buy__colors, .buy__qty { gap: 12px; }
+  .buy__total { width: 100%; text-align: right; margin-top: 4px; }
+}

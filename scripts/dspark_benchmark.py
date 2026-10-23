@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Run a small, reproducible llama.cpp DSpark ON/OFF comparison on this Mac."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import signal
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_MODEL = Path(
+    "/Users/jack/.ollama/models/blobs/"
+    "sha256-8c606b61b527df9f6a47c67cae40392c9a19c0ad42407d0a1aa625dd9b06d7f3"
+)
+DEFAULT_DRAFTER = ROOT / "models/dspark/dspark-DeepSeek-V4-Flash-0731-Q8_0.gguf"
+PROMPT = """You are testing sustained coding generation. Explain B-tree insertion in detail, then implement a complete Python B-tree with search, split_child, insert_non_full, insert, traversal, and a short deterministic demonstration. Discuss invariants and edge cases. Do not use markdown tables. Continue until the implementation and explanation are complete."""
+
+
+def post_json(url: str, payload: dict) -> dict:
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(request) as response:
+        return json.load(response)
+
+
+def is_ready(port: int) -> bool:
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/health") as response:
+            return response.status == 200
+    except (urllib.error.URLError, ConnectionError):
+        return False
+
+
+def read_swap_mb() -> float:
+    output = subprocess.check_output(["sysctl", "-n", "vm.swapusage"], text=True)
+    used = output.split("used =", 1)[1].split("M", 1)[0].strip()
+    return float(used)
+
+
+def read_memory() -> dict:
+    pressure = subprocess.run(
+        ["memory_pressure", "-Q"], capture_output=True, text=True, check=False
+    ).stdout.strip()
+    return {"time": time.time(), "swap_used_mb": read_swap_mb(), "memory_pressure": pressure}
+
+
+def monitor_memory(stop: threading.Event, rows: list[dict]) -> None:
+    while not stop.wait(2):
+        try:
+            rows.append(read_memory())
+        except (OSError, subprocess.SubprocessError, ValueError):
+            pass
+
+
+def build_command(args: argparse.Namespace, mode: str, port: int) -> list[str]:
+    command = [
+        args.llama_server,
+        "--model", str(args.model),
+        "--host", "127.0.0.1",
+        "--port", str(port),
+        "--ctx-size", str(args.context),
+        "--parallel", "1",
+        "--gpu-layers", "99",
+        "--flash-attn", "on",
+        "--fit", "off",
+        "--no-webui",
+    ]
+    if mode == "on":
+        command += [
+            "--spec-draft-model", str(args.drafter),
+            "--spec-type", "draft-dspark",
+            "--spec-draft-n-max", str(args.draft_n),
+            "--gpu-layers-draft", "99",
+        ]
+        if args.draft_cpu_moe_layers:
+            command += ["--spec-draft-n-cpu-moe", str(args.draft_cpu_moe_layers)]
+    else:
+        command += ["--spec-type", "none"]
+    return command
+
+
+def run_mode(args: argparse.Namespace, mode: str, run_dir: Path, port: int) -> dict:
+    mode_dir = run_dir / mode
+    mode_dir.mkdir(parents=True, exist_ok=True)
+    command = build_command(args, mode, port)
+    (mode_dir / "command.json").write_text(
+        json.dumps(command, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    log_handle = (mode_dir / "llama-server.log").open("w", encoding="utf-8")
+    started = time.time()
+    process = subprocess.Popen(command, stdout=log_handle, stderr=subprocess.STDOUT, text=True)
+    memory_rows: list[dict] = []
+    stop_monitor = threading.Event()
+    monitor = threading.Thread(target=monitor_memory, args=(stop_monitor, memory_rows), daemon=True)
+    monitor.start()
+    try:
+        while not is_ready(port):
+            return_code = process.poll()
+            if return_code is not None:
+                raise RuntimeError(f"llama-server exited during load with code {return_code}")
+            time.sleep(2)
+        ready_at = time.time()
+        payload = {
+            "prompt": PROMPT,
+            "n_predict": args.output_tokens,
+            "temperature": 0,
+            "seed": 20260825,
+            "stream": False,
+            "cache_prompt": False,
+        }
+        response_started = time.time()
+        response = post_json(f"http://127.0.0.1:{port}/completion", payload)
+        response_finished = time.time()
+        (mode_dir / "response.json").write_text(
+            json.dumps(response, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        timings = response.get("timings", {})
+        result = {
+            "mode": mode,
+            "command": command,
+            "load_seconds": ready_at - started,
+            "request_seconds": response_finished - response_started,
+            "prompt_tokens": timings.get("prompt_n"),
+            "predicted_tokens": timings.get("predicted_n"),
+            "prefill_tok_s": timings.get("prompt_per_second"),
+            "decode_tok_s": timings.get("predicted_per_second"),
+            "stop_reason": response.get("stop_type"),
+            "content_chars": len(response.get("content", "")),
+            "swap_start_mb": memory_rows[0]["swap_used_mb"] if memory_rows else None,
+            "swap_peak_mb": max((row["swap_used_mb"] for row in memory_rows), default=None),
+            "memory_samples": len(memory_rows),
+        }
+        (mode_dir / "summary.json").write_text(
+            json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        return result
+    finally:
+        stop_monitor.set()
+        monitor.join(timeout=5)
+        (mode_dir / "memory.jsonl").write_text(
+            "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in memory_rows),
+            encoding="utf-8",
+        )
+        if process.poll() is None:
+            process.send_signal(signal.SIGINT)
+            try:
+                process.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                process.terminate()
+                process.wait()
+        log_handle.close()
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--llama-server", default="llama-server")
+    parser.add_argument("--model", type=Path, default=DEFAULT_MODEL)
+    parser.add_argument("--drafter", type=Path, default=DEFAULT_DRAFTER)
+    parser.add_argument("--context", type=int, default=8192)
+    parser.add_argument("--output-tokens", type=int, default=512)
+    parser.add_argument("--draft-n", type=int, default=3)
+    parser.add_argument(
+        "--draft-cpu-moe-layers",
+        type=int,
+        default=3,
+        help="Place this many drafter MoE layers on CPU; 3 lets Q8 DSpark fit this 192GB Mac",
+    )
+    parser.add_argument("--modes", nargs="+", choices=("off", "on"), default=("off", "on"))
+    parser.add_argument("--run-id", default=datetime.now().strftime("dspark-%Y%m%d-%H%M%S"))
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    for path in (args.model, args.drafter):
+        if not path.is_file():
+            raise SystemExit(f"missing model file: {path}")
+    run_dir = ROOT / "runs" / args.run_id
+    run_dir.mkdir(parents=True, exist_ok=False)
+    metadata = {
+        "created_at": datetime.now().astimezone().isoformat(),
+        "model": str(args.model),
+        "drafter": str(args.drafter),
+        "context": args.context,
+        "output_tokens": args.output_tokens,
+        "draft_n": args.draft_n,
+        "draft_cpu_moe_layers": args.draft_cpu_moe_layers,
+        "modes": args.modes,
+        "platform": subprocess.check_output(["uname", "-a"], text=True).strip(),
+        "llama_version": subprocess.check_output([args.llama_server, "--version"], text=True).strip(),
+    }
+    (run_dir / "metadata.json").write_text(
+        json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    results = []
+    try:
+        for index, mode in enumerate(args.modes):
+            print(f"[{mode}] loading llama.cpp server", flush=True)
+            result = run_mode(args, mode, run_dir, 18080 + index)
+            results.append(result)
+            print(json.dumps(result, ensure_ascii=False, indent=2), flush=True)
+    except KeyboardInterrupt:
+        print("interrupted", file=sys.stderr)
+        return 130
+    finally:
+        (run_dir / "results.json").write_text(
+            json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+    if len(results) == 2 and results[0].get("decode_tok_s") and results[1].get("decode_tok_s"):
+        speedup = results[1]["decode_tok_s"] / results[0]["decode_tok_s"]
+        comparison = {"speedup_on_vs_off": speedup, "results": results}
+        (run_dir / "comparison.json").write_text(
+            json.dumps(comparison, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print(f"DSpark speedup: {speedup:.3f}x", flush=True)
+    print(f"run_dir={run_dir}", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

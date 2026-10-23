@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "suite_name": "Qwen3.8-27B Q8 MTP YaRN 综合上下文评测",
+  "model_name": "qwen3.8:27b-mtp-q8_0",
+  "model_blob": "/Users/jack/.ollama/models/blobs/sha256-2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf",
+  "model_blob_sha256": "2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf",
+  "llama_server": "/Applications/Ollama.app/Contents/Resources/llama-server",
+  "host": "127.0.0.1",
+  "port": 11439,
+  "native_context": 262144,
+  "output_cap": 8192,
+  "temperature": 0.0,
+  "seed": 20260827,
+  "filler_seed": 380027,
+  "resource_sample_seconds": 15,
+  "mactop_interval_ms": 1000,
+  "critical_memory_grace_seconds": 90,
+  "minimum_free_disk_gib": 25,
+  "profiles": {
+    "native": {
+      "label": "原生 256K",
+      "context_size": 262144,
+      "rope_scaling": "none",
+      "rope_factor": 1.0,
+      "targets": [8192, 32768, 131072, 245760]
+    },
+    "yarn2": {
+      "label": "YaRN 2x / 512K",
+      "context_size": 524288,
+      "rope_scaling": "yarn",
+      "rope_factor": 2.0,
+      "targets": [8192, 32768, 131072, 245760, 507904]
+    },
+    "yarn4": {
+      "label": "YaRN 4x / 1M",
+      "context_size": 1000000,
+      "rope_scaling": "yarn",
+      "rope_factor": 4.0,
+      "targets": [8192, 32768, 131072, 245760, 507904, 768000, 983040]
+    }
+  },
+  "quick_targets": {
+    "native": [8192, 245760],
+    "yarn2": [8192, 245760, 507904],
+    "yarn4": [8192, 245760, 507904, 983040]
+  },
+  "compact_targets": {
+    "native": [245760],
+    "yarn2": [245760, 507904],
+    "yarn4": [245760, 507904, 983040]
+  },
+  "sources": {
+    "qwen_model_card": "https://huggingface.co/Qwen/Qwen3.8-27B",
+    "yarn_paper": "https://arxiv.org/abs/2309.00071",
+    "llama_server_docs": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+    "known_llamacpp_520k_issue": "https://github.com/ggml-org/llama.cpp/issues/27090"
+  }
+}

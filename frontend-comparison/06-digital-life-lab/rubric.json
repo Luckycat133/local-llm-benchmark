@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "require_canvas_visible": true,
+  "require_story_screenshots": true,
+  "source_checks": {
+    "realtime_simulation": ["three|webgl|canvas", "requestAnimationFrame|setAnimationLoop"],
+    "life_generation": ["organism|creature|cell|life|生物|生命|细胞"],
+    "light_control": ["light|光照|光"],
+    "temperature_control": ["temperature|temp|温度"],
+    "gravity_control": ["gravity|重力"],
+    "sound_control": ["sound|audio|声音|音量"],
+    "time_control": ["time|speed|时间|流速"],
+    "growth_stages": ["hatch|grow|evol|孵化|成长|进化"],
+    "population_behavior": ["population|swarm|flock|群落|族群"],
+    "interactive_controls": ["input|range|button", "addEventListener"],
+    "responsive_layout": ["@media|resize|innerWidth|devicePixelRatio"]
+  }
+}

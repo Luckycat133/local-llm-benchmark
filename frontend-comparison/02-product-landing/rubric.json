@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source_checks": {
+    "product_identity": ["earbud|headphone|耳机|audio"],
+    "responsive_layout": ["@media|clamp\\(|minmax\\(|grid-template"],
+    "scroll_animation": ["IntersectionObserver|scroll|gsap|animation"],
+    "color_switcher": ["color", "button|input|select", "addEventListener|onclick"],
+    "product_highlights": ["feature|highlight|亮点|降噪|battery|音质"],
+    "purchase_area": ["buy|purchase|cart|购买|立即购买", "button|a\\s+href"],
+    "navigation": ["<nav|navigation|menu"],
+    "interactive_control": ["addEventListener|onclick"]
+  }
+}

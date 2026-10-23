@@ -1,0 +1,34 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  font-family: system-ui, sans-serif;
+  background: #0a1520;
+}
+
+#app canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* lil-gui on dark glass */
+.lil-gui {
+  --background-color: rgba(10, 20, 32, 0.72);
+  --widget-color: rgba(30, 48, 68, 0.6);
+  --title-background-color: rgba(6, 12, 20, 0.8);
+  --text-color: #dbe7f2;
+  --number-color: #9fd0ff;
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+}

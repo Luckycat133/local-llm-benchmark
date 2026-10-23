@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "require_canvas_visible": true,
+  "require_story_screenshots": true,
+  "source_checks": {
+    "realtime_city": ["three|webgl|canvas", "requestAnimationFrame|setAnimationLoop"],
+    "transparent_droplet": ["droplet|water.?drop|glass|transparent|水滴|玻璃|透明"],
+    "city_generation": ["building|city|tower|城市|建筑"],
+    "rotate_observation": ["orbit|rotate|pointer|drag|旋转"],
+    "day_night_cycle": ["day|night|sun|moon|昼夜|白天|夜晚"],
+    "weather_system": ["weather|rain|storm|cloud|天气|暴雨|云"],
+    "time_speed_control": ["time|speed|流速|时间"],
+    "growth_progression": ["grow|growth|stage|发展|生长|阶段"],
+    "traffic_or_lights": ["traffic|vehicle|light|车流|通车|亮灯"],
+    "responsive_layout": ["@media|resize|innerWidth|devicePixelRatio"]
+  }
+}

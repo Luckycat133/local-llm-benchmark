@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b14" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+    <title>能量云 · 能源监控中心</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- ===== 侧边栏 ===== -->
+      <aside class="sidebar" id="sidebar" aria-label="主导航">
+        <div class="brand">
+          <div class="brand-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">能量云</span>
+            <span class="brand-sub">Energy Cloud</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <a class="nav-item active" href="#overview" data-nav="overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>总览</span>
+          </a>
+          <a class="nav-item" href="#generation" data-nav="generation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>发电</span>
+          </a>
+          <a class="nav-item" href="#consumption" data-nav="consumption">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+            <span>用电</span>
+          </a>
+          <a class="nav-item" href="#devices" data-nav="devices">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
+            <span>设备</span>
+          </a>
+          <a class="nav-item" href="#alerts" data-nav="alerts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span>告警</span>
+          </a>
+          <a class="nav-item" href="#reports" data-nav="reports">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 15v-3M12 15V7M17 15v-6"/></svg>
+            <span>报表</span>
+          </a>
+          <a class="nav-item" href="#settings" data-nav="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>设置</span>
+          </a>
+        </nav>
+        <div class="sidebar-foot">
+          <div class="sys-status"><span class="pulse-dot"></span>系统运行正常</div>
+          <div class="ver">v2.4.1 · 演示环境</div>
+        </div>
+      </aside>
+      <div class="backdrop" id="backdrop"></div>
+
+      <!-- ===== 主区域 ===== -->
+      <div class="main">
+        <header class="topbar">
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="topbar-title">能源监控总览</div>
+          <div class="topbar-right">
+            <span class="live-badge"><span class="pulse-dot"></span>实时</span>
+            <span class="updated">更新于 <b id="updatedAt">--:--:--</b></span>
+            <div class="clock">
+              <time id="clock">--:--:--</time>
+              <span id="clockDate">----</span>
+            </div>
+            <button class="icon-btn" id="refreshBtn" aria-label="刷新数据" title="刷新数据">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            </button>
+            <div class="avatar" title="管理员">管</div>
+          </div>
+        </header>
+
+        <main class="content" id="content">
+          <!-- 关键指标 -->
+          <section class="kpi-grid" id="kpiGrid" aria-label="关键指标"></section>
+
+          <!-- 实时功率 + 能源结构 -->
+          <section class="grid-2">
+            <div class="panel chart-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>实时功率</h2>
+                  <p class="panel-sub" id="lineSub">近 1 小时负载趋势</p>
+                </div>
+                <div class="seg" id="rangeSwitch" role="tablist" aria-label="时间范围">
+                  <button data-range="1H" class="active" role="tab">1H</button>
+                  <button data-range="6H" role="tab">6H</button>
+                  <button data-range="24H" role="tab">24H</button>
+                </div>
+              </div>
+              <div class="chart-wrap" id="lineWrap">
+                <canvas id="lineChart" aria-label="实时功率折线图"></canvas>
+                <div class="chart-tooltip" id="lineTooltip"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>能源结构</h2>
+                  <p class="panel-sub">今日发电来源占比</p>
+                </div>
+              </div>
+              <div class="donut-wrap">
+                <canvas id="donutChart" aria-label="能源结构环形图"></canvas>
+                <div class="donut-center">
+                  <span class="donut-total" id="donutTotal">--</span>
+                  <span class="donut-unit">MWh</span>
+                </div>
+              </div>
+              <ul class="legend" id="donutLegend"></ul>
+            </div>
+          </section>
+
+          <!-- 24小时用电 + 设备状态 -->
+          <section class="grid-2">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>24 小时用电</h2>
+                  <p class="panel-sub">逐小时能耗分布 · 高亮为当前时段</p>
+                </div>
+              </div>
+              <div class="chart-wrap" id="barWrap">
+                <canvas id="barChart" aria-label="24小时用电柱状图"></canvas>
+                <div class="chart-tooltip" id="barTooltip"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>设备状态</h2>
+                  <p class="panel-sub">实时功率与启停控制</p>
+                </div>
+                <span class="count-pill" id="deviceCount">--</span>
+              </div>
+              <div class="device-list" id="deviceList"></div>
+            </div>
+          </section>
+
+          <!-- 告警中心 -->
+          <section class="panel" id="alertsPanel">
+            <div class="panel-head">
+              <div>
+                <h2>告警中心</h2>
+                <p class="panel-sub">最新事件与处置状态</p>
+              </div>
+              <div class="seg" id="alertTabs" role="tablist" aria-label="告警筛选">
+                <button data-filter="all" class="active" role="tab">全部 <span class="tab-count">0</span></button>
+                <button data-filter="open" role="tab">未处理 <span class="tab-count">0</span></button>
+                <button data-filter="acked" role="tab">已确认 <span class="tab-count">0</span></button>
+              </div>
+            </div>
+            <div class="alert-list" id="alertList" aria-live="polite"></div>
+          </section>
+        </main>
+      </div>
+
+      <!-- 通知 -->
+      <div class="toasts" id="toasts" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

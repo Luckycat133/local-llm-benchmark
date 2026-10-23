@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b14" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+    <title>能量云 · 能源监控中心</title>
+    <script type="module">
+(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))n(e);new MutationObserver(e=>{for(let t of e)if(t.type===`childList`)for(let e of t.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&n(e)}).observe(document,{childList:!0,subtree:!0});function t(e){let t={};return e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),t.credentials=e.crossOrigin===`use-credentials`?`include`:e.crossOrigin===`anonymous`?`omit`:`same-origin`,t}function n(e){if(e.ep)return;e.ep=!0;let n=t(e);fetch(e.href,n)}})();var e=(e,t=document)=>t.querySelector(e),t=(e,t=document)=>[...t.querySelectorAll(e)],n=(e,t)=>Math.random()*(t-e)+e,r=(e,t=1)=>Number(e.toFixed(t)),i=e=>e.toLocaleString(`zh-CN`,{maximumFractionDigits:1}),a={accent:`#38bdf8`,indigo:`#818cf8`,green:`#34d399`,amber:`#fbbf24`,red:`#f87171`,cyan:`#22d3ee`,violet:`#a78bfa`,pink:`#f472b6`},o=(e,t,n)=>Math.min(n,Math.max(t,e));CanvasRenderingContext2D.prototype.roundRect||(CanvasRenderingContext2D.prototype.roundRect=function(e,t,n,r,i){let a=Math.min(...Array.isArray(i)?i:[i,i,i,i],n/2,r/2);return this.moveTo(e+a,t),this.arcTo(e+n,t,e+n,t+r,a),this.arcTo(e+n,t+r,e,t+r,a),this.arcTo(e,t+r,e,t,a),this.arcTo(e,t,e+n,t,a),this.closePath(),this});function s(e,t,{duration:n=900,decimals:r=1,suffix:i=``}={}){let a=parseFloat(e.dataset.value||`0`);if(Number.isNaN(a))return;let s=performance.now(),c=e=>1-(1-e)**3,l=u=>{let d=o((u-s)/n,0,1);e.textContent=(a+(t-a)*c(d)).toFixed(r)+i,d<1?requestAnimationFrame(l):e.textContent=t.toFixed(r)+i};e.dataset.value=t,requestAnimationFrame(l)}function c(e,t,n,i=1){let a=[],s=t;for(let c=0;c<e;c++)s=s+(Math.random()-.48)*n+Math.sin((c+i)/4)*n*.35,s=o(s,t-n*2.2,t+n*2.2),a.push(r(s,1));return a}var l={"1H":60,"6H":72,"24H":96},u={"1H":60,"6H":300,"24H":900};function d(e){let t=l[e],n=u[e],r=c(t,e===`1H`?1280:e===`6H`?1120:940,e===`1H`?260:e===`6H`?340:420,{"1H":3,"6H":7,"24H":11}[e]),i=Date.now();return r.map((e,r)=>({t:i-(t-1-r)*n*1e3,v:e}))}var f=[62,55,48,45,50,68,96,138,172,196,214,226,231,224,208,186,174,182,198,216,228,210,168,118],p=[{name:`光伏发电`,color:a.amber,share:42,value:186.4},{name:`风力发电`,color:a.accent,share:31,value:137.6},{name:`储能放电`,color:a.green,share:15,value:66.5},{name:`市电购入`,color:a.indigo,share:12,value:53.2}],m=[{id:`d1`,name:`光伏逆变器 #1`,type:`solar`,online:!0,on:!0,load:.86,peak:!0},{id:`d2`,name:`风力机组 #2`,type:`wind`,online:!0,on:!0,load:.64},{id:`d3`,name:`储能系统 B1`,type:`battery`,online:!0,on:!0,load:.52},{id:`d4`,name:`充电桩集群 A`,type:`charger`,online:!0,on:!0,load:.38},{id:`d5`,name:`中央空调主机`,type:`hvac`,online:!0,on:!0,load:.47},{id:`d6`,name:`备用柴油机组`,type:`diesel`,online:!0,on:!1,load:0}],h={solar:`<path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/><circle cx="12" cy="12" r="4"/>`,wind:`<path d="M12 8V2M12 8a3 3 0 1 0-3-3M12 8a3 3 0 1 1 3-3M12 8v3M12 11a3 3 0 1 0 3 3M12 11a3 3 0 1 1-3 3"/><path d="M12 14v8"/>`,battery:`<rect x="3" y="6" width="15" height="12" rx="2"/><path d="M21 10v4"/><path d="M7 10v4M11 10v4"/>`,charger:`<path d="M8 2v4M12 2v4"/><rect x="4" y="6" width="12" height="16" rx="2"/><path d="M16 11h2a2 2 0 0 1 2 2v3M19 20v1M19 16v-1"/>`,hvac:`<path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="5"/>`,diesel:`<path d="M14 2 6 12h5l-1 10 8-10h-5l1-10z"/>`},g=0;function _(){let e=Date.now();return[{id:++g,level:`critical`,title:`光伏逆变器 #1 功率波动超限`,desc:`输出功率在 30s 内波动超过 ±18%，已自动限功率运行`,time:e-24e4,status:`open`},{id:++g,level:`warning`,title:`储能系统 B1 温度偏高`,desc:`电芯温度 47.2℃，接近预警阈值 50℃`,time:e-156e4,status:`open`},{id:++g,level:`info`,title:`充电桩集群 A 峰值时段启用`,desc:`已按策略自动进入削峰模式，充电功率下调 20%`,time:e-348e4,status:`acked`},{id:++g,level:`warning`,title:`市电电压波动告警`,desc:`10kV 进线电压短时波动，已由 UPS 补偿`,time:e-72e5,status:`acked`},{id:++g,level:`info`,title:`风力机组 #2 例行巡检完成`,desc:`叶片、齿轮箱检查正常，无异常记录`,time:e-18e6,status:`resolved`},{id:++g,level:`critical`,title:`中央空调主机过载保护`,desc:`瞬时电流超过额定值 1.2 倍，已触发保护停机`,time:e-936e5,status:`resolved`}]}var v={critical:{label:`严重`,color:a.red,icon:`<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>`},warning:{label:`警告`,color:a.amber,icon:`<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>`},info:{label:`提示`,color:a.accent,icon:`<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>`}},y={open:{label:`未处理`,cls:`open`},acked:{label:`已确认`,cls:`acked`},resolved:{label:`已解决`,cls:`resolved`}},b={range:`1H`,lineData:d(`1H`),alerts:_(),alertFilter:`all`,devices:m.map(e=>({...e})),kpi:{power:1386.4,today:443.7,month:12680.2,carbon:62.8}};function x(t,n,r){let i={success:`<path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/>`,info:`<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>`,warning:`<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>`},a=document.createElement(`div`);a.className=`toast ${t}`,a.innerHTML=`
+    <span class="toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${i[t]}</svg></span>
+    <div><div class="toast-title">${n}</div><div class="toast-msg">${r}</div></div>`,e(`#toasts`).appendChild(a),setTimeout(()=>{a.classList.add(`out`),a.addEventListener(`animationend`,()=>a.remove(),{once:!0})},3200)}function S(){let t=new Date,n=e=>String(e).padStart(2,`0`);e(`#clock`).textContent=`${n(t.getHours())}:${n(t.getMinutes())}:${n(t.getSeconds())}`,e(`#clockDate`).textContent=`${t.getFullYear()}-${n(t.getMonth()+1)}-${n(t.getDate())} ${`日一二三四五六`[t.getDay()]}`}setInterval(S,1e3),S();var C=[{id:`power`,label:`实时总功率`,unit:`kW`,icon:`<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>`,iconBg:`rgba(56,189,248,0.14)`,iconColor:a.accent,glow:`rgba(56,189,248,0.16)`,delta:4.2,note:`较昨日同时段`},{id:`today`,label:`今日发电量`,unit:`MWh`,icon:`<path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/><circle cx="12" cy="12" r="4"/>`,iconBg:`rgba(251,191,36,0.14)`,iconColor:a.amber,glow:`rgba(251,191,36,0.14)`,delta:8.6,note:`目标完成 78%`},{id:`month`,label:`本月发电量`,unit:`MWh`,icon:`<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 15v-3M12 15V7M17 15v-6"/>`,iconBg:`rgba(52,211,153,0.14)`,iconColor:a.green,glow:`rgba(52,211,153,0.14)`,delta:3.1,note:`环比上月`},{id:`carbon`,label:`CO₂ 减排量`,unit:`t`,icon:`<path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>`,iconBg:`rgba(129,140,248,0.14)`,iconColor:a.indigo,glow:`rgba(129,140,248,0.14)`,delta:-2.4,note:`较昨日同时段`,invert:!0}];function w(){let t=e(`#kpiGrid`);t.innerHTML=C.map(e=>`
+    <div class="kpi-card" data-kpi="${e.id}" tabindex="0" role="button" aria-label="${e.label} ${b.kpi[e.id]}${e.unit}" style="--glow:${e.glow}">
+      <div class="kpi-top">
+        <span class="kpi-label">${e.label}</span>
+        <span class="kpi-icon" style="--icon-bg:${e.iconBg};--icon-color:${e.iconColor}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${e.icon}</svg>
+        </span>
+      </div>
+      <div class="kpi-value" data-kpi-value="${e.id}">0<span class="unit">${e.unit}</span></div>
+      <div class="kpi-foot">
+        <span class="delta ${e.delta>=0?`up`:`down`}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            ${e.delta>=0?`<path d="m7 17 10-10M9 7h8v8"/>`:`<path d="m7 7 10 10M17 9v8H9"/>`}
+          </svg>
+          ${Math.abs(e.delta)}%
+        </span>
+        <span class="kpi-note">${e.note}</span>
+      </div>
+    </div>`).join(``),t.querySelectorAll(`.kpi-card`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.dataset.kpi;x(`info`,C.find(e=>e.id===t).label,`当前值 ${i(b.kpi[t])}，数据每 5 秒自动刷新`)}),e.addEventListener(`keydown`,t=>{(t.key===`Enter`||t.key===` `)&&(t.preventDefault(),e.click())})}),T(!1)}function T(t=!0){let n={power:0,today:1,month:0,carbon:1};C.forEach(r=>{let i=e(`[data-kpi-value="${r.id}"]`);if(!i)return;let a=b.kpi[r.id],o=t?a:0;if(t){s(i,o,{duration:800,decimals:n[r.id],suffix:``});let e=i.querySelector(`.unit`);e&&(e.textContent=r.unit)}else i.dataset.value=o,i.innerHTML=`${o.toFixed(n[r.id])}<span class="unit">${r.unit}</span>`})}function E(){b.kpi.power=r(b.kpi.power+n(-22,22),1);let e=b.kpi.today;b.kpi.today=r(e+n(0,.4),1),T(!0)}function D(e,t){let n=window.devicePixelRatio||1,r=e.getBoundingClientRect();e.width=r.width*n,e.height=t*n,e.style.height=t+`px`;let i=e.getContext(`2d`);return i.scale(n,n),{ctx:i,w:r.width,h:t}}function O(e,t,n,r,i,a=4){e.strokeStyle=`rgba(148,163,184,0.09)`,e.lineWidth=1,e.setLineDash([4,5]),e.font=`10.5px sans-serif`,e.fillStyle=`#5b6b83`,e.textAlign=`right`,e.textBaseline=`middle`;for(let o=0;o<=a;o++){let s=r.top+(n-r.top-r.bottom)*(o/a);e.beginPath(),e.moveTo(r.left,s),e.lineTo(t-r.right,s),e.stroke(),e.fillText(String(Math.round(i*(1-o/a))),r.left-9,s)}e.setLineDash([])}function k(){let t=e(`#lineChart`),n=e(`#lineWrap`),{ctx:r,w:s,h:c}=D(t,280),l={top:14,right:16,bottom:26,left:48},u=b.lineData,d=u.map(e=>e.v),f=Math.max(...d)*1.12,p=Math.min(...d)*.88,m=f-p||1,h=s-l.left-l.right,g=c-l.top-l.bottom,_=e=>l.left+h*e/(d.length-1),v=e=>l.top+g*(1-(e-p)/m);O(r,s,c,l,f);let y=r.createLinearGradient(0,l.top,0,c-l.bottom);y.addColorStop(0,`rgba(56,189,248,0.28)`),y.addColorStop(.55,`rgba(56,189,248,0.07)`),y.addColorStop(1,`rgba(56,189,248,0)`),r.beginPath(),r.moveTo(_(0),v(d[0])),d.forEach((e,t)=>r.lineTo(_(t),v(e))),r.lineTo(_(d.length-1),c-l.bottom),r.lineTo(_(0),c-l.bottom),r.closePath(),r.fillStyle=y,r.fill(),r.beginPath(),r.moveTo(_(0),v(d[0])),d.forEach((e,t)=>r.lineTo(_(t),v(e))),r.strokeStyle=a.accent,r.lineWidth=2.2,r.lineJoin=`round`,r.lineCap=`round`,r.shadowColor=`rgba(56,189,248,0.55)`,r.shadowBlur=12,r.stroke(),r.shadowBlur=0;let x=_(d.length-1),S=v(d[d.length-1]),C=r.createRadialGradient(x,S,0,x,S,16);C.addColorStop(0,`rgba(56,189,248,0.5)`),C.addColorStop(1,`rgba(56,189,248,0)`),r.fillStyle=C,r.beginPath(),r.arc(x,S,16,0,Math.PI*2),r.fill(),r.beginPath(),r.arc(x,S,4,0,Math.PI*2),r.fillStyle=`#fff`,r.fill(),r.fillStyle=`#5b6b83`,r.textAlign=`center`,r.textBaseline=`top`,r.font=`10.5px sans-serif`;let w=[0,Math.floor(d.length/2),d.length-1],T=e=>{let t=new Date(e),n=e=>String(e).padStart(2,`0`);return`${n(t.getHours())}:${n(t.getMinutes())}`};w.forEach(e=>r.fillText(T(u[e].t),_(e),c-l.bottom+8));let E=e(`#lineTooltip`);n.onmousemove=e=>{let t=n.getBoundingClientRect(),r=e.clientX-t.left,s=Math.round((r-l.left)/h*(d.length-1));if(s<0||s>d.length-1){E.classList.remove(`show`);return}let c=_(s),f=v(d[s]);E.innerHTML=`
+      <span class="dot" style="background:${a.accent}"></span>${T(u[s].t)}<br>
+      <b>${i(d[s])} kW</b>`,E.classList.add(`show`);let p=E.offsetWidth;E.style.left=o(c-p/2,4,t.width-p-4)+`px`,E.style.top=f-E.offsetHeight-10+`px`},n.onmouseleave=()=>{E.classList.remove(`show`)}}function A(){let{ctx:t,w:n,h:r}=D(e(`#donutChart`),210),i=n/2,a=r/2,o=Math.min(n,r)/2-16,s=o*.62,c=p.reduce((e,t)=>e+t.share,0),l=-Math.PI/2;t.beginPath(),t.arc(i,a,(o+s)/2,0,Math.PI*2),t.strokeStyle=`rgba(148,163,184,0.08)`,t.lineWidth=o-s,t.stroke(),p.forEach((e,n)=>{let r=l,u=l+e.share/c*Math.PI*2;l=u,t.beginPath(),t.arc(i,a,(o+s)/2,r+.02,u-.02),t.strokeStyle=e.color,t.lineWidth=o-s,t.lineCap=`round`,t.shadowColor=e.color+`55`,t.shadowBlur=10,t.stroke(),t.shadowBlur=0});let u=p.reduce((e,t)=>e+t.value,0);e(`#donutTotal`).textContent=u.toFixed(1),e(`#donutLegend`).innerHTML=p.map(e=>`
+    <li>
+      <span class="dot" style="background:${e.color}"></span>
+      <span class="l-name">${e.name}</span>
+      <span class="l-val">${e.value} MWh</span>
+      <span class="l-pct">${e.share}%</span>
+    </li>`).join(``)}function j(){let t=e(`#barChart`),n=e(`#barWrap`),{ctx:r,w:i,h:s}=D(t,280),c={top:14,right:10,bottom:26,left:44},l=i-c.left-c.right,u=s-c.top-c.bottom,d=Math.max(...f)*1.15,p=f.length,m=l/p,h=Math.min(m*.62,18),g=new Date().getHours();O(r,i,s,c,d,4),f.forEach((e,t)=>{let n=c.left+m*t+(m-h)/2,i=e/d*u,o=c.top+u-i,s=t===g,l=r.createLinearGradient(0,o,0,o+i);s?(l.addColorStop(0,`rgba(56,189,248,0.95)`),l.addColorStop(1,`rgba(56,189,248,0.25)`)):(l.addColorStop(0,`rgba(148,163,184,0.5)`),l.addColorStop(1,`rgba(148,163,184,0.12)`)),r.fillStyle=l,r.beginPath();let f=Math.min(5,h/2);r.roundRect(n,o,h,i,[f,f,0,0]),r.fill(),s&&(r.shadowColor=`rgba(56,189,248,0.6)`,r.shadowBlur=12,r.fill(),r.shadowBlur=0,r.fillStyle=a.accent,r.font=`10px sans-serif`,r.textAlign=`center`,r.textBaseline=`bottom`,r.fillText(`现在`,n+h/2,o-4))}),r.fillStyle=`#5b6b83`,r.font=`10px sans-serif`,r.textAlign=`center`,r.textBaseline=`top`;for(let e=0;e<=p;e+=4)r.fillText(String(e).padStart(2,`0`)+`:00`,c.left+m*e,s-c.bottom+8);let _=e(`#barTooltip`);n.onmousemove=e=>{let t=n.getBoundingClientRect(),r=e.clientX-t.left,i=Math.floor((r-c.left)/m);if(i<0||i>=p){_.classList.remove(`show`);return}let s=c.left+m*i+(m-h)/2,l=f[i]/d*u,v=c.top+u-l;_.innerHTML=`
+      <span class="dot" style="background:${i===g?a.accent:`#64748b`}"></span>${String(i).padStart(2,`0`)}:00 - ${String(i+1).padStart(2,`0`)}:00<br>
+      <b>${f[i]} MWh</b>${i===g?` · 当前时段`:``}`,_.classList.add(`show`);let y=_.offsetWidth;_.style.left=o(s+h/2-y/2,4,t.width-y-4)+`px`,_.style.top=v-_.offsetHeight-10+`px`},n.onmouseleave=()=>_.classList.remove(`show`)}function M(){let t=e(`#deviceList`),r=b.devices.filter(e=>e.online).length;e(`#deviceCount`).textContent=`${r}/${b.devices.length} 在线`,t.innerHTML=b.devices.map(e=>{let t=e.online?e.on?a.green:a.amber:`#64748b`,n=e.on?Math.round(e.load*100):0;return`
+    <div class="device-row" data-id="${e.id}">
+      <div class="device-icon" style="--d-bg:${e.on?`rgba(52,211,153,0.12)`:`rgba(148,163,184,0.08)`};--d-color:${t}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${h[e.type]}</svg>
+      </div>
+      <div class="device-info">
+        <div class="device-name">
+          ${e.name}
+          ${e.peak?`<span class="flag peak">峰值</span>`:``}
+          ${e.online?``:`<span class="flag off">离线</span>`}
+        </div>
+        <div class="device-load">${e.on?`${i(e.load*100)} kW`:`已停机`} · ${e.online?`在线`:`离线`}</div>
+      </div>
+      <div class="device-meter">
+        <div class="meter-track"><div class="meter-fill" style="--m-color:${t};width:${n}%"></div></div>
+        <div class="device-pct">${n}%</div>
+      </div>
+      <button class="device-toggle ${e.on?`on`:``}" data-id="${e.id}" role="switch" aria-checked="${e.on}" aria-label="切换 ${e.name}"></button>
+    </div>`}).join(``),t.querySelectorAll(`.device-toggle`).forEach(e=>{e.addEventListener(`click`,()=>{let t=b.devices.find(t=>t.id===e.dataset.id);if(!t.online){x(`warning`,`设备离线`,`${t.name} 当前离线，无法远程操作`);return}t.on=!t.on,t.load=t.on?n(.3,.9):0,M(),x(t.on?`success`:`info`,t.on?`设备已启动`:`设备已停机`,`${t.name}${t.on?`，当前负载 ${i(t.load*100)} kW`:`，已安全下电`}`)})})}function N(){let n=e(`#alertList`),r={all:b.alerts.length,open:0,acked:0};b.alerts.forEach(e=>{e.status!==`resolved`&&r[e.status]++}),t(`#alertTabs .tab-count`).forEach(e=>{let t=e.closest(`button`).dataset.filter;e.textContent=r[t]});let i=b.alerts.filter(e=>b.alertFilter===`all`||e.status===b.alertFilter);if(!i.length){n.innerHTML=`<div class="alert-empty">🎉 当前没有${b.alertFilter===`all`?``:{open:`未处理`,acked:`已确认`}[b.alertFilter]}告警</div>`;return}n.innerHTML=i.map(e=>{let t=v[e.level],n=y[e.status],r=new Date(e.time),i=e=>String(e).padStart(2,`0`),a=`${i(r.getMonth()+1)}-${i(r.getDate())} ${i(r.getHours())}:${i(r.getMinutes())}`,o=e.status===`open`?`<button class="btn-mini primary" data-act="ack" data-id="${e.id}">确认</button><button class="btn-mini" data-act="resolve" data-id="${e.id}">解决</button>`:e.status===`acked`?`<button class="btn-mini" data-act="resolve" data-id="${e.id}">标记解决</button>`:`<button class="btn-mini" disabled>已闭环</button>`;return`
+    <div class="alert-row ${e.level}" data-id="${e.id}">
+      <div class="alert-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${t.icon}</svg>
+      </div>
+      <div class="alert-body">
+        <div class="alert-title">
+          <span style="color:${t.color}">${t.label}</span> · ${e.title}
+        </div>
+        <div class="alert-desc">${e.desc}</div>
+      </div>
+      <div class="alert-meta">
+        <span class="badge ${n.cls}">${n.label}</span>
+        <span class="alert-time">${a}</span>
+      </div>
+      <div class="alert-actions">${o}</div>
+    </div>`}).join(``),n.querySelectorAll(`[data-act]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=b.alerts.find(t=>t.id===Number(e.dataset.id));t&&(e.dataset.act===`ack`?(t.status=`acked`,x(`info`,`告警已确认`,`「${t.title}」已确认，将跟踪处理进度`)):(t.status=`resolved`,x(`success`,`告警已解决`,`「${t.title}」已标记为已解决`)),N())})})}function P(){e(`#rangeSwitch`).addEventListener(`click`,n=>{let r=n.target.closest(`button[data-range]`);!r||r.dataset.range===b.range||(b.range=r.dataset.range,t(`#rangeSwitch button`).forEach(e=>e.classList.toggle(`active`,e===r)),r.classList.add(`flash`),setTimeout(()=>r.classList.remove(`flash`),300),b.lineData=d(b.range),e(`#lineSub`).textContent={"1H":`近 1 小时负载趋势`,"6H":`近 6 小时负载趋势`,"24H":`近 24 小时负载趋势`}[b.range],k(),x(`info`,`视图已切换`,`实时功率视图切换至 ${b.range} 粒度`))}),e(`#alertTabs`).addEventListener(`click`,e=>{let n=e.target.closest(`button[data-filter]`);!n||n.dataset.filter===b.alertFilter||(b.alertFilter=n.dataset.filter,t(`#alertTabs button`).forEach(e=>e.classList.toggle(`active`,e===n)),N())}),e(`#refreshBtn`).addEventListener(`click`,()=>{let t=e(`#refreshBtn`);t.classList.add(`spinning`),setTimeout(()=>t.classList.remove(`spinning`),700),b.lineData=d(b.range),b.alerts=_(),N(),k(),E(),e(`#updatedAt`).textContent=new Date().toLocaleTimeString(`zh-CN`,{hour12:!1}),x(`success`,`数据已刷新`,`已拉取最新数据（${new Date().toLocaleTimeString(`zh-CN`,{hour12:!1})}）`)});let n=()=>{e(`#sidebar`).classList.remove(`open`),e(`#backdrop`).classList.remove(`show`),e(`#menuBtn`).setAttribute(`aria-expanded`,`false`)};e(`#menuBtn`).addEventListener(`click`,()=>{let t=e(`#sidebar`).classList.toggle(`open`);e(`#backdrop`).classList.toggle(`show`,t),e(`#menuBtn`).setAttribute(`aria-expanded`,t)}),e(`#backdrop`).addEventListener(`click`,n),t(`.nav-item`).forEach(r=>{r.addEventListener(`click`,()=>{t(`.nav-item`).forEach(e=>e.classList.remove(`active`)),r.classList.add(`active`);let i={overview:`能源监控总览`,generation:`发电监测`,consumption:`用电分析`,devices:`设备管理`,alerts:`告警中心`,reports:`报表中心`,settings:`系统设置`};e(`.topbar-title`).textContent=i[r.dataset.nav]||`能源监控总览`,r.dataset.nav===`devices`&&M(),r.dataset.nav===`alerts`&&N(),window.innerWidth<=900&&n(),x(`info`,`页面切换`,`已切换到「${i[r.dataset.nav]}」`)})});let r;window.addEventListener(`resize`,()=>{clearTimeout(r),r=setTimeout(()=>{k(),A(),j()},150)})}function F(){let t=Date.now();setInterval(()=>{let i=Date.now(),a=u[b.range]*1e3;if(i-t>=a*.15){t=i;let e=b.lineData[b.lineData.length-1].v,a=o(e+n(-40,40),300,2400);b.lineData=[...b.lineData.slice(1),{t:i,v:r(a,1)}],k()}E(),e(`#updatedAt`).textContent=new Date().toLocaleTimeString(`zh-CN`,{hour12:!1})},4e3)}function I(){w(),T(!0),M(),N(),k(),A(),j(),P(),e(`#updatedAt`).textContent=new Date().toLocaleTimeString(`zh-CN`,{hour12:!1}),F(),setTimeout(()=>x(`info`,`欢迎回来`,`能源监控中心已就绪，数据每 5 秒自动刷新`),800)}I();
+</script>
+    <style>
+:root{--bg:#070b14;--bg-soft:#0b1220;--panel:#11192ab8;--panel-solid:#111a2c;--panel-hover:#16223a;--border:#94a3b81f;--border-strong:#94a3b838;--text:#e6edf7;--text-2:#94a3b8;--text-3:#5b6b83;--accent:#38bdf8;--accent-2:#818cf8;--green:#34d399;--green-soft:#34d39924;--red:#f87171;--red-soft:#f8717121;--amber:#fbbf24;--amber-soft:#fbbf2421;--cyan:#22d3ee;--violet:#a78bfa;--radius:16px;--radius-sm:10px;--shadow:0 10px 30px #02061273;--sidebar-w:224px;--font:"PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;--mono:"SF Mono", "JetBrains Mono", Consolas, monospace}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}html,body,#app{min-height:100%}body{font-family:var(--font);color:var(--text);background:radial-gradient(1100px 500px at 85% -10%, #38bdf817, transparent 60%), radial-gradient(900px 480px at -10% 20%, #818cf814, transparent 60%), radial-gradient(700px 400px at 50% 110%, #34d3990d, transparent 60%), var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}#app{display:flex}a{color:inherit;text-decoration:none}button{font-family:inherit}svg{display:block}::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-track{background:0 0}::-webkit-scrollbar-thumb{border:2px solid var(--bg);background:#94a3b838;border-radius:8px}::-webkit-scrollbar-thumb:hover{background:#94a3b861}.sidebar{width:var(--sidebar-w);z-index:50;-webkit-backdrop-filter:blur(18px);border-right:1px solid var(--border);background:#080d18d1;flex-direction:column;transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;position:fixed;inset:0 auto 0 0}.brand{align-items:center;gap:12px;padding:22px 20px 18px;display:flex}.brand-logo{background:linear-gradient(135deg,#38bdf8,#6366f1);border-radius:12px;flex-shrink:0;place-items:center;width:38px;height:38px;display:grid;box-shadow:0 6px 18px #38bdf859}.brand-logo svg{width:21px;height:21px}.brand-text{flex-direction:column;line-height:1.2;display:flex}.brand-name{letter-spacing:.5px;font-size:16px;font-weight:700}.brand-sub{color:var(--text-3);letter-spacing:1.5px;text-transform:uppercase;font-size:10.5px}.nav{flex-direction:column;flex:1;gap:3px;padding:6px 12px;display:flex;overflow-y:auto}.nav-item{color:var(--text-2);border:1px solid #0000;border-radius:11px;align-items:center;gap:12px;padding:10.5px 13px;font-size:13.5px;font-weight:500;transition:background .18s,color .18s,transform .18s;display:flex;position:relative}.nav-item svg{flex-shrink:0;width:18px;height:18px}.nav-item:hover{color:var(--text);background:#94a3b814;transform:translate(2px)}.nav-item:active{transform:scale(.97)}.nav-item.active{color:var(--accent);background:linear-gradient(90deg,#38bdf829,#38bdf80d);border-color:#38bdf840}.nav-item.active:before{content:"";background:var(--accent);border-radius:0 4px 4px 0;width:3px;height:22px;position:absolute;top:50%;left:-12px;transform:translateY(-50%);box-shadow:0 0 12px #38bdf8cc}.sidebar-foot{border-top:1px solid var(--border);padding:14px 20px 18px}.sys-status{color:var(--green);align-items:center;gap:8px;font-size:12px;font-weight:500;display:flex}.ver{color:var(--text-3);margin-top:6px;font-size:10.5px}.pulse-dot{background:var(--green);border-radius:50%;flex-shrink:0;width:7px;height:7px;animation:2s infinite pulse;box-shadow:0 0 #34d39999}@keyframes pulse{0%{box-shadow:0 0 #34d3998c}70%{box-shadow:0 0 0 7px #34d39900}to{box-shadow:0 0 #34d39900}}.backdrop{z-index:45;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;background:#0206109e;transition:opacity .28s;position:fixed;inset:0}.backdrop.show{opacity:1;pointer-events:auto}.main{margin-left:var(--sidebar-w);flex-direction:column;flex:1;min-width:0;display:flex}.topbar{z-index:40;-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);background:#070b14c7;align-items:center;gap:14px;padding:12px 26px;display:flex;position:sticky;top:0}.topbar-title{letter-spacing:.3px;font-size:15px;font-weight:600}.topbar-right{align-items:center;gap:14px;margin-left:auto;display:flex}.live-badge{background:var(--green-soft);color:var(--green);border:1px solid #34d3994d;border-radius:999px;align-items:center;gap:7px;padding:5px 12px;font-size:12px;font-weight:600;display:inline-flex}.live-badge .pulse-dot{width:6px;height:6px}.updated{color:var(--text-3);font-size:12px}.updated b{color:var(--text-2);font-weight:600;font-family:var(--mono)}.clock{text-align:right;line-height:1.25}.clock time{font-family:var(--mono);letter-spacing:1px;color:var(--text);font-size:14.5px;font-weight:600;display:block}.clock span{color:var(--text-3);font-size:10.5px}.icon-btn{border:1px solid var(--border);width:38px;height:38px;color:var(--text-2);cursor:pointer;background:0 0;border-radius:11px;place-items:center;transition:all .18s;display:grid}.icon-btn svg{width:17px;height:17px}.icon-btn:hover{background:var(--panel-hover);color:var(--text);border-color:var(--border-strong)}.icon-btn:active{transform:scale(.92)}.icon-btn.spinning svg{animation:.7s linear infinite spin}@keyframes spin{to{transform:rotate(360deg)}}.avatar{cursor:pointer;background:linear-gradient(135deg,#6366f1,#38bdf8);border-radius:50%;place-items:center;width:36px;height:36px;font-size:14px;font-weight:700;transition:transform .18s,box-shadow .18s;display:grid;box-shadow:0 4px 14px #6366f159}.avatar:hover{transform:translateY(-2px);box-shadow:0 6px 20px #6366f180}.menu-btn{display:none}.content{flex-direction:column;gap:20px;padding:22px 26px 40px;animation:.5s both fadeUp;display:flex}@keyframes fadeUp{0%{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.kpi-grid{grid-template-columns:repeat(4,1fr);gap:16px;display:grid}.kpi-card{border-radius:var(--radius);background:var(--panel);border:1px solid var(--border);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--shadow);cursor:pointer;padding:18px 18px 16px;transition:transform .2s,border-color .2s,box-shadow .2s;position:relative;overflow:hidden}.kpi-card:after{content:"";background:radial-gradient(280px 120px at 100% 0%, var(--glow,transparent), transparent 70%);opacity:.5;pointer-events:none;position:absolute;inset:0}.kpi-card:hover{border-color:var(--border-strong);transform:translateY(-3px);box-shadow:0 14px 34px #0206128c}.kpi-card:active{transform:scale(.98)}.kpi-top{justify-content:space-between;align-items:flex-start;display:flex}.kpi-label{color:var(--text-2);letter-spacing:.3px;font-size:12.5px;font-weight:500}.kpi-icon{background:var(--icon-bg,#94a3b81a);width:36px;height:36px;color:var(--icon-color,var(--text-2));border-radius:11px;place-items:center;transition:transform .25s;display:grid}.kpi-card:hover .kpi-icon{transform:scale(1.1)rotate(-4deg)}.kpi-icon svg{width:18px;height:18px}.kpi-value{font-size:27px;font-weight:700;font-family:var(--mono);letter-spacing:-.5px;font-variant-numeric:tabular-nums;margin-top:14px;line-height:1.1}.kpi-value .unit{color:var(--text-2);font-size:13px;font-weight:500;font-family:var(--font);margin-left:4px}.kpi-foot{align-items:center;gap:8px;margin-top:9px;font-size:11.5px;display:flex}.delta{font-weight:700;font-family:var(--mono);align-items:center;gap:3px;display:inline-flex}.delta.up{color:var(--green)}.delta.down{color:var(--red)}.delta svg{width:11px;height:11px}.kpi-note{color:var(--text-3)}.panel{border-radius:var(--radius);background:var(--panel);border:1px solid var(--border);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--shadow);min-width:0;padding:18px 20px}.grid-2{grid-template-columns:1.6fr 1fr;gap:20px;display:grid}.grid-2:has(.chart-panel){grid-template-columns:1.65fr 1fr}.panel-head{flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;display:flex}.panel-head h2{letter-spacing:.2px;font-size:15.5px;font-weight:600}.panel-sub{color:var(--text-3);margin-top:3px;font-size:11.5px}.seg{border:1px solid var(--border);background:#94a3b817;border-radius:10px;gap:2px;padding:3px;display:inline-flex}.seg button{color:var(--text-2);cursor:pointer;background:0 0;border:none;border-radius:8px;padding:5px 13px;font-size:12px;font-weight:600;transition:all .18s}.seg button:hover{color:var(--text)}.seg button:active{transform:scale(.95)}.seg button.active{color:var(--accent);background:linear-gradient(135deg,#38bdf838,#6366f138);box-shadow:0 2px 10px #38bdf82e}.tab-count{text-align:center;background:#94a3b829;border-radius:999px;min-width:17px;margin-left:3px;padding:0 5px;font-size:10px;line-height:15px;display:inline-block}.seg button.active .tab-count{background:#38bdf84d}.chart-wrap{position:relative}.chart-wrap canvas{width:100%;height:280px;display:block}#donutChart{width:100%;height:210px}.chart-tooltip{pointer-events:none;z-index:10;border:1px solid var(--border-strong);opacity:0;white-space:nowrap;color:var(--text-2);background:#0a101ef2;border-radius:10px;padding:8px 12px;font-size:11.5px;line-height:1.55;transition:opacity .15s,transform .15s;position:absolute;transform:translateY(4px);box-shadow:0 8px 24px #00000080}.chart-tooltip.show{opacity:1;transform:none}.chart-tooltip b{color:var(--text);font-family:var(--mono);font-weight:600}.chart-tooltip .dot{border-radius:50%;width:7px;height:7px;margin-right:6px;display:inline-block}.donut-wrap{width:100%;max-width:260px;margin:0 auto;position:relative}.donut-center{pointer-events:none;flex-direction:column;justify-content:center;align-items:center;display:flex;position:absolute;inset:0}.donut-total{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:26px;font-weight:700}.donut-unit{color:var(--text-3);letter-spacing:1px;margin-top:2px;font-size:11px}.legend{flex-direction:column;gap:8px;margin-top:14px;list-style:none;display:flex}.legend li{color:var(--text-2);cursor:default;border-radius:9px;align-items:center;gap:9px;padding:7px 10px;font-size:12.5px;transition:background .15s;display:flex}.legend li:hover{color:var(--text);background:#94a3b812}.legend .dot{border-radius:3px;flex-shrink:0;width:9px;height:9px}.legend .l-name{flex:1}.legend .l-val{font-family:var(--mono);color:var(--text);font-weight:600}.legend .l-pct{font-family:var(--mono);color:var(--text-3);text-align:right;min-width:42px}.count-pill{color:var(--green);font-size:11.5px;font-weight:700;font-family:var(--mono);white-space:nowrap;background:#34d39921;border:1px solid #34d3994d;border-radius:999px;padding:4px 11px}.device-list{flex-direction:column;gap:8px;max-height:300px;padding-right:2px;display:flex;overflow-y:auto}.device-row{background:#94a3b80d;border:1px solid #0000;border-radius:12px;align-items:center;gap:11px;padding:10px 12px;transition:background .18s,border-color .18s,transform .18s;display:flex}.device-row:hover{border-color:var(--border);background:#94a3b817;transform:translate(3px)}.device-icon{background:var(--d-bg,#94a3b81a);width:36px;height:36px;color:var(--d-color,var(--text-2));border-radius:10px;flex-shrink:0;place-items:center;display:grid}.device-icon svg{width:17px;height:17px}.device-info{flex:1;min-width:0}.device-name{align-items:center;gap:7px;font-size:13px;font-weight:600;display:flex}.device-name .flag{border-radius:5px;padding:1.5px 6px;font-size:10px;font-weight:700}.device-name .flag.peak{background:var(--amber-soft);color:var(--amber)}.device-name .flag.off{color:var(--text-3);background:#94a3b824}.device-load{color:var(--text-3);font-size:11px;font-family:var(--mono);margin-top:2px}.device-meter{flex-shrink:0;width:86px}.meter-track{background:#94a3b821;border-radius:4px;height:5px;overflow:hidden}.meter-fill{background:var(--m-color,var(--accent));background:linear-gradient(90deg, var(--m-color,var(--accent)), color-mix(in srgb, var(--m-color,var(--accent)) 45%, transparent));border-radius:4px;width:0%;height:100%;transition:width .8s cubic-bezier(.22,1,.36,1)}.device-pct{color:var(--text-3);font-size:10.5px;font-family:var(--mono);text-align:right;margin-top:3px}.device-toggle{cursor:pointer;background:#94a3b840;border:none;border-radius:999px;flex-shrink:0;width:40px;height:22px;transition:background .22s;position:relative}.device-toggle:after{content:"";background:#cbd5e1;border-radius:50%;width:16px;height:16px;transition:transform .22s cubic-bezier(.34,1.56,.64,1),background .22s;position:absolute;top:3px;left:3px;box-shadow:0 2px 5px #00000059}.device-toggle.on{background:linear-gradient(90deg,#34d399,#10b981)}.device-toggle.on:after{background:#fff;transform:translate(18px)}.device-toggle:active:after{width:20px}.device-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.alert-list{flex-direction:column;gap:8px;display:flex}.alert-row{border:1px solid var(--border);background:#94a3b80b;border-left-width:3px;border-radius:12px;align-items:center;gap:13px;padding:12px 14px;transition:background .18s,transform .18s,opacity .3s;animation:.4s both slideIn;display:flex}.alert-row:hover{background:#94a3b817;transform:translate(3px)}@keyframes slideIn{0%{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}.alert-row.critical{border-left-color:var(--red)}.alert-row.warning{border-left-color:var(--amber)}.alert-row.info{border-left-color:var(--accent)}.alert-icon{border-radius:10px;flex-shrink:0;place-items:center;width:34px;height:34px;display:grid}.alert-icon svg{width:16px;height:16px}.alert-row.critical .alert-icon{background:var(--red-soft);color:var(--red)}.alert-row.warning .alert-icon{background:var(--amber-soft);color:var(--amber)}.alert-row.info .alert-icon{color:var(--accent);background:#38bdf821}.alert-body{flex:1;min-width:0}.alert-title{flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;font-weight:600;display:flex}.alert-desc{color:var(--text-3);margin-top:2px;font-size:11.5px}.alert-meta{flex-direction:column;flex-shrink:0;align-items:flex-end;gap:5px;display:flex}.alert-time{color:var(--text-3);font-size:11px;font-family:var(--mono)}.badge{letter-spacing:.3px;white-space:nowrap;border-radius:999px;padding:2.5px 8px;font-size:10.5px;font-weight:700}.badge.open{background:var(--red-soft);color:var(--red)}.badge.acked{color:var(--accent-2);background:#818cf824}.badge.resolved{background:var(--green-soft);color:var(--green)}.alert-actions{flex-shrink:0;gap:6px;display:flex}.btn-mini{border:1px solid var(--border-strong);color:var(--text-2);cursor:pointer;background:#94a3b812;border-radius:8px;padding:5px 12px;font-size:11.5px;font-weight:600;transition:all .16s}.btn-mini:hover{color:var(--text);border-color:var(--border-strong);background:#94a3b829}.btn-mini:active{transform:scale(.93)}.btn-mini.primary{color:var(--accent);background:#38bdf824;border-color:#38bdf859}.btn-mini.primary:hover{background:#38bdf83d}.btn-mini:disabled{opacity:.4;cursor:not-allowed;transform:none}.alert-empty{text-align:center;color:var(--text-3);border:1px dashed var(--border-strong);border-radius:12px;padding:30px 10px;font-size:13px}.toasts{z-index:100;flex-direction:column;gap:10px;max-width:min(340px,100vw - 40px);display:flex;position:fixed;bottom:20px;right:20px}.toast{border:1px solid var(--border-strong);color:var(--text);background:#0d1424f5;border-left-width:3px;border-radius:12px;align-items:flex-start;gap:10px;padding:12px 14px;font-size:12.5px;animation:.35s cubic-bezier(.34,1.4,.64,1) both toastIn;display:flex;box-shadow:0 14px 34px #00000080}.toast.success{border-left-color:var(--green)}.toast.info{border-left-color:var(--accent)}.toast.warning{border-left-color:var(--amber)}.toast.out{animation:.3s both toastOut}.toast-icon{flex-shrink:0;margin-top:1px}.toast-icon svg{width:15px;height:15px}.toast.success .toast-icon{color:var(--green)}.toast.info .toast-icon{color:var(--accent)}.toast.warning .toast-icon{color:var(--amber)}.toast-title{font-size:12.5px;font-weight:700}.toast-msg{color:var(--text-2);margin-top:2px;line-height:1.5}@keyframes toastIn{0%{opacity:0;transform:translate(40px)scale(.95)}to{opacity:1;transform:none}}@keyframes toastOut{to{opacity:0;transform:translate(40px)scale(.95)}}.skeleton{background:linear-gradient(90deg,#94a3b814 25%,#94a3b829 50%,#94a3b814 75%) 0 0/200% 100%;border-radius:8px;animation:1.4s infinite shimmer}@keyframes shimmer{to{background-position:-200% 0}}@media (width>=561px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.alert-actions{flex-direction:row}}@media (width>=901px){.menu-btn,.backdrop{display:none}}@media (width>=1181px){.kpi-grid{grid-template-columns:repeat(4,1fr)}:is(.grid-2,.grid-2:has(.chart-panel)){grid-template-columns:1.6fr 1fr}}@media (width<=900px){.sidebar{box-shadow:none;transform:translate(-100%)}.sidebar.open{transform:none;box-shadow:0 0 60px #0009}.main{margin-left:0}.menu-btn{display:grid}.content{padding:16px 16px 32px}.topbar{padding:10px 16px}.updated{display:none}}@media (width<=560px){.kpi-grid{grid-template-columns:1fr;gap:12px}.kpi-value{font-size:24px}.clock{display:none}.live-badge{padding:4px 10px;font-size:11px}.panel{padding:14px}.panel-head h2{font-size:14.5px}.chart-wrap canvas{height:230px}#donutChart{height:190px}.seg button{padding:5px 10px;font-size:11.5px}.alert-actions{flex-direction:column}.alert-meta{align-items:flex-start}.device-meter{width:60px}.topbar-title{font-size:14px}}@media (width>=561px) and (width<=1180px){:is(.grid-2,.grid-2:has(.chart-panel)){grid-template-columns:1fr}}
+
+</style>
+  </head>
+  <body>
+    <div id="app">
+      <!-- ===== 侧边栏 ===== -->
+      <aside class="sidebar" id="sidebar" aria-label="主导航">
+        <div class="brand">
+          <div class="brand-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">能量云</span>
+            <span class="brand-sub">Energy Cloud</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <a class="nav-item active" href="#overview" data-nav="overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>总览</span>
+          </a>
+          <a class="nav-item" href="#generation" data-nav="generation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>发电</span>
+          </a>
+          <a class="nav-item" href="#consumption" data-nav="consumption">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+            <span>用电</span>
+          </a>
+          <a class="nav-item" href="#devices" data-nav="devices">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
+            <span>设备</span>
+          </a>
+          <a class="nav-item" href="#alerts" data-nav="alerts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span>告警</span>
+          </a>
+          <a class="nav-item" href="#reports" data-nav="reports">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 15v-3M12 15V7M17 15v-6"/></svg>
+            <span>报表</span>
+          </a>
+          <a class="nav-item" href="#settings" data-nav="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>设置</span>
+          </a>
+        </nav>
+        <div class="sidebar-foot">
+          <div class="sys-status"><span class="pulse-dot"></span>系统运行正常</div>
+          <div class="ver">v2.4.1 · 演示环境</div>
+        </div>
+      </aside>
+      <div class="backdrop" id="backdrop"></div>
+
+      <!-- ===== 主区域 ===== -->
+      <div class="main">
+        <header class="topbar">
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="topbar-title">能源监控总览</div>
+          <div class="topbar-right">
+            <span class="live-badge"><span class="pulse-dot"></span>实时</span>
+            <span class="updated">更新于 <b id="updatedAt">--:--:--</b></span>
+            <div class="clock">
+              <time id="clock">--:--:--</time>
+              <span id="clockDate">----</span>
+            </div>
+            <button class="icon-btn" id="refreshBtn" aria-label="刷新数据" title="刷新数据">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            </button>
+            <div class="avatar" title="管理员">管</div>
+          </div>
+        </header>
+
+        <main class="content" id="content">
+          <!-- 关键指标 -->
+          <section class="kpi-grid" id="kpiGrid" aria-label="关键指标"></section>
+
+          <!-- 实时功率 + 能源结构 -->
+          <section class="grid-2">
+            <div class="panel chart-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>实时功率</h2>
+                  <p class="panel-sub" id="lineSub">近 1 小时负载趋势</p>
+                </div>
+                <div class="seg" id="rangeSwitch" role="tablist" aria-label="时间范围">
+                  <button data-range="1H" class="active" role="tab">1H</button>
+                  <button data-range="6H" role="tab">6H</button>
+                  <button data-range="24H" role="tab">24H</button>
+                </div>
+              </div>
+              <div class="chart-wrap" id="lineWrap">
+                <canvas id="lineChart" aria-label="实时功率折线图"></canvas>
+                <div class="chart-tooltip" id="lineTooltip"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>能源结构</h2>
+                  <p class="panel-sub">今日发电来源占比</p>
+                </div>
+              </div>
+              <div class="donut-wrap">
+                <canvas id="donutChart" aria-label="能源结构环形图"></canvas>
+                <div class="donut-center">
+                  <span class="donut-total" id="donutTotal">--</span>
+                  <span class="donut-unit">MWh</span>
+                </div>
+              </div>
+              <ul class="legend" id="donutLegend"></ul>
+            </div>
+          </section>
+
+          <!-- 24小时用电 + 设备状态 -->
+          <section class="grid-2">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>24 小时用电</h2>
+                  <p class="panel-sub">逐小时能耗分布 · 高亮为当前时段</p>
+                </div>
+              </div>
+              <div class="chart-wrap" id="barWrap">
+                <canvas id="barChart" aria-label="24小时用电柱状图"></canvas>
+                <div class="chart-tooltip" id="barTooltip"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>设备状态</h2>
+                  <p class="panel-sub">实时功率与启停控制</p>
+                </div>
+                <span class="count-pill" id="deviceCount">--</span>
+              </div>
+              <div class="device-list" id="deviceList"></div>
+            </div>
+          </section>
+
+          <!-- 告警中心 -->
+          <section class="panel" id="alertsPanel">
+            <div class="panel-head">
+              <div>
+                <h2>告警中心</h2>
+                <p class="panel-sub">最新事件与处置状态</p>
+              </div>
+              <div class="seg" id="alertTabs" role="tablist" aria-label="告警筛选">
+                <button data-filter="all" class="active" role="tab">全部 <span class="tab-count">0</span></button>
+                <button data-filter="open" role="tab">未处理 <span class="tab-count">0</span></button>
+                <button data-filter="acked" role="tab">已确认 <span class="tab-count">0</span></button>
+              </div>
+            </div>
+            <div class="alert-list" id="alertList" aria-live="polite"></div>
+          </section>
+        </main>
+      </div>
+
+      <!-- 通知 -->
+      <div class="toasts" id="toasts" aria-live="polite"></div>
+    </div>
+  </body>
+</html>

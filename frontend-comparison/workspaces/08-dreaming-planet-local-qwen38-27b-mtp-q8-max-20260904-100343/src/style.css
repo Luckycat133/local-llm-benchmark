@@ -1,0 +1,140 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #04050a; }
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  color: #cfd8ea;
+  -webkit-font-smoothing: antialiased;
+}
+#app { position: fixed; inset: 0; }
+#app canvas { display: block; }
+
+.ui { position: absolute; z-index: 10; user-select: none; }
+
+/* ---- HUD top-left ---- */
+.hud {
+  top: 22px; left: 24px;
+  background: rgba(8, 11, 22, 0.55);
+  border: 1px solid rgba(130, 150, 200, 0.18);
+  border-radius: 14px;
+  padding: 16px 18px 14px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  max-width: 260px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+.hud h1 {
+  font-size: 17px; font-weight: 600; letter-spacing: 4px;
+  color: #e8eefc;
+  margin-bottom: 4px;
+}
+.hud .sub {
+  font-size: 11px; color: #8b97b5; letter-spacing: 1px; margin-bottom: 12px;
+}
+.rows .row {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; padding: 3px 0;
+}
+.rows .row span { color: #7f8aa8; letter-spacing: 1px; }
+.rows .row b { font-weight: 500; color: #dfe7f8; }
+.row.energy { margin-top: 8px; }
+.bar {
+  flex: 1; height: 6px; margin-left: 10px;
+  background: rgba(120, 140, 190, 0.18);
+  border-radius: 3px; overflow: hidden;
+}
+.bar i {
+  display: block; height: 100%; width: 30%;
+  background: linear-gradient(90deg, #5f8fd8, #a8c8ff);
+  border-radius: 3px;
+  transition: width 0.25s ease;
+  box-shadow: 0 0 8px rgba(140, 175, 255, 0.7);
+}
+
+/* ---- hint top-right ---- */
+.hint {
+  top: 24px; right: 26px;
+  text-align: right;
+  font-size: 11px; line-height: 1.9;
+  color: #6d7896; letter-spacing: 1px;
+}
+.hint .keys { color: #4d5674; margin-top: 4px; }
+
+/* ---- mute button ---- */
+.mute {
+  top: 126px; right: 26px;
+  background: rgba(10, 14, 26, 0.6);
+  border: 1px solid rgba(130, 150, 200, 0.22);
+  color: #aeb9d6; font-size: 12px;
+  padding: 7px 14px; border-radius: 20px;
+  cursor: pointer; letter-spacing: 1px;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s;
+}
+.mute:hover { border-color: rgba(160, 185, 255, 0.5); color: #e6edff; }
+
+/* ---- dream dock bottom ---- */
+.dock {
+  bottom: 26px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 10px; align-items: center;
+  background: rgba(8, 11, 22, 0.55);
+  border: 1px solid rgba(130, 150, 200, 0.16);
+  border-radius: 18px;
+  padding: 10px 14px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+.chip {
+  display: flex; align-items: center; gap: 7px;
+  background: rgba(30, 38, 62, 0.45);
+  border: 1px solid rgba(130, 150, 200, 0.2);
+  color: #b9c4de;
+  font-size: 13px; letter-spacing: 2px;
+  padding: 8px 14px; border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  font-family: inherit;
+}
+.chip i {
+  width: 8px; height: 8px; border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+}
+.chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(170, 195, 255, 0.55);
+  color: #eef3ff;
+  background: rgba(45, 56, 88, 0.6);
+}
+.chip.active {
+  border-color: rgba(200, 220, 255, 0.8);
+  color: #ffffff;
+  background: rgba(60, 74, 116, 0.7);
+  box-shadow: 0 0 16px rgba(150, 180, 255, 0.25);
+}
+.chip.wake {
+  border-style: dashed; color: #8b97b5;
+}
+.chip.wake:hover { color: #dfe7f8; }
+
+/* ---- toast ---- */
+.toast {
+  bottom: 96px; left: 50%; transform: translateX(-50%) translateY(8px);
+  background: rgba(10, 14, 28, 0.78);
+  border: 1px solid rgba(150, 170, 220, 0.28);
+  color: #dfe8ff;
+  font-size: 13px; letter-spacing: 1.5px;
+  padding: 10px 22px; border-radius: 22px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 720px) {
+  .hint { display: none; }
+  .hud { max-width: 200px; padding: 12px 14px; }
+  .dock { flex-wrap: wrap; justify-content: center; max-width: 92vw; bottom: 14px; }
+  .chip { font-size: 12px; padding: 7px 10px; }
+  .mute { top: 126px; }
+}

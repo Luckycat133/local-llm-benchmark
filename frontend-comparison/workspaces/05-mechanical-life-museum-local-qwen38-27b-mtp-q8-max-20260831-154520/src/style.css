@@ -1,0 +1,82 @@
+:root{
+  --brass:#c9a35b; --dim:#8a7a58; --bg:#05060a; --ink:#e8e2d0; --red:#b0563a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;}
+#app canvas{display:block;cursor:crosshair}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+
+/* ---------- title ---------- */
+.overlay{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;z-index:20;transition:opacity 1s;text-align:center}
+#title{background:radial-gradient(ellipse at 50% 38%, rgba(14,17,26,.88) 0%, rgba(5,6,10,.96) 72%)}
+#title.gone{opacity:0;pointer-events:none}
+#title .kicker{letter-spacing:.6em;color:var(--dim);font-size:12px;margin-bottom:26px;text-indent:.6em}
+#title h1{font-size:clamp(30px,5.2vw,58px);letter-spacing:.28em;color:var(--brass);
+  text-indent:.28em;text-shadow:0 0 34px rgba(201,163,91,.4);font-weight:400}
+#title .en{margin-top:14px;font-size:11px;letter-spacing:.42em;color:#71684f}
+#title .rule{width:min(420px,60vw);height:1px;margin:34px 0;background:linear-gradient(90deg,transparent,var(--brass),transparent)}
+#title ul{list-style:none;font-size:13px;line-height:2.3;color:#b8ad8f;letter-spacing:.12em}
+#title ul b{color:var(--brass);font-weight:400;margin-right:10px}
+#title .warn{margin-top:30px;font-size:11px;color:#6f6a52;letter-spacing:.2em}
+#enter{margin-top:38px;background:none;border:1px solid var(--brass);color:var(--brass);
+  font-family:inherit;font-size:15px;letter-spacing:.5em;text-indent:.5em;padding:14px 42px;
+  cursor:pointer;transition:all .4s}
+#enter:hover{background:rgba(201,163,91,.12);box-shadow:0 0 30px rgba(201,163,91,.25)}
+
+/* ---------- pause ---------- */
+#pause{background:rgba(4,5,9,.72);backdrop-filter:blur(3px);display:none}
+#pause.show{display:flex}
+#pause p{letter-spacing:.4em;color:var(--brass);font-size:14px}
+
+/* ---------- warp (transition) ---------- */
+#warp{position:fixed;inset:0;z-index:15;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:radial-gradient(ellipse at center, rgba(8,10,16,0) 20%, rgba(4,5,9,.9) 100%)}
+#warp.show{opacity:1}
+#warp .vortex{position:absolute;inset:-40%;background:conic-gradient(from 0deg,
+  transparent 0deg, rgba(201,163,91,.10) 40deg, transparent 90deg,
+  rgba(120,160,255,.08) 180deg, transparent 240deg, rgba(201,163,91,.10) 320deg, transparent 360deg);
+  animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#warp .word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-size:clamp(26px,4.6vw,52px);letter-spacing:.5em;text-indent:.5em;color:var(--ink);
+  text-shadow:0 0 40px rgba(201,163,91,.6);white-space:nowrap;animation:warpWord 3.2s ease forwards}
+#warp .word small{display:block;font-size:11px;letter-spacing:.5em;color:var(--dim);margin-top:18px}
+@keyframes warpWord{0%{opacity:0;letter-spacing:1em}25%{opacity:1}75%{opacity:1}100%{opacity:0;letter-spacing:.2em}}
+
+/* ---------- HUD ---------- */
+.hud{position:fixed;z-index:10;pointer-events:none}
+#hallTag{left:28px;top:24px}
+#hallTag .idx{font-size:11px;letter-spacing:.4em;color:var(--dim)}
+#hallTag .nm{font-size:22px;letter-spacing:.3em;color:var(--brass);margin-top:6px}
+#hallTag .sub{font-size:10px;letter-spacing:.3em;color:#6f6a52;margin-top:6px}
+#stats{right:28px;top:24px;text-align:right;font-size:11px;letter-spacing:.15em;color:#9a8f6f;line-height:2}
+#stats b{color:var(--brass);font-weight:400}
+#log{left:28px;bottom:26px;font-size:11px;line-height:1.9;color:#8f856b;letter-spacing:.06em;
+  max-width:46vw;overflow:hidden}
+#log div{opacity:0;animation:logIn .5s forwards}
+@keyframes logIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+#log div:nth-child(4){opacity:.45}#log div:nth-child(5){opacity:.2}
+#hint{left:50%;bottom:118px;transform:translateX(-50%);font-size:13px;letter-spacing:.35em;
+  color:var(--brass);text-indent:.35em;text-shadow:0 0 18px rgba(201,163,91,.5);
+  opacity:0;transition:opacity .4s}
+#hint.show{opacity:1}
+#keys{right:28px;bottom:26px;font-size:10px;letter-spacing:.18em;color:#5f5a48;text-align:right;line-height:2}
+#plate{left:50%;bottom:34px;transform:translateX(-50%);text-align:center;
+  border-top:1px solid rgba(201,163,91,.5);padding-top:12px;min-width:300px;
+  opacity:0;transition:opacity .35s}
+#plate.show{opacity:1}
+#plate .nm{font-size:17px;letter-spacing:.2em;color:var(--ink)}
+#plate .row{font-size:11px;letter-spacing:.12em;color:#9a8f6f;margin-top:7px}
+#plate .bar{display:inline-block;width:110px;height:6px;border:1px solid #5f5a48;vertical-align:middle;margin:0 8px}
+#plate .bar i{display:block;height:100%;background:linear-gradient(90deg,#5f8f6f,var(--brass));transition:width .3s}
+#plate .act{margin-top:9px;font-size:10px;letter-spacing:.28em;color:var(--dim)}
+
+/* grain + vignette */
+#vignette{position:fixed;inset:0;z-index:5;pointer-events:none;
+  background:radial-gradient(ellipse at center, rgba(0,0,0,0) 52%, rgba(0,0,0,.55) 100%)}
+#grain{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:.05;
+  background-image:repeating-conic-gradient(#fff 0 .0001%, #000 0 .0002%);background-size:173px 173px;
+  animation:grain .4s steps(3) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}100%{transform:translate(0,0)}}
