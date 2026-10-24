@@ -1,0 +1,48 @@
+{
+  "status": "complete",
+  "cases": [
+    {
+      "case": "short",
+      "wall_seconds": 33.974853916995926,
+      "usage": {
+        "prompt_tokens": 8066,
+        "completion_tokens": 43,
+        "total_tokens": 8109,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "answer": "READY",
+      "passed": true
+    },
+    {
+      "case": "short-conversation-cache",
+      "wall_seconds": 5.244569959002547,
+      "usage": {
+        "prompt_tokens": 8085,
+        "completion_tokens": 34,
+        "total_tokens": 8119,
+        "prompt_tokens_details": {
+          "cached_tokens": 8050
+        }
+      },
+      "answer": "READY",
+      "passed": true
+    },
+    {
+      "case": "agent-failure-depth",
+      "wall_seconds": 706.9358109169989,
+      "usage": {
+        "prompt_tokens": 76066,
+        "completion_tokens": 42,
+        "total_tokens": 76108,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "answer": "READY",
+      "passed": true
+    }
+  ],
+  "server_pid": 18594
+}

@@ -1,0 +1,21 @@
+{
+  "case": "off-text",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 581,
+    "completion_tokens": 43,
+    "total_tokens": 624,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 39
+    }
+  },
+  "ttft_s": 15.931559624994406,
+  "wall_s": 16.361234249998233,
+  "content": "\n\nREADY",
+  "reasoning": "",
+  "tool_calls": [],
+  "independent_answer_pass": true
+}

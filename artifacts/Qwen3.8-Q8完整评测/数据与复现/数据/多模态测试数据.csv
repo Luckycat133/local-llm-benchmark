@@ -1,0 +1,5 @@
+﻿case_id,status,score,passed,wall_seconds,prompt_tok_s,generation_tok_s,peak_memory_gb,source_path,source_line
+ocr_receipt,success,1.0,True,9.692679250001675,147.36131403402476,22.10334935538373,35.678897656,runs/qwen38-mlx-8bit-multimodal-20260911/results.jsonl,8
+spatial_shapes,success,1.0,True,6.855181624996476,240.67598356782597,22.109718149685243,36.230195316,runs/qwen38-mlx-8bit-multimodal-20260911/results.jsonl,10
+chart_reading,success,1.0,True,11.33822749999672,239.45417298088236,22.230000911204066,36.957572692,runs/qwen38-mlx-8bit-multimodal-20260911/results.jsonl,12
+multi_image_compare,success,1.0,True,7.812689459002286,245.7069146565587,22.111004983860564,36.957572692,runs/qwen38-mlx-8bit-multimodal-20260911/results.jsonl,14

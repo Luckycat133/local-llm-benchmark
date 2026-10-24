@@ -1,0 +1,71 @@
+{
+  "status": "enabled_for_next_agent_request",
+  "client_pid": 52224,
+  "old_server_pid": 52134,
+  "queue_pid": 52116,
+  "scope": "same Agent session; request boundary; no task restart",
+  "updated_at": "2026-10-01T13:04:18.012818+08:00",
+  "last_uncached_request": 19,
+  "apc_enabled_from": "2026-10-01T12:42:13.348625+08:00",
+  "server_command": [
+    "/Users/Shared/projects/local-llm-benchmark/.venv/bin/python",
+    "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/bonsai_agent_server.py",
+    "--model",
+    "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000",
+    "--prefill-step-size",
+    "256",
+    "--max-tokens",
+    "262144",
+    "--enable-thinking"
+  ],
+  "apc_settings": {
+    "APC_ENABLED": "1",
+    "APC_EXACT_CACHE_ENTRIES": "2",
+    "APC_TRACE": "1"
+  },
+  "new_server_pid": 68446,
+  "health": {
+    "status": "healthy",
+    "loaded_model": "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+    "loaded_adapter": null,
+    "loaded_models": {
+      "text_generation": {
+        "model": "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+        "adapter": null,
+        "model_kind": "text_generation"
+      }
+    },
+    "loaded_context_size": 262144,
+    "configured_context_limit": null,
+    "effective_context_limit": 262144,
+    "loaded_tool_parser": "qwen3_coder",
+    "continuous_batching_enabled": true,
+    "apc_enabled": true
+  },
+  "agent_resumed_at": "2026-10-01T12:42:17.410728+08:00",
+  "cache_stats": {
+    "block_size": 16,
+    "num_blocks": 2048,
+    "pool_used": 0,
+    "lookups_hit": 0,
+    "lookups_miss": 0,
+    "matched_tokens": 0,
+    "served_tokens": 0,
+    "token_hit_rate": 0.0,
+    "evictions": 0,
+    "stores": 0,
+    "disk_hits": 0,
+    "disk_writes": 0,
+    "exact_hits": 0,
+    "exact_stores": 4,
+    "rejects": 0,
+    "rejects_by_reason": {},
+    "last_reject": null,
+    "resident_bytes": 0,
+    "enabled": true
+  }
+}

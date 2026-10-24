@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "production_build_passed": true,
+    "threejs_html_scene": true,
+    "ocean_scene": true,
+    "animated_rendering": true,
+    "responsive_viewport": true,
+    "desktop_screenshot": true,
+    "mobile_screenshot": true,
+    "canvas_visible_in_desktop_viewport": true,
+    "canvas_visible_in_mobile_viewport": true,
+    "no_blocking_console_error": true
+  },
+  "passed": 10,
+  "total": 10,
+  "functional_score_percent": 100.0,
+  "visual_score": 4.0,
+  "visual_score_note": "canvas 与动画完整可见，海面具备波纹和远近层次，但整体曝光过高、对比度低；云粒子呈白色发光圆点，太阳与海鸥不明显，距离“越真实越好”仍有明显差距。"
+}

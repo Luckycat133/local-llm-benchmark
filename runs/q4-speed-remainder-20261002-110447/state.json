@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "pid": 90981,
+  "completed": [
+    "32768-mtp0"
+  ],
+  "agent_queue": "paused",
+  "current_case": null,
+  "worker_finished": true
+}

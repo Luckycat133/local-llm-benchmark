@@ -1,0 +1,9 @@
+{
+  "sample_count": 18,
+  "server_rss_peak_gib": 8.420486450195312,
+  "swap_start_gib": 0.0,
+  "swap_peak_gib": 0.0,
+  "memory_free_min_percent": 82.0,
+  "pressure_peak": 1,
+  "safety_reason": null
+}

@@ -1,0 +1,1 @@
+/Users/Shared/projects/local-llm-benchmark/frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-091404

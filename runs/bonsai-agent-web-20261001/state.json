@@ -1,0 +1,19 @@
+{
+  "status": "interrupted",
+  "interruption_reason": "Queue and model server disappeared after interactive execution ended; exact termination cause unconfirmed. No task terminal or independent score. Preserved; rerun uses detached process and fresh run id.",
+  "tasks": [
+    "01-threejs-ocean",
+    "02-product-landing",
+    "03-energy-dashboard",
+    "04-one-take-worlds",
+    "05-mechanical-life-museum",
+    "06-digital-life-lab",
+    "07-droplet-city",
+    "08-dreaming-planet"
+  ],
+  "completed": [],
+  "current_task": "01-threejs-ocean",
+  "updated_at": "2026-10-01T00:52:26Z",
+  "server_pid": 19882,
+  "agent_harness_pid": 19888
+}

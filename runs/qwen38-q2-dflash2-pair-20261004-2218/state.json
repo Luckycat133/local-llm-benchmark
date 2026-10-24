@@ -1,0 +1,19 @@
+{
+  "run_id": "qwen38-q2-dflash2-pair-20261004-2218",
+  "status": "interrupted",
+  "stage": "runtime_error",
+  "terminal": false,
+  "independently_scored": false,
+  "completed_cases": [
+    "8192-ar"
+  ],
+  "darkbloom_pause_authorized": true,
+  "darkbloom_restored": false,
+  "created_at": "2026-10-04T22:18:00+08:00",
+  "supersedes_harness_only_run": "qwen38-q2-dflash2-pair-20261004-2213",
+  "pid": 41268,
+  "updated_at": "2026-10-04T22:27:18+08:00",
+  "current_arm": "dflash",
+  "error": "KeyboardInterrupt()",
+  "worker_finished": true
+}

@@ -1,0 +1,42 @@
+{
+  "id": "chatcmpl-c67ff0f9-391b-4610-9471-7477a9327d8c",
+  "object": "chat.completion",
+  "created": 1789204450,
+  "model": "qwen3.8-27b",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"removed\": [\n    \"D11\"\n  ],\n  \"added\": [\n    \"G55\"\n  ],\n  \"swapped\": [\n    \"E08\",\n    \"F32\"\n  ]\n}\n```",
+        "reasoning_content": null,
+        "reasoning": null,
+        "tool_calls": null,
+        "tool_call_id": null,
+        "name": null
+      },
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2519,
+    "completion_tokens": 65,
+    "total_tokens": 2584,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "prompt_n": 2519,
+    "cache_n": 0,
+    "predicted_n": 65,
+    "prompt_ms": 10369.743877003202,
+    "prompt_per_token_ms": 4.116611304884161,
+    "prompt_per_second": 242.91824657177327,
+    "predicted_ms": 3128.0762073470214,
+    "predicted_per_token_ms": 48.12424934380033,
+    "predicted_per_second": 20.77954489961985,
+    "peak_memory": 63.944994346
+  }
+}

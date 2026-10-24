@@ -1,0 +1,33 @@
+### Page
+- Page URL: http://127.0.0.1:4176/
+- Page Title: 一镜世界列车 · One-Take Worlds
+- Console: 1 errors, 0 warnings
+### Snapshot
+```yaml
+- generic [active] [ref=e1]:
+  - generic:
+    - heading "一镜 · 世界列车" [level=1]
+    - paragraph: ONE-TAKE WORLDS · 从桌面到星辰
+  - generic:
+    - generic:
+      - generic: 01 / 05
+      - generic: 卧室桌面
+      - generic: THE DESK
+      - generic: 一切从书桌上的玩具轨道开始，车灯点亮了房间。
+  - generic: 滚动开始旅程
+  - generic:
+    - generic:
+      - generic: 桌面
+      - generic: 雨林
+      - generic: 深海
+      - generic: 赛博
+      - generic: 太空
+  - generic [ref=e4]:
+    - generic [ref=e5]: 0 km/h
+    - button "▶ 自动行驶" [ref=e6] [cursor=pointer]
+    - button "⟲ 回到起点" [ref=e7] [cursor=pointer]
+  - generic:
+    - generic: 旅程终点
+    - generic: 星尘站台 · 微光仍在车灯里
+    - button "⟲ 重新出发"
+```

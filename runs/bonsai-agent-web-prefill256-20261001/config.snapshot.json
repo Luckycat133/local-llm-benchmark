@@ -1,0 +1,48 @@
+{
+  "tasks": [
+    "01-threejs-ocean",
+    "02-product-landing",
+    "03-energy-dashboard",
+    "04-one-take-worlds",
+    "05-mechanical-life-museum",
+    "06-digital-life-lab",
+    "07-droplet-city",
+    "08-dreaming-planet"
+  ],
+  "provider": "bonsai",
+  "model": "ternary-bonsai-2-27b",
+  "server_command": [
+    "/Users/Shared/projects/local-llm-benchmark/.venv/bin/python",
+    "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/bonsai_agent_server.py",
+    "--model",
+    "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000",
+    "--prefill-step-size",
+    "256",
+    "--max-tokens",
+    "262144",
+    "--enable-thinking"
+  ],
+  "effort": "max",
+  "thinking_budget_per_turn": null,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0
+  },
+  "model_reasoning_effort": "xhigh",
+  "server_default_max_output_tokens": 262144,
+  "request_max_output_tokens": 262144,
+  "effective_output_limit": "262144 minus actual prompt tokens; native context envelope, not a separately published output maximum",
+  "isolated_workspace": true,
+  "agent_wall_timeout": null,
+  "daytime_window": "09:00-21:00 Asia/Shanghai",
+  "initial_admission_seconds": 5400
+}

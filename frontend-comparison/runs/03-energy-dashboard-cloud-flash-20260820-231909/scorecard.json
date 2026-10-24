@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "production_build_passed": true,
+    "energy_identity": true,
+    "chart_visualization": true,
+    "metric_cards": true,
+    "device_status": true,
+    "alert_list": true,
+    "responsive_layout": true,
+    "live_behavior": true,
+    "interactive_feedback": true,
+    "desktop_screenshot": true,
+    "mobile_screenshot": true,
+    "no_blocking_console_error": true
+  },
+  "passed": 12,
+  "total": 12,
+  "functional_score_percent": 100.0,
+  "visual_score": null,
+  "visual_score_note": "Reserved for blinded local-versus-cloud comparison."
+}

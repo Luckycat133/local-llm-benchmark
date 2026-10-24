@@ -1,0 +1,407 @@
+2026-10-01 15:09:57,993 - WARNING - APC internal unmasked text embedding hash workaround enabled; media/external embeddings unchanged
+INFO:     Started server process [7329]
+INFO:     Waiting for application startup.
+2026-10-01 15:09:58,010 - INFO - Pre-loading language model: /Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local
+2026-10-01 15:09:58,012 - INFO - APC enabled (block_size=16, num_blocks=2048, hash=fast, disk=False)
+2026-10-01 15:09:58,013 - INFO - Loading model: /Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local
+2026-10-01 15:10:00,165 - INFO - Model and processor loaded successfully.
+2026-10-01 15:10:00,166 - INFO - APC self-check ok mode=exact schema=v1 layers=64 types=[ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache] caps=[checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable]
+2026-10-01 15:10:00,166 - INFO - APC_TRACE self_check ok=True mode=exact schema_version=1 layers=64 unsupported=0 kv_bits=None
+2026-10-01 15:10:00,166 - INFO - Language model ready, continuous batching enabled.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60989 - "GET /health HTTP/1.1" 200 OK
+2026-10-01 15:10:00,427 - INFO - Request started: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False in_flight=1
+2026-10-01 15:10:00,437 - INFO - Bonsai context envelope: prompt=8066 requested_output=64 allowed_output=64 thinking_budget=None
+2026-10-01 15:10:00,437 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=64, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=None, presence_context_size=20, frequency_penalty=None, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort=None, thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=True, logits_processors=None, tenant_id=None)
+2026-10-01 15:10:00,445 - INFO - Generation queued: request=11d1453d0 prompt_tokens=8066 max_tokens=64 images=0 audio=0 videos=0
+2026-10-01 15:10:00,445 - INFO - Prefill started: request=11d1453d0 backend=continuous_batching prompt_tokens=8066 images=0 audio=0 videos=0
+2026-10-01 15:10:00,447 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-01 15:10:01,471 - INFO - Prefill progress: request=11d1453d0 tokens=256/8066 (3.2%)
+2026-10-01 15:10:02,399 - INFO - Prefill progress: request=11d1453d0 tokens=512/8066 (6.3%)
+2026-10-01 15:10:03,318 - INFO - Prefill progress: request=11d1453d0 tokens=768/8066 (9.5%)
+2026-10-01 15:10:04,264 - INFO - Prefill progress: request=11d1453d0 tokens=1024/8066 (12.7%)
+2026-10-01 15:10:05,163 - INFO - Prefill progress: request=11d1453d0 tokens=1280/8066 (15.9%)
+2026-10-01 15:10:06,053 - INFO - Prefill progress: request=11d1453d0 tokens=1536/8066 (19.0%)
+2026-10-01 15:10:06,953 - INFO - Prefill progress: request=11d1453d0 tokens=1792/8066 (22.2%)
+2026-10-01 15:10:07,848 - INFO - Prefill progress: request=11d1453d0 tokens=2048/8066 (25.4%)
+2026-10-01 15:10:08,736 - INFO - Prefill progress: request=11d1453d0 tokens=2304/8066 (28.6%)
+2026-10-01 15:10:09,633 - INFO - Prefill progress: request=11d1453d0 tokens=2560/8066 (31.7%)
+2026-10-01 15:10:10,532 - INFO - Prefill progress: request=11d1453d0 tokens=2816/8066 (34.9%)
+2026-10-01 15:10:11,433 - INFO - Prefill progress: request=11d1453d0 tokens=3072/8066 (38.1%)
+2026-10-01 15:10:12,340 - INFO - Prefill progress: request=11d1453d0 tokens=3328/8066 (41.3%)
+2026-10-01 15:10:13,258 - INFO - Prefill progress: request=11d1453d0 tokens=3584/8066 (44.4%)
+2026-10-01 15:10:14,177 - INFO - Prefill progress: request=11d1453d0 tokens=3840/8066 (47.6%)
+2026-10-01 15:10:15,070 - INFO - Prefill progress: request=11d1453d0 tokens=4096/8066 (50.8%)
+2026-10-01 15:10:15,971 - INFO - Prefill progress: request=11d1453d0 tokens=4352/8066 (54.0%)
+2026-10-01 15:10:16,893 - INFO - Prefill progress: request=11d1453d0 tokens=4608/8066 (57.1%)
+2026-10-01 15:10:17,856 - INFO - Prefill progress: request=11d1453d0 tokens=4864/8066 (60.3%)
+2026-10-01 15:10:18,775 - INFO - Prefill progress: request=11d1453d0 tokens=5120/8066 (63.5%)
+2026-10-01 15:10:19,683 - INFO - Prefill progress: request=11d1453d0 tokens=5376/8066 (66.7%)
+2026-10-01 15:10:20,590 - INFO - Prefill progress: request=11d1453d0 tokens=5632/8066 (69.8%)
+2026-10-01 15:10:21,506 - INFO - Prefill progress: request=11d1453d0 tokens=5888/8066 (73.0%)
+2026-10-01 15:10:22,418 - INFO - Prefill progress: request=11d1453d0 tokens=6144/8066 (76.2%)
+2026-10-01 15:10:23,339 - INFO - Prefill progress: request=11d1453d0 tokens=6400/8066 (79.3%)
+2026-10-01 15:10:24,264 - INFO - Prefill progress: request=11d1453d0 tokens=6656/8066 (82.5%)
+2026-10-01 15:10:25,198 - INFO - Prefill progress: request=11d1453d0 tokens=6912/8066 (85.7%)
+2026-10-01 15:10:26,131 - INFO - Prefill progress: request=11d1453d0 tokens=7168/8066 (88.9%)
+2026-10-01 15:10:27,065 - INFO - Prefill progress: request=11d1453d0 tokens=7424/8066 (92.0%)
+2026-10-01 15:10:27,999 - INFO - Prefill progress: request=11d1453d0 tokens=7680/8066 (95.2%)
+2026-10-01 15:10:28,932 - INFO - Prefill progress: request=11d1453d0 tokens=7936/8066 (98.4%)
+2026-10-01 15:10:29,554 - INFO - APC_TRACE store mode=exact ok=True token_len=8050 layers=64
+2026-10-01 15:10:29,562 - INFO - Prefill progress: request=11d1453d0 tokens=8050/8066 (99.8%)
+2026-10-01 15:10:29,868 - INFO - APC_TRACE store mode=exact ok=True token_len=8066 layers=64
+2026-10-01 15:10:29,872 - INFO - Prefill completed: request=11d1453d0 prompt_tokens=8066 cached_tokens=0 elapsed=29.413s rate=274.2 tok/s
+2026-10-01 15:10:29,986 - INFO - Decode started: request=11d1453d0 time_to_first_token=29.549s
+2026-10-01 15:10:30,967 - INFO - Decode progress: request=11d1453d0 generated_tokens=10 elapsed=0.981s rate=9.1 tok/s
+2026-10-01 15:10:32,055 - INFO - Decode progress: request=11d1453d0 generated_tokens=20 elapsed=2.069s rate=9.5 tok/s
+2026-10-01 15:10:33,145 - INFO - Decode progress: request=11d1453d0 generated_tokens=30 elapsed=3.160s rate=8.9 tok/s
+2026-10-01 15:10:34,251 - INFO - Decode progress: request=11d1453d0 generated_tokens=40 elapsed=4.265s rate=8.8 tok/s
+2026-10-01 15:10:34,598 - INFO - Decode completed: request=11d1453d0 generated_tokens=43 elapsed=4.612s rate=9.1 tok/s finish_reason=stop
+2026-10-01 15:10:34,628 - INFO - Request completed: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False backend=continuous_batching prompt_tokens=8066 generated_tokens=43 elapsed=34.233s prefill=274.2 tok/s decode=9.3 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:60990 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-01 15:10:34,632 - INFO - Request started: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False in_flight=1
+2026-10-01 15:10:34,640 - INFO - Bonsai context envelope: prompt=8085 requested_output=64 allowed_output=64 thinking_budget=None
+2026-10-01 15:10:34,640 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=64, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=None, presence_context_size=20, frequency_penalty=None, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort=None, thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=True, logits_processors=None, tenant_id=None)
+2026-10-01 15:10:34,648 - INFO - Generation queued: request=11d127170 prompt_tokens=8085 max_tokens=64 images=0 audio=0 videos=0
+2026-10-01 15:10:34,649 - INFO - Prefill started: request=11d127170 backend=continuous_batching prompt_tokens=8085 images=0 audio=0 videos=0
+2026-10-01 15:10:34,651 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-01 15:10:34,989 - INFO - APC_TRACE store mode=exact ok=True token_len=8069 layers=64
+2026-10-01 15:10:35,001 - INFO - Prefill progress: request=11d127170 tokens=8069/8085 (99.8%)
+2026-10-01 15:10:35,339 - INFO - APC_TRACE store mode=exact ok=True token_len=8085 layers=64
+2026-10-01 15:10:35,350 - INFO - Prefill completed: request=11d127170 prompt_tokens=8085 cached_tokens=8050 elapsed=0.664s rate=12172.2 tok/s
+2026-10-01 15:10:35,499 - INFO - Decode started: request=11d127170 time_to_first_token=0.858s
+2026-10-01 15:10:36,658 - INFO - Decode progress: request=11d127170 generated_tokens=10 elapsed=1.159s rate=8.3 tok/s
+2026-10-01 15:10:37,940 - INFO - Decode progress: request=11d127170 generated_tokens=20 elapsed=2.441s rate=8.2 tok/s
+2026-10-01 15:10:39,258 - INFO - Decode progress: request=11d127170 generated_tokens=30 elapsed=3.759s rate=7.8 tok/s
+2026-10-01 15:10:39,812 - INFO - Decode completed: request=11d127170 generated_tokens=34 elapsed=4.314s rate=7.7 tok/s finish_reason=stop
+2026-10-01 15:10:39,875 - INFO - Request completed: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False backend=continuous_batching prompt_tokens=8085 generated_tokens=34 elapsed=5.244s prefill=12172.2 tok/s decode=7.9 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:61191 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-01 15:10:39,880 - INFO - Request started: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False in_flight=1
+2026-10-01 15:10:39,957 - INFO - Bonsai context envelope: prompt=76066 requested_output=64 allowed_output=64 thinking_budget=None
+2026-10-01 15:10:39,957 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=64, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=None, presence_context_size=20, frequency_penalty=None, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort=None, thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=True, logits_processors=None, tenant_id=None)
+2026-10-01 15:10:40,034 - INFO - Generation queued: request=71a92dcd40 prompt_tokens=76066 max_tokens=64 images=0 audio=0 videos=0
+2026-10-01 15:10:40,035 - INFO - Prefill started: request=71a92dcd40 backend=continuous_batching prompt_tokens=76066 images=0 audio=0 videos=0
+2026-10-01 15:10:40,044 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-01 15:10:41,009 - INFO - Prefill progress: request=71a92dcd40 tokens=256/76066 (0.3%)
+2026-10-01 15:10:41,875 - INFO - Prefill progress: request=71a92dcd40 tokens=512/76066 (0.7%)
+2026-10-01 15:10:42,738 - INFO - Prefill progress: request=71a92dcd40 tokens=768/76066 (1.0%)
+2026-10-01 15:10:43,597 - INFO - Prefill progress: request=71a92dcd40 tokens=1024/76066 (1.3%)
+2026-10-01 15:10:44,464 - INFO - Prefill progress: request=71a92dcd40 tokens=1280/76066 (1.7%)
+2026-10-01 15:10:45,325 - INFO - Prefill progress: request=71a92dcd40 tokens=1536/76066 (2.0%)
+2026-10-01 15:10:46,191 - INFO - Prefill progress: request=71a92dcd40 tokens=1792/76066 (2.4%)
+2026-10-01 15:10:47,058 - INFO - Prefill progress: request=71a92dcd40 tokens=2048/76066 (2.7%)
+2026-10-01 15:10:47,931 - INFO - Prefill progress: request=71a92dcd40 tokens=2304/76066 (3.0%)
+2026-10-01 15:10:48,800 - INFO - Prefill progress: request=71a92dcd40 tokens=2560/76066 (3.4%)
+2026-10-01 15:10:49,674 - INFO - Prefill progress: request=71a92dcd40 tokens=2816/76066 (3.7%)
+2026-10-01 15:10:50,552 - INFO - Prefill progress: request=71a92dcd40 tokens=3072/76066 (4.0%)
+2026-10-01 15:10:51,448 - INFO - Prefill progress: request=71a92dcd40 tokens=3328/76066 (4.4%)
+2026-10-01 15:10:52,336 - INFO - Prefill progress: request=71a92dcd40 tokens=3584/76066 (4.7%)
+2026-10-01 15:10:53,226 - INFO - Prefill progress: request=71a92dcd40 tokens=3840/76066 (5.0%)
+2026-10-01 15:10:54,166 - INFO - Prefill progress: request=71a92dcd40 tokens=4096/76066 (5.4%)
+2026-10-01 15:10:55,066 - INFO - Prefill progress: request=71a92dcd40 tokens=4352/76066 (5.7%)
+2026-10-01 15:10:55,970 - INFO - Prefill progress: request=71a92dcd40 tokens=4608/76066 (6.1%)
+2026-10-01 15:10:56,872 - INFO - Prefill progress: request=71a92dcd40 tokens=4864/76066 (6.4%)
+2026-10-01 15:10:57,778 - INFO - Prefill progress: request=71a92dcd40 tokens=5120/76066 (6.7%)
+2026-10-01 15:10:58,693 - INFO - Prefill progress: request=71a92dcd40 tokens=5376/76066 (7.1%)
+2026-10-01 15:10:59,601 - INFO - Prefill progress: request=71a92dcd40 tokens=5632/76066 (7.4%)
+2026-10-01 15:11:00,523 - INFO - Prefill progress: request=71a92dcd40 tokens=5888/76066 (7.7%)
+2026-10-01 15:11:01,444 - INFO - Prefill progress: request=71a92dcd40 tokens=6144/76066 (8.1%)
+2026-10-01 15:11:02,373 - INFO - Prefill progress: request=71a92dcd40 tokens=6400/76066 (8.4%)
+2026-10-01 15:11:03,307 - INFO - Prefill progress: request=71a92dcd40 tokens=6656/76066 (8.8%)
+2026-10-01 15:11:04,239 - INFO - Prefill progress: request=71a92dcd40 tokens=6912/76066 (9.1%)
+2026-10-01 15:11:05,167 - INFO - Prefill progress: request=71a92dcd40 tokens=7168/76066 (9.4%)
+2026-10-01 15:11:06,107 - INFO - Prefill progress: request=71a92dcd40 tokens=7424/76066 (9.8%)
+2026-10-01 15:11:07,040 - INFO - Prefill progress: request=71a92dcd40 tokens=7680/76066 (10.1%)
+2026-10-01 15:11:07,976 - INFO - Prefill progress: request=71a92dcd40 tokens=7936/76066 (10.4%)
+2026-10-01 15:11:08,916 - INFO - Prefill progress: request=71a92dcd40 tokens=8192/76066 (10.8%)
+2026-10-01 15:11:09,857 - INFO - Prefill progress: request=71a92dcd40 tokens=8448/76066 (11.1%)
+2026-10-01 15:11:10,799 - INFO - Prefill progress: request=71a92dcd40 tokens=8704/76066 (11.4%)
+2026-10-01 15:11:11,780 - INFO - Prefill progress: request=71a92dcd40 tokens=8960/76066 (11.8%)
+2026-10-01 15:11:12,765 - INFO - Prefill progress: request=71a92dcd40 tokens=9216/76066 (12.1%)
+2026-10-01 15:11:13,748 - INFO - Prefill progress: request=71a92dcd40 tokens=9472/76066 (12.5%)
+2026-10-01 15:11:14,736 - INFO - Prefill progress: request=71a92dcd40 tokens=9728/76066 (12.8%)
+2026-10-01 15:11:15,720 - INFO - Prefill progress: request=71a92dcd40 tokens=9984/76066 (13.1%)
+2026-10-01 15:11:16,709 - INFO - Prefill progress: request=71a92dcd40 tokens=10240/76066 (13.5%)
+2026-10-01 15:11:17,703 - INFO - Prefill progress: request=71a92dcd40 tokens=10496/76066 (13.8%)
+2026-10-01 15:11:18,701 - INFO - Prefill progress: request=71a92dcd40 tokens=10752/76066 (14.1%)
+2026-10-01 15:11:19,701 - INFO - Prefill progress: request=71a92dcd40 tokens=11008/76066 (14.5%)
+2026-10-01 15:11:20,707 - INFO - Prefill progress: request=71a92dcd40 tokens=11264/76066 (14.8%)
+2026-10-01 15:11:21,714 - INFO - Prefill progress: request=71a92dcd40 tokens=11520/76066 (15.1%)
+2026-10-01 15:11:22,729 - INFO - Prefill progress: request=71a92dcd40 tokens=11776/76066 (15.5%)
+2026-10-01 15:11:23,720 - INFO - Prefill progress: request=71a92dcd40 tokens=12032/76066 (15.8%)
+2026-10-01 15:11:24,706 - INFO - Prefill progress: request=71a92dcd40 tokens=12288/76066 (16.2%)
+2026-10-01 15:11:25,694 - INFO - Prefill progress: request=71a92dcd40 tokens=12544/76066 (16.5%)
+2026-10-01 15:11:26,683 - INFO - Prefill progress: request=71a92dcd40 tokens=12800/76066 (16.8%)
+2026-10-01 15:11:27,678 - INFO - Prefill progress: request=71a92dcd40 tokens=13056/76066 (17.2%)
+2026-10-01 15:11:28,682 - INFO - Prefill progress: request=71a92dcd40 tokens=13312/76066 (17.5%)
+2026-10-01 15:11:29,691 - INFO - Prefill progress: request=71a92dcd40 tokens=13568/76066 (17.8%)
+2026-10-01 15:11:30,695 - INFO - Prefill progress: request=71a92dcd40 tokens=13824/76066 (18.2%)
+2026-10-01 15:11:31,707 - INFO - Prefill progress: request=71a92dcd40 tokens=14080/76066 (18.5%)
+2026-10-01 15:11:32,732 - INFO - Prefill progress: request=71a92dcd40 tokens=14336/76066 (18.8%)
+2026-10-01 15:11:33,751 - INFO - Prefill progress: request=71a92dcd40 tokens=14592/76066 (19.2%)
+2026-10-01 15:11:34,779 - INFO - Prefill progress: request=71a92dcd40 tokens=14848/76066 (19.5%)
+2026-10-01 15:11:35,819 - INFO - Prefill progress: request=71a92dcd40 tokens=15104/76066 (19.9%)
+2026-10-01 15:11:36,859 - INFO - Prefill progress: request=71a92dcd40 tokens=15360/76066 (20.2%)
+2026-10-01 15:11:37,892 - INFO - Prefill progress: request=71a92dcd40 tokens=15616/76066 (20.5%)
+2026-10-01 15:11:38,945 - INFO - Prefill progress: request=71a92dcd40 tokens=15872/76066 (20.9%)
+2026-10-01 15:11:39,996 - INFO - Prefill progress: request=71a92dcd40 tokens=16128/76066 (21.2%)
+2026-10-01 15:11:41,066 - INFO - Prefill progress: request=71a92dcd40 tokens=16384/76066 (21.5%)
+2026-10-01 15:11:42,135 - INFO - Prefill progress: request=71a92dcd40 tokens=16640/76066 (21.9%)
+2026-10-01 15:11:43,210 - INFO - Prefill progress: request=71a92dcd40 tokens=16896/76066 (22.2%)
+2026-10-01 15:11:44,284 - INFO - Prefill progress: request=71a92dcd40 tokens=17152/76066 (22.5%)
+2026-10-01 15:11:45,367 - INFO - Prefill progress: request=71a92dcd40 tokens=17408/76066 (22.9%)
+2026-10-01 15:11:46,448 - INFO - Prefill progress: request=71a92dcd40 tokens=17664/76066 (23.2%)
+2026-10-01 15:11:47,540 - INFO - Prefill progress: request=71a92dcd40 tokens=17920/76066 (23.6%)
+2026-10-01 15:11:48,625 - INFO - Prefill progress: request=71a92dcd40 tokens=18176/76066 (23.9%)
+2026-10-01 15:11:49,720 - INFO - Prefill progress: request=71a92dcd40 tokens=18432/76066 (24.2%)
+2026-10-01 15:11:50,828 - INFO - Prefill progress: request=71a92dcd40 tokens=18688/76066 (24.6%)
+2026-10-01 15:11:51,951 - INFO - Prefill progress: request=71a92dcd40 tokens=18944/76066 (24.9%)
+2026-10-01 15:11:53,071 - INFO - Prefill progress: request=71a92dcd40 tokens=19200/76066 (25.2%)
+2026-10-01 15:11:54,198 - INFO - Prefill progress: request=71a92dcd40 tokens=19456/76066 (25.6%)
+2026-10-01 15:11:55,331 - INFO - Prefill progress: request=71a92dcd40 tokens=19712/76066 (25.9%)
+2026-10-01 15:11:56,475 - INFO - Prefill progress: request=71a92dcd40 tokens=19968/76066 (26.3%)
+2026-10-01 15:11:57,620 - INFO - Prefill progress: request=71a92dcd40 tokens=20224/76066 (26.6%)
+2026-10-01 15:11:58,780 - INFO - Prefill progress: request=71a92dcd40 tokens=20480/76066 (26.9%)
+2026-10-01 15:11:59,945 - INFO - Prefill progress: request=71a92dcd40 tokens=20736/76066 (27.3%)
+2026-10-01 15:12:01,122 - INFO - Prefill progress: request=71a92dcd40 tokens=20992/76066 (27.6%)
+2026-10-01 15:12:02,310 - INFO - Prefill progress: request=71a92dcd40 tokens=21248/76066 (27.9%)
+2026-10-01 15:12:03,496 - INFO - Prefill progress: request=71a92dcd40 tokens=21504/76066 (28.3%)
+2026-10-01 15:12:04,720 - INFO - Prefill progress: request=71a92dcd40 tokens=21760/76066 (28.6%)
+2026-10-01 15:12:05,978 - INFO - Prefill progress: request=71a92dcd40 tokens=22016/76066 (28.9%)
+2026-10-01 15:12:07,219 - INFO - Prefill progress: request=71a92dcd40 tokens=22272/76066 (29.3%)
+2026-10-01 15:12:08,469 - INFO - Prefill progress: request=71a92dcd40 tokens=22528/76066 (29.6%)
+2026-10-01 15:12:09,719 - INFO - Prefill progress: request=71a92dcd40 tokens=22784/76066 (30.0%)
+2026-10-01 15:12:11,001 - INFO - Prefill progress: request=71a92dcd40 tokens=23040/76066 (30.3%)
+2026-10-01 15:12:12,280 - INFO - Prefill progress: request=71a92dcd40 tokens=23296/76066 (30.6%)
+2026-10-01 15:12:13,585 - INFO - Prefill progress: request=71a92dcd40 tokens=23552/76066 (31.0%)
+2026-10-01 15:12:14,890 - INFO - Prefill progress: request=71a92dcd40 tokens=23808/76066 (31.3%)
+2026-10-01 15:12:16,220 - INFO - Prefill progress: request=71a92dcd40 tokens=24064/76066 (31.6%)
+2026-10-01 15:12:17,555 - INFO - Prefill progress: request=71a92dcd40 tokens=24320/76066 (32.0%)
+2026-10-01 15:12:18,914 - INFO - Prefill progress: request=71a92dcd40 tokens=24576/76066 (32.3%)
+2026-10-01 15:12:20,282 - INFO - Prefill progress: request=71a92dcd40 tokens=24832/76066 (32.6%)
+2026-10-01 15:12:21,674 - INFO - Prefill progress: request=71a92dcd40 tokens=25088/76066 (33.0%)
+2026-10-01 15:12:23,072 - INFO - Prefill progress: request=71a92dcd40 tokens=25344/76066 (33.3%)
+2026-10-01 15:12:24,507 - INFO - Prefill progress: request=71a92dcd40 tokens=25600/76066 (33.7%)
+2026-10-01 15:12:25,940 - INFO - Prefill progress: request=71a92dcd40 tokens=25856/76066 (34.0%)
+2026-10-01 15:12:27,400 - INFO - Prefill progress: request=71a92dcd40 tokens=26112/76066 (34.3%)
+2026-10-01 15:12:28,847 - INFO - Prefill progress: request=71a92dcd40 tokens=26368/76066 (34.7%)
+2026-10-01 15:12:30,313 - INFO - Prefill progress: request=71a92dcd40 tokens=26624/76066 (35.0%)
+2026-10-01 15:12:31,782 - INFO - Prefill progress: request=71a92dcd40 tokens=26880/76066 (35.3%)
+2026-10-01 15:12:33,259 - INFO - Prefill progress: request=71a92dcd40 tokens=27136/76066 (35.7%)
+2026-10-01 15:12:34,747 - INFO - Prefill progress: request=71a92dcd40 tokens=27392/76066 (36.0%)
+2026-10-01 15:12:36,256 - INFO - Prefill progress: request=71a92dcd40 tokens=27648/76066 (36.3%)
+2026-10-01 15:12:37,752 - INFO - Prefill progress: request=71a92dcd40 tokens=27904/76066 (36.7%)
+2026-10-01 15:12:39,274 - INFO - Prefill progress: request=71a92dcd40 tokens=28160/76066 (37.0%)
+2026-10-01 15:12:40,800 - INFO - Prefill progress: request=71a92dcd40 tokens=28416/76066 (37.4%)
+2026-10-01 15:12:42,328 - INFO - Prefill progress: request=71a92dcd40 tokens=28672/76066 (37.7%)
+2026-10-01 15:12:43,886 - INFO - Prefill progress: request=71a92dcd40 tokens=28928/76066 (38.0%)
+2026-10-01 15:12:45,444 - INFO - Prefill progress: request=71a92dcd40 tokens=29184/76066 (38.4%)
+2026-10-01 15:12:47,026 - INFO - Prefill progress: request=71a92dcd40 tokens=29440/76066 (38.7%)
+2026-10-01 15:12:48,624 - INFO - Prefill progress: request=71a92dcd40 tokens=29696/76066 (39.0%)
+2026-10-01 15:12:50,224 - INFO - Prefill progress: request=71a92dcd40 tokens=29952/76066 (39.4%)
+2026-10-01 15:12:51,825 - INFO - Prefill progress: request=71a92dcd40 tokens=30208/76066 (39.7%)
+2026-10-01 15:12:53,426 - INFO - Prefill progress: request=71a92dcd40 tokens=30464/76066 (40.0%)
+2026-10-01 15:12:55,044 - INFO - Prefill progress: request=71a92dcd40 tokens=30720/76066 (40.4%)
+2026-10-01 15:12:56,666 - INFO - Prefill progress: request=71a92dcd40 tokens=30976/76066 (40.7%)
+2026-10-01 15:12:58,318 - INFO - Prefill progress: request=71a92dcd40 tokens=31232/76066 (41.1%)
+2026-10-01 15:12:59,936 - INFO - Prefill progress: request=71a92dcd40 tokens=31488/76066 (41.4%)
+2026-10-01 15:13:01,596 - INFO - Prefill progress: request=71a92dcd40 tokens=31744/76066 (41.7%)
+2026-10-01 15:13:03,259 - INFO - Prefill progress: request=71a92dcd40 tokens=32000/76066 (42.1%)
+2026-10-01 15:13:04,935 - INFO - Prefill progress: request=71a92dcd40 tokens=32256/76066 (42.4%)
+2026-10-01 15:13:06,614 - INFO - Prefill progress: request=71a92dcd40 tokens=32512/76066 (42.7%)
+2026-10-01 15:13:08,293 - INFO - Prefill progress: request=71a92dcd40 tokens=32768/76066 (43.1%)
+2026-10-01 15:13:09,976 - INFO - Prefill progress: request=71a92dcd40 tokens=33024/76066 (43.4%)
+2026-10-01 15:13:11,667 - INFO - Prefill progress: request=71a92dcd40 tokens=33280/76066 (43.8%)
+2026-10-01 15:13:13,354 - INFO - Prefill progress: request=71a92dcd40 tokens=33536/76066 (44.1%)
+2026-10-01 15:13:15,072 - INFO - Prefill progress: request=71a92dcd40 tokens=33792/76066 (44.4%)
+2026-10-01 15:13:16,776 - INFO - Prefill progress: request=71a92dcd40 tokens=34048/76066 (44.8%)
+2026-10-01 15:13:18,488 - INFO - Prefill progress: request=71a92dcd40 tokens=34304/76066 (45.1%)
+2026-10-01 15:13:20,196 - INFO - Prefill progress: request=71a92dcd40 tokens=34560/76066 (45.4%)
+2026-10-01 15:13:21,890 - INFO - Prefill progress: request=71a92dcd40 tokens=34816/76066 (45.8%)
+2026-10-01 15:13:23,599 - INFO - Prefill progress: request=71a92dcd40 tokens=35072/76066 (46.1%)
+2026-10-01 15:13:25,312 - INFO - Prefill progress: request=71a92dcd40 tokens=35328/76066 (46.4%)
+2026-10-01 15:13:27,042 - INFO - Prefill progress: request=71a92dcd40 tokens=35584/76066 (46.8%)
+2026-10-01 15:13:28,776 - INFO - Prefill progress: request=71a92dcd40 tokens=35840/76066 (47.1%)
+2026-10-01 15:13:30,551 - INFO - Prefill progress: request=71a92dcd40 tokens=36096/76066 (47.5%)
+2026-10-01 15:13:32,294 - INFO - Prefill progress: request=71a92dcd40 tokens=36352/76066 (47.8%)
+2026-10-01 15:13:34,016 - INFO - Prefill progress: request=71a92dcd40 tokens=36608/76066 (48.1%)
+2026-10-01 15:13:35,759 - INFO - Prefill progress: request=71a92dcd40 tokens=36864/76066 (48.5%)
+2026-10-01 15:13:37,509 - INFO - Prefill progress: request=71a92dcd40 tokens=37120/76066 (48.8%)
+2026-10-01 15:13:39,285 - INFO - Prefill progress: request=71a92dcd40 tokens=37376/76066 (49.1%)
+2026-10-01 15:13:41,045 - INFO - Prefill progress: request=71a92dcd40 tokens=37632/76066 (49.5%)
+2026-10-01 15:13:42,850 - INFO - Prefill progress: request=71a92dcd40 tokens=37888/76066 (49.8%)
+2026-10-01 15:13:44,567 - INFO - Prefill progress: request=71a92dcd40 tokens=38144/76066 (50.1%)
+2026-10-01 15:13:46,315 - INFO - Prefill progress: request=71a92dcd40 tokens=38400/76066 (50.5%)
+2026-10-01 15:13:48,070 - INFO - Prefill progress: request=71a92dcd40 tokens=38656/76066 (50.8%)
+2026-10-01 15:13:49,838 - INFO - Prefill progress: request=71a92dcd40 tokens=38912/76066 (51.2%)
+2026-10-01 15:13:51,618 - INFO - Prefill progress: request=71a92dcd40 tokens=39168/76066 (51.5%)
+2026-10-01 15:13:53,396 - INFO - Prefill progress: request=71a92dcd40 tokens=39424/76066 (51.8%)
+2026-10-01 15:13:55,182 - INFO - Prefill progress: request=71a92dcd40 tokens=39680/76066 (52.2%)
+2026-10-01 15:13:57,013 - INFO - Prefill progress: request=71a92dcd40 tokens=39936/76066 (52.5%)
+2026-10-01 15:13:58,811 - INFO - Prefill progress: request=71a92dcd40 tokens=40192/76066 (52.8%)
+2026-10-01 15:14:00,617 - INFO - Prefill progress: request=71a92dcd40 tokens=40448/76066 (53.2%)
+2026-10-01 15:14:02,428 - INFO - Prefill progress: request=71a92dcd40 tokens=40704/76066 (53.5%)
+2026-10-01 15:14:04,233 - INFO - Prefill progress: request=71a92dcd40 tokens=40960/76066 (53.8%)
+2026-10-01 15:14:06,052 - INFO - Prefill progress: request=71a92dcd40 tokens=41216/76066 (54.2%)
+2026-10-01 15:14:07,866 - INFO - Prefill progress: request=71a92dcd40 tokens=41472/76066 (54.5%)
+2026-10-01 15:14:09,714 - INFO - Prefill progress: request=71a92dcd40 tokens=41728/76066 (54.9%)
+2026-10-01 15:14:11,530 - INFO - Prefill progress: request=71a92dcd40 tokens=41984/76066 (55.2%)
+2026-10-01 15:14:13,363 - INFO - Prefill progress: request=71a92dcd40 tokens=42240/76066 (55.5%)
+2026-10-01 15:14:15,224 - INFO - Prefill progress: request=71a92dcd40 tokens=42496/76066 (55.9%)
+2026-10-01 15:14:17,057 - INFO - Prefill progress: request=71a92dcd40 tokens=42752/76066 (56.2%)
+2026-10-01 15:14:18,877 - INFO - Prefill progress: request=71a92dcd40 tokens=43008/76066 (56.5%)
+2026-10-01 15:14:20,726 - INFO - Prefill progress: request=71a92dcd40 tokens=43264/76066 (56.9%)
+2026-10-01 15:14:22,567 - INFO - Prefill progress: request=71a92dcd40 tokens=43520/76066 (57.2%)
+2026-10-01 15:14:24,419 - INFO - Prefill progress: request=71a92dcd40 tokens=43776/76066 (57.6%)
+2026-10-01 15:14:26,263 - INFO - Prefill progress: request=71a92dcd40 tokens=44032/76066 (57.9%)
+2026-10-01 15:14:28,126 - INFO - Prefill progress: request=71a92dcd40 tokens=44288/76066 (58.2%)
+2026-10-01 15:14:30,006 - INFO - Prefill progress: request=71a92dcd40 tokens=44544/76066 (58.6%)
+2026-10-01 15:14:31,858 - INFO - Prefill progress: request=71a92dcd40 tokens=44800/76066 (58.9%)
+2026-10-01 15:14:33,731 - INFO - Prefill progress: request=71a92dcd40 tokens=45056/76066 (59.2%)
+2026-10-01 15:14:35,606 - INFO - Prefill progress: request=71a92dcd40 tokens=45312/76066 (59.6%)
+2026-10-01 15:14:37,478 - INFO - Prefill progress: request=71a92dcd40 tokens=45568/76066 (59.9%)
+2026-10-01 15:14:39,328 - INFO - Prefill progress: request=71a92dcd40 tokens=45824/76066 (60.2%)
+2026-10-01 15:14:41,201 - INFO - Prefill progress: request=71a92dcd40 tokens=46080/76066 (60.6%)
+2026-10-01 15:14:43,086 - INFO - Prefill progress: request=71a92dcd40 tokens=46336/76066 (60.9%)
+2026-10-01 15:14:44,962 - INFO - Prefill progress: request=71a92dcd40 tokens=46592/76066 (61.3%)
+2026-10-01 15:14:46,837 - INFO - Prefill progress: request=71a92dcd40 tokens=46848/76066 (61.6%)
+2026-10-01 15:14:48,719 - INFO - Prefill progress: request=71a92dcd40 tokens=47104/76066 (61.9%)
+2026-10-01 15:14:50,614 - INFO - Prefill progress: request=71a92dcd40 tokens=47360/76066 (62.3%)
+2026-10-01 15:14:52,524 - INFO - Prefill progress: request=71a92dcd40 tokens=47616/76066 (62.6%)
+2026-10-01 15:14:54,420 - INFO - Prefill progress: request=71a92dcd40 tokens=47872/76066 (62.9%)
+2026-10-01 15:14:56,358 - INFO - Prefill progress: request=71a92dcd40 tokens=48128/76066 (63.3%)
+2026-10-01 15:14:58,310 - INFO - Prefill progress: request=71a92dcd40 tokens=48384/76066 (63.6%)
+2026-10-01 15:15:00,220 - INFO - Prefill progress: request=71a92dcd40 tokens=48640/76066 (63.9%)
+2026-10-01 15:15:02,153 - INFO - Prefill progress: request=71a92dcd40 tokens=48896/76066 (64.3%)
+2026-10-01 15:15:04,069 - INFO - Prefill progress: request=71a92dcd40 tokens=49152/76066 (64.6%)
+2026-10-01 15:15:05,999 - INFO - Prefill progress: request=71a92dcd40 tokens=49408/76066 (65.0%)
+2026-10-01 15:15:07,929 - INFO - Prefill progress: request=71a92dcd40 tokens=49664/76066 (65.3%)
+2026-10-01 15:15:09,869 - INFO - Prefill progress: request=71a92dcd40 tokens=49920/76066 (65.6%)
+2026-10-01 15:15:11,801 - INFO - Prefill progress: request=71a92dcd40 tokens=50176/76066 (66.0%)
+2026-10-01 15:15:13,770 - INFO - Prefill progress: request=71a92dcd40 tokens=50432/76066 (66.3%)
+2026-10-01 15:15:15,745 - INFO - Prefill progress: request=71a92dcd40 tokens=50688/76066 (66.6%)
+2026-10-01 15:15:17,691 - INFO - Prefill progress: request=71a92dcd40 tokens=50944/76066 (67.0%)
+2026-10-01 15:15:19,658 - INFO - Prefill progress: request=71a92dcd40 tokens=51200/76066 (67.3%)
+2026-10-01 15:15:21,616 - INFO - Prefill progress: request=71a92dcd40 tokens=51456/76066 (67.6%)
+2026-10-01 15:15:23,581 - INFO - Prefill progress: request=71a92dcd40 tokens=51712/76066 (68.0%)
+2026-10-01 15:15:25,560 - INFO - Prefill progress: request=71a92dcd40 tokens=51968/76066 (68.3%)
+2026-10-01 15:15:28,801 - INFO - Prefill progress: request=71a92dcd40 tokens=52224/76066 (68.7%)
+2026-10-01 15:15:32,343 - INFO - Prefill progress: request=71a92dcd40 tokens=52480/76066 (69.0%)
+2026-10-01 15:15:35,791 - INFO - Prefill progress: request=71a92dcd40 tokens=52736/76066 (69.3%)
+2026-10-01 15:15:39,310 - INFO - Prefill progress: request=71a92dcd40 tokens=52992/76066 (69.7%)
+2026-10-01 15:15:42,840 - INFO - Prefill progress: request=71a92dcd40 tokens=53248/76066 (70.0%)
+2026-10-01 15:15:44,860 - INFO - Prefill progress: request=71a92dcd40 tokens=53504/76066 (70.3%)
+2026-10-01 15:15:46,876 - INFO - Prefill progress: request=71a92dcd40 tokens=53760/76066 (70.7%)
+2026-10-01 15:15:48,888 - INFO - Prefill progress: request=71a92dcd40 tokens=54016/76066 (71.0%)
+2026-10-01 15:15:50,910 - INFO - Prefill progress: request=71a92dcd40 tokens=54272/76066 (71.3%)
+2026-10-01 15:15:52,928 - INFO - Prefill progress: request=71a92dcd40 tokens=54528/76066 (71.7%)
+2026-10-01 15:15:54,955 - INFO - Prefill progress: request=71a92dcd40 tokens=54784/76066 (72.0%)
+2026-10-01 15:15:56,983 - INFO - Prefill progress: request=71a92dcd40 tokens=55040/76066 (72.4%)
+2026-10-01 15:15:59,027 - INFO - Prefill progress: request=71a92dcd40 tokens=55296/76066 (72.7%)
+2026-10-01 15:16:01,088 - INFO - Prefill progress: request=71a92dcd40 tokens=55552/76066 (73.0%)
+2026-10-01 15:16:03,159 - INFO - Prefill progress: request=71a92dcd40 tokens=55808/76066 (73.4%)
+2026-10-01 15:16:05,209 - INFO - Prefill progress: request=71a92dcd40 tokens=56064/76066 (73.7%)
+2026-10-01 15:16:07,279 - INFO - Prefill progress: request=71a92dcd40 tokens=56320/76066 (74.0%)
+2026-10-01 15:16:09,358 - INFO - Prefill progress: request=71a92dcd40 tokens=56576/76066 (74.4%)
+2026-10-01 15:16:11,456 - INFO - Prefill progress: request=71a92dcd40 tokens=56832/76066 (74.7%)
+2026-10-01 15:16:13,551 - INFO - Prefill progress: request=71a92dcd40 tokens=57088/76066 (75.1%)
+2026-10-01 15:16:15,658 - INFO - Prefill progress: request=71a92dcd40 tokens=57344/76066 (75.4%)
+2026-10-01 15:16:17,761 - INFO - Prefill progress: request=71a92dcd40 tokens=57600/76066 (75.7%)
+2026-10-01 15:16:19,891 - INFO - Prefill progress: request=71a92dcd40 tokens=57856/76066 (76.1%)
+2026-10-01 15:16:22,023 - INFO - Prefill progress: request=71a92dcd40 tokens=58112/76066 (76.4%)
+2026-10-01 15:16:24,160 - INFO - Prefill progress: request=71a92dcd40 tokens=58368/76066 (76.7%)
+2026-10-01 15:16:26,285 - INFO - Prefill progress: request=71a92dcd40 tokens=58624/76066 (77.1%)
+2026-10-01 15:16:28,405 - INFO - Prefill progress: request=71a92dcd40 tokens=58880/76066 (77.4%)
+2026-10-01 15:16:30,551 - INFO - Prefill progress: request=71a92dcd40 tokens=59136/76066 (77.7%)
+2026-10-01 15:16:32,682 - INFO - Prefill progress: request=71a92dcd40 tokens=59392/76066 (78.1%)
+2026-10-01 15:16:34,850 - INFO - Prefill progress: request=71a92dcd40 tokens=59648/76066 (78.4%)
+2026-10-01 15:16:37,012 - INFO - Prefill progress: request=71a92dcd40 tokens=59904/76066 (78.8%)
+2026-10-01 15:16:39,159 - INFO - Prefill progress: request=71a92dcd40 tokens=60160/76066 (79.1%)
+2026-10-01 15:16:41,347 - INFO - Prefill progress: request=71a92dcd40 tokens=60416/76066 (79.4%)
+2026-10-01 15:16:43,521 - INFO - Prefill progress: request=71a92dcd40 tokens=60672/76066 (79.8%)
+2026-10-01 15:16:45,696 - INFO - Prefill progress: request=71a92dcd40 tokens=60928/76066 (80.1%)
+2026-10-01 15:16:47,854 - INFO - Prefill progress: request=71a92dcd40 tokens=61184/76066 (80.4%)
+2026-10-01 15:16:50,064 - INFO - Prefill progress: request=71a92dcd40 tokens=61440/76066 (80.8%)
+2026-10-01 15:16:52,285 - INFO - Prefill progress: request=71a92dcd40 tokens=61696/76066 (81.1%)
+2026-10-01 15:16:55,433 - INFO - Prefill progress: request=71a92dcd40 tokens=61952/76066 (81.4%)
+2026-10-01 15:16:58,884 - INFO - Prefill progress: request=71a92dcd40 tokens=62208/76066 (81.8%)
+2026-10-01 15:17:02,562 - INFO - Prefill progress: request=71a92dcd40 tokens=62464/76066 (82.1%)
+2026-10-01 15:17:06,192 - INFO - Prefill progress: request=71a92dcd40 tokens=62720/76066 (82.5%)
+2026-10-01 15:17:09,960 - INFO - Prefill progress: request=71a92dcd40 tokens=62976/76066 (82.8%)
+2026-10-01 15:17:12,653 - INFO - Prefill progress: request=71a92dcd40 tokens=63232/76066 (83.1%)
+2026-10-01 15:17:15,670 - INFO - Prefill progress: request=71a92dcd40 tokens=63488/76066 (83.5%)
+2026-10-01 15:17:19,226 - INFO - Prefill progress: request=71a92dcd40 tokens=63744/76066 (83.8%)
+2026-10-01 15:17:22,773 - INFO - Prefill progress: request=71a92dcd40 tokens=64000/76066 (84.1%)
+2026-10-01 15:17:26,515 - INFO - Prefill progress: request=71a92dcd40 tokens=64256/76066 (84.5%)
+2026-10-01 15:17:30,175 - INFO - Prefill progress: request=71a92dcd40 tokens=64512/76066 (84.8%)
+2026-10-01 15:17:32,400 - ERROR - Error in generation thread
+Traceback (most recent call last):
+  File "/Users/Shared/projects/local-llm-benchmark/.venv/lib/python3.12/site-packages/mlx_vlm/server/generation.py", line 1755, in _run
+    self._step(batch_gen, active)
+  File "/Users/Shared/projects/local-llm-benchmark/.venv/lib/python3.12/site-packages/mlx_vlm/server/generation.py", line 2214, in _step
+    prompt_responses, responses = batch_gen.next(**kwargs)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Shared/projects/local-llm-benchmark/.venv/lib/python3.12/site-packages/mlx_vlm/generate/ar.py", line 2793, in next
+    return self._next(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Shared/projects/local-llm-benchmark/.venv/lib/python3.12/site-packages/mlx_vlm/generate/ar.py", line 2654, in _next
+    n = self._prompt_batch.prompt_step()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Shared/projects/local-llm-benchmark/.venv/lib/python3.12/site-packages/mlx_vlm/generate/ar.py", line 1831, in prompt_step
+    mx.async_eval([c.state for c in self.prompt_cache])
+RuntimeError: [METAL] Command buffer execution failed: Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity).
+2026-10-01 15:17:32,440 - WARNING - Request failed: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False error=[METAL] Command buffer execution failed: Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity). in_flight=0
+2026-10-01 15:17:32,440 - ERROR - Chat completion generation failed: [METAL] Command buffer execution failed: Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity).
+Traceback (most recent call last):
+  File "/Users/Shared/projects/local-llm-benchmark/.venv/lib/python3.12/site-packages/mlx_vlm/server/openai.py", line 2148, in chat_completions_endpoint
+    ) = await asyncio.to_thread(_blocking_generate)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Shared/projects/local-llm-benchmark/.venv/lib/python3.12/site-packages/mlx_vlm/server/openai.py", line 2124, in _blocking_generate
+    for token in token_iter:
+                 ^^^^^^^^^^
+  File "/Users/Shared/projects/local-llm-benchmark/.venv/lib/python3.12/site-packages/mlx_vlm/server/generation.py", line 993, in __next__
+    raise item
+  File "/Users/Shared/projects/local-llm-benchmark/.venv/lib/python3.12/site-packages/mlx_vlm/server/generation.py", line 1755, in _run
+    self._step(batch_gen, active)
+  File "/Users/Shared/projects/local-llm-benchmark/.venv/lib/python3.12/site-packages/mlx_vlm/server/generation.py", line 2214, in _step
+    prompt_responses, responses = batch_gen.next(**kwargs)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Shared/projects/local-llm-benchmark/.venv/lib/python3.12/site-packages/mlx_vlm/generate/ar.py", line 2793, in next
+    return self._next(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Shared/projects/local-llm-benchmark/.venv/lib/python3.12/site-packages/mlx_vlm/generate/ar.py", line 2654, in _next
+    n = self._prompt_batch.prompt_step()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Shared/projects/local-llm-benchmark/.venv/lib/python3.12/site-packages/mlx_vlm/generate/ar.py", line 1831, in prompt_step
+    mx.async_eval([c.state for c in self.prompt_cache])
+RuntimeError: [METAL] Command buffer execution failed: Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity).
+INFO:     127.0.0.1:61204 - "POST /v1/chat/completions HTTP/1.1" 500 Internal Server Error
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [7329]
+Exception ignored in: <function BatchGenerator.__del__ at 0x11afcd580>
+Traceback (most recent call last):
+  File "/Users/Shared/projects/local-llm-benchmark/.venv/lib/python3.12/site-packages/mlx_vlm/generate/ar.py", line 2492, in __del__
+    self.close()
+  File "/Users/Shared/projects/local-llm-benchmark/.venv/lib/python3.12/site-packages/mlx_vlm/generate/ar.py", line 2488, in close
+    self._wire_stack.close()
+  File "/Users/jack/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py", line 618, in close
+    self.__exit__(None, None, None)
+  File "/Users/jack/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py", line 610, in __exit__
+    raise exc_details[1]
+  File "/Users/jack/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py", line 595, in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/Users/Shared/projects/local-llm-benchmark/.venv/lib/python3.12/site-packages/mlx_vlm/generate/common.py", line 145, in wired_limit
+    mx.synchronize(stream)
+RuntimeError: There is no Stream(gpu, 0) in current thread.

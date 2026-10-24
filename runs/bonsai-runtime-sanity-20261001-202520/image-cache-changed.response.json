@@ -1,0 +1,42 @@
+{
+  "id": "chatcmpl-0696f2a9-43cc-4482-82fb-2eca9b0d3c58",
+  "object": "chat.completion",
+  "created": 1790858569,
+  "model": "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "Blue",
+        "reasoning_content": "The user wants the color name of the image. The image is a solid square of a strong blue hue. The instruction is to reply with only the English color name. I need to ignore the filler text after \"Ignore filler:\". The color is clearly blue. I'll provide just \"Blue\".",
+        "reasoning": "The user wants the color name of the image. The image is a solid square of a strong blue hue. The instruction is to reply with only the English color name. I need to ignore the filler text after \"Ignore filler:\". The color is clearly blue. I'll provide just \"Blue\".",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "name": null
+      },
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8137,
+    "completion_tokens": 64,
+    "total_tokens": 8201,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "prompt_n": 8137,
+    "cache_n": 0,
+    "predicted_n": 64,
+    "prompt_ms": 33522.98991501448,
+    "prompt_per_token_ms": 4.119821791202467,
+    "prompt_per_second": 242.7289457362976,
+    "predicted_ms": 7232.572655740475,
+    "predicted_per_token_ms": 113.00894774594492,
+    "predicted_per_second": 8.848856837850548,
+    "peak_memory": 56.532072998
+  }
+}

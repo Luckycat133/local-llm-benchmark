@@ -1,0 +1,29 @@
+{
+  "status": "needs_attention",
+  "tasks": [
+    "01-threejs-ocean",
+    "02-product-landing",
+    "03-energy-dashboard",
+    "04-one-take-worlds",
+    "05-mechanical-life-museum",
+    "06-digital-life-lab",
+    "07-droplet-city",
+    "08-dreaming-planet"
+  ],
+  "completed": [
+    {
+      "task": "01-threejs-ocean",
+      "exit_code": 2,
+      "run_paths": [
+        "frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423"
+      ],
+      "wall_seconds": 744.0981765830002
+    }
+  ],
+  "current_task": "01-threejs-ocean",
+  "updated_at": "2026-10-01T06:06:48Z",
+  "server_pid": 93178,
+  "server_stopped": true,
+  "agent_harness_pid": 93274,
+  "error": "runtime request failure; harness success is not runtime success"
+}

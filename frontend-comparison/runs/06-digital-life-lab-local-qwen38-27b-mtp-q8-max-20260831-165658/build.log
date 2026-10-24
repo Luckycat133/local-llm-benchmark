@@ -1,0 +1,14 @@
+
+> digital-life-lab-agent-benchmark@1.0.0 build
+> vite build
+
+vite v8.2.1 building client environment for production...
+transforming...
+✓ 7 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  2.92 kB │ gzip: 1.20 kB
+dist/assets/index-CtW0xKn1.css   5.66 kB │ gzip: 1.89 kB
+dist/assets/index-BfN0CTxK.js   15.12 kB │ gzip: 6.26 kB
+
+✓ built in 35ms

@@ -1,0 +1,15 @@
+{
+  "versions": {
+    "mlx": "0.32.2",
+    "mlx-vlm": "0.6.8",
+    "mlx-lm": "0.31.3",
+    "transformers": "5.17.0"
+  },
+  "model_sha256": null,
+  "weight_sha256": {
+    "model-00001-of-00003.safetensors": "ac770d7bee7bc2c01c4aa212216899a3cb030a0894ebd0cf2f8bcad8c6e7f432",
+    "model-00002-of-00003.safetensors": "2aaef7703afbe46951d068d6543f88ae1c34ba4c675e0572cfdbc2c9bdbeb60f",
+    "model-00003-of-00003.safetensors": "28c0e5954fafb5c4771f32163c5b42a22e081bdbed1801d1e2662a105ce22ca9"
+  },
+  "load_seconds": 2.3294557920016814
+}

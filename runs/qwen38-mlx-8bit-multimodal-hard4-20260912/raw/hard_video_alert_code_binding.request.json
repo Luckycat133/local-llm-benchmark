@@ -1,0 +1,23 @@
+{
+  "model": "qwen3.8-27b",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "video_url",
+          "video_url": {
+            "url": "file:///Users/Shared/projects/local-llm-benchmark/runs/qwen38-multimodal-assets-hard-v2-20260912/media/hard-video-02-alert-code-binding.mp4"
+          }
+        },
+        {
+          "type": "text",
+          "text": "视频出现多个代码。只返回与琥珀色告警同时出现的代码及其可见的大致起止秒数。只返回 JSON，键为 code、start_seconds、end_seconds，不要返回其他代码。"
+        }
+      ]
+    }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 256,
+  "stream": false
+}

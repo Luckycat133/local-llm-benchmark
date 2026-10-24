@@ -1,0 +1,9 @@
+{
+  "status": "running",
+  "pid": 88930,
+  "completed": [
+    "8192-mtp0"
+  ],
+  "agent_queue": "paused",
+  "current_case": "32768-mtp0"
+}

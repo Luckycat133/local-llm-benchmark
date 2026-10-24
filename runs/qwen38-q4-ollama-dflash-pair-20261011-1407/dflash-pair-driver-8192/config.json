@@ -1,0 +1,18 @@
+{
+  "model_sha256": "7c443c8910022bc6a11ce0dce1a0157f46df10f7f8030119fb82603dbf836bb7",
+  "draft_sha256": "16dacbc25934e4dc6ea9523313db43e924b8a81e298d18c2a38e0f52b86e79ad",
+  "projector_sha256": "2e968a6af97ce35d8971890b257b9b7edabf20ad91450501fa53162a19ee33eb",
+  "runtime_binary_sha256": "63c4ccecce2fda47f34bfc967ad40f23ae933d05d363e52bb9dcc7f67e54fbf2",
+  "prompt_sha256": "6ada60fff2ada25f642ab41c0bc9fa8d6c24f8a3419cc8be018778bcbcd511ef",
+  "expected_sha256": "48ef19ab353fe9289e915941ca62066be0db38fb38ee8f10c101dcf486cfe127",
+  "template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+  "runtime_version": "631109b34",
+  "target": 8192,
+  "port": 11438,
+  "ctx": 262144,
+  "batch": 2048,
+  "ubatch": 2048,
+  "concurrency": 1,
+  "flash_attention": "auto",
+  "cache_ram_mib": 32768
+}

@@ -1,0 +1,3 @@
+model,target,mtp_depth,actual_prompt_tokens,actual_output_tokens,prefill_tok_s,decode_tok_s,ttft_seconds,wall_seconds,cached_tokens,finish_reason,output_integrity,mlx_peak_memory_gb,drafts_attempted,accepted_emitted,run_id,source_path,source_line
+Q8 MLX / OptiQ engine,8192,0,8192,1388,247.42007675740223,18.336561533103055,33.1857908340171,108.80544387499685,0,stop,True,30.450943048,0,0,q8-mtp-single-trim-pair-20261002-1745,runs/q8-mtp-single-trim-pair-20261002-1745/results.jsonl,4
+Q8 MLX / OptiQ engine,8192,1,8192,1405,238.78735839248677,16.026666845110835,34.41738304201863,121.97306212500553,0,stop,True,30.739884382,938,467,q8-mtp-single-trim-pair-20261002-1745,runs/q8-mtp-single-trim-pair-20261002-1745/results.jsonl,7

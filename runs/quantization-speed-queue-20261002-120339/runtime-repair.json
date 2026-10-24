@@ -1,0 +1,11 @@
+{
+  "original_failed_run": "q4-speed-remainder-20261002-120339",
+  "failure": "AttributeError: mlx_lm.models.qwen3_5 has no scaled_dot_product_attention",
+  "classification": "project runtime adapter initialization error before weights loaded/request sent; not model context failure",
+  "repair": "Qwen3_5 imports Qwen3NextAttention. Patch the qwen3_next SDPA global actually used by Attention.__call__; assert exact class ownership before installation",
+  "regressions": "14 profile/runtime adapter tests and 2 numerical attention tests (30 dtype/group/mask combinations) passed",
+  "new_queue": "quantization-speed-queue-20261002-123214",
+  "scope": "Q4 and Q8 65536 OFF only; Bonsai valid64K and Q2 invalid64K kept, no rerun",
+  "entry_error_logging": "Future adapter failures explicitly save needs_diagnosis and worker_finished before raising",
+  "actual_model_verification": "pending new short READY sanity and64K terminal; no completion claim"
+}

@@ -1,0 +1,60 @@
+{
+  "client_metrics": {
+    "duration_api_ms": 105015,
+    "duration_ms": 74031,
+    "is_error": false,
+    "modelUsage": {
+      "qwen3.8:27b-mtp-q8_0": {
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "qwen3.8:27b-mtp-q8_0",
+        "contextWindow": 262144,
+        "costBasis": "unknown",
+        "costUSD": 0.162775,
+        "inputTokens": 22145,
+        "maxOutputTokens": 32000,
+        "outputTokens": 2082,
+        "provider": "firstParty",
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 11,
+    "session_id": "338699ec-b750-4dc3-bf71-de28c023e7eb",
+    "stop_reason": "end_turn",
+    "terminal_reason": "completed",
+    "total_cost_usd": 0.162775,
+    "ttft_ms": 37278,
+    "ttft_stream_ms": 35170,
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "",
+      "input_tokens": 21301,
+      "iterations": [],
+      "output_tokens": 1350,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "command": [
+    "/Users/jack/deepseek-v4-benchmark/scripts/benchmark/run_qwen38_agent.zsh"
+  ],
+  "completed_at": "2026-08-28T00:39:11.872984+00:00",
+  "returncode": 0,
+  "started_at": "2026-08-28T00:37:56.240454+00:00",
+  "status": "completed",
+  "task_id": "failing_test_fix",
+  "timeout_seconds": null,
+  "wall_seconds": 75.634433
+}

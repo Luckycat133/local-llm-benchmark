@@ -1,0 +1,25 @@
+{
+  "status": "artifacts_verified",
+  "model_path": "/Volumes/Models/HuggingFace/hub/models--mlx-community--Qwen3.8-27B-OptiQ-4bit/snapshots/a97e1450285cb818b0572a3515f0fc59b8cd7228",
+  "revision": "a97e1450285cb818b0572a3515f0fc59b8cd7228",
+  "verified": [
+    "README.md",
+    "chat_template.jinja",
+    "config.json",
+    "generation_config.json",
+    "kv_config.json",
+    "model-00001-of-00004.safetensors",
+    "model-00002-of-00004.safetensors",
+    "model-00003-of-00004.safetensors",
+    "model-00004-of-00004.safetensors",
+    "model.safetensors.index.json",
+    "optiq/metadata.json",
+    "optiq/mtp.safetensors",
+    "optiq/optiq_vision.safetensors",
+    "optiq/sensitivity.json",
+    "tokenizer.json",
+    "tokenizer_config.json"
+  ],
+  "runtime_sanity": "NOT_RUN",
+  "pid": 14174
+}

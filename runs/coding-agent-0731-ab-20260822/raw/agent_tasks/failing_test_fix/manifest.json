@@ -1,0 +1,21 @@
+{
+  "baseline_files": {
+    "TASK.md": "1e55e911004029df95af23858d1a209da9de746ecce61a17b7bda8eeb3ddf6f9",
+    "app/__init__.py": "081eac58e6364d67ddc46d4d2a2f094a3550efdd3d3d62d04c53ec2ab8a2d6fe",
+    "app/ranges.py": "5f95c28547270ad9bcdab9ae839b37acf2ffd0d7c7881a78d8ce3de1eb806324",
+    "tests/test_ranges.py": "6f6f943ed0d67df4547bef372ac3d0cae6e57791188e5f434449fcec10e727d6"
+  },
+  "prepared_at": "2026-08-22T04:59:14.525897+00:00",
+  "task_file": "/Users/jack/deepseek-v4-benchmark/runs/coding-agent-0731-ab-20260822/raw/agent_tasks/failing_test_fix/workspace/TASK.md",
+  "task_id": "failing_test_fix",
+  "test_command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "workspace": "/Users/jack/deepseek-v4-benchmark/runs/coding-agent-0731-ab-20260822/raw/agent_tasks/failing_test_fix/workspace"
+}

@@ -1,0 +1,81 @@
+{
+  "cases": [
+    {
+      "model": "Q8 MLX / OptiQ engine",
+      "target": 16384,
+      "mtp_depth": 0,
+      "actual_prompt_tokens": 16384,
+      "actual_output_tokens": 1455,
+      "cached_tokens": 0,
+      "prefill_seconds": 69.57550416700542,
+      "prefill_tok_s": 235.48517824136349,
+      "decode_seconds": 82.35414299901458,
+      "decode_tok_s": 17.66759930969605,
+      "ttft_seconds": 69.70493045801413,
+      "wall_seconds": 151.92964716602,
+      "mlx_peak_memory_gb": 31.037932592,
+      "finish_reason": "stop",
+      "terminal_event": true,
+      "output_integrity": true,
+      "actual_rows": 128,
+      "thinking_end_present": true,
+      "resources": {
+        "sample_count": 32,
+        "server_rss_peak_gib": 27.233688354492188,
+        "swap_start_gib": 8.633603515625,
+        "swap_peak_gib": 8.633603515625,
+        "memory_free_min_percent": 64.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "rolling_decode": [
+        {
+          "tokens": 129,
+          "tokens_per_second": 17.669054909826148
+        },
+        {
+          "tokens": 257,
+          "tokens_per_second": 17.777498461178897
+        },
+        {
+          "tokens": 385,
+          "tokens_per_second": 17.741639145496286
+        },
+        {
+          "tokens": 513,
+          "tokens_per_second": 17.550644707671918
+        },
+        {
+          "tokens": 641,
+          "tokens_per_second": 17.61612253386161
+        },
+        {
+          "tokens": 769,
+          "tokens_per_second": 17.61620567059443
+        },
+        {
+          "tokens": 897,
+          "tokens_per_second": 17.593272203639945
+        },
+        {
+          "tokens": 1025,
+          "tokens_per_second": 17.522503298495565
+        },
+        {
+          "tokens": 1153,
+          "tokens_per_second": 17.76065005555666
+        },
+        {
+          "tokens": 1281,
+          "tokens_per_second": 17.762940479950576
+        },
+        {
+          "tokens": 1409,
+          "tokens_per_second": 17.747953205167736
+        }
+      ],
+      "drafts_attempted": 0,
+      "accepted_emitted": 0
+    }
+  ]
+}

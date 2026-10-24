@@ -1,0 +1,62 @@
+{
+  "run_id": "qwen38-q4-live-runtime-audit-20261011-1457",
+  "status": "darkbloom_safely_stopped_current_qwen_generation_observed",
+  "created_at": "2026-10-11T14:54:48.059558+08:00",
+  "inference_started": false,
+  "weights_loaded": false,
+  "source_runtime_pid": 95392,
+  "protected_client_pid": 99176,
+  "restart_performed": false,
+  "formal_benchmark": false,
+  "results_jsonl_created": false,
+  "darkbloom_stop": {
+    "user_authorized": true,
+    "requested_at": "2026-10-11T16:09:19.574379+08:00",
+    "command": "darkbloom stop --timeout 600",
+    "force": false,
+    "observed_state": "stopped",
+    "unfinished_requests": 0,
+    "new_requests_refused": true,
+    "watchdog_loaded": false,
+    "exit_verified": true,
+    "last_checked_at": "2026-10-11T16:19:37.149999+08:00",
+    "command_exit_code": 0,
+    "wait_seconds": 600,
+    "coordinator_acknowledged": true,
+    "automatic_restart_disabled": true,
+    "ollama_interrupted": false,
+    "completed_at": "2026-10-11T16:38:14.349734+08:00"
+  },
+  "current_user_request_after_stop": {
+    "first": {
+      "at": 1791707812.601546,
+      "task": 2394,
+      "processing": true,
+      "decoded": 4192,
+      "cached": 203881,
+      "processed": 1371
+    },
+    "last": {
+      "at": 1791707853.819903,
+      "task": 2394,
+      "processing": true,
+      "decoded": 4395,
+      "cached": 203881,
+      "processed": 1371
+    },
+    "seconds": 41.21835684776306,
+    "generated": 203,
+    "tokens_per_second": 4.92499011422909,
+    "same_task": true
+  },
+  "post_compaction_observation": {
+    "path": "post-compaction-live-observation-20261011-1729.json",
+    "checked_at": "2026-10-11T17:29:45.160213+08:00",
+    "normal_median_tps": 17.74,
+    "latest_tps": 10.19,
+    "latest_draft_acceptance": 0.26667,
+    "repetitive_thinking_observed": true,
+    "latest_user_turn_stop_reason": "end_turn",
+    "runtime_modified": false
+  }
+}

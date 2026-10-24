@@ -1,0 +1,1261 @@
+2026-10-05 19:14:18,383 - WARNING - Bonsai prompt-only base-model alias enabled; weight identity unchanged
+2026-10-05 19:14:18,557 - INFO - MLX-VLM batch cache eval interval=1 (evaluate committed cache state and clear temporary cache)
+2026-10-05 19:14:18,567 - WARNING - Long-KV vector attention workaround enabled: threshold=61440 query_step<=4; full context preserved
+2026-10-05 19:14:18,567 - WARNING - APC internal unmasked text embedding hash workaround enabled; media/external embeddings unchanged
+2026-10-05 19:14:18,568 - WARNING - Opt-in image APC fix enabled; image/model/tenant identity retained; no video/audio workaround
+INFO:     Started server process [45650]
+INFO:     Waiting for application startup.
+2026-10-05 19:14:18,580 - INFO - Pre-loading language model: /Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit
+2026-10-05 19:14:18,581 - INFO - APC enabled (block_size=16, num_blocks=2048, hash=fast, disk=False)
+2026-10-05 19:14:18,582 - INFO - Loading model: /Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit
+2026-10-05 19:14:20,364 - INFO - Model and processor loaded successfully.
+2026-10-05 19:14:20,365 - INFO - APC self-check ok mode=exact schema=v1 layers=64 types=[ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache] caps=[checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable]
+2026-10-05 19:14:20,365 - INFO - APC_TRACE self_check ok=True mode=exact schema_version=1 layers=64 unsupported=0 kv_bits=None
+2026-10-05 19:14:20,365 - INFO - Language model ready, continuous batching enabled.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61709 - "GET /v1/models HTTP/1.1" 200 OK
+2026-10-05 19:14:20,927 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:61710 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:14:20,931 - INFO - Bonsai context envelope: prompt=1353 requested_output=262144 allowed_output=260791 thinking_budget=None
+2026-10-05 19:14:20,931 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=260791, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=380027, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:14:20,933 - INFO - Generation queued: request=7c8e765cd0 prompt_tokens=1353 max_tokens=260791 images=0 audio=0 videos=0
+2026-10-05 19:14:20,933 - INFO - Prefill started: request=7c8e765cd0 backend=continuous_batching prompt_tokens=1353 images=0 audio=0 videos=0
+2026-10-05 19:14:21,121 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:14:22,110 - INFO - Prefill progress: request=7c8e765cd0 tokens=256/1353 (18.9%)
+2026-10-05 19:14:23,027 - INFO - Prefill progress: request=7c8e765cd0 tokens=512/1353 (37.8%)
+2026-10-05 19:14:24,188 - INFO - Prefill progress: request=7c8e765cd0 tokens=768/1353 (56.8%)
+2026-10-05 19:14:25,111 - INFO - Prefill progress: request=7c8e765cd0 tokens=1024/1353 (75.7%)
+2026-10-05 19:14:26,042 - INFO - Prefill progress: request=7c8e765cd0 tokens=1280/1353 (94.6%)
+2026-10-05 19:14:26,427 - INFO - APC_TRACE store mode=exact ok=True token_len=1337 layers=64
+2026-10-05 19:14:26,432 - INFO - Prefill progress: request=7c8e765cd0 tokens=1337/1353 (98.8%)
+2026-10-05 19:14:26,633 - INFO - APC_TRACE store mode=exact ok=True token_len=1353 layers=64
+2026-10-05 19:14:26,636 - INFO - Prefill completed: request=7c8e765cd0 prompt_tokens=1353 cached_tokens=0 elapsed=5.511s rate=245.5 tok/s
+2026-10-05 19:14:26,916 - INFO - Decode started: request=7c8e765cd0 time_to_first_token=5.984s
+2026-10-05 19:14:27,374 - INFO - Decode progress: request=7c8e765cd0 generated_tokens=10 elapsed=0.458s rate=19.7 tok/s
+2026-10-05 19:14:27,890 - INFO - Decode progress: request=7c8e765cd0 generated_tokens=20 elapsed=0.974s rate=19.4 tok/s
+2026-10-05 19:14:28,404 - INFO - Decode progress: request=7c8e765cd0 generated_tokens=30 elapsed=1.488s rate=19.7 tok/s
+2026-10-05 19:14:28,916 - INFO - Decode progress: request=7c8e765cd0 generated_tokens=40 elapsed=2.000s rate=19.2 tok/s
+2026-10-05 19:14:29,429 - INFO - Decode progress: request=7c8e765cd0 generated_tokens=50 elapsed=2.513s rate=19.6 tok/s
+2026-10-05 19:14:29,837 - INFO - Decode completed: request=7c8e765cd0 generated_tokens=58 elapsed=2.921s rate=19.5 tok/s finish_reason=stop
+2026-10-05 19:14:29,837 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=1353 generated_tokens=58 elapsed=8.941s prefill=245.5 tok/s decode=19.9 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:14:29,841 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:61723 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:14:29,844 - INFO - Bonsai context envelope: prompt=1441 requested_output=262144 allowed_output=260703 thinking_budget=None
+2026-10-05 19:14:29,844 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=260703, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=380027, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:14:29,845 - INFO - Generation queued: request=11f57deb0 prompt_tokens=1441 max_tokens=260703 images=0 audio=0 videos=0
+2026-10-05 19:14:29,846 - INFO - Prefill started: request=11f57deb0 backend=continuous_batching prompt_tokens=1441 images=0 audio=0 videos=0
+2026-10-05 19:14:29,848 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:14:30,310 - INFO - APC_TRACE store mode=exact ok=True token_len=1425 layers=64
+2026-10-05 19:14:30,313 - INFO - Prefill progress: request=11f57deb0 tokens=1425/1441 (98.9%)
+2026-10-05 19:14:30,518 - INFO - APC_TRACE store mode=exact ok=True token_len=1441 layers=64
+2026-10-05 19:14:30,522 - INFO - Prefill completed: request=11f57deb0 prompt_tokens=1441 cached_tokens=1353 elapsed=0.658s rate=2188.4 tok/s
+2026-10-05 19:14:30,578 - INFO - Decode started: request=11f57deb0 time_to_first_token=0.734s
+2026-10-05 19:14:31,078 - INFO - Decode progress: request=11f57deb0 generated_tokens=10 elapsed=0.500s rate=18.1 tok/s
+2026-10-05 19:14:31,411 - INFO - Decode completed: request=11f57deb0 generated_tokens=16 elapsed=0.833s rate=18.0 tok/s finish_reason=stop
+2026-10-05 19:14:31,411 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=1441 generated_tokens=16 elapsed=1.571s prefill=2188.4 tok/s decode=19.2 tok/s finish_reason=stop in_flight=0
+2026-10-05 19:14:31,414 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:61728 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:14:31,416 - INFO - Bonsai context envelope: prompt=1441 requested_output=262144 allowed_output=260703 thinking_budget=None
+2026-10-05 19:14:31,416 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=260703, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=380027, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:14:31,418 - INFO - Generation queued: request=11f51c200 prompt_tokens=1441 max_tokens=260703 images=0 audio=0 videos=0
+2026-10-05 19:14:31,419 - INFO - Prefill started: request=11f51c200 backend=continuous_batching prompt_tokens=1441 images=0 audio=0 videos=0
+2026-10-05 19:14:31,421 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:14:31,630 - INFO - APC_TRACE store mode=exact ok=True token_len=1441 layers=64
+2026-10-05 19:14:31,634 - INFO - Prefill completed: request=11f51c200 prompt_tokens=1441 cached_tokens=1425 elapsed=0.199s rate=7252.2 tok/s
+2026-10-05 19:14:31,690 - INFO - Decode started: request=11f51c200 time_to_first_token=0.274s
+2026-10-05 19:14:32,192 - INFO - Decode progress: request=11f51c200 generated_tokens=10 elapsed=0.502s rate=18.3 tok/s
+2026-10-05 19:14:32,523 - INFO - Decode completed: request=11f51c200 generated_tokens=16 elapsed=0.833s rate=18.0 tok/s finish_reason=stop
+2026-10-05 19:14:32,524 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=1441 generated_tokens=16 elapsed=1.110s prefill=7252.2 tok/s decode=19.2 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:61740 - "GET /v1/models HTTP/1.1" 200 OK
+2026-10-05 19:14:33,417 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:61746 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:14:33,425 - INFO - Bonsai context envelope: prompt=4369 requested_output=262144 allowed_output=257775 thinking_budget=None
+2026-10-05 19:14:33,425 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=257775, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:14:33,430 - INFO - Generation queued: request=7c8e6efce0 prompt_tokens=4369 max_tokens=257775 images=0 audio=0 videos=0
+2026-10-05 19:14:33,431 - INFO - Prefill started: request=7c8e6efce0 backend=continuous_batching prompt_tokens=4369 images=0 audio=0 videos=0
+2026-10-05 19:14:33,433 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:14:34,306 - INFO - Prefill progress: request=7c8e6efce0 tokens=256/4369 (5.9%)
+2026-10-05 19:14:35,225 - INFO - Prefill progress: request=7c8e6efce0 tokens=512/4369 (11.7%)
+2026-10-05 19:14:36,151 - INFO - Prefill progress: request=7c8e6efce0 tokens=768/4369 (17.6%)
+2026-10-05 19:14:37,074 - INFO - Prefill progress: request=7c8e6efce0 tokens=1024/4369 (23.4%)
+2026-10-05 19:14:38,004 - INFO - Prefill progress: request=7c8e6efce0 tokens=1280/4369 (29.3%)
+2026-10-05 19:14:38,929 - INFO - Prefill progress: request=7c8e6efce0 tokens=1536/4369 (35.2%)
+2026-10-05 19:14:39,864 - INFO - Prefill progress: request=7c8e6efce0 tokens=1792/4369 (41.0%)
+2026-10-05 19:14:40,796 - INFO - Prefill progress: request=7c8e6efce0 tokens=2048/4369 (46.9%)
+2026-10-05 19:14:41,734 - INFO - Prefill progress: request=7c8e6efce0 tokens=2304/4369 (52.7%)
+2026-10-05 19:14:42,667 - INFO - Prefill progress: request=7c8e6efce0 tokens=2560/4369 (58.6%)
+2026-10-05 19:14:43,610 - INFO - Prefill progress: request=7c8e6efce0 tokens=2816/4369 (64.5%)
+2026-10-05 19:14:44,548 - INFO - Prefill progress: request=7c8e6efce0 tokens=3072/4369 (70.3%)
+2026-10-05 19:14:45,492 - INFO - Prefill progress: request=7c8e6efce0 tokens=3328/4369 (76.2%)
+2026-10-05 19:14:46,434 - INFO - Prefill progress: request=7c8e6efce0 tokens=3584/4369 (82.0%)
+2026-10-05 19:14:47,382 - INFO - Prefill progress: request=7c8e6efce0 tokens=3840/4369 (87.9%)
+2026-10-05 19:14:48,326 - INFO - Prefill progress: request=7c8e6efce0 tokens=4096/4369 (93.8%)
+2026-10-05 19:14:49,281 - INFO - Prefill progress: request=7c8e6efce0 tokens=4352/4369 (99.6%)
+2026-10-05 19:14:49,405 - INFO - APC_TRACE store mode=exact ok=True token_len=4353 layers=64
+2026-10-05 19:14:49,411 - INFO - Prefill progress: request=7c8e6efce0 tokens=4353/4369 (99.6%)
+2026-10-05 19:14:49,627 - INFO - APC_TRACE store mode=exact ok=True token_len=4369 layers=64
+2026-10-05 19:14:49,631 - INFO - Prefill completed: request=7c8e6efce0 prompt_tokens=4369 cached_tokens=0 elapsed=16.191s rate=269.8 tok/s
+2026-10-05 19:14:49,682 - INFO - Decode started: request=7c8e6efce0 time_to_first_token=16.257s
+2026-10-05 19:14:50,150 - INFO - Decode progress: request=7c8e6efce0 generated_tokens=10 elapsed=0.468s rate=19.3 tok/s
+2026-10-05 19:14:50,670 - INFO - Decode progress: request=7c8e6efce0 generated_tokens=20 elapsed=0.988s rate=18.7 tok/s
+2026-10-05 19:14:51,186 - INFO - Decode progress: request=7c8e6efce0 generated_tokens=30 elapsed=1.504s rate=19.3 tok/s
+2026-10-05 19:14:51,706 - INFO - Decode progress: request=7c8e6efce0 generated_tokens=40 elapsed=2.023s rate=19.6 tok/s
+2026-10-05 19:14:52,220 - INFO - Decode progress: request=7c8e6efce0 generated_tokens=50 elapsed=2.537s rate=19.5 tok/s
+2026-10-05 19:14:52,737 - INFO - Decode progress: request=7c8e6efce0 generated_tokens=60 elapsed=3.055s rate=19.1 tok/s
+2026-10-05 19:14:53,258 - INFO - Decode progress: request=7c8e6efce0 generated_tokens=70 elapsed=3.575s rate=19.4 tok/s
+2026-10-05 19:14:53,776 - INFO - Decode progress: request=7c8e6efce0 generated_tokens=80 elapsed=4.093s rate=19.2 tok/s
+2026-10-05 19:14:54,295 - INFO - Decode progress: request=7c8e6efce0 generated_tokens=90 elapsed=4.613s rate=19.2 tok/s
+2026-10-05 19:14:54,810 - INFO - Decode progress: request=7c8e6efce0 generated_tokens=100 elapsed=5.128s rate=19.4 tok/s
+2026-10-05 19:14:54,914 - INFO - Decode completed: request=7c8e6efce0 generated_tokens=102 elapsed=5.232s rate=19.3 tok/s finish_reason=stop
+2026-10-05 19:14:54,915 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=4369 generated_tokens=102 elapsed=21.499s prefill=269.8 tok/s decode=19.5 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:14:55,316 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:61764 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:14:55,324 - INFO - Bonsai context envelope: prompt=4667 requested_output=262144 allowed_output=257477 thinking_budget=None
+2026-10-05 19:14:55,324 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=257477, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:14:55,330 - INFO - Generation queued: request=11f51f8f0 prompt_tokens=4667 max_tokens=257477 images=0 audio=0 videos=0
+2026-10-05 19:14:55,330 - INFO - Prefill started: request=11f51f8f0 backend=continuous_batching prompt_tokens=4667 images=0 audio=0 videos=0
+2026-10-05 19:14:55,333 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:14:56,409 - INFO - Prefill progress: request=11f51f8f0 tokens=4625/4667 (99.1%)
+2026-10-05 19:14:56,695 - INFO - APC_TRACE store mode=exact ok=True token_len=4651 layers=64
+2026-10-05 19:14:56,704 - INFO - Prefill progress: request=11f51f8f0 tokens=4651/4667 (99.7%)
+2026-10-05 19:14:56,943 - INFO - APC_TRACE store mode=exact ok=True token_len=4667 layers=64
+2026-10-05 19:14:56,949 - INFO - Prefill completed: request=11f51f8f0 prompt_tokens=4667 cached_tokens=4369 elapsed=1.591s rate=2932.5 tok/s
+2026-10-05 19:14:57,010 - INFO - Decode started: request=11f51f8f0 time_to_first_token=1.686s
+2026-10-05 19:14:57,526 - INFO - Decode progress: request=11f51f8f0 generated_tokens=10 elapsed=0.517s rate=17.3 tok/s
+2026-10-05 19:14:58,101 - INFO - Decode progress: request=11f51f8f0 generated_tokens=20 elapsed=1.092s rate=17.5 tok/s
+2026-10-05 19:14:58,671 - INFO - Decode progress: request=11f51f8f0 generated_tokens=30 elapsed=1.661s rate=17.6 tok/s
+2026-10-05 19:14:59,244 - INFO - Decode progress: request=11f51f8f0 generated_tokens=40 elapsed=2.234s rate=17.7 tok/s
+2026-10-05 19:14:59,815 - INFO - Decode progress: request=11f51f8f0 generated_tokens=50 elapsed=2.805s rate=17.5 tok/s
+2026-10-05 19:15:00,388 - INFO - Decode progress: request=11f51f8f0 generated_tokens=60 elapsed=3.379s rate=17.4 tok/s
+2026-10-05 19:15:00,959 - INFO - Decode progress: request=11f51f8f0 generated_tokens=70 elapsed=3.950s rate=17.6 tok/s
+2026-10-05 19:15:01,535 - INFO - Decode progress: request=11f51f8f0 generated_tokens=80 elapsed=4.525s rate=17.5 tok/s
+2026-10-05 19:15:02,105 - INFO - Decode progress: request=11f51f8f0 generated_tokens=90 elapsed=5.095s rate=17.7 tok/s
+2026-10-05 19:15:02,678 - INFO - Decode progress: request=11f51f8f0 generated_tokens=100 elapsed=5.668s rate=17.4 tok/s
+2026-10-05 19:15:03,246 - INFO - Decode progress: request=11f51f8f0 generated_tokens=110 elapsed=6.237s rate=17.8 tok/s
+2026-10-05 19:15:03,818 - INFO - Decode progress: request=11f51f8f0 generated_tokens=120 elapsed=6.808s rate=17.6 tok/s
+2026-10-05 19:15:04,384 - INFO - Decode progress: request=11f51f8f0 generated_tokens=130 elapsed=7.374s rate=17.8 tok/s
+2026-10-05 19:15:04,952 - INFO - Decode progress: request=11f51f8f0 generated_tokens=140 elapsed=7.943s rate=17.5 tok/s
+2026-10-05 19:15:05,521 - INFO - Decode progress: request=11f51f8f0 generated_tokens=150 elapsed=8.512s rate=17.7 tok/s
+2026-10-05 19:15:05,921 - INFO - Decode completed: request=11f51f8f0 generated_tokens=157 elapsed=8.911s rate=17.5 tok/s finish_reason=stop
+2026-10-05 19:15:05,921 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=4667 generated_tokens=157 elapsed=10.606s prefill=2932.5 tok/s decode=17.6 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:15:06,782 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:61770 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:15:06,790 - INFO - Bonsai context envelope: prompt=5102 requested_output=262144 allowed_output=257042 thinking_budget=None
+2026-10-05 19:15:06,790 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=257042, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:15:06,796 - INFO - Generation queued: request=7c8e6edeb0 prompt_tokens=5102 max_tokens=257042 images=0 audio=0 videos=0
+2026-10-05 19:15:06,797 - INFO - Prefill started: request=7c8e6edeb0 backend=continuous_batching prompt_tokens=5102 images=0 audio=0 videos=0
+2026-10-05 19:15:06,799 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:15:07,729 - INFO - Prefill progress: request=7c8e6edeb0 tokens=4923/5102 (96.5%)
+2026-10-05 19:15:08,594 - INFO - APC_TRACE store mode=exact ok=True token_len=5086 layers=64
+2026-10-05 19:15:08,601 - INFO - Prefill progress: request=7c8e6edeb0 tokens=5086/5102 (99.7%)
+2026-10-05 19:15:08,842 - INFO - APC_TRACE store mode=exact ok=True token_len=5102 layers=64
+2026-10-05 19:15:08,849 - INFO - Prefill completed: request=7c8e6edeb0 prompt_tokens=5102 cached_tokens=4667 elapsed=2.024s rate=2520.5 tok/s
+2026-10-05 19:15:08,911 - INFO - Decode started: request=7c8e6edeb0 time_to_first_token=2.120s
+2026-10-05 19:15:09,430 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=10 elapsed=0.520s rate=17.2 tok/s
+2026-10-05 19:15:10,013 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=20 elapsed=1.103s rate=16.5 tok/s
+2026-10-05 19:15:10,591 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=30 elapsed=1.680s rate=17.4 tok/s
+2026-10-05 19:15:11,171 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=40 elapsed=2.261s rate=17.3 tok/s
+2026-10-05 19:15:11,749 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=50 elapsed=2.838s rate=17.2 tok/s
+2026-10-05 19:15:12,330 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=60 elapsed=3.420s rate=16.8 tok/s
+2026-10-05 19:15:12,908 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=70 elapsed=3.997s rate=17.4 tok/s
+2026-10-05 19:15:13,490 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=80 elapsed=4.579s rate=17.1 tok/s
+2026-10-05 19:15:14,072 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=90 elapsed=5.161s rate=17.3 tok/s
+2026-10-05 19:15:14,651 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=100 elapsed=5.741s rate=16.8 tok/s
+2026-10-05 19:15:15,233 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=110 elapsed=6.322s rate=17.3 tok/s
+2026-10-05 19:15:15,812 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=120 elapsed=6.902s rate=17.2 tok/s
+2026-10-05 19:15:16,396 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=130 elapsed=7.485s rate=17.2 tok/s
+2026-10-05 19:15:16,978 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=140 elapsed=8.067s rate=16.9 tok/s
+2026-10-05 19:15:17,561 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=150 elapsed=8.650s rate=17.3 tok/s
+2026-10-05 19:15:18,140 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=160 elapsed=9.230s rate=17.2 tok/s
+2026-10-05 19:15:18,722 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=170 elapsed=9.811s rate=17.2 tok/s
+2026-10-05 19:15:19,303 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=180 elapsed=10.392s rate=16.9 tok/s
+2026-10-05 19:15:19,884 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=190 elapsed=10.973s rate=17.2 tok/s
+2026-10-05 19:15:20,464 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=200 elapsed=11.554s rate=17.3 tok/s
+2026-10-05 19:15:21,046 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=210 elapsed=12.136s rate=17.2 tok/s
+2026-10-05 19:15:21,630 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=220 elapsed=12.720s rate=16.8 tok/s
+2026-10-05 19:15:22,210 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=230 elapsed=13.300s rate=17.4 tok/s
+2026-10-05 19:15:22,790 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=240 elapsed=13.879s rate=17.4 tok/s
+2026-10-05 19:15:23,373 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=250 elapsed=14.463s rate=17.4 tok/s
+2026-10-05 19:15:23,960 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=260 elapsed=15.050s rate=16.8 tok/s
+2026-10-05 19:15:24,540 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=270 elapsed=15.629s rate=17.0 tok/s
+2026-10-05 19:15:25,125 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=280 elapsed=16.214s rate=17.1 tok/s
+2026-10-05 19:15:25,705 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=290 elapsed=16.794s rate=17.1 tok/s
+2026-10-05 19:15:26,293 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=300 elapsed=17.382s rate=16.6 tok/s
+2026-10-05 19:15:26,873 - INFO - Decode progress: request=7c8e6edeb0 generated_tokens=310 elapsed=17.963s rate=17.2 tok/s
+2026-10-05 19:15:27,457 - INFO - Decode completed: request=7c8e6edeb0 generated_tokens=320 elapsed=18.546s rate=17.2 tok/s finish_reason=stop
+2026-10-05 19:15:27,457 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=5102 generated_tokens=320 elapsed=20.676s prefill=2520.5 tok/s decode=17.3 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:15:27,484 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:61807 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:15:27,493 - INFO - Bonsai context envelope: prompt=5617 requested_output=262144 allowed_output=256527 thinking_budget=None
+2026-10-05 19:15:27,493 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=256527, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:15:27,500 - INFO - Generation queued: request=7c8f911970 prompt_tokens=5617 max_tokens=256527 images=0 audio=0 videos=0
+2026-10-05 19:15:27,501 - INFO - Prefill started: request=7c8f911970 backend=continuous_batching prompt_tokens=5617 images=0 audio=0 videos=0
+2026-10-05 19:15:27,503 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:15:28,438 - INFO - Prefill progress: request=7c8f911970 tokens=5358/5617 (95.4%)
+2026-10-05 19:15:29,515 - INFO - APC_TRACE store mode=exact ok=True token_len=5601 layers=64
+2026-10-05 19:15:29,523 - INFO - Prefill progress: request=7c8f911970 tokens=5601/5617 (99.7%)
+2026-10-05 19:15:29,761 - INFO - APC_TRACE store mode=exact ok=True token_len=5617 layers=64
+2026-10-05 19:15:29,767 - INFO - Prefill completed: request=7c8f911970 prompt_tokens=5617 cached_tokens=5102 elapsed=2.237s rate=2511.1 tok/s
+2026-10-05 19:15:29,827 - INFO - Decode started: request=7c8f911970 time_to_first_token=2.333s
+2026-10-05 19:15:30,354 - INFO - Decode progress: request=7c8f911970 generated_tokens=10 elapsed=0.528s rate=17.3 tok/s
+2026-10-05 19:15:30,937 - INFO - Decode progress: request=7c8f911970 generated_tokens=20 elapsed=1.110s rate=17.2 tok/s
+2026-10-05 19:15:31,522 - INFO - Decode progress: request=7c8f911970 generated_tokens=30 elapsed=1.695s rate=17.2 tok/s
+2026-10-05 19:15:32,105 - INFO - Decode progress: request=7c8f911970 generated_tokens=40 elapsed=2.278s rate=17.2 tok/s
+2026-10-05 19:15:32,690 - INFO - Decode progress: request=7c8f911970 generated_tokens=50 elapsed=2.863s rate=17.2 tok/s
+2026-10-05 19:15:33,271 - INFO - Decode progress: request=7c8f911970 generated_tokens=60 elapsed=3.445s rate=17.2 tok/s
+2026-10-05 19:15:33,857 - INFO - Decode progress: request=7c8f911970 generated_tokens=70 elapsed=4.030s rate=17.2 tok/s
+2026-10-05 19:15:34,439 - INFO - Decode progress: request=7c8f911970 generated_tokens=80 elapsed=4.613s rate=17.2 tok/s
+2026-10-05 19:15:35,025 - INFO - Decode progress: request=7c8f911970 generated_tokens=90 elapsed=5.198s rate=17.4 tok/s
+2026-10-05 19:15:35,605 - INFO - Decode progress: request=7c8f911970 generated_tokens=100 elapsed=5.778s rate=17.4 tok/s
+2026-10-05 19:15:36,190 - INFO - Decode progress: request=7c8f911970 generated_tokens=110 elapsed=6.363s rate=17.1 tok/s
+2026-10-05 19:15:36,772 - INFO - Decode progress: request=7c8f911970 generated_tokens=120 elapsed=6.946s rate=17.3 tok/s
+2026-10-05 19:15:37,358 - INFO - Decode progress: request=7c8f911970 generated_tokens=130 elapsed=7.532s rate=17.3 tok/s
+2026-10-05 19:15:37,940 - INFO - Decode progress: request=7c8f911970 generated_tokens=140 elapsed=8.113s rate=17.3 tok/s
+2026-10-05 19:15:38,525 - INFO - Decode progress: request=7c8f911970 generated_tokens=150 elapsed=8.698s rate=17.0 tok/s
+2026-10-05 19:15:39,108 - INFO - Decode progress: request=7c8f911970 generated_tokens=160 elapsed=9.281s rate=17.2 tok/s
+2026-10-05 19:15:39,691 - INFO - Decode progress: request=7c8f911970 generated_tokens=170 elapsed=9.865s rate=17.3 tok/s
+2026-10-05 19:15:40,275 - INFO - Decode progress: request=7c8f911970 generated_tokens=180 elapsed=10.448s rate=17.2 tok/s
+2026-10-05 19:15:40,857 - INFO - Decode progress: request=7c8f911970 generated_tokens=190 elapsed=11.030s rate=17.1 tok/s
+2026-10-05 19:15:41,441 - INFO - Decode progress: request=7c8f911970 generated_tokens=200 elapsed=11.614s rate=17.2 tok/s
+2026-10-05 19:15:42,025 - INFO - Decode progress: request=7c8f911970 generated_tokens=210 elapsed=12.198s rate=17.1 tok/s
+2026-10-05 19:15:42,611 - INFO - Decode progress: request=7c8f911970 generated_tokens=220 elapsed=12.784s rate=17.2 tok/s
+2026-10-05 19:15:43,192 - INFO - Decode progress: request=7c8f911970 generated_tokens=230 elapsed=13.366s rate=17.0 tok/s
+2026-10-05 19:15:43,783 - INFO - Decode progress: request=7c8f911970 generated_tokens=240 elapsed=13.956s rate=17.1 tok/s
+2026-10-05 19:15:44,135 - INFO - Decode completed: request=7c8f911970 generated_tokens=246 elapsed=14.308s rate=17.1 tok/s finish_reason=stop
+2026-10-05 19:15:44,136 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=5617 generated_tokens=246 elapsed=16.652s prefill=2511.1 tok/s decode=17.2 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:15:44,171 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:61832 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:15:44,181 - INFO - Bonsai context envelope: prompt=6110 requested_output=262144 allowed_output=256034 thinking_budget=None
+2026-10-05 19:15:44,181 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=256034, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:15:44,188 - INFO - Generation queued: request=11f51fce0 prompt_tokens=6110 max_tokens=256034 images=0 audio=0 videos=0
+2026-10-05 19:15:44,189 - INFO - Prefill started: request=11f51fce0 backend=continuous_batching prompt_tokens=6110 images=0 audio=0 videos=0
+2026-10-05 19:15:44,192 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:15:45,127 - INFO - Prefill progress: request=11f51fce0 tokens=5873/6110 (96.1%)
+2026-10-05 19:15:46,113 - INFO - APC_TRACE store mode=exact ok=True token_len=6094 layers=64
+2026-10-05 19:15:46,121 - INFO - Prefill progress: request=11f51fce0 tokens=6094/6110 (99.7%)
+2026-10-05 19:15:46,372 - INFO - APC_TRACE store mode=exact ok=True token_len=6110 layers=64
+2026-10-05 19:15:46,380 - INFO - Prefill completed: request=11f51fce0 prompt_tokens=6110 cached_tokens=5617 elapsed=2.162s rate=2825.6 tok/s
+2026-10-05 19:15:46,441 - INFO - Decode started: request=11f51fce0 time_to_first_token=2.260s
+2026-10-05 19:15:46,968 - INFO - Decode progress: request=11f51fce0 generated_tokens=10 elapsed=0.527s rate=17.0 tok/s
+2026-10-05 19:15:47,558 - INFO - Decode progress: request=11f51fce0 generated_tokens=20 elapsed=1.117s rate=16.4 tok/s
+2026-10-05 19:15:48,142 - INFO - Decode progress: request=11f51fce0 generated_tokens=30 elapsed=1.701s rate=17.1 tok/s
+2026-10-05 19:15:48,730 - INFO - Decode progress: request=11f51fce0 generated_tokens=40 elapsed=2.289s rate=17.1 tok/s
+2026-10-05 19:15:49,317 - INFO - Decode progress: request=11f51fce0 generated_tokens=50 elapsed=2.876s rate=17.1 tok/s
+2026-10-05 19:15:49,907 - INFO - Decode progress: request=11f51fce0 generated_tokens=60 elapsed=3.466s rate=16.4 tok/s
+2026-10-05 19:15:50,493 - INFO - Decode progress: request=11f51fce0 generated_tokens=70 elapsed=4.052s rate=17.2 tok/s
+2026-10-05 19:15:51,079 - INFO - Decode progress: request=11f51fce0 generated_tokens=80 elapsed=4.638s rate=17.1 tok/s
+2026-10-05 19:15:51,665 - INFO - Decode progress: request=11f51fce0 generated_tokens=90 elapsed=5.224s rate=17.2 tok/s
+2026-10-05 19:15:52,255 - INFO - Decode progress: request=11f51fce0 generated_tokens=100 elapsed=5.814s rate=16.5 tok/s
+2026-10-05 19:15:52,843 - INFO - Decode progress: request=11f51fce0 generated_tokens=110 elapsed=6.402s rate=17.1 tok/s
+2026-10-05 19:15:53,432 - INFO - Decode progress: request=11f51fce0 generated_tokens=120 elapsed=6.991s rate=16.8 tok/s
+2026-10-05 19:15:54,025 - INFO - Decode progress: request=11f51fce0 generated_tokens=130 elapsed=7.584s rate=17.0 tok/s
+2026-10-05 19:15:54,617 - INFO - Decode progress: request=11f51fce0 generated_tokens=140 elapsed=8.175s rate=16.2 tok/s
+2026-10-05 19:15:55,206 - INFO - Decode progress: request=11f51fce0 generated_tokens=150 elapsed=8.765s rate=16.9 tok/s
+2026-10-05 19:15:55,792 - INFO - Decode progress: request=11f51fce0 generated_tokens=160 elapsed=9.351s rate=16.9 tok/s
+2026-10-05 19:15:56,382 - INFO - Decode progress: request=11f51fce0 generated_tokens=170 elapsed=9.941s rate=17.1 tok/s
+2026-10-05 19:15:56,972 - INFO - Decode progress: request=11f51fce0 generated_tokens=180 elapsed=10.531s rate=16.4 tok/s
+2026-10-05 19:15:57,561 - INFO - Decode progress: request=11f51fce0 generated_tokens=190 elapsed=11.120s rate=17.1 tok/s
+2026-10-05 19:15:58,147 - INFO - Decode progress: request=11f51fce0 generated_tokens=200 elapsed=11.706s rate=17.1 tok/s
+2026-10-05 19:15:58,735 - INFO - Decode progress: request=11f51fce0 generated_tokens=210 elapsed=12.294s rate=17.2 tok/s
+2026-10-05 19:15:59,327 - INFO - Decode progress: request=11f51fce0 generated_tokens=220 elapsed=12.886s rate=16.5 tok/s
+2026-10-05 19:15:59,915 - INFO - Decode progress: request=11f51fce0 generated_tokens=230 elapsed=13.474s rate=17.1 tok/s
+2026-10-05 19:16:00,503 - INFO - Decode progress: request=11f51fce0 generated_tokens=240 elapsed=14.062s rate=16.9 tok/s
+2026-10-05 19:16:01,091 - INFO - Decode progress: request=11f51fce0 generated_tokens=250 elapsed=14.650s rate=17.1 tok/s
+2026-10-05 19:16:01,680 - INFO - Decode progress: request=11f51fce0 generated_tokens=260 elapsed=15.239s rate=16.5 tok/s
+2026-10-05 19:16:02,269 - INFO - Decode progress: request=11f51fce0 generated_tokens=270 elapsed=15.828s rate=16.8 tok/s
+2026-10-05 19:16:02,852 - INFO - Decode progress: request=11f51fce0 generated_tokens=280 elapsed=16.411s rate=17.3 tok/s
+2026-10-05 19:16:03,440 - INFO - Decode progress: request=11f51fce0 generated_tokens=290 elapsed=16.999s rate=17.0 tok/s
+2026-10-05 19:16:04,028 - INFO - Decode progress: request=11f51fce0 generated_tokens=300 elapsed=17.587s rate=16.6 tok/s
+2026-10-05 19:16:04,614 - INFO - Decode progress: request=11f51fce0 generated_tokens=310 elapsed=18.173s rate=17.1 tok/s
+2026-10-05 19:16:05,200 - INFO - Decode progress: request=11f51fce0 generated_tokens=320 elapsed=18.759s rate=17.1 tok/s
+2026-10-05 19:16:05,787 - INFO - Decode progress: request=11f51fce0 generated_tokens=330 elapsed=19.346s rate=17.0 tok/s
+2026-10-05 19:16:06,378 - INFO - Decode progress: request=11f51fce0 generated_tokens=340 elapsed=19.937s rate=16.5 tok/s
+2026-10-05 19:16:06,964 - INFO - Decode progress: request=11f51fce0 generated_tokens=350 elapsed=20.523s rate=17.1 tok/s
+2026-10-05 19:16:07,551 - INFO - Decode progress: request=11f51fce0 generated_tokens=360 elapsed=21.110s rate=17.2 tok/s
+2026-10-05 19:16:08,140 - INFO - Decode progress: request=11f51fce0 generated_tokens=370 elapsed=21.699s rate=17.0 tok/s
+2026-10-05 19:16:08,733 - INFO - Decode progress: request=11f51fce0 generated_tokens=380 elapsed=22.292s rate=16.6 tok/s
+2026-10-05 19:16:09,319 - INFO - Decode progress: request=11f51fce0 generated_tokens=390 elapsed=22.878s rate=17.2 tok/s
+2026-10-05 19:16:09,905 - INFO - Decode progress: request=11f51fce0 generated_tokens=400 elapsed=23.464s rate=17.1 tok/s
+2026-10-05 19:16:10,490 - INFO - Decode progress: request=11f51fce0 generated_tokens=410 elapsed=24.049s rate=17.1 tok/s
+2026-10-05 19:16:11,077 - INFO - Decode progress: request=11f51fce0 generated_tokens=420 elapsed=24.636s rate=16.8 tok/s
+2026-10-05 19:16:11,662 - INFO - Decode progress: request=11f51fce0 generated_tokens=430 elapsed=25.221s rate=17.2 tok/s
+2026-10-05 19:16:12,250 - INFO - Decode progress: request=11f51fce0 generated_tokens=440 elapsed=25.809s rate=17.0 tok/s
+2026-10-05 19:16:12,837 - INFO - Decode progress: request=11f51fce0 generated_tokens=450 elapsed=26.396s rate=17.2 tok/s
+2026-10-05 19:16:13,425 - INFO - Decode progress: request=11f51fce0 generated_tokens=460 elapsed=26.984s rate=16.9 tok/s
+2026-10-05 19:16:14,012 - INFO - Decode progress: request=11f51fce0 generated_tokens=470 elapsed=27.571s rate=17.0 tok/s
+2026-10-05 19:16:14,601 - INFO - Decode progress: request=11f51fce0 generated_tokens=480 elapsed=28.160s rate=17.0 tok/s
+2026-10-05 19:16:15,186 - INFO - Decode progress: request=11f51fce0 generated_tokens=490 elapsed=28.745s rate=17.2 tok/s
+2026-10-05 19:16:15,774 - INFO - Decode progress: request=11f51fce0 generated_tokens=500 elapsed=29.333s rate=16.8 tok/s
+2026-10-05 19:16:16,363 - INFO - Decode progress: request=11f51fce0 generated_tokens=510 elapsed=29.922s rate=17.1 tok/s
+2026-10-05 19:16:16,949 - INFO - Decode progress: request=11f51fce0 generated_tokens=520 elapsed=30.508s rate=17.2 tok/s
+2026-10-05 19:16:17,536 - INFO - Decode progress: request=11f51fce0 generated_tokens=530 elapsed=31.095s rate=17.2 tok/s
+2026-10-05 19:16:18,123 - INFO - Decode progress: request=11f51fce0 generated_tokens=540 elapsed=31.682s rate=16.5 tok/s
+2026-10-05 19:16:18,711 - INFO - Decode progress: request=11f51fce0 generated_tokens=550 elapsed=32.270s rate=17.2 tok/s
+2026-10-05 19:16:19,297 - INFO - Decode progress: request=11f51fce0 generated_tokens=560 elapsed=32.856s rate=17.0 tok/s
+2026-10-05 19:16:19,885 - INFO - Decode progress: request=11f51fce0 generated_tokens=570 elapsed=33.444s rate=17.1 tok/s
+2026-10-05 19:16:20,472 - INFO - Decode progress: request=11f51fce0 generated_tokens=580 elapsed=34.031s rate=17.0 tok/s
+2026-10-05 19:16:21,066 - INFO - Decode progress: request=11f51fce0 generated_tokens=590 elapsed=34.625s rate=17.2 tok/s
+2026-10-05 19:16:21,653 - INFO - Decode progress: request=11f51fce0 generated_tokens=600 elapsed=35.212s rate=17.1 tok/s
+2026-10-05 19:16:22,241 - INFO - Decode progress: request=11f51fce0 generated_tokens=610 elapsed=35.800s rate=17.2 tok/s
+2026-10-05 19:16:22,828 - INFO - Decode progress: request=11f51fce0 generated_tokens=620 elapsed=36.387s rate=16.7 tok/s
+2026-10-05 19:16:23,417 - INFO - Decode progress: request=11f51fce0 generated_tokens=630 elapsed=36.976s rate=17.1 tok/s
+2026-10-05 19:16:24,006 - INFO - Decode progress: request=11f51fce0 generated_tokens=640 elapsed=37.565s rate=17.0 tok/s
+2026-10-05 19:16:24,598 - INFO - Decode progress: request=11f51fce0 generated_tokens=650 elapsed=38.157s rate=17.0 tok/s
+2026-10-05 19:16:25,185 - INFO - Decode progress: request=11f51fce0 generated_tokens=660 elapsed=38.744s rate=16.8 tok/s
+2026-10-05 19:16:25,773 - INFO - Decode progress: request=11f51fce0 generated_tokens=670 elapsed=39.332s rate=17.0 tok/s
+2026-10-05 19:16:26,359 - INFO - Decode progress: request=11f51fce0 generated_tokens=680 elapsed=39.918s rate=17.0 tok/s
+2026-10-05 19:16:26,950 - INFO - Decode progress: request=11f51fce0 generated_tokens=690 elapsed=40.509s rate=16.7 tok/s
+2026-10-05 19:16:27,538 - INFO - Decode progress: request=11f51fce0 generated_tokens=700 elapsed=41.097s rate=16.8 tok/s
+2026-10-05 19:16:27,831 - INFO - Decode completed: request=11f51fce0 generated_tokens=705 elapsed=41.390s rate=17.0 tok/s finish_reason=stop
+2026-10-05 19:16:27,832 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=6110 generated_tokens=705 elapsed=43.661s prefill=2825.6 tok/s decode=17.0 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:16:27,933 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:61869 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:16:27,944 - INFO - Bonsai context envelope: prompt=7192 requested_output=262144 allowed_output=254952 thinking_budget=None
+2026-10-05 19:16:27,944 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=254952, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:16:27,954 - INFO - Generation queued: request=7c8e16deb0 prompt_tokens=7192 max_tokens=254952 images=0 audio=0 videos=0
+2026-10-05 19:16:27,954 - INFO - Prefill started: request=7c8e16deb0 backend=continuous_batching prompt_tokens=7192 images=0 audio=0 videos=0
+2026-10-05 19:16:27,957 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:16:28,901 - INFO - Prefill progress: request=7c8e16deb0 tokens=6366/7192 (88.5%)
+2026-10-05 19:16:29,873 - INFO - Prefill progress: request=7c8e16deb0 tokens=6622/7192 (92.1%)
+2026-10-05 19:16:30,849 - INFO - Prefill progress: request=7c8e16deb0 tokens=6878/7192 (95.6%)
+2026-10-05 19:16:31,826 - INFO - Prefill progress: request=7c8e16deb0 tokens=7134/7192 (99.2%)
+2026-10-05 19:16:32,246 - INFO - APC_TRACE store mode=exact ok=True token_len=7176 layers=64
+2026-10-05 19:16:32,255 - INFO - Prefill progress: request=7c8e16deb0 tokens=7176/7192 (99.8%)
+2026-10-05 19:16:32,508 - INFO - APC_TRACE store mode=exact ok=True token_len=7192 layers=64
+2026-10-05 19:16:32,516 - INFO - Prefill completed: request=7c8e16deb0 prompt_tokens=7192 cached_tokens=6110 elapsed=4.531s rate=1587.2 tok/s
+2026-10-05 19:16:32,578 - INFO - Decode started: request=7c8e16deb0 time_to_first_token=4.633s
+2026-10-05 19:16:33,110 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=10 elapsed=0.532s rate=16.8 tok/s
+2026-10-05 19:16:33,698 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=20 elapsed=1.121s rate=17.2 tok/s
+2026-10-05 19:16:34,288 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=30 elapsed=1.710s rate=16.9 tok/s
+2026-10-05 19:16:34,879 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=40 elapsed=2.302s rate=17.2 tok/s
+2026-10-05 19:16:35,468 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=50 elapsed=2.891s rate=16.8 tok/s
+2026-10-05 19:16:36,060 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=60 elapsed=3.482s rate=17.2 tok/s
+2026-10-05 19:16:36,649 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=70 elapsed=4.071s rate=17.1 tok/s
+2026-10-05 19:16:37,239 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=80 elapsed=4.661s rate=16.9 tok/s
+2026-10-05 19:16:37,827 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=90 elapsed=5.249s rate=16.8 tok/s
+2026-10-05 19:16:38,417 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=100 elapsed=5.840s rate=17.1 tok/s
+2026-10-05 19:16:39,005 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=110 elapsed=6.427s rate=17.1 tok/s
+2026-10-05 19:16:39,596 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=120 elapsed=7.018s rate=17.0 tok/s
+2026-10-05 19:16:40,184 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=130 elapsed=7.606s rate=16.9 tok/s
+2026-10-05 19:16:40,777 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=140 elapsed=8.199s rate=17.0 tok/s
+2026-10-05 19:16:41,365 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=150 elapsed=8.787s rate=17.1 tok/s
+2026-10-05 19:16:41,955 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=160 elapsed=9.377s rate=17.0 tok/s
+2026-10-05 19:16:42,545 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=170 elapsed=9.967s rate=16.7 tok/s
+2026-10-05 19:16:43,136 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=180 elapsed=10.558s rate=17.1 tok/s
+2026-10-05 19:16:43,726 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=190 elapsed=11.148s rate=16.8 tok/s
+2026-10-05 19:16:44,317 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=200 elapsed=11.740s rate=17.0 tok/s
+2026-10-05 19:16:44,909 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=210 elapsed=12.331s rate=16.5 tok/s
+2026-10-05 19:16:45,514 - INFO - Decode progress: request=7c8e16deb0 generated_tokens=220 elapsed=12.936s rate=15.8 tok/s
+2026-10-05 19:16:46,047 - INFO - Decode completed: request=7c8e16deb0 generated_tokens=229 elapsed=13.469s rate=16.9 tok/s finish_reason=stop
+2026-10-05 19:16:46,047 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=7192 generated_tokens=229 elapsed=18.115s prefill=1587.2 tok/s decode=17.0 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:16:46,066 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:61912 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:16:46,079 - INFO - Bonsai context envelope: prompt=7511 requested_output=262144 allowed_output=254633 thinking_budget=None
+2026-10-05 19:16:46,079 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=254633, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:16:46,087 - INFO - Generation queued: request=7c8e35a210 prompt_tokens=7511 max_tokens=254633 images=0 audio=0 videos=0
+2026-10-05 19:16:46,088 - INFO - Prefill started: request=7c8e35a210 backend=continuous_batching prompt_tokens=7511 images=0 audio=0 videos=0
+2026-10-05 19:16:46,090 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:16:47,027 - INFO - Prefill progress: request=7c8e35a210 tokens=7448/7511 (99.2%)
+2026-10-05 19:16:47,466 - INFO - APC_TRACE store mode=exact ok=True token_len=7495 layers=64
+2026-10-05 19:16:47,475 - INFO - Prefill progress: request=7c8e35a210 tokens=7495/7511 (99.8%)
+2026-10-05 19:16:47,736 - INFO - APC_TRACE store mode=exact ok=True token_len=7511 layers=64
+2026-10-05 19:16:47,744 - INFO - Prefill completed: request=7c8e35a210 prompt_tokens=7511 cached_tokens=7192 elapsed=1.636s rate=4591.2 tok/s
+2026-10-05 19:16:47,807 - INFO - Decode started: request=7c8e35a210 time_to_first_token=1.728s
+2026-10-05 19:16:48,340 - INFO - Decode progress: request=7c8e35a210 generated_tokens=10 elapsed=0.533s rate=16.8 tok/s
+2026-10-05 19:16:48,934 - INFO - Decode progress: request=7c8e35a210 generated_tokens=20 elapsed=1.127s rate=16.6 tok/s
+2026-10-05 19:16:49,528 - INFO - Decode progress: request=7c8e35a210 generated_tokens=30 elapsed=1.721s rate=16.7 tok/s
+2026-10-05 19:16:50,118 - INFO - Decode progress: request=7c8e35a210 generated_tokens=40 elapsed=2.312s rate=16.9 tok/s
+2026-10-05 19:16:50,709 - INFO - Decode progress: request=7c8e35a210 generated_tokens=50 elapsed=2.902s rate=16.9 tok/s
+2026-10-05 19:16:51,302 - INFO - Decode progress: request=7c8e35a210 generated_tokens=60 elapsed=3.495s rate=16.6 tok/s
+2026-10-05 19:16:51,835 - INFO - Decode completed: request=7c8e35a210 generated_tokens=69 elapsed=4.028s rate=16.9 tok/s finish_reason=stop
+2026-10-05 19:16:51,835 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=7511 generated_tokens=69 elapsed=5.770s prefill=4591.2 tok/s decode=17.1 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:16:51,914 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:61923 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:16:51,926 - INFO - Bonsai context envelope: prompt=7641 requested_output=262144 allowed_output=254503 thinking_budget=None
+2026-10-05 19:16:51,926 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=254503, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:16:51,935 - INFO - Generation queued: request=7c8e35aa50 prompt_tokens=7641 max_tokens=254503 images=0 audio=0 videos=0
+2026-10-05 19:16:51,936 - INFO - Prefill started: request=7c8e35aa50 backend=continuous_batching prompt_tokens=7641 images=0 audio=0 videos=0
+2026-10-05 19:16:51,939 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:16:52,563 - INFO - APC_TRACE store mode=exact ok=True token_len=7625 layers=64
+2026-10-05 19:16:52,572 - INFO - Prefill progress: request=7c8e35aa50 tokens=7625/7641 (99.8%)
+2026-10-05 19:16:52,823 - INFO - APC_TRACE store mode=exact ok=True token_len=7641 layers=64
+2026-10-05 19:16:52,829 - INFO - Prefill completed: request=7c8e35aa50 prompt_tokens=7641 cached_tokens=7511 elapsed=0.864s rate=8843.9 tok/s
+2026-10-05 19:16:52,890 - INFO - Decode started: request=7c8e35aa50 time_to_first_token=0.964s
+2026-10-05 19:16:53,427 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=10 elapsed=0.537s rate=16.6 tok/s
+2026-10-05 19:16:54,018 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=20 elapsed=1.128s rate=16.8 tok/s
+2026-10-05 19:16:54,615 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=30 elapsed=1.726s rate=16.9 tok/s
+2026-10-05 19:16:55,209 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=40 elapsed=2.319s rate=16.9 tok/s
+2026-10-05 19:16:55,806 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=50 elapsed=2.916s rate=16.7 tok/s
+2026-10-05 19:16:56,400 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=60 elapsed=3.510s rate=16.7 tok/s
+2026-10-05 19:16:56,993 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=70 elapsed=4.104s rate=16.9 tok/s
+2026-10-05 19:16:57,586 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=80 elapsed=4.696s rate=17.0 tok/s
+2026-10-05 19:16:58,181 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=90 elapsed=5.292s rate=16.5 tok/s
+2026-10-05 19:16:58,773 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=100 elapsed=5.883s rate=16.9 tok/s
+2026-10-05 19:16:59,367 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=110 elapsed=6.478s rate=16.8 tok/s
+2026-10-05 19:16:59,960 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=120 elapsed=7.071s rate=16.9 tok/s
+2026-10-05 19:17:00,558 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=130 elapsed=7.668s rate=16.6 tok/s
+2026-10-05 19:17:01,151 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=140 elapsed=8.261s rate=16.9 tok/s
+2026-10-05 19:17:01,744 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=150 elapsed=8.854s rate=16.8 tok/s
+2026-10-05 19:17:02,337 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=160 elapsed=9.447s rate=17.0 tok/s
+2026-10-05 19:17:02,935 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=170 elapsed=10.045s rate=17.1 tok/s
+2026-10-05 19:17:03,528 - INFO - Decode progress: request=7c8e35aa50 generated_tokens=180 elapsed=10.638s rate=17.1 tok/s
+2026-10-05 19:17:03,887 - INFO - Decode completed: request=7c8e35aa50 generated_tokens=186 elapsed=10.997s rate=16.8 tok/s finish_reason=stop
+2026-10-05 19:17:03,887 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=7641 generated_tokens=186 elapsed=11.975s prefill=8843.9 tok/s decode=16.9 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:17:03,958 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:61929 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:17:03,971 - INFO - Bonsai context envelope: prompt=7908 requested_output=262144 allowed_output=254236 thinking_budget=None
+2026-10-05 19:17:03,971 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=254236, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:17:03,980 - INFO - Generation queued: request=11f57e5d0 prompt_tokens=7908 max_tokens=254236 images=0 audio=0 videos=0
+2026-10-05 19:17:03,980 - INFO - Prefill started: request=11f57e5d0 backend=continuous_batching prompt_tokens=7908 images=0 audio=0 videos=0
+2026-10-05 19:17:03,983 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:17:05,062 - INFO - APC_TRACE store mode=exact ok=True token_len=7892 layers=64
+2026-10-05 19:17:05,073 - INFO - Prefill progress: request=11f57e5d0 tokens=7892/7908 (99.8%)
+2026-10-05 19:17:05,326 - INFO - APC_TRACE store mode=exact ok=True token_len=7908 layers=64
+2026-10-05 19:17:05,333 - INFO - Prefill completed: request=11f57e5d0 prompt_tokens=7908 cached_tokens=7641 elapsed=1.323s rate=5978.5 tok/s
+2026-10-05 19:17:05,395 - INFO - Decode started: request=11f57e5d0 time_to_first_token=1.425s
+2026-10-05 19:17:05,932 - INFO - Decode progress: request=11f57e5d0 generated_tokens=10 elapsed=0.536s rate=16.9 tok/s
+2026-10-05 19:17:06,525 - INFO - Decode progress: request=11f57e5d0 generated_tokens=20 elapsed=1.130s rate=16.9 tok/s
+2026-10-05 19:17:07,124 - INFO - Decode progress: request=11f57e5d0 generated_tokens=30 elapsed=1.729s rate=16.2 tok/s
+2026-10-05 19:17:07,719 - INFO - Decode progress: request=11f57e5d0 generated_tokens=40 elapsed=2.323s rate=16.9 tok/s
+2026-10-05 19:17:08,314 - INFO - Decode progress: request=11f57e5d0 generated_tokens=50 elapsed=2.919s rate=16.9 tok/s
+2026-10-05 19:17:08,910 - INFO - Decode progress: request=11f57e5d0 generated_tokens=60 elapsed=3.514s rate=16.9 tok/s
+2026-10-05 19:17:09,509 - INFO - Decode progress: request=11f57e5d0 generated_tokens=70 elapsed=4.113s rate=16.5 tok/s
+2026-10-05 19:17:10,103 - INFO - Decode progress: request=11f57e5d0 generated_tokens=80 elapsed=4.708s rate=16.8 tok/s
+2026-10-05 19:17:10,700 - INFO - Decode progress: request=11f57e5d0 generated_tokens=90 elapsed=5.304s rate=16.7 tok/s
+2026-10-05 19:17:11,293 - INFO - Decode progress: request=11f57e5d0 generated_tokens=100 elapsed=5.898s rate=16.7 tok/s
+2026-10-05 19:17:11,892 - INFO - Decode progress: request=11f57e5d0 generated_tokens=110 elapsed=6.497s rate=16.1 tok/s
+2026-10-05 19:17:12,486 - INFO - Decode progress: request=11f57e5d0 generated_tokens=120 elapsed=7.091s rate=17.1 tok/s
+2026-10-05 19:17:13,082 - INFO - Decode progress: request=11f57e5d0 generated_tokens=130 elapsed=7.687s rate=16.9 tok/s
+2026-10-05 19:17:13,676 - INFO - Decode progress: request=11f57e5d0 generated_tokens=140 elapsed=8.281s rate=16.9 tok/s
+2026-10-05 19:17:14,281 - INFO - Decode progress: request=11f57e5d0 generated_tokens=150 elapsed=8.885s rate=15.8 tok/s
+2026-10-05 19:17:14,880 - INFO - Decode progress: request=11f57e5d0 generated_tokens=160 elapsed=9.485s rate=16.5 tok/s
+2026-10-05 19:17:15,479 - INFO - Decode progress: request=11f57e5d0 generated_tokens=170 elapsed=10.084s rate=16.9 tok/s
+2026-10-05 19:17:16,076 - INFO - Decode progress: request=11f57e5d0 generated_tokens=180 elapsed=10.681s rate=16.7 tok/s
+2026-10-05 19:17:16,680 - INFO - Decode progress: request=11f57e5d0 generated_tokens=190 elapsed=11.284s rate=16.0 tok/s
+2026-10-05 19:17:17,277 - INFO - Decode progress: request=11f57e5d0 generated_tokens=200 elapsed=11.881s rate=16.7 tok/s
+2026-10-05 19:17:17,874 - INFO - Decode progress: request=11f57e5d0 generated_tokens=210 elapsed=12.479s rate=16.6 tok/s
+2026-10-05 19:17:18,472 - INFO - Decode progress: request=11f57e5d0 generated_tokens=220 elapsed=13.077s rate=16.8 tok/s
+2026-10-05 19:17:19,073 - INFO - Decode progress: request=11f57e5d0 generated_tokens=230 elapsed=13.678s rate=16.1 tok/s
+2026-10-05 19:17:19,675 - INFO - Decode progress: request=11f57e5d0 generated_tokens=240 elapsed=14.279s rate=16.8 tok/s
+2026-10-05 19:17:20,272 - INFO - Decode progress: request=11f57e5d0 generated_tokens=250 elapsed=14.877s rate=16.6 tok/s
+2026-10-05 19:17:20,872 - INFO - Decode progress: request=11f57e5d0 generated_tokens=260 elapsed=15.477s rate=16.9 tok/s
+2026-10-05 19:17:21,474 - INFO - Decode progress: request=11f57e5d0 generated_tokens=270 elapsed=16.079s rate=16.0 tok/s
+2026-10-05 19:17:22,072 - INFO - Decode progress: request=11f57e5d0 generated_tokens=280 elapsed=16.677s rate=16.9 tok/s
+2026-10-05 19:17:22,669 - INFO - Decode progress: request=11f57e5d0 generated_tokens=290 elapsed=17.274s rate=16.9 tok/s
+2026-10-05 19:17:23,267 - INFO - Decode progress: request=11f57e5d0 generated_tokens=300 elapsed=17.871s rate=17.0 tok/s
+2026-10-05 19:17:23,866 - INFO - Decode progress: request=11f57e5d0 generated_tokens=310 elapsed=18.471s rate=16.1 tok/s
+2026-10-05 19:17:24,466 - INFO - Decode progress: request=11f57e5d0 generated_tokens=320 elapsed=19.070s rate=16.5 tok/s
+2026-10-05 19:17:25,066 - INFO - Decode progress: request=11f57e5d0 generated_tokens=330 elapsed=19.670s rate=16.6 tok/s
+2026-10-05 19:17:25,665 - INFO - Decode progress: request=11f57e5d0 generated_tokens=340 elapsed=20.269s rate=16.9 tok/s
+2026-10-05 19:17:26,265 - INFO - Decode progress: request=11f57e5d0 generated_tokens=350 elapsed=20.869s rate=16.1 tok/s
+2026-10-05 19:17:26,866 - INFO - Decode progress: request=11f57e5d0 generated_tokens=360 elapsed=21.471s rate=16.7 tok/s
+2026-10-05 19:17:27,464 - INFO - Decode progress: request=11f57e5d0 generated_tokens=370 elapsed=22.068s rate=16.6 tok/s
+2026-10-05 19:17:28,062 - INFO - Decode progress: request=11f57e5d0 generated_tokens=380 elapsed=22.666s rate=16.7 tok/s
+2026-10-05 19:17:28,662 - INFO - Decode progress: request=11f57e5d0 generated_tokens=390 elapsed=23.267s rate=16.1 tok/s
+2026-10-05 19:17:29,273 - INFO - Decode progress: request=11f57e5d0 generated_tokens=400 elapsed=23.877s rate=16.5 tok/s
+2026-10-05 19:17:29,871 - INFO - Decode progress: request=11f57e5d0 generated_tokens=410 elapsed=24.476s rate=16.7 tok/s
+2026-10-05 19:17:30,472 - INFO - Decode progress: request=11f57e5d0 generated_tokens=420 elapsed=25.077s rate=16.8 tok/s
+2026-10-05 19:17:31,073 - INFO - Decode progress: request=11f57e5d0 generated_tokens=430 elapsed=25.678s rate=16.0 tok/s
+2026-10-05 19:17:31,672 - INFO - Decode progress: request=11f57e5d0 generated_tokens=440 elapsed=26.276s rate=16.8 tok/s
+2026-10-05 19:17:32,268 - INFO - Decode progress: request=11f57e5d0 generated_tokens=450 elapsed=26.873s rate=16.8 tok/s
+2026-10-05 19:17:32,869 - INFO - Decode progress: request=11f57e5d0 generated_tokens=460 elapsed=27.474s rate=16.7 tok/s
+2026-10-05 19:17:33,472 - INFO - Decode progress: request=11f57e5d0 generated_tokens=470 elapsed=28.076s rate=16.1 tok/s
+2026-10-05 19:17:34,073 - INFO - Decode progress: request=11f57e5d0 generated_tokens=480 elapsed=28.678s rate=16.7 tok/s
+2026-10-05 19:17:34,678 - INFO - Decode progress: request=11f57e5d0 generated_tokens=490 elapsed=29.282s rate=16.6 tok/s
+2026-10-05 19:17:35,279 - INFO - Decode progress: request=11f57e5d0 generated_tokens=500 elapsed=29.884s rate=16.8 tok/s
+2026-10-05 19:17:35,340 - INFO - Decode completed: request=11f57e5d0 generated_tokens=501 elapsed=29.945s rate=16.7 tok/s finish_reason=stop
+2026-10-05 19:17:35,341 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=7908 generated_tokens=501 elapsed=31.383s prefill=5978.5 tok/s decode=16.7 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:62063 - "GET /v1/models HTTP/1.1" 200 OK
+2026-10-05 19:17:36,240 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:62072 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:17:36,246 - INFO - Bonsai context envelope: prompt=4400 requested_output=262144 allowed_output=257744 thinking_budget=None
+2026-10-05 19:17:36,246 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=257744, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:17:36,252 - INFO - Generation queued: request=7c8e35b6e0 prompt_tokens=4400 max_tokens=257744 images=0 audio=0 videos=0
+2026-10-05 19:17:36,253 - INFO - Prefill started: request=7c8e35b6e0 backend=continuous_batching prompt_tokens=4400 images=0 audio=0 videos=0
+2026-10-05 19:17:36,255 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:17:37,126 - INFO - Prefill progress: request=7c8e35b6e0 tokens=256/4400 (5.8%)
+2026-10-05 19:17:38,044 - INFO - Prefill progress: request=7c8e35b6e0 tokens=512/4400 (11.6%)
+2026-10-05 19:17:38,972 - INFO - Prefill progress: request=7c8e35b6e0 tokens=768/4400 (17.5%)
+2026-10-05 19:17:39,895 - INFO - Prefill progress: request=7c8e35b6e0 tokens=1024/4400 (23.3%)
+2026-10-05 19:17:40,824 - INFO - Prefill progress: request=7c8e35b6e0 tokens=1280/4400 (29.1%)
+2026-10-05 19:17:41,750 - INFO - Prefill progress: request=7c8e35b6e0 tokens=1536/4400 (34.9%)
+2026-10-05 19:17:42,923 - INFO - Prefill progress: request=7c8e35b6e0 tokens=1792/4400 (40.7%)
+2026-10-05 19:17:43,841 - INFO - Prefill progress: request=7c8e35b6e0 tokens=2048/4400 (46.5%)
+2026-10-05 19:17:44,780 - INFO - Prefill progress: request=7c8e35b6e0 tokens=2304/4400 (52.4%)
+2026-10-05 19:17:45,712 - INFO - Prefill progress: request=7c8e35b6e0 tokens=2560/4400 (58.2%)
+2026-10-05 19:17:46,654 - INFO - Prefill progress: request=7c8e35b6e0 tokens=2816/4400 (64.0%)
+2026-10-05 19:17:47,591 - INFO - Prefill progress: request=7c8e35b6e0 tokens=3072/4400 (69.8%)
+2026-10-05 19:17:48,535 - INFO - Prefill progress: request=7c8e35b6e0 tokens=3328/4400 (75.6%)
+2026-10-05 19:17:49,477 - INFO - Prefill progress: request=7c8e35b6e0 tokens=3584/4400 (81.5%)
+2026-10-05 19:17:50,425 - INFO - Prefill progress: request=7c8e35b6e0 tokens=3840/4400 (87.3%)
+2026-10-05 19:17:51,370 - INFO - Prefill progress: request=7c8e35b6e0 tokens=4096/4400 (93.1%)
+2026-10-05 19:17:52,325 - INFO - Prefill progress: request=7c8e35b6e0 tokens=4352/4400 (98.9%)
+2026-10-05 19:17:52,559 - INFO - APC_TRACE store mode=exact ok=True token_len=4384 layers=64
+2026-10-05 19:17:52,567 - INFO - Prefill progress: request=7c8e35b6e0 tokens=4384/4400 (99.6%)
+2026-10-05 19:17:52,791 - INFO - APC_TRACE store mode=exact ok=True token_len=4400 layers=64
+2026-10-05 19:17:52,797 - INFO - Prefill completed: request=7c8e35b6e0 prompt_tokens=4400 cached_tokens=0 elapsed=16.532s rate=266.1 tok/s
+2026-10-05 19:17:52,850 - INFO - Decode started: request=7c8e35b6e0 time_to_first_token=16.603s
+2026-10-05 19:17:53,315 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=10 elapsed=0.465s rate=19.4 tok/s
+2026-10-05 19:17:53,839 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=20 elapsed=0.989s rate=19.3 tok/s
+2026-10-05 19:17:54,356 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=30 elapsed=1.506s rate=19.5 tok/s
+2026-10-05 19:17:54,875 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=40 elapsed=2.025s rate=19.4 tok/s
+2026-10-05 19:17:55,394 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=50 elapsed=2.545s rate=19.3 tok/s
+2026-10-05 19:17:55,912 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=60 elapsed=3.062s rate=19.3 tok/s
+2026-10-05 19:17:56,222 - INFO - Decode completed: request=7c8e35b6e0 generated_tokens=66 elapsed=3.372s rate=19.3 tok/s finish_reason=stop
+2026-10-05 19:17:56,223 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=4400 generated_tokens=66 elapsed=19.984s prefill=266.1 tok/s decode=19.6 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:17:56,642 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:62130 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:17:56,650 - INFO - Bonsai context envelope: prompt=4497 requested_output=262144 allowed_output=257647 thinking_budget=None
+2026-10-05 19:17:56,650 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=257647, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:17:56,656 - INFO - Generation queued: request=7c8e6ef5c0 prompt_tokens=4497 max_tokens=257647 images=0 audio=0 videos=0
+2026-10-05 19:17:56,657 - INFO - Prefill started: request=7c8e6ef5c0 backend=continuous_batching prompt_tokens=4497 images=0 audio=0 videos=0
+2026-10-05 19:17:56,659 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:17:57,167 - INFO - APC_TRACE store mode=exact ok=True token_len=4481 layers=64
+2026-10-05 19:17:57,175 - INFO - Prefill progress: request=7c8e6ef5c0 tokens=4481/4497 (99.6%)
+2026-10-05 19:17:57,403 - INFO - APC_TRACE store mode=exact ok=True token_len=4497 layers=64
+2026-10-05 19:17:57,410 - INFO - Prefill completed: request=7c8e6ef5c0 prompt_tokens=4497 cached_tokens=4400 elapsed=0.725s rate=6199.9 tok/s
+2026-10-05 19:17:57,470 - INFO - Decode started: request=7c8e6ef5c0 time_to_first_token=0.820s
+2026-10-05 19:17:57,987 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=10 elapsed=0.517s rate=17.4 tok/s
+2026-10-05 19:17:58,561 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=20 elapsed=1.091s rate=17.4 tok/s
+2026-10-05 19:17:59,210 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=30 elapsed=1.740s rate=10.2 tok/s
+2026-10-05 19:18:00,234 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=40 elapsed=2.765s rate=9.9 tok/s
+2026-10-05 19:18:01,035 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=50 elapsed=3.565s rate=17.5 tok/s
+2026-10-05 19:18:01,611 - INFO - Decode completed: request=7c8e6ef5c0 generated_tokens=60 elapsed=4.141s rate=14.2 tok/s finish_reason=stop
+2026-10-05 19:18:01,612 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=4497 generated_tokens=60 elapsed=4.971s prefill=6199.9 tok/s decode=14.5 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:18:01,648 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:62144 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:18:01,657 - INFO - Bonsai context envelope: prompt=4805 requested_output=262144 allowed_output=257339 thinking_budget=None
+2026-10-05 19:18:01,657 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=257339, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:18:01,663 - INFO - Generation queued: request=7c8e3588f0 prompt_tokens=4805 max_tokens=257339 images=0 audio=0 videos=0
+2026-10-05 19:18:01,663 - INFO - Prefill started: request=7c8e3588f0 backend=continuous_batching prompt_tokens=4805 images=0 audio=0 videos=0
+2026-10-05 19:18:01,666 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:18:02,593 - INFO - Prefill progress: request=7c8e3588f0 tokens=4753/4805 (98.9%)
+2026-10-05 19:18:02,994 - INFO - APC_TRACE store mode=exact ok=True token_len=4789 layers=64
+2026-10-05 19:18:03,002 - INFO - Prefill progress: request=7c8e3588f0 tokens=4789/4805 (99.7%)
+2026-10-05 19:18:03,304 - INFO - APC_TRACE store mode=exact ok=True token_len=4805 layers=64
+2026-10-05 19:18:03,311 - INFO - Prefill completed: request=7c8e3588f0 prompt_tokens=4805 cached_tokens=4497 elapsed=1.620s rate=2965.4 tok/s
+2026-10-05 19:18:03,395 - INFO - Decode started: request=7c8e3588f0 time_to_first_token=1.738s
+2026-10-05 19:18:03,958 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=10 elapsed=0.563s rate=16.9 tok/s
+2026-10-05 19:18:04,542 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=20 elapsed=1.147s rate=17.1 tok/s
+2026-10-05 19:18:05,132 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=30 elapsed=1.737s rate=17.3 tok/s
+2026-10-05 19:18:05,710 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=40 elapsed=2.316s rate=17.6 tok/s
+2026-10-05 19:18:06,287 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=50 elapsed=2.892s rate=17.3 tok/s
+2026-10-05 19:18:06,860 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=60 elapsed=3.466s rate=17.6 tok/s
+2026-10-05 19:18:07,439 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=70 elapsed=4.044s rate=17.6 tok/s
+2026-10-05 19:18:08,015 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=80 elapsed=4.621s rate=17.3 tok/s
+2026-10-05 19:18:08,591 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=90 elapsed=5.196s rate=17.5 tok/s
+2026-10-05 19:18:09,169 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=100 elapsed=5.774s rate=17.5 tok/s
+2026-10-05 19:18:09,746 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=110 elapsed=6.351s rate=17.5 tok/s
+2026-10-05 19:18:10,321 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=120 elapsed=6.927s rate=17.3 tok/s
+2026-10-05 19:18:10,896 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=130 elapsed=7.501s rate=17.5 tok/s
+2026-10-05 19:18:11,472 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=140 elapsed=8.077s rate=17.3 tok/s
+2026-10-05 19:18:12,049 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=150 elapsed=8.654s rate=17.5 tok/s
+2026-10-05 19:18:12,625 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=160 elapsed=9.230s rate=17.2 tok/s
+2026-10-05 19:18:13,199 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=170 elapsed=9.805s rate=17.6 tok/s
+2026-10-05 19:18:13,775 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=180 elapsed=10.380s rate=17.5 tok/s
+2026-10-05 19:18:14,353 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=190 elapsed=10.959s rate=17.7 tok/s
+2026-10-05 19:18:14,932 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=200 elapsed=11.538s rate=17.3 tok/s
+2026-10-05 19:18:15,508 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=210 elapsed=12.113s rate=17.5 tok/s
+2026-10-05 19:18:16,083 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=220 elapsed=12.689s rate=17.5 tok/s
+2026-10-05 19:18:16,663 - INFO - Decode progress: request=7c8e3588f0 generated_tokens=230 elapsed=13.268s rate=17.4 tok/s
+2026-10-05 19:18:16,777 - INFO - Decode completed: request=7c8e3588f0 generated_tokens=232 elapsed=13.383s rate=17.3 tok/s finish_reason=stop
+2026-10-05 19:18:16,778 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=4805 generated_tokens=232 elapsed=15.131s prefill=2965.4 tok/s decode=17.3 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:18:16,832 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:62185 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:18:16,840 - INFO - Bonsai context envelope: prompt=5277 requested_output=262144 allowed_output=256867 thinking_budget=None
+2026-10-05 19:18:16,840 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=256867, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:18:16,847 - INFO - Generation queued: request=7c8e6ef5c0 prompt_tokens=5277 max_tokens=256867 images=0 audio=0 videos=0
+2026-10-05 19:18:16,847 - INFO - Prefill started: request=7c8e6ef5c0 backend=continuous_batching prompt_tokens=5277 images=0 audio=0 videos=0
+2026-10-05 19:18:16,850 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:18:17,783 - INFO - Prefill progress: request=7c8e6ef5c0 tokens=5061/5277 (95.9%)
+2026-10-05 19:18:18,752 - INFO - APC_TRACE store mode=exact ok=True token_len=5261 layers=64
+2026-10-05 19:18:18,761 - INFO - Prefill progress: request=7c8e6ef5c0 tokens=5261/5277 (99.7%)
+2026-10-05 19:18:19,006 - INFO - APC_TRACE store mode=exact ok=True token_len=5277 layers=64
+2026-10-05 19:18:19,014 - INFO - Prefill completed: request=7c8e6ef5c0 prompt_tokens=5277 cached_tokens=4805 elapsed=2.136s rate=2470.7 tok/s
+2026-10-05 19:18:19,075 - INFO - Decode started: request=7c8e6ef5c0 time_to_first_token=2.235s
+2026-10-05 19:18:19,598 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=10 elapsed=0.523s rate=17.3 tok/s
+2026-10-05 19:18:20,180 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=20 elapsed=1.106s rate=17.1 tok/s
+2026-10-05 19:18:20,764 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=30 elapsed=1.689s rate=17.2 tok/s
+2026-10-05 19:18:21,346 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=40 elapsed=2.272s rate=17.3 tok/s
+2026-10-05 19:18:21,927 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=50 elapsed=2.852s rate=17.2 tok/s
+2026-10-05 19:18:22,509 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=60 elapsed=3.435s rate=17.1 tok/s
+2026-10-05 19:18:23,091 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=70 elapsed=4.017s rate=17.4 tok/s
+2026-10-05 19:18:23,674 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=80 elapsed=4.599s rate=17.2 tok/s
+2026-10-05 19:18:24,257 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=90 elapsed=5.182s rate=17.2 tok/s
+2026-10-05 19:18:24,850 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=100 elapsed=5.775s rate=17.0 tok/s
+2026-10-05 19:18:25,437 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=110 elapsed=6.363s rate=17.3 tok/s
+2026-10-05 19:18:26,023 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=120 elapsed=6.948s rate=17.1 tok/s
+2026-10-05 19:18:26,607 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=130 elapsed=7.533s rate=17.2 tok/s
+2026-10-05 19:18:27,393 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=140 elapsed=8.318s rate=10.6 tok/s
+2026-10-05 19:18:28,006 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=150 elapsed=8.931s rate=17.2 tok/s
+2026-10-05 19:18:28,593 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=160 elapsed=9.519s rate=17.0 tok/s
+2026-10-05 19:18:29,178 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=170 elapsed=10.103s rate=17.1 tok/s
+2026-10-05 19:18:29,764 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=180 elapsed=10.689s rate=17.2 tok/s
+2026-10-05 19:18:30,351 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=190 elapsed=11.276s rate=17.3 tok/s
+2026-10-05 19:18:30,934 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=200 elapsed=11.859s rate=17.2 tok/s
+2026-10-05 19:18:31,518 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=210 elapsed=12.444s rate=17.2 tok/s
+2026-10-05 19:18:32,103 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=220 elapsed=13.028s rate=17.0 tok/s
+2026-10-05 19:18:32,692 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=230 elapsed=13.617s rate=17.3 tok/s
+2026-10-05 19:18:33,275 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=240 elapsed=14.200s rate=17.1 tok/s
+2026-10-05 19:18:33,861 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=250 elapsed=14.786s rate=17.1 tok/s
+2026-10-05 19:18:34,444 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=260 elapsed=15.370s rate=17.1 tok/s
+2026-10-05 19:18:35,033 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=270 elapsed=15.958s rate=17.1 tok/s
+2026-10-05 19:18:35,621 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=280 elapsed=16.546s rate=17.1 tok/s
+2026-10-05 19:18:36,208 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=290 elapsed=17.134s rate=17.2 tok/s
+2026-10-05 19:18:36,792 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=300 elapsed=17.717s rate=17.2 tok/s
+2026-10-05 19:18:37,380 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=310 elapsed=18.306s rate=17.1 tok/s
+2026-10-05 19:18:37,963 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=320 elapsed=18.888s rate=17.2 tok/s
+2026-10-05 19:18:38,589 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=330 elapsed=19.514s rate=16.7 tok/s
+2026-10-05 19:18:39,191 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=340 elapsed=20.116s rate=17.0 tok/s
+2026-10-05 19:18:39,790 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=350 elapsed=20.715s rate=17.1 tok/s
+2026-10-05 19:18:40,384 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=360 elapsed=21.309s rate=17.2 tok/s
+2026-10-05 19:18:40,969 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=370 elapsed=21.895s rate=17.2 tok/s
+2026-10-05 19:18:41,553 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=380 elapsed=22.478s rate=17.1 tok/s
+2026-10-05 19:18:42,141 - INFO - Decode progress: request=7c8e6ef5c0 generated_tokens=390 elapsed=23.066s rate=17.2 tok/s
+2026-10-05 19:18:42,553 - INFO - Decode completed: request=7c8e6ef5c0 generated_tokens=397 elapsed=23.478s rate=16.9 tok/s finish_reason=stop
+2026-10-05 19:18:42,554 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=5277 generated_tokens=397 elapsed=25.723s prefill=2470.7 tok/s decode=16.9 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:18:42,582 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:62271 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:18:42,591 - INFO - Bonsai context envelope: prompt=6297 requested_output=262144 allowed_output=255847 thinking_budget=None
+2026-10-05 19:18:42,592 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=255847, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:18:42,599 - INFO - Generation queued: request=7c8e35b6e0 prompt_tokens=6297 max_tokens=255847 images=0 audio=0 videos=0
+2026-10-05 19:18:42,600 - INFO - Prefill started: request=7c8e35b6e0 backend=continuous_batching prompt_tokens=6297 images=0 audio=0 videos=0
+2026-10-05 19:18:42,602 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:18:43,536 - INFO - Prefill progress: request=7c8e35b6e0 tokens=5533/6297 (87.9%)
+2026-10-05 19:18:44,505 - INFO - Prefill progress: request=7c8e35b6e0 tokens=5789/6297 (91.9%)
+2026-10-05 19:18:45,474 - INFO - Prefill progress: request=7c8e35b6e0 tokens=6045/6297 (96.0%)
+2026-10-05 19:18:46,559 - INFO - APC_TRACE store mode=exact ok=True token_len=6281 layers=64
+2026-10-05 19:18:46,568 - INFO - Prefill progress: request=7c8e35b6e0 tokens=6281/6297 (99.7%)
+2026-10-05 19:18:46,808 - INFO - APC_TRACE store mode=exact ok=True token_len=6297 layers=64
+2026-10-05 19:18:46,815 - INFO - Prefill completed: request=7c8e35b6e0 prompt_tokens=6297 cached_tokens=5277 elapsed=4.188s rate=1503.7 tok/s
+2026-10-05 19:18:46,877 - INFO - Decode started: request=7c8e35b6e0 time_to_first_token=4.286s
+2026-10-05 19:18:47,409 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=10 elapsed=0.532s rate=17.0 tok/s
+2026-10-05 19:18:47,997 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=20 elapsed=1.120s rate=17.1 tok/s
+2026-10-05 19:18:48,587 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=30 elapsed=1.710s rate=17.0 tok/s
+2026-10-05 19:18:49,176 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=40 elapsed=2.298s rate=16.9 tok/s
+2026-10-05 19:18:49,768 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=50 elapsed=2.891s rate=17.1 tok/s
+2026-10-05 19:18:50,357 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=60 elapsed=3.480s rate=17.0 tok/s
+2026-10-05 19:18:50,954 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=70 elapsed=4.077s rate=16.7 tok/s
+2026-10-05 19:18:51,581 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=80 elapsed=4.704s rate=17.1 tok/s
+2026-10-05 19:18:52,178 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=90 elapsed=5.301s rate=16.9 tok/s
+2026-10-05 19:18:52,769 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=100 elapsed=5.892s rate=16.8 tok/s
+2026-10-05 19:18:53,359 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=110 elapsed=6.482s rate=17.0 tok/s
+2026-10-05 19:18:53,949 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=120 elapsed=7.072s rate=17.1 tok/s
+2026-10-05 19:18:54,541 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=130 elapsed=7.664s rate=17.0 tok/s
+2026-10-05 19:18:55,131 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=140 elapsed=8.253s rate=17.0 tok/s
+2026-10-05 19:18:55,722 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=150 elapsed=8.845s rate=16.8 tok/s
+2026-10-05 19:18:56,313 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=160 elapsed=9.435s rate=17.2 tok/s
+2026-10-05 19:18:56,905 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=170 elapsed=10.027s rate=17.0 tok/s
+2026-10-05 19:18:57,495 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=180 elapsed=10.617s rate=17.2 tok/s
+2026-10-05 19:18:58,085 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=190 elapsed=11.208s rate=17.0 tok/s
+2026-10-05 19:18:58,674 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=200 elapsed=11.797s rate=17.1 tok/s
+2026-10-05 19:18:59,263 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=210 elapsed=12.385s rate=16.9 tok/s
+2026-10-05 19:18:59,850 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=220 elapsed=12.973s rate=17.2 tok/s
+2026-10-05 19:19:00,436 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=230 elapsed=13.559s rate=17.2 tok/s
+2026-10-05 19:19:01,025 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=240 elapsed=14.148s rate=17.0 tok/s
+2026-10-05 19:19:01,614 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=250 elapsed=14.736s rate=16.9 tok/s
+2026-10-05 19:19:02,202 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=260 elapsed=15.325s rate=17.1 tok/s
+2026-10-05 19:19:02,790 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=270 elapsed=15.913s rate=17.1 tok/s
+2026-10-05 19:19:03,379 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=280 elapsed=16.501s rate=17.0 tok/s
+2026-10-05 19:19:03,967 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=290 elapsed=17.090s rate=16.9 tok/s
+2026-10-05 19:19:04,554 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=300 elapsed=17.677s rate=17.1 tok/s
+2026-10-05 19:19:05,140 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=310 elapsed=18.263s rate=17.1 tok/s
+2026-10-05 19:19:05,732 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=320 elapsed=18.855s rate=17.1 tok/s
+2026-10-05 19:19:06,333 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=330 elapsed=19.456s rate=16.7 tok/s
+2026-10-05 19:19:06,924 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=340 elapsed=20.047s rate=17.1 tok/s
+2026-10-05 19:19:07,517 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=350 elapsed=20.640s rate=17.2 tok/s
+2026-10-05 19:19:08,104 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=360 elapsed=21.227s rate=17.2 tok/s
+2026-10-05 19:19:08,694 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=370 elapsed=21.816s rate=16.9 tok/s
+2026-10-05 19:19:09,280 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=380 elapsed=22.403s rate=17.1 tok/s
+2026-10-05 19:19:09,870 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=390 elapsed=22.993s rate=17.1 tok/s
+2026-10-05 19:19:10,460 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=400 elapsed=23.583s rate=16.9 tok/s
+2026-10-05 19:19:11,055 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=410 elapsed=24.178s rate=16.5 tok/s
+2026-10-05 19:19:11,648 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=420 elapsed=24.771s rate=16.8 tok/s
+2026-10-05 19:19:12,241 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=430 elapsed=25.363s rate=17.0 tok/s
+2026-10-05 19:19:12,835 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=440 elapsed=25.958s rate=17.0 tok/s
+2026-10-05 19:19:13,425 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=450 elapsed=26.548s rate=16.3 tok/s
+2026-10-05 19:19:14,014 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=460 elapsed=27.137s rate=16.8 tok/s
+2026-10-05 19:19:14,609 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=470 elapsed=27.732s rate=16.8 tok/s
+2026-10-05 19:19:15,206 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=480 elapsed=28.329s rate=17.0 tok/s
+2026-10-05 19:19:15,803 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=490 elapsed=28.926s rate=16.5 tok/s
+2026-10-05 19:19:16,399 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=500 elapsed=29.522s rate=17.0 tok/s
+2026-10-05 19:19:17,056 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=510 elapsed=30.179s rate=9.5 tok/s
+2026-10-05 19:19:17,732 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=520 elapsed=30.855s rate=17.0 tok/s
+2026-10-05 19:19:18,334 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=530 elapsed=31.456s rate=16.3 tok/s
+2026-10-05 19:19:18,930 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=540 elapsed=32.052s rate=16.7 tok/s
+2026-10-05 19:19:19,524 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=550 elapsed=32.647s rate=16.9 tok/s
+2026-10-05 19:19:20,121 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=560 elapsed=33.244s rate=16.8 tok/s
+2026-10-05 19:19:20,721 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=570 elapsed=33.843s rate=16.4 tok/s
+2026-10-05 19:19:21,315 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=580 elapsed=34.437s rate=16.9 tok/s
+2026-10-05 19:19:21,911 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=590 elapsed=35.034s rate=16.7 tok/s
+2026-10-05 19:19:22,510 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=600 elapsed=35.633s rate=17.0 tok/s
+2026-10-05 19:19:23,110 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=610 elapsed=36.232s rate=16.4 tok/s
+2026-10-05 19:19:23,707 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=620 elapsed=36.830s rate=16.7 tok/s
+2026-10-05 19:19:24,301 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=630 elapsed=37.424s rate=16.8 tok/s
+2026-10-05 19:19:24,898 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=640 elapsed=38.020s rate=16.9 tok/s
+2026-10-05 19:19:25,497 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=650 elapsed=38.620s rate=16.7 tok/s
+2026-10-05 19:19:26,093 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=660 elapsed=39.216s rate=17.0 tok/s
+2026-10-05 19:19:26,690 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=670 elapsed=39.813s rate=17.0 tok/s
+2026-10-05 19:19:27,287 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=680 elapsed=40.410s rate=16.6 tok/s
+2026-10-05 19:19:27,888 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=690 elapsed=41.010s rate=16.2 tok/s
+2026-10-05 19:19:28,066 - INFO - Decode completed: request=7c8e35b6e0 generated_tokens=693 elapsed=41.188s rate=16.8 tok/s finish_reason=stop
+2026-10-05 19:19:28,066 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=6297 generated_tokens=693 elapsed=45.486s prefill=1503.7 tok/s decode=16.8 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:19:28,116 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:62372 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:19:28,128 - INFO - Bonsai context envelope: prompt=7291 requested_output=262144 allowed_output=254853 thinking_budget=None
+2026-10-05 19:19:28,128 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=254853, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:19:28,136 - INFO - Generation queued: request=7c8f911370 prompt_tokens=7291 max_tokens=254853 images=0 audio=0 videos=0
+2026-10-05 19:19:28,137 - INFO - Prefill started: request=7c8f911370 backend=continuous_batching prompt_tokens=7291 images=0 audio=0 videos=0
+2026-10-05 19:19:28,139 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:19:29,091 - INFO - Prefill progress: request=7c8f911370 tokens=6553/7291 (89.9%)
+2026-10-05 19:19:30,076 - INFO - Prefill progress: request=7c8f911370 tokens=6809/7291 (93.4%)
+2026-10-05 19:19:31,064 - INFO - Prefill progress: request=7c8f911370 tokens=7065/7291 (96.9%)
+2026-10-05 19:19:32,098 - INFO - APC_TRACE store mode=exact ok=True token_len=7275 layers=64
+2026-10-05 19:19:32,109 - INFO - Prefill progress: request=7c8f911370 tokens=7275/7291 (99.8%)
+2026-10-05 19:19:32,365 - INFO - APC_TRACE store mode=exact ok=True token_len=7291 layers=64
+2026-10-05 19:19:32,373 - INFO - Prefill completed: request=7c8f911370 prompt_tokens=7291 cached_tokens=6297 elapsed=4.205s rate=1733.9 tok/s
+2026-10-05 19:19:32,436 - INFO - Decode started: request=7c8f911370 time_to_first_token=4.309s
+2026-10-05 19:19:32,982 - INFO - Decode progress: request=7c8f911370 generated_tokens=10 elapsed=0.546s rate=16.6 tok/s
+2026-10-05 19:19:33,579 - INFO - Decode progress: request=7c8f911370 generated_tokens=20 elapsed=1.143s rate=16.9 tok/s
+2026-10-05 19:19:34,177 - INFO - Decode progress: request=7c8f911370 generated_tokens=30 elapsed=1.741s rate=16.7 tok/s
+2026-10-05 19:19:34,778 - INFO - Decode progress: request=7c8f911370 generated_tokens=40 elapsed=2.342s rate=16.4 tok/s
+2026-10-05 19:19:35,376 - INFO - Decode progress: request=7c8f911370 generated_tokens=50 elapsed=2.940s rate=16.7 tok/s
+2026-10-05 19:19:35,974 - INFO - Decode progress: request=7c8f911370 generated_tokens=60 elapsed=3.538s rate=16.7 tok/s
+2026-10-05 19:19:36,576 - INFO - Decode progress: request=7c8f911370 generated_tokens=70 elapsed=4.140s rate=16.6 tok/s
+2026-10-05 19:19:37,182 - INFO - Decode progress: request=7c8f911370 generated_tokens=80 elapsed=4.746s rate=16.4 tok/s
+2026-10-05 19:19:37,782 - INFO - Decode progress: request=7c8f911370 generated_tokens=90 elapsed=5.345s rate=16.8 tok/s
+2026-10-05 19:19:38,385 - INFO - Decode progress: request=7c8f911370 generated_tokens=100 elapsed=5.949s rate=16.6 tok/s
+2026-10-05 19:19:38,987 - INFO - Decode progress: request=7c8f911370 generated_tokens=110 elapsed=6.551s rate=16.5 tok/s
+2026-10-05 19:19:39,592 - INFO - Decode progress: request=7c8f911370 generated_tokens=120 elapsed=7.156s rate=16.4 tok/s
+2026-10-05 19:19:40,195 - INFO - Decode progress: request=7c8f911370 generated_tokens=130 elapsed=7.759s rate=16.5 tok/s
+2026-10-05 19:19:40,792 - INFO - Decode progress: request=7c8f911370 generated_tokens=140 elapsed=8.356s rate=16.9 tok/s
+2026-10-05 19:19:41,389 - INFO - Decode progress: request=7c8f911370 generated_tokens=150 elapsed=8.953s rate=16.5 tok/s
+2026-10-05 19:19:41,992 - INFO - Decode progress: request=7c8f911370 generated_tokens=160 elapsed=9.556s rate=16.7 tok/s
+2026-10-05 19:19:42,591 - INFO - Decode progress: request=7c8f911370 generated_tokens=170 elapsed=10.155s rate=16.8 tok/s
+2026-10-05 19:19:43,192 - INFO - Decode progress: request=7c8f911370 generated_tokens=180 elapsed=10.756s rate=16.7 tok/s
+2026-10-05 19:19:43,793 - INFO - Decode progress: request=7c8f911370 generated_tokens=190 elapsed=11.357s rate=16.8 tok/s
+2026-10-05 19:19:44,395 - INFO - Decode progress: request=7c8f911370 generated_tokens=200 elapsed=11.959s rate=16.5 tok/s
+2026-10-05 19:19:44,990 - INFO - Decode progress: request=7c8f911370 generated_tokens=210 elapsed=12.554s rate=16.8 tok/s
+2026-10-05 19:19:45,592 - INFO - Decode progress: request=7c8f911370 generated_tokens=220 elapsed=13.156s rate=16.6 tok/s
+2026-10-05 19:19:46,192 - INFO - Decode progress: request=7c8f911370 generated_tokens=230 elapsed=13.756s rate=16.8 tok/s
+2026-10-05 19:19:46,794 - INFO - Decode progress: request=7c8f911370 generated_tokens=240 elapsed=14.357s rate=16.5 tok/s
+2026-10-05 19:19:47,091 - INFO - Decode completed: request=7c8f911370 generated_tokens=245 elapsed=14.655s rate=16.6 tok/s finish_reason=stop
+2026-10-05 19:19:47,092 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=7291 generated_tokens=245 elapsed=18.977s prefill=1733.9 tok/s decode=16.7 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:19:47,131 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:62437 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:19:47,144 - INFO - Bonsai context envelope: prompt=7825 requested_output=262144 allowed_output=254319 thinking_budget=None
+2026-10-05 19:19:47,144 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=254319, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:19:47,154 - INFO - Generation queued: request=11ebf7ce0 prompt_tokens=7825 max_tokens=254319 images=0 audio=0 videos=0
+2026-10-05 19:19:47,155 - INFO - Prefill started: request=11ebf7ce0 backend=continuous_batching prompt_tokens=7825 images=0 audio=0 videos=0
+2026-10-05 19:19:47,157 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:19:48,119 - INFO - Prefill progress: request=11ebf7ce0 tokens=7547/7825 (96.4%)
+2026-10-05 19:19:49,105 - INFO - Prefill progress: request=11ebf7ce0 tokens=7803/7825 (99.7%)
+2026-10-05 19:19:49,333 - INFO - APC_TRACE store mode=exact ok=True token_len=7809 layers=64
+2026-10-05 19:19:49,342 - INFO - Prefill progress: request=11ebf7ce0 tokens=7809/7825 (99.8%)
+2026-10-05 19:19:49,605 - INFO - APC_TRACE store mode=exact ok=True token_len=7825 layers=64
+2026-10-05 19:19:49,612 - INFO - Prefill completed: request=11ebf7ce0 prompt_tokens=7825 cached_tokens=7291 elapsed=2.426s rate=3226.0 tok/s
+2026-10-05 19:19:49,677 - INFO - Decode started: request=11ebf7ce0 time_to_first_token=2.532s
+2026-10-05 19:19:50,222 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=10 elapsed=0.546s rate=16.4 tok/s
+2026-10-05 19:19:50,825 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=20 elapsed=1.148s rate=16.8 tok/s
+2026-10-05 19:19:51,426 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=30 elapsed=1.750s rate=16.7 tok/s
+2026-10-05 19:19:52,027 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=40 elapsed=2.351s rate=16.9 tok/s
+2026-10-05 19:19:52,633 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=50 elapsed=2.957s rate=16.9 tok/s
+2026-10-05 19:19:53,240 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=60 elapsed=3.563s rate=16.5 tok/s
+2026-10-05 19:19:53,842 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=70 elapsed=4.165s rate=16.8 tok/s
+2026-10-05 19:19:54,443 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=80 elapsed=4.767s rate=16.7 tok/s
+2026-10-05 19:19:55,048 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=90 elapsed=5.372s rate=16.7 tok/s
+2026-10-05 19:19:55,649 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=100 elapsed=5.972s rate=17.0 tok/s
+2026-10-05 19:19:56,249 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=110 elapsed=6.573s rate=16.9 tok/s
+2026-10-05 19:19:56,853 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=120 elapsed=7.176s rate=16.6 tok/s
+2026-10-05 19:19:57,456 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=130 elapsed=7.780s rate=17.0 tok/s
+2026-10-05 19:19:58,054 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=140 elapsed=8.377s rate=17.0 tok/s
+2026-10-05 19:19:58,649 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=150 elapsed=8.972s rate=16.9 tok/s
+2026-10-05 19:19:59,248 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=160 elapsed=9.571s rate=16.9 tok/s
+2026-10-05 19:19:59,849 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=170 elapsed=10.172s rate=16.8 tok/s
+2026-10-05 19:20:00,447 - INFO - Decode progress: request=11ebf7ce0 generated_tokens=180 elapsed=10.771s rate=16.9 tok/s
+2026-10-05 19:20:00,866 - INFO - Decode completed: request=11ebf7ce0 generated_tokens=187 elapsed=11.189s rate=16.6 tok/s finish_reason=stop
+2026-10-05 19:20:00,866 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=7825 generated_tokens=187 elapsed=13.736s prefill=3226.0 tok/s decode=16.7 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:20:00,915 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:62480 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:20:00,928 - INFO - Bonsai context envelope: prompt=8417 requested_output=262144 allowed_output=253727 thinking_budget=None
+2026-10-05 19:20:00,928 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=253727, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:20:00,937 - INFO - Generation queued: request=11f51edb0 prompt_tokens=8417 max_tokens=253727 images=0 audio=0 videos=0
+2026-10-05 19:20:00,938 - INFO - Prefill started: request=11f51edb0 backend=continuous_batching prompt_tokens=8417 images=0 audio=0 videos=0
+2026-10-05 19:20:00,941 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:20:01,897 - INFO - Prefill progress: request=11f51edb0 tokens=8081/8417 (96.0%)
+2026-10-05 19:20:02,881 - INFO - Prefill progress: request=11f51edb0 tokens=8337/8417 (99.0%)
+2026-10-05 19:20:03,375 - INFO - APC_TRACE store mode=exact ok=True token_len=8401 layers=64
+2026-10-05 19:20:03,384 - INFO - Prefill progress: request=11f51edb0 tokens=8401/8417 (99.8%)
+2026-10-05 19:20:03,651 - INFO - APC_TRACE store mode=exact ok=True token_len=8417 layers=64
+2026-10-05 19:20:03,659 - INFO - Prefill completed: request=11f51edb0 prompt_tokens=8417 cached_tokens=7825 elapsed=2.689s rate=3130.4 tok/s
+2026-10-05 19:20:03,721 - INFO - Decode started: request=11f51edb0 time_to_first_token=2.793s
+2026-10-05 19:20:04,263 - INFO - Decode progress: request=11f51edb0 generated_tokens=10 elapsed=0.542s rate=16.9 tok/s
+2026-10-05 19:20:04,861 - INFO - Decode progress: request=11f51edb0 generated_tokens=20 elapsed=1.140s rate=16.6 tok/s
+2026-10-05 19:20:05,460 - INFO - Decode progress: request=11f51edb0 generated_tokens=30 elapsed=1.739s rate=16.8 tok/s
+2026-10-05 19:20:06,058 - INFO - Decode progress: request=11f51edb0 generated_tokens=40 elapsed=2.337s rate=16.8 tok/s
+2026-10-05 19:20:06,661 - INFO - Decode progress: request=11f51edb0 generated_tokens=50 elapsed=2.939s rate=16.4 tok/s
+2026-10-05 19:20:07,265 - INFO - Decode progress: request=11f51edb0 generated_tokens=60 elapsed=3.544s rate=16.5 tok/s
+2026-10-05 19:20:07,876 - INFO - Decode progress: request=11f51edb0 generated_tokens=70 elapsed=4.154s rate=16.4 tok/s
+2026-10-05 19:20:08,483 - INFO - Decode progress: request=11f51edb0 generated_tokens=80 elapsed=4.762s rate=16.6 tok/s
+2026-10-05 19:20:09,092 - INFO - Decode progress: request=11f51edb0 generated_tokens=90 elapsed=5.371s rate=16.3 tok/s
+2026-10-05 19:20:09,701 - INFO - Decode progress: request=11f51edb0 generated_tokens=100 elapsed=5.980s rate=16.5 tok/s
+2026-10-05 19:20:10,308 - INFO - Decode progress: request=11f51edb0 generated_tokens=110 elapsed=6.587s rate=16.7 tok/s
+2026-10-05 19:20:10,916 - INFO - Decode progress: request=11f51edb0 generated_tokens=120 elapsed=7.195s rate=16.7 tok/s
+2026-10-05 19:20:11,525 - INFO - Decode progress: request=11f51edb0 generated_tokens=130 elapsed=7.804s rate=16.5 tok/s
+2026-10-05 19:20:12,133 - INFO - Decode progress: request=11f51edb0 generated_tokens=140 elapsed=8.411s rate=16.8 tok/s
+2026-10-05 19:20:12,740 - INFO - Decode progress: request=11f51edb0 generated_tokens=150 elapsed=9.018s rate=16.4 tok/s
+2026-10-05 19:20:13,348 - INFO - Decode progress: request=11f51edb0 generated_tokens=160 elapsed=9.627s rate=16.3 tok/s
+2026-10-05 19:20:13,957 - INFO - Decode progress: request=11f51edb0 generated_tokens=170 elapsed=10.236s rate=16.0 tok/s
+2026-10-05 19:20:14,562 - INFO - Decode progress: request=11f51edb0 generated_tokens=180 elapsed=10.840s rate=16.5 tok/s
+2026-10-05 19:20:15,172 - INFO - Decode progress: request=11f51edb0 generated_tokens=190 elapsed=11.451s rate=16.3 tok/s
+2026-10-05 19:20:15,780 - INFO - Decode progress: request=11f51edb0 generated_tokens=200 elapsed=12.059s rate=16.1 tok/s
+2026-10-05 19:20:16,389 - INFO - Decode progress: request=11f51edb0 generated_tokens=210 elapsed=12.668s rate=16.0 tok/s
+2026-10-05 19:20:17,001 - INFO - Decode progress: request=11f51edb0 generated_tokens=220 elapsed=13.280s rate=16.5 tok/s
+2026-10-05 19:20:17,610 - INFO - Decode progress: request=11f51edb0 generated_tokens=230 elapsed=13.889s rate=16.3 tok/s
+2026-10-05 19:20:18,220 - INFO - Decode progress: request=11f51edb0 generated_tokens=240 elapsed=14.498s rate=16.4 tok/s
+2026-10-05 19:20:18,828 - INFO - Decode progress: request=11f51edb0 generated_tokens=250 elapsed=15.106s rate=16.7 tok/s
+2026-10-05 19:20:19,435 - INFO - Decode progress: request=11f51edb0 generated_tokens=260 elapsed=15.714s rate=16.5 tok/s
+2026-10-05 19:20:20,046 - INFO - Decode progress: request=11f51edb0 generated_tokens=270 elapsed=16.324s rate=16.4 tok/s
+2026-10-05 19:20:20,653 - INFO - Decode progress: request=11f51edb0 generated_tokens=280 elapsed=16.932s rate=16.6 tok/s
+2026-10-05 19:20:21,265 - INFO - Decode progress: request=11f51edb0 generated_tokens=290 elapsed=17.544s rate=16.0 tok/s
+2026-10-05 19:20:21,872 - INFO - Decode progress: request=11f51edb0 generated_tokens=300 elapsed=18.151s rate=16.2 tok/s
+2026-10-05 19:20:22,480 - INFO - Decode progress: request=11f51edb0 generated_tokens=310 elapsed=18.759s rate=16.6 tok/s
+2026-10-05 19:20:23,086 - INFO - Decode progress: request=11f51edb0 generated_tokens=320 elapsed=19.365s rate=16.6 tok/s
+2026-10-05 19:20:23,697 - INFO - Decode progress: request=11f51edb0 generated_tokens=330 elapsed=19.975s rate=16.1 tok/s
+2026-10-05 19:20:24,307 - INFO - Decode progress: request=11f51edb0 generated_tokens=340 elapsed=20.586s rate=16.5 tok/s
+2026-10-05 19:20:24,922 - INFO - Decode progress: request=11f51edb0 generated_tokens=350 elapsed=21.201s rate=16.2 tok/s
+2026-10-05 19:20:25,532 - INFO - Decode progress: request=11f51edb0 generated_tokens=360 elapsed=21.810s rate=16.7 tok/s
+2026-10-05 19:20:26,143 - INFO - Decode progress: request=11f51edb0 generated_tokens=370 elapsed=22.421s rate=16.5 tok/s
+2026-10-05 19:20:26,752 - INFO - Decode progress: request=11f51edb0 generated_tokens=380 elapsed=23.031s rate=16.4 tok/s
+2026-10-05 19:20:27,360 - INFO - Decode progress: request=11f51edb0 generated_tokens=390 elapsed=23.638s rate=16.7 tok/s
+2026-10-05 19:20:27,965 - INFO - Decode progress: request=11f51edb0 generated_tokens=400 elapsed=24.243s rate=16.6 tok/s
+2026-10-05 19:20:28,570 - INFO - Decode progress: request=11f51edb0 generated_tokens=410 elapsed=24.849s rate=16.9 tok/s
+2026-10-05 19:20:29,178 - INFO - Decode progress: request=11f51edb0 generated_tokens=420 elapsed=25.456s rate=16.5 tok/s
+2026-10-05 19:20:29,791 - INFO - Decode progress: request=11f51edb0 generated_tokens=430 elapsed=26.070s rate=16.3 tok/s
+2026-10-05 19:20:30,405 - INFO - Decode progress: request=11f51edb0 generated_tokens=440 elapsed=26.684s rate=16.3 tok/s
+2026-10-05 19:20:31,018 - INFO - Decode progress: request=11f51edb0 generated_tokens=450 elapsed=27.297s rate=16.1 tok/s
+2026-10-05 19:20:31,627 - INFO - Decode progress: request=11f51edb0 generated_tokens=460 elapsed=27.906s rate=16.7 tok/s
+2026-10-05 19:20:32,242 - INFO - Decode progress: request=11f51edb0 generated_tokens=470 elapsed=28.521s rate=16.3 tok/s
+2026-10-05 19:20:32,854 - INFO - Decode progress: request=11f51edb0 generated_tokens=480 elapsed=29.133s rate=16.2 tok/s
+2026-10-05 19:20:33,472 - INFO - Decode progress: request=11f51edb0 generated_tokens=490 elapsed=29.751s rate=16.0 tok/s
+2026-10-05 19:20:34,088 - INFO - Decode progress: request=11f51edb0 generated_tokens=500 elapsed=30.367s rate=16.1 tok/s
+2026-10-05 19:20:34,697 - INFO - Decode progress: request=11f51edb0 generated_tokens=510 elapsed=30.976s rate=16.6 tok/s
+2026-10-05 19:20:35,308 - INFO - Decode progress: request=11f51edb0 generated_tokens=520 elapsed=31.586s rate=16.6 tok/s
+2026-10-05 19:20:35,922 - INFO - Decode progress: request=11f51edb0 generated_tokens=530 elapsed=32.201s rate=15.8 tok/s
+2026-10-05 19:20:36,535 - INFO - Decode progress: request=11f51edb0 generated_tokens=540 elapsed=32.813s rate=16.5 tok/s
+2026-10-05 19:20:37,148 - INFO - Decode progress: request=11f51edb0 generated_tokens=550 elapsed=33.427s rate=16.4 tok/s
+2026-10-05 19:20:37,762 - INFO - Decode progress: request=11f51edb0 generated_tokens=560 elapsed=34.041s rate=16.5 tok/s
+2026-10-05 19:20:38,376 - INFO - Decode progress: request=11f51edb0 generated_tokens=570 elapsed=34.655s rate=16.2 tok/s
+2026-10-05 19:20:38,992 - INFO - Decode progress: request=11f51edb0 generated_tokens=580 elapsed=35.270s rate=16.4 tok/s
+2026-10-05 19:20:39,602 - INFO - Decode progress: request=11f51edb0 generated_tokens=590 elapsed=35.881s rate=16.6 tok/s
+2026-10-05 19:20:40,214 - INFO - Decode progress: request=11f51edb0 generated_tokens=600 elapsed=36.493s rate=16.4 tok/s
+2026-10-05 19:20:40,833 - INFO - Decode progress: request=11f51edb0 generated_tokens=610 elapsed=37.112s rate=15.9 tok/s
+2026-10-05 19:20:41,440 - INFO - Decode progress: request=11f51edb0 generated_tokens=620 elapsed=37.719s rate=16.7 tok/s
+2026-10-05 19:20:42,056 - INFO - Decode progress: request=11f51edb0 generated_tokens=630 elapsed=38.335s rate=16.2 tok/s
+2026-10-05 19:20:42,668 - INFO - Decode progress: request=11f51edb0 generated_tokens=640 elapsed=38.947s rate=16.4 tok/s
+2026-10-05 19:20:43,287 - INFO - Decode progress: request=11f51edb0 generated_tokens=650 elapsed=39.566s rate=16.0 tok/s
+2026-10-05 19:20:43,907 - INFO - Decode progress: request=11f51edb0 generated_tokens=660 elapsed=40.186s rate=16.2 tok/s
+2026-10-05 19:20:44,522 - INFO - Decode progress: request=11f51edb0 generated_tokens=670 elapsed=40.801s rate=16.1 tok/s
+2026-10-05 19:20:45,134 - INFO - Decode progress: request=11f51edb0 generated_tokens=680 elapsed=41.413s rate=16.5 tok/s
+2026-10-05 19:20:45,748 - INFO - Decode progress: request=11f51edb0 generated_tokens=690 elapsed=42.027s rate=16.2 tok/s
+2026-10-05 19:20:46,361 - INFO - Decode progress: request=11f51edb0 generated_tokens=700 elapsed=42.640s rate=16.5 tok/s
+2026-10-05 19:20:46,975 - INFO - Decode progress: request=11f51edb0 generated_tokens=710 elapsed=43.254s rate=16.5 tok/s
+2026-10-05 19:20:47,590 - INFO - Decode progress: request=11f51edb0 generated_tokens=720 elapsed=43.869s rate=16.3 tok/s
+2026-10-05 19:20:48,206 - INFO - Decode progress: request=11f51edb0 generated_tokens=730 elapsed=44.485s rate=15.7 tok/s
+2026-10-05 19:20:48,820 - INFO - Decode progress: request=11f51edb0 generated_tokens=740 elapsed=45.098s rate=16.6 tok/s
+2026-10-05 19:20:49,433 - INFO - Decode progress: request=11f51edb0 generated_tokens=750 elapsed=45.712s rate=16.4 tok/s
+2026-10-05 19:20:50,047 - INFO - Decode progress: request=11f51edb0 generated_tokens=760 elapsed=46.326s rate=16.6 tok/s
+2026-10-05 19:20:50,664 - INFO - Decode progress: request=11f51edb0 generated_tokens=770 elapsed=46.943s rate=16.2 tok/s
+2026-10-05 19:20:51,280 - INFO - Decode progress: request=11f51edb0 generated_tokens=780 elapsed=47.558s rate=16.5 tok/s
+2026-10-05 19:20:51,891 - INFO - Decode progress: request=11f51edb0 generated_tokens=790 elapsed=48.170s rate=16.4 tok/s
+2026-10-05 19:20:52,507 - INFO - Decode progress: request=11f51edb0 generated_tokens=800 elapsed=48.786s rate=16.4 tok/s
+2026-10-05 19:20:53,125 - INFO - Decode progress: request=11f51edb0 generated_tokens=810 elapsed=49.404s rate=15.7 tok/s
+2026-10-05 19:20:53,739 - INFO - Decode progress: request=11f51edb0 generated_tokens=820 elapsed=50.018s rate=16.1 tok/s
+2026-10-05 19:20:54,357 - INFO - Decode progress: request=11f51edb0 generated_tokens=830 elapsed=50.636s rate=16.0 tok/s
+2026-10-05 19:20:54,968 - INFO - Decode progress: request=11f51edb0 generated_tokens=840 elapsed=51.247s rate=16.4 tok/s
+2026-10-05 19:20:55,578 - INFO - Decode progress: request=11f51edb0 generated_tokens=850 elapsed=51.856s rate=16.3 tok/s
+2026-10-05 19:20:56,188 - INFO - Decode progress: request=11f51edb0 generated_tokens=860 elapsed=52.467s rate=16.3 tok/s
+2026-10-05 19:20:56,802 - INFO - Decode progress: request=11f51edb0 generated_tokens=870 elapsed=53.080s rate=16.3 tok/s
+2026-10-05 19:20:57,420 - INFO - Decode progress: request=11f51edb0 generated_tokens=880 elapsed=53.699s rate=16.3 tok/s
+2026-10-05 19:20:58,037 - INFO - Decode progress: request=11f51edb0 generated_tokens=890 elapsed=54.316s rate=16.1 tok/s
+2026-10-05 19:20:58,653 - INFO - Decode progress: request=11f51edb0 generated_tokens=900 elapsed=54.932s rate=16.3 tok/s
+2026-10-05 19:20:59,265 - INFO - Decode progress: request=11f51edb0 generated_tokens=910 elapsed=55.543s rate=16.6 tok/s
+2026-10-05 19:20:59,879 - INFO - Decode progress: request=11f51edb0 generated_tokens=920 elapsed=56.158s rate=16.4 tok/s
+2026-10-05 19:21:00,494 - INFO - Decode progress: request=11f51edb0 generated_tokens=930 elapsed=56.772s rate=16.1 tok/s
+2026-10-05 19:21:01,110 - INFO - Decode progress: request=11f51edb0 generated_tokens=940 elapsed=57.389s rate=16.5 tok/s
+2026-10-05 19:21:01,727 - INFO - Decode progress: request=11f51edb0 generated_tokens=950 elapsed=58.006s rate=16.6 tok/s
+2026-10-05 19:21:02,343 - INFO - Decode progress: request=11f51edb0 generated_tokens=960 elapsed=58.622s rate=16.3 tok/s
+2026-10-05 19:21:02,959 - INFO - Decode progress: request=11f51edb0 generated_tokens=970 elapsed=59.237s rate=15.9 tok/s
+2026-10-05 19:21:03,572 - INFO - Decode progress: request=11f51edb0 generated_tokens=980 elapsed=59.851s rate=16.2 tok/s
+2026-10-05 19:21:04,186 - INFO - Decode progress: request=11f51edb0 generated_tokens=990 elapsed=60.464s rate=16.4 tok/s
+2026-10-05 19:21:04,803 - INFO - Decode progress: request=11f51edb0 generated_tokens=1000 elapsed=61.082s rate=16.3 tok/s
+2026-10-05 19:21:05,233 - INFO - Decode completed: request=11f51edb0 generated_tokens=1007 elapsed=61.512s rate=16.4 tok/s finish_reason=stop
+2026-10-05 19:21:05,234 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=8417 generated_tokens=1007 elapsed=64.320s prefill=3130.4 tok/s decode=16.4 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:21:05,269 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:62695 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:21:05,282 - INFO - Bonsai context envelope: prompt=9514 requested_output=262144 allowed_output=252630 thinking_budget=None
+2026-10-05 19:21:05,282 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=252630, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:21:05,292 - INFO - Generation queued: request=7c8e35b6e0 prompt_tokens=9514 max_tokens=252630 images=0 audio=0 videos=0
+2026-10-05 19:21:05,293 - INFO - Prefill started: request=7c8e35b6e0 backend=continuous_batching prompt_tokens=9514 images=0 audio=0 videos=0
+2026-10-05 19:21:05,296 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:21:06,270 - INFO - Prefill progress: request=7c8e35b6e0 tokens=8673/9514 (91.2%)
+2026-10-05 19:21:07,263 - INFO - Prefill progress: request=7c8e35b6e0 tokens=8929/9514 (93.9%)
+2026-10-05 19:21:08,261 - INFO - Prefill progress: request=7c8e35b6e0 tokens=9185/9514 (96.5%)
+2026-10-05 19:21:09,262 - INFO - Prefill progress: request=7c8e35b6e0 tokens=9441/9514 (99.2%)
+2026-10-05 19:21:09,701 - INFO - APC_TRACE store mode=exact ok=True token_len=9498 layers=64
+2026-10-05 19:21:09,711 - INFO - Prefill progress: request=7c8e35b6e0 tokens=9498/9514 (99.8%)
+2026-10-05 19:21:09,984 - INFO - APC_TRACE store mode=exact ok=True token_len=9514 layers=64
+2026-10-05 19:21:09,992 - INFO - Prefill completed: request=7c8e35b6e0 prompt_tokens=9514 cached_tokens=8417 elapsed=4.662s rate=2040.6 tok/s
+2026-10-05 19:21:10,056 - INFO - Decode started: request=7c8e35b6e0 time_to_first_token=4.774s
+2026-10-05 19:21:10,609 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=10 elapsed=0.554s rate=16.3 tok/s
+2026-10-05 19:21:11,225 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=20 elapsed=1.169s rate=16.3 tok/s
+2026-10-05 19:21:11,840 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=30 elapsed=1.784s rate=16.2 tok/s
+2026-10-05 19:21:12,459 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=40 elapsed=2.403s rate=15.7 tok/s
+2026-10-05 19:21:13,076 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=50 elapsed=3.020s rate=16.3 tok/s
+2026-10-05 19:21:13,691 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=60 elapsed=3.635s rate=16.3 tok/s
+2026-10-05 19:21:14,306 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=70 elapsed=4.250s rate=16.2 tok/s
+2026-10-05 19:21:14,920 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=80 elapsed=4.864s rate=16.2 tok/s
+2026-10-05 19:21:15,536 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=90 elapsed=5.480s rate=16.5 tok/s
+2026-10-05 19:21:16,148 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=100 elapsed=6.092s rate=16.4 tok/s
+2026-10-05 19:21:16,764 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=110 elapsed=6.708s rate=16.4 tok/s
+2026-10-05 19:21:17,379 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=120 elapsed=7.323s rate=16.2 tok/s
+2026-10-05 19:21:17,996 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=130 elapsed=7.940s rate=16.4 tok/s
+2026-10-05 19:21:18,611 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=140 elapsed=8.555s rate=16.3 tok/s
+2026-10-05 19:21:19,228 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=150 elapsed=9.172s rate=16.4 tok/s
+2026-10-05 19:21:19,842 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=160 elapsed=9.786s rate=15.7 tok/s
+2026-10-05 19:21:20,459 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=170 elapsed=10.403s rate=16.5 tok/s
+2026-10-05 19:21:21,076 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=180 elapsed=11.020s rate=16.2 tok/s
+2026-10-05 19:21:21,693 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=190 elapsed=11.638s rate=16.1 tok/s
+2026-10-05 19:21:22,309 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=200 elapsed=12.253s rate=16.1 tok/s
+2026-10-05 19:21:22,928 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=210 elapsed=12.872s rate=16.4 tok/s
+2026-10-05 19:21:23,544 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=220 elapsed=13.488s rate=16.5 tok/s
+2026-10-05 19:21:24,159 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=230 elapsed=14.103s rate=16.3 tok/s
+2026-10-05 19:21:24,777 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=240 elapsed=14.722s rate=15.7 tok/s
+2026-10-05 19:21:25,395 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=250 elapsed=15.339s rate=16.2 tok/s
+2026-10-05 19:21:26,014 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=260 elapsed=15.958s rate=16.5 tok/s
+2026-10-05 19:21:26,624 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=270 elapsed=16.568s rate=16.5 tok/s
+2026-10-05 19:21:27,238 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=280 elapsed=17.182s rate=16.2 tok/s
+2026-10-05 19:21:27,854 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=290 elapsed=17.798s rate=16.0 tok/s
+2026-10-05 19:21:28,475 - INFO - Decode progress: request=7c8e35b6e0 generated_tokens=300 elapsed=18.419s rate=16.2 tok/s
+2026-10-05 19:21:28,598 - INFO - Decode completed: request=7c8e35b6e0 generated_tokens=302 elapsed=18.542s rate=16.2 tok/s finish_reason=stop
+2026-10-05 19:21:28,599 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=9514 generated_tokens=302 elapsed=23.331s prefill=2040.6 tok/s decode=16.3 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:21:28,620 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:62736 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:21:28,635 - INFO - Bonsai context envelope: prompt=9906 requested_output=262144 allowed_output=252238 thinking_budget=None
+2026-10-05 19:21:28,635 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=252238, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:21:28,646 - INFO - Generation queued: request=7c8f9115b0 prompt_tokens=9906 max_tokens=252238 images=0 audio=0 videos=0
+2026-10-05 19:21:28,647 - INFO - Prefill started: request=7c8f9115b0 backend=continuous_batching prompt_tokens=9906 images=0 audio=0 videos=0
+2026-10-05 19:21:28,650 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:21:29,626 - INFO - Prefill progress: request=7c8f9115b0 tokens=9770/9906 (98.6%)
+2026-10-05 19:21:30,292 - INFO - APC_TRACE store mode=exact ok=True token_len=9890 layers=64
+2026-10-05 19:21:30,301 - INFO - Prefill progress: request=7c8f9115b0 tokens=9890/9906 (99.8%)
+2026-10-05 19:21:30,567 - INFO - APC_TRACE store mode=exact ok=True token_len=9906 layers=64
+2026-10-05 19:21:30,574 - INFO - Prefill completed: request=7c8f9115b0 prompt_tokens=9906 cached_tokens=9514 elapsed=1.893s rate=5233.5 tok/s
+2026-10-05 19:21:30,639 - INFO - Decode started: request=7c8f9115b0 time_to_first_token=2.005s
+2026-10-05 19:21:31,204 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=10 elapsed=0.565s rate=15.9 tok/s
+2026-10-05 19:21:31,825 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=20 elapsed=1.186s rate=16.3 tok/s
+2026-10-05 19:21:32,443 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=30 elapsed=1.804s rate=16.2 tok/s
+2026-10-05 19:21:33,069 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=40 elapsed=2.430s rate=15.8 tok/s
+2026-10-05 19:21:33,686 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=50 elapsed=3.047s rate=16.2 tok/s
+2026-10-05 19:21:34,303 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=60 elapsed=3.664s rate=16.3 tok/s
+2026-10-05 19:21:34,919 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=70 elapsed=4.280s rate=16.4 tok/s
+2026-10-05 19:21:35,540 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=80 elapsed=4.901s rate=15.7 tok/s
+2026-10-05 19:21:36,158 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=90 elapsed=5.519s rate=16.0 tok/s
+2026-10-05 19:21:36,777 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=100 elapsed=6.138s rate=16.4 tok/s
+2026-10-05 19:21:37,398 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=110 elapsed=6.759s rate=16.4 tok/s
+2026-10-05 19:21:38,021 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=120 elapsed=7.382s rate=15.9 tok/s
+2026-10-05 19:21:38,644 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=130 elapsed=8.004s rate=16.3 tok/s
+2026-10-05 19:21:39,264 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=140 elapsed=8.625s rate=16.4 tok/s
+2026-10-05 19:21:39,881 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=150 elapsed=9.242s rate=16.3 tok/s
+2026-10-05 19:21:40,502 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=160 elapsed=9.863s rate=16.0 tok/s
+2026-10-05 19:21:41,123 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=170 elapsed=10.484s rate=16.1 tok/s
+2026-10-05 19:21:41,744 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=180 elapsed=11.105s rate=16.3 tok/s
+2026-10-05 19:21:42,364 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=190 elapsed=11.725s rate=16.3 tok/s
+2026-10-05 19:21:42,993 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=200 elapsed=12.354s rate=15.5 tok/s
+2026-10-05 19:21:43,612 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=210 elapsed=12.973s rate=16.3 tok/s
+2026-10-05 19:21:44,233 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=220 elapsed=13.594s rate=16.2 tok/s
+2026-10-05 19:21:44,854 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=230 elapsed=14.214s rate=16.1 tok/s
+2026-10-05 19:21:45,475 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=240 elapsed=14.835s rate=15.8 tok/s
+2026-10-05 19:21:46,096 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=250 elapsed=15.456s rate=16.3 tok/s
+2026-10-05 19:21:46,719 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=260 elapsed=16.079s rate=16.2 tok/s
+2026-10-05 19:21:47,339 - INFO - Decode progress: request=7c8f9115b0 generated_tokens=270 elapsed=16.700s rate=16.0 tok/s
+2026-10-05 19:21:47,652 - INFO - Decode completed: request=7c8f9115b0 generated_tokens=275 elapsed=17.013s rate=16.1 tok/s finish_reason=stop
+2026-10-05 19:21:47,653 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=9906 generated_tokens=275 elapsed=19.034s prefill=5233.5 tok/s decode=16.2 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:21:47,684 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:62817 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:21:47,699 - INFO - Bonsai context envelope: prompt=10271 requested_output=262144 allowed_output=251873 thinking_budget=None
+2026-10-05 19:21:47,699 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=251873, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:21:47,711 - INFO - Generation queued: request=7c8f911370 prompt_tokens=10271 max_tokens=251873 images=0 audio=0 videos=0
+2026-10-05 19:21:47,712 - INFO - Prefill started: request=7c8f911370 backend=continuous_batching prompt_tokens=10271 images=0 audio=0 videos=0
+2026-10-05 19:21:47,715 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:21:48,700 - INFO - Prefill progress: request=7c8f911370 tokens=10162/10271 (98.9%)
+2026-10-05 19:21:49,285 - INFO - APC_TRACE store mode=exact ok=True token_len=10255 layers=64
+2026-10-05 19:21:49,295 - INFO - Prefill progress: request=7c8f911370 tokens=10255/10271 (99.8%)
+2026-10-05 19:21:49,572 - INFO - APC_TRACE store mode=exact ok=True token_len=10271 layers=64
+2026-10-05 19:21:49,581 - INFO - Prefill completed: request=7c8f911370 prompt_tokens=10271 cached_tokens=9906 elapsed=1.831s rate=5608.2 tok/s
+2026-10-05 19:21:49,645 - INFO - Decode started: request=7c8f911370 time_to_first_token=1.946s
+2026-10-05 19:21:50,206 - INFO - Decode progress: request=7c8f911370 generated_tokens=10 elapsed=0.561s rate=16.0 tok/s
+2026-10-05 19:21:50,828 - INFO - Decode progress: request=7c8f911370 generated_tokens=20 elapsed=1.183s rate=15.9 tok/s
+2026-10-05 19:21:51,449 - INFO - Decode progress: request=7c8f911370 generated_tokens=30 elapsed=1.804s rate=16.2 tok/s
+2026-10-05 19:21:52,071 - INFO - Decode progress: request=7c8f911370 generated_tokens=40 elapsed=2.426s rate=16.3 tok/s
+2026-10-05 19:21:52,694 - INFO - Decode progress: request=7c8f911370 generated_tokens=50 elapsed=3.049s rate=16.1 tok/s
+2026-10-05 19:21:53,313 - INFO - Decode progress: request=7c8f911370 generated_tokens=60 elapsed=3.668s rate=15.9 tok/s
+2026-10-05 19:21:53,932 - INFO - Decode progress: request=7c8f911370 generated_tokens=70 elapsed=4.287s rate=16.3 tok/s
+2026-10-05 19:21:54,552 - INFO - Decode progress: request=7c8f911370 generated_tokens=80 elapsed=4.907s rate=16.1 tok/s
+2026-10-05 19:21:55,173 - INFO - Decode progress: request=7c8f911370 generated_tokens=90 elapsed=5.527s rate=16.1 tok/s
+2026-10-05 19:21:55,299 - INFO - Decode completed: request=7c8f911370 generated_tokens=92 elapsed=5.654s rate=16.1 tok/s finish_reason=stop
+2026-10-05 19:21:55,300 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=10271 generated_tokens=92 elapsed=7.617s prefill=5608.2 tok/s decode=16.3 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:21:55,386 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:62824 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:21:55,401 - INFO - Bonsai context envelope: prompt=10446 requested_output=262144 allowed_output=251698 thinking_budget=None
+2026-10-05 19:21:55,402 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=251698, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:21:55,414 - INFO - Generation queued: request=11f4baa50 prompt_tokens=10446 max_tokens=251698 images=0 audio=0 videos=0
+2026-10-05 19:21:55,415 - INFO - Prefill started: request=11f4baa50 backend=continuous_batching prompt_tokens=10446 images=0 audio=0 videos=0
+2026-10-05 19:21:55,418 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:21:56,211 - INFO - APC_TRACE store mode=exact ok=True token_len=10430 layers=64
+2026-10-05 19:21:56,223 - INFO - Prefill progress: request=11f4baa50 tokens=10430/10446 (99.8%)
+2026-10-05 19:21:56,496 - INFO - APC_TRACE store mode=exact ok=True token_len=10446 layers=64
+2026-10-05 19:21:56,504 - INFO - Prefill completed: request=11f4baa50 prompt_tokens=10446 cached_tokens=10271 elapsed=1.052s rate=9928.9 tok/s
+2026-10-05 19:21:56,569 - INFO - Decode started: request=11f4baa50 time_to_first_token=1.167s
+2026-10-05 19:21:57,132 - INFO - Decode progress: request=11f4baa50 generated_tokens=10 elapsed=0.564s rate=16.2 tok/s
+2026-10-05 19:21:57,759 - INFO - Decode progress: request=11f4baa50 generated_tokens=20 elapsed=1.190s rate=15.6 tok/s
+2026-10-05 19:21:58,382 - INFO - Decode progress: request=11f4baa50 generated_tokens=30 elapsed=1.813s rate=16.2 tok/s
+2026-10-05 19:21:59,006 - INFO - Decode progress: request=11f4baa50 generated_tokens=40 elapsed=2.437s rate=16.0 tok/s
+2026-10-05 19:21:59,628 - INFO - Decode progress: request=11f4baa50 generated_tokens=50 elapsed=3.059s rate=16.1 tok/s
+2026-10-05 19:22:00,254 - INFO - Decode progress: request=11f4baa50 generated_tokens=60 elapsed=3.685s rate=15.9 tok/s
+2026-10-05 19:22:00,878 - INFO - Decode progress: request=11f4baa50 generated_tokens=70 elapsed=4.309s rate=15.9 tok/s
+2026-10-05 19:22:01,511 - INFO - Decode progress: request=11f4baa50 generated_tokens=80 elapsed=4.942s rate=16.0 tok/s
+2026-10-05 19:22:02,130 - INFO - Decode progress: request=11f4baa50 generated_tokens=90 elapsed=5.561s rate=16.5 tok/s
+2026-10-05 19:22:02,750 - INFO - Decode progress: request=11f4baa50 generated_tokens=100 elapsed=6.181s rate=16.0 tok/s
+2026-10-05 19:22:03,379 - INFO - Decode progress: request=11f4baa50 generated_tokens=110 elapsed=6.810s rate=15.1 tok/s
+2026-10-05 19:22:04,352 - INFO - Decode progress: request=11f4baa50 generated_tokens=120 elapsed=7.783s rate=9.9 tok/s
+2026-10-05 19:22:04,997 - INFO - Decode progress: request=11f4baa50 generated_tokens=130 elapsed=8.428s rate=16.0 tok/s
+2026-10-05 19:22:05,622 - INFO - Decode progress: request=11f4baa50 generated_tokens=140 elapsed=9.053s rate=15.7 tok/s
+2026-10-05 19:22:06,243 - INFO - Decode progress: request=11f4baa50 generated_tokens=150 elapsed=9.674s rate=16.2 tok/s
+2026-10-05 19:22:06,860 - INFO - Decode progress: request=11f4baa50 generated_tokens=160 elapsed=10.291s rate=16.2 tok/s
+2026-10-05 19:22:07,478 - INFO - Decode progress: request=11f4baa50 generated_tokens=170 elapsed=10.909s rate=16.6 tok/s
+2026-10-05 19:22:08,099 - INFO - Decode progress: request=11f4baa50 generated_tokens=180 elapsed=11.530s rate=15.6 tok/s
+2026-10-05 19:22:08,717 - INFO - Decode progress: request=11f4baa50 generated_tokens=190 elapsed=12.149s rate=16.4 tok/s
+2026-10-05 19:22:09,334 - INFO - Decode progress: request=11f4baa50 generated_tokens=200 elapsed=12.765s rate=16.4 tok/s
+2026-10-05 19:22:09,953 - INFO - Decode progress: request=11f4baa50 generated_tokens=210 elapsed=13.384s rate=16.5 tok/s
+2026-10-05 19:22:10,576 - INFO - Decode progress: request=11f4baa50 generated_tokens=220 elapsed=14.007s rate=15.5 tok/s
+2026-10-05 19:22:11,195 - INFO - Decode progress: request=11f4baa50 generated_tokens=230 elapsed=14.626s rate=16.5 tok/s
+2026-10-05 19:22:11,818 - INFO - Decode progress: request=11f4baa50 generated_tokens=240 elapsed=15.249s rate=16.1 tok/s
+2026-10-05 19:22:12,438 - INFO - Decode progress: request=11f4baa50 generated_tokens=250 elapsed=15.869s rate=16.3 tok/s
+2026-10-05 19:22:13,058 - INFO - Decode progress: request=11f4baa50 generated_tokens=260 elapsed=16.489s rate=15.9 tok/s
+2026-10-05 19:22:13,677 - INFO - Decode progress: request=11f4baa50 generated_tokens=270 elapsed=17.108s rate=16.5 tok/s
+2026-10-05 19:22:14,296 - INFO - Decode progress: request=11f4baa50 generated_tokens=280 elapsed=17.727s rate=16.2 tok/s
+2026-10-05 19:22:14,918 - INFO - Decode progress: request=11f4baa50 generated_tokens=290 elapsed=18.349s rate=16.5 tok/s
+2026-10-05 19:22:15,544 - INFO - Decode progress: request=11f4baa50 generated_tokens=300 elapsed=18.975s rate=15.7 tok/s
+2026-10-05 19:22:16,170 - INFO - Decode progress: request=11f4baa50 generated_tokens=310 elapsed=19.602s rate=16.2 tok/s
+2026-10-05 19:22:16,794 - INFO - Decode progress: request=11f4baa50 generated_tokens=320 elapsed=20.225s rate=16.6 tok/s
+2026-10-05 19:22:17,415 - INFO - Decode progress: request=11f4baa50 generated_tokens=330 elapsed=20.846s rate=15.9 tok/s
+2026-10-05 19:22:18,034 - INFO - Decode progress: request=11f4baa50 generated_tokens=340 elapsed=21.466s rate=16.0 tok/s
+2026-10-05 19:22:18,657 - INFO - Decode progress: request=11f4baa50 generated_tokens=350 elapsed=22.088s rate=16.1 tok/s
+2026-10-05 19:22:19,276 - INFO - Decode progress: request=11f4baa50 generated_tokens=360 elapsed=22.707s rate=16.3 tok/s
+2026-10-05 19:22:19,894 - INFO - Decode progress: request=11f4baa50 generated_tokens=370 elapsed=23.325s rate=16.0 tok/s
+2026-10-05 19:22:20,511 - INFO - Decode progress: request=11f4baa50 generated_tokens=380 elapsed=23.942s rate=16.1 tok/s
+2026-10-05 19:22:21,131 - INFO - Decode progress: request=11f4baa50 generated_tokens=390 elapsed=24.562s rate=16.1 tok/s
+2026-10-05 19:22:21,750 - INFO - Decode progress: request=11f4baa50 generated_tokens=400 elapsed=25.181s rate=16.1 tok/s
+2026-10-05 19:22:22,371 - INFO - Decode progress: request=11f4baa50 generated_tokens=410 elapsed=25.802s rate=16.3 tok/s
+2026-10-05 19:22:22,993 - INFO - Decode progress: request=11f4baa50 generated_tokens=420 elapsed=26.424s rate=15.6 tok/s
+2026-10-05 19:22:23,615 - INFO - Decode progress: request=11f4baa50 generated_tokens=430 elapsed=27.046s rate=15.9 tok/s
+2026-10-05 19:22:24,266 - INFO - Decode progress: request=11f4baa50 generated_tokens=440 elapsed=27.697s rate=12.0 tok/s
+2026-10-05 19:22:25,306 - INFO - Decode progress: request=11f4baa50 generated_tokens=450 elapsed=28.737s rate=8.7 tok/s
+2026-10-05 19:22:26,387 - INFO - Decode progress: request=11f4baa50 generated_tokens=460 elapsed=29.818s rate=9.7 tok/s
+2026-10-05 19:22:27,440 - INFO - Decode progress: request=11f4baa50 generated_tokens=470 elapsed=30.872s rate=11.5 tok/s
+2026-10-05 19:22:28,059 - INFO - Decode progress: request=11f4baa50 generated_tokens=480 elapsed=31.490s rate=16.4 tok/s
+2026-10-05 19:22:28,675 - INFO - Decode progress: request=11f4baa50 generated_tokens=490 elapsed=32.106s rate=16.3 tok/s
+2026-10-05 19:22:29,294 - INFO - Decode progress: request=11f4baa50 generated_tokens=500 elapsed=32.725s rate=15.8 tok/s
+2026-10-05 19:22:30,070 - INFO - Decode progress: request=11f4baa50 generated_tokens=510 elapsed=33.501s rate=11.0 tok/s
+2026-10-05 19:22:30,699 - INFO - Decode progress: request=11f4baa50 generated_tokens=520 elapsed=34.131s rate=16.0 tok/s
+2026-10-05 19:22:31,334 - INFO - Decode progress: request=11f4baa50 generated_tokens=530 elapsed=34.765s rate=16.0 tok/s
+2026-10-05 19:22:31,967 - INFO - Decode progress: request=11f4baa50 generated_tokens=540 elapsed=35.398s rate=15.7 tok/s
+2026-10-05 19:22:32,091 - INFO - Decode completed: request=11f4baa50 generated_tokens=542 elapsed=35.522s rate=15.2 tok/s finish_reason=stop
+2026-10-05 19:22:32,092 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=10446 generated_tokens=542 elapsed=36.707s prefill=9928.9 tok/s decode=15.3 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:22:32,177 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:62934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:22:32,193 - INFO - Bonsai context envelope: prompt=11199 requested_output=262144 allowed_output=250945 thinking_budget=None
+2026-10-05 19:22:32,193 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=250945, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:22:32,206 - INFO - Generation queued: request=11f51fce0 prompt_tokens=11199 max_tokens=250945 images=0 audio=0 videos=0
+2026-10-05 19:22:32,206 - INFO - Prefill started: request=11f51fce0 backend=continuous_batching prompt_tokens=11199 images=0 audio=0 videos=0
+2026-10-05 19:22:32,210 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:22:33,209 - INFO - Prefill progress: request=11f51fce0 tokens=10702/11199 (95.6%)
+2026-10-05 19:22:34,211 - INFO - Prefill progress: request=11f51fce0 tokens=10958/11199 (97.8%)
+2026-10-05 19:22:35,356 - INFO - APC_TRACE store mode=exact ok=True token_len=11183 layers=64
+2026-10-05 19:22:35,368 - INFO - Prefill progress: request=11f51fce0 tokens=11183/11199 (99.9%)
+2026-10-05 19:22:35,641 - INFO - APC_TRACE store mode=exact ok=True token_len=11199 layers=64
+2026-10-05 19:22:35,649 - INFO - Prefill completed: request=11f51fce0 prompt_tokens=11199 cached_tokens=10446 elapsed=3.403s rate=3290.5 tok/s
+2026-10-05 19:22:35,713 - INFO - Decode started: request=11f51fce0 time_to_first_token=3.520s
+2026-10-05 19:22:36,277 - INFO - Decode progress: request=11f51fce0 generated_tokens=10 elapsed=0.564s rate=16.1 tok/s
+2026-10-05 19:22:36,905 - INFO - Decode progress: request=11f51fce0 generated_tokens=20 elapsed=1.192s rate=15.5 tok/s
+2026-10-05 19:22:37,527 - INFO - Decode progress: request=11f51fce0 generated_tokens=30 elapsed=1.813s rate=16.1 tok/s
+2026-10-05 19:22:38,150 - INFO - Decode progress: request=11f51fce0 generated_tokens=40 elapsed=2.437s rate=15.9 tok/s
+2026-10-05 19:22:38,774 - INFO - Decode progress: request=11f51fce0 generated_tokens=50 elapsed=3.061s rate=16.0 tok/s
+2026-10-05 19:22:39,397 - INFO - Decode progress: request=11f51fce0 generated_tokens=60 elapsed=3.684s rate=15.8 tok/s
+2026-10-05 19:22:40,018 - INFO - Decode progress: request=11f51fce0 generated_tokens=70 elapsed=4.305s rate=16.3 tok/s
+2026-10-05 19:22:40,642 - INFO - Decode progress: request=11f51fce0 generated_tokens=80 elapsed=4.929s rate=16.4 tok/s
+2026-10-05 19:22:41,265 - INFO - Decode progress: request=11f51fce0 generated_tokens=90 elapsed=5.552s rate=16.1 tok/s
+2026-10-05 19:22:41,894 - INFO - Decode progress: request=11f51fce0 generated_tokens=100 elapsed=6.180s rate=15.9 tok/s
+2026-10-05 19:22:42,519 - INFO - Decode progress: request=11f51fce0 generated_tokens=110 elapsed=6.806s rate=15.9 tok/s
+2026-10-05 19:22:43,141 - INFO - Decode progress: request=11f51fce0 generated_tokens=120 elapsed=7.428s rate=15.9 tok/s
+2026-10-05 19:22:43,768 - INFO - Decode progress: request=11f51fce0 generated_tokens=130 elapsed=8.055s rate=15.8 tok/s
+2026-10-05 19:22:44,394 - INFO - Decode progress: request=11f51fce0 generated_tokens=140 elapsed=8.681s rate=15.9 tok/s
+2026-10-05 19:22:45,019 - INFO - Decode progress: request=11f51fce0 generated_tokens=150 elapsed=9.306s rate=16.3 tok/s
+2026-10-05 19:22:45,642 - INFO - Decode progress: request=11f51fce0 generated_tokens=160 elapsed=9.929s rate=15.9 tok/s
+2026-10-05 19:22:46,264 - INFO - Decode progress: request=11f51fce0 generated_tokens=170 elapsed=10.551s rate=16.0 tok/s
+2026-10-05 19:22:46,891 - INFO - Decode progress: request=11f51fce0 generated_tokens=180 elapsed=11.178s rate=15.7 tok/s
+2026-10-05 19:22:47,516 - INFO - Decode progress: request=11f51fce0 generated_tokens=190 elapsed=11.803s rate=16.4 tok/s
+2026-10-05 19:22:48,142 - INFO - Decode progress: request=11f51fce0 generated_tokens=200 elapsed=12.429s rate=15.6 tok/s
+2026-10-05 19:22:48,766 - INFO - Decode progress: request=11f51fce0 generated_tokens=210 elapsed=13.053s rate=16.4 tok/s
+2026-10-05 19:22:49,393 - INFO - Decode progress: request=11f51fce0 generated_tokens=220 elapsed=13.680s rate=15.4 tok/s
+2026-10-05 19:22:50,021 - INFO - Decode progress: request=11f51fce0 generated_tokens=230 elapsed=14.308s rate=15.9 tok/s
+2026-10-05 19:22:50,648 - INFO - Decode progress: request=11f51fce0 generated_tokens=240 elapsed=14.935s rate=15.8 tok/s
+2026-10-05 19:22:51,273 - INFO - Decode progress: request=11f51fce0 generated_tokens=250 elapsed=15.560s rate=15.9 tok/s
+2026-10-05 19:22:51,896 - INFO - Decode progress: request=11f51fce0 generated_tokens=260 elapsed=16.183s rate=15.9 tok/s
+2026-10-05 19:22:52,521 - INFO - Decode progress: request=11f51fce0 generated_tokens=270 elapsed=16.808s rate=16.1 tok/s
+2026-10-05 19:22:53,144 - INFO - Decode progress: request=11f51fce0 generated_tokens=280 elapsed=17.431s rate=16.2 tok/s
+2026-10-05 19:22:53,769 - INFO - Decode progress: request=11f51fce0 generated_tokens=290 elapsed=18.056s rate=16.1 tok/s
+2026-10-05 19:22:54,395 - INFO - Decode progress: request=11f51fce0 generated_tokens=300 elapsed=18.682s rate=16.0 tok/s
+2026-10-05 19:22:55,022 - INFO - Decode progress: request=11f51fce0 generated_tokens=310 elapsed=19.309s rate=15.8 tok/s
+2026-10-05 19:22:55,649 - INFO - Decode progress: request=11f51fce0 generated_tokens=320 elapsed=19.935s rate=15.9 tok/s
+2026-10-05 19:22:56,271 - INFO - Decode progress: request=11f51fce0 generated_tokens=330 elapsed=20.558s rate=16.4 tok/s
+2026-10-05 19:22:56,896 - INFO - Decode progress: request=11f51fce0 generated_tokens=340 elapsed=21.183s rate=16.1 tok/s
+2026-10-05 19:22:57,521 - INFO - Decode progress: request=11f51fce0 generated_tokens=350 elapsed=21.808s rate=15.9 tok/s
+2026-10-05 19:22:57,708 - INFO - Decode completed: request=11f51fce0 generated_tokens=353 elapsed=21.995s rate=16.0 tok/s finish_reason=stop
+2026-10-05 19:22:57,709 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=11199 generated_tokens=353 elapsed=25.533s prefill=3290.5 tok/s decode=16.0 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:22:58,530 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:62979 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:22:58,545 - INFO - Bonsai context envelope: prompt=11797 requested_output=262144 allowed_output=250347 thinking_budget=None
+2026-10-05 19:22:58,545 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=250347, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:22:58,559 - INFO - Generation queued: request=7c8e6ef020 prompt_tokens=11797 max_tokens=250347 images=0 audio=0 videos=0
+2026-10-05 19:22:58,560 - INFO - Prefill started: request=7c8e6ef020 backend=continuous_batching prompt_tokens=11797 images=0 audio=0 videos=0
+2026-10-05 19:22:58,563 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:22:59,574 - INFO - Prefill progress: request=7c8e6ef020 tokens=11455/11797 (97.1%)
+2026-10-05 19:23:00,581 - INFO - Prefill progress: request=7c8e6ef020 tokens=11711/11797 (99.3%)
+2026-10-05 19:23:01,172 - INFO - APC_TRACE store mode=exact ok=True token_len=11781 layers=64
+2026-10-05 19:23:01,182 - INFO - Prefill progress: request=7c8e6ef020 tokens=11781/11797 (99.9%)
+2026-10-05 19:23:01,468 - INFO - APC_TRACE store mode=exact ok=True token_len=11797 layers=64
+2026-10-05 19:23:01,477 - INFO - Prefill completed: request=7c8e6ef020 prompt_tokens=11797 cached_tokens=11199 elapsed=2.875s rate=4103.1 tok/s
+2026-10-05 19:23:01,543 - INFO - Decode started: request=7c8e6ef020 time_to_first_token=2.998s
+2026-10-05 19:23:02,112 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=10 elapsed=0.569s rate=15.7 tok/s
+2026-10-05 19:23:02,745 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=20 elapsed=1.202s rate=16.0 tok/s
+2026-10-05 19:23:03,381 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=30 elapsed=1.838s rate=15.4 tok/s
+2026-10-05 19:23:04,013 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=40 elapsed=2.470s rate=15.7 tok/s
+2026-10-05 19:23:04,642 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=50 elapsed=3.099s rate=15.6 tok/s
+2026-10-05 19:23:05,266 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=60 elapsed=3.723s rate=16.3 tok/s
+2026-10-05 19:23:05,897 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=70 elapsed=4.354s rate=15.5 tok/s
+2026-10-05 19:23:06,526 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=80 elapsed=4.983s rate=15.7 tok/s
+2026-10-05 19:23:07,153 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=90 elapsed=5.609s rate=16.2 tok/s
+2026-10-05 19:23:07,778 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=100 elapsed=6.235s rate=16.3 tok/s
+2026-10-05 19:23:08,411 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=110 elapsed=6.868s rate=15.5 tok/s
+2026-10-05 19:23:09,042 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=120 elapsed=7.499s rate=15.5 tok/s
+2026-10-05 19:23:09,668 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=130 elapsed=8.125s rate=16.2 tok/s
+2026-10-05 19:23:10,295 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=140 elapsed=8.752s rate=16.1 tok/s
+2026-10-05 19:23:10,928 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=150 elapsed=9.385s rate=15.6 tok/s
+2026-10-05 19:23:11,554 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=160 elapsed=10.011s rate=16.2 tok/s
+2026-10-05 19:23:12,181 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=170 elapsed=10.638s rate=16.4 tok/s
+2026-10-05 19:23:12,811 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=180 elapsed=11.268s rate=15.6 tok/s
+2026-10-05 19:23:13,444 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=190 elapsed=11.901s rate=15.4 tok/s
+2026-10-05 19:23:14,071 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=200 elapsed=12.528s rate=16.1 tok/s
+2026-10-05 19:23:14,701 - INFO - Decode progress: request=7c8e6ef020 generated_tokens=210 elapsed=13.158s rate=15.9 tok/s
+2026-10-05 19:23:15,140 - INFO - Decode completed: request=7c8e6ef020 generated_tokens=217 elapsed=13.597s rate=15.9 tok/s finish_reason=stop
+2026-10-05 19:23:15,141 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=11797 generated_tokens=217 elapsed=16.612s prefill=4103.1 tok/s decode=16.0 tok/s finish_reason=tool_calls in_flight=0
+2026-10-05 19:23:15,209 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True in_flight=1
+INFO:     127.0.0.1:63013 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-05 19:23:15,225 - INFO - Bonsai context envelope: prompt=12045 requested_output=262144 allowed_output=250099 thinking_budget=None
+2026-10-05 19:23:15,225 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=250099, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=0.0, presence_context_size=20, frequency_penalty=0.0, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort='xhigh', thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=False, logits_processors=None, tenant_id=None)
+2026-10-05 19:23:15,240 - INFO - Generation queued: request=7c8f911970 prompt_tokens=12045 max_tokens=250099 images=0 audio=0 videos=0
+2026-10-05 19:23:15,241 - INFO - Prefill started: request=7c8f911970 backend=continuous_batching prompt_tokens=12045 images=0 audio=0 videos=0
+2026-10-05 19:23:15,243 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-05 19:23:16,368 - INFO - APC_TRACE store mode=exact ok=True token_len=12029 layers=64
+2026-10-05 19:23:16,380 - INFO - Prefill progress: request=7c8f911970 tokens=12029/12045 (99.9%)
+2026-10-05 19:23:16,658 - INFO - APC_TRACE store mode=exact ok=True token_len=12045 layers=64
+2026-10-05 19:23:16,665 - INFO - Prefill completed: request=7c8f911970 prompt_tokens=12045 cached_tokens=11797 elapsed=1.385s rate=8693.7 tok/s
+2026-10-05 19:23:16,732 - INFO - Decode started: request=7c8f911970 time_to_first_token=1.507s
+2026-10-05 19:23:17,300 - INFO - Decode progress: request=7c8f911970 generated_tokens=10 elapsed=0.569s rate=16.1 tok/s
+2026-10-05 19:23:17,928 - INFO - Decode progress: request=7c8f911970 generated_tokens=20 elapsed=1.197s rate=16.0 tok/s
+2026-10-05 19:23:18,561 - INFO - Decode progress: request=7c8f911970 generated_tokens=30 elapsed=1.829s rate=15.5 tok/s
+2026-10-05 19:23:19,191 - INFO - Decode progress: request=7c8f911970 generated_tokens=40 elapsed=2.460s rate=15.6 tok/s
+2026-10-05 19:23:19,823 - INFO - Decode progress: request=7c8f911970 generated_tokens=50 elapsed=3.092s rate=15.8 tok/s
+2026-10-05 19:23:20,453 - INFO - Decode progress: request=7c8f911970 generated_tokens=60 elapsed=3.722s rate=16.3 tok/s
+2026-10-05 19:23:21,086 - INFO - Decode progress: request=7c8f911970 generated_tokens=70 elapsed=4.354s rate=15.7 tok/s
+2026-10-05 19:23:21,718 - INFO - Decode progress: request=7c8f911970 generated_tokens=80 elapsed=4.986s rate=16.0 tok/s
+2026-10-05 19:23:22,347 - INFO - Decode progress: request=7c8f911970 generated_tokens=90 elapsed=5.615s rate=16.0 tok/s
+2026-10-05 19:23:22,976 - INFO - Decode progress: request=7c8f911970 generated_tokens=100 elapsed=6.244s rate=16.2 tok/s
+2026-10-05 19:23:23,608 - INFO - Decode progress: request=7c8f911970 generated_tokens=110 elapsed=6.877s rate=15.6 tok/s
+2026-10-05 19:23:24,238 - INFO - Decode progress: request=7c8f911970 generated_tokens=120 elapsed=7.507s rate=16.0 tok/s
+2026-10-05 19:23:24,867 - INFO - Decode progress: request=7c8f911970 generated_tokens=130 elapsed=8.135s rate=16.0 tok/s
+2026-10-05 19:23:25,496 - INFO - Decode progress: request=7c8f911970 generated_tokens=140 elapsed=8.765s rate=16.1 tok/s
+2026-10-05 19:23:26,130 - INFO - Decode progress: request=7c8f911970 generated_tokens=150 elapsed=9.399s rate=15.7 tok/s
+2026-10-05 19:23:26,763 - INFO - Decode progress: request=7c8f911970 generated_tokens=160 elapsed=10.031s rate=15.7 tok/s
+2026-10-05 19:23:27,393 - INFO - Decode progress: request=7c8f911970 generated_tokens=170 elapsed=10.662s rate=15.7 tok/s
+2026-10-05 19:23:28,023 - INFO - Decode progress: request=7c8f911970 generated_tokens=180 elapsed=11.291s rate=15.9 tok/s
+2026-10-05 19:23:28,655 - INFO - Decode progress: request=7c8f911970 generated_tokens=190 elapsed=11.924s rate=15.5 tok/s
+2026-10-05 19:23:29,286 - INFO - Decode progress: request=7c8f911970 generated_tokens=200 elapsed=12.555s rate=16.2 tok/s
+2026-10-05 19:23:29,916 - INFO - Decode progress: request=7c8f911970 generated_tokens=210 elapsed=13.184s rate=15.9 tok/s
+2026-10-05 19:23:30,546 - INFO - Decode progress: request=7c8f911970 generated_tokens=220 elapsed=13.814s rate=15.9 tok/s
+2026-10-05 19:23:31,181 - INFO - Decode progress: request=7c8f911970 generated_tokens=230 elapsed=14.449s rate=15.7 tok/s
+2026-10-05 19:23:31,813 - INFO - Decode progress: request=7c8f911970 generated_tokens=240 elapsed=15.081s rate=16.0 tok/s
+2026-10-05 19:23:32,445 - INFO - Decode progress: request=7c8f911970 generated_tokens=250 elapsed=15.714s rate=16.2 tok/s
+2026-10-05 19:23:33,079 - INFO - Decode progress: request=7c8f911970 generated_tokens=260 elapsed=16.348s rate=15.9 tok/s
+2026-10-05 19:23:33,716 - INFO - Decode progress: request=7c8f911970 generated_tokens=270 elapsed=16.984s rate=15.5 tok/s
+2026-10-05 19:23:34,348 - INFO - Decode progress: request=7c8f911970 generated_tokens=280 elapsed=17.616s rate=15.9 tok/s
+2026-10-05 19:23:34,977 - INFO - Decode progress: request=7c8f911970 generated_tokens=290 elapsed=18.246s rate=16.0 tok/s
+2026-10-05 19:23:35,610 - INFO - Decode progress: request=7c8f911970 generated_tokens=300 elapsed=18.878s rate=15.8 tok/s
+2026-10-05 19:23:36,244 - INFO - Decode progress: request=7c8f911970 generated_tokens=310 elapsed=19.513s rate=15.6 tok/s
+2026-10-05 19:23:36,877 - INFO - Decode progress: request=7c8f911970 generated_tokens=320 elapsed=20.145s rate=15.6 tok/s
+2026-10-05 19:23:37,507 - INFO - Decode progress: request=7c8f911970 generated_tokens=330 elapsed=20.776s rate=15.7 tok/s
+2026-10-05 19:23:38,141 - INFO - Decode progress: request=7c8f911970 generated_tokens=340 elapsed=21.409s rate=15.8 tok/s
+2026-10-05 19:23:38,775 - INFO - Decode progress: request=7c8f911970 generated_tokens=350 elapsed=22.044s rate=15.3 tok/s
+2026-10-05 19:23:39,409 - INFO - Decode progress: request=7c8f911970 generated_tokens=360 elapsed=22.678s rate=15.6 tok/s
+2026-10-05 19:23:40,040 - INFO - Decode progress: request=7c8f911970 generated_tokens=370 elapsed=23.308s rate=15.7 tok/s
+2026-10-05 19:23:40,671 - INFO - Decode progress: request=7c8f911970 generated_tokens=380 elapsed=23.940s rate=15.7 tok/s
+2026-10-05 19:23:41,304 - INFO - Decode progress: request=7c8f911970 generated_tokens=390 elapsed=24.573s rate=15.5 tok/s
+2026-10-05 19:23:41,938 - INFO - Decode progress: request=7c8f911970 generated_tokens=400 elapsed=25.206s rate=15.9 tok/s
+2026-10-05 19:23:42,567 - INFO - Decode progress: request=7c8f911970 generated_tokens=410 elapsed=25.836s rate=16.0 tok/s
+2026-10-05 19:23:43,202 - INFO - Decode progress: request=7c8f911970 generated_tokens=420 elapsed=26.470s rate=16.0 tok/s
+2026-10-05 19:23:43,837 - INFO - Decode progress: request=7c8f911970 generated_tokens=430 elapsed=27.106s rate=15.7 tok/s
+2026-10-05 19:23:44,470 - INFO - Decode progress: request=7c8f911970 generated_tokens=440 elapsed=27.738s rate=15.9 tok/s
+2026-10-05 19:23:45,102 - INFO - Decode progress: request=7c8f911970 generated_tokens=450 elapsed=28.370s rate=16.0 tok/s
+2026-10-05 19:23:45,736 - INFO - Decode progress: request=7c8f911970 generated_tokens=460 elapsed=29.004s rate=16.0 tok/s
+2026-10-05 19:23:46,371 - INFO - Decode progress: request=7c8f911970 generated_tokens=470 elapsed=29.640s rate=15.7 tok/s
+2026-10-05 19:23:47,005 - INFO - Decode progress: request=7c8f911970 generated_tokens=480 elapsed=30.273s rate=16.0 tok/s
+2026-10-05 19:23:47,639 - INFO - Decode progress: request=7c8f911970 generated_tokens=490 elapsed=30.908s rate=15.9 tok/s
+2026-10-05 19:23:48,277 - INFO - Decode progress: request=7c8f911970 generated_tokens=500 elapsed=31.546s rate=15.8 tok/s
+2026-10-05 19:23:48,923 - INFO - Decode progress: request=7c8f911970 generated_tokens=510 elapsed=32.192s rate=15.4 tok/s
+2026-10-05 19:23:49,561 - INFO - Decode progress: request=7c8f911970 generated_tokens=520 elapsed=32.829s rate=15.7 tok/s
+2026-10-05 19:23:50,196 - INFO - Decode progress: request=7c8f911970 generated_tokens=530 elapsed=33.465s rate=15.6 tok/s
+2026-10-05 19:23:50,829 - INFO - Decode progress: request=7c8f911970 generated_tokens=540 elapsed=34.097s rate=16.0 tok/s
+2026-10-05 19:23:51,465 - INFO - Decode progress: request=7c8f911970 generated_tokens=550 elapsed=34.734s rate=15.6 tok/s
+2026-10-05 19:23:52,097 - INFO - Decode progress: request=7c8f911970 generated_tokens=560 elapsed=35.366s rate=16.1 tok/s
+2026-10-05 19:23:52,732 - INFO - Decode progress: request=7c8f911970 generated_tokens=570 elapsed=36.001s rate=16.0 tok/s
+2026-10-05 19:23:53,365 - INFO - Decode progress: request=7c8f911970 generated_tokens=580 elapsed=36.634s rate=15.7 tok/s
+2026-10-05 19:23:54,002 - INFO - Decode progress: request=7c8f911970 generated_tokens=590 elapsed=37.270s rate=15.3 tok/s
+2026-10-05 19:23:54,636 - INFO - Decode progress: request=7c8f911970 generated_tokens=600 elapsed=37.904s rate=16.0 tok/s
+2026-10-05 19:23:55,273 - INFO - Decode progress: request=7c8f911970 generated_tokens=610 elapsed=38.541s rate=15.8 tok/s
+2026-10-05 19:23:55,909 - INFO - Decode progress: request=7c8f911970 generated_tokens=620 elapsed=39.178s rate=15.6 tok/s
+2026-10-05 19:23:56,545 - INFO - Decode progress: request=7c8f911970 generated_tokens=630 elapsed=39.814s rate=15.5 tok/s
+2026-10-05 19:23:57,181 - INFO - Decode progress: request=7c8f911970 generated_tokens=640 elapsed=40.449s rate=15.7 tok/s
+2026-10-05 19:23:57,816 - INFO - Decode progress: request=7c8f911970 generated_tokens=650 elapsed=41.084s rate=16.2 tok/s
+2026-10-05 19:23:58,451 - INFO - Decode progress: request=7c8f911970 generated_tokens=660 elapsed=41.720s rate=15.9 tok/s
+2026-10-05 19:23:59,089 - INFO - Decode progress: request=7c8f911970 generated_tokens=670 elapsed=42.357s rate=15.4 tok/s
+2026-10-05 19:23:59,723 - INFO - Decode progress: request=7c8f911970 generated_tokens=680 elapsed=42.992s rate=15.8 tok/s
+2026-10-05 19:24:00,360 - INFO - Decode progress: request=7c8f911970 generated_tokens=690 elapsed=43.629s rate=15.7 tok/s
+2026-10-05 19:24:00,996 - INFO - Decode progress: request=7c8f911970 generated_tokens=700 elapsed=44.264s rate=15.7 tok/s
+2026-10-05 19:24:01,638 - INFO - Decode progress: request=7c8f911970 generated_tokens=710 elapsed=44.907s rate=15.5 tok/s
+2026-10-05 19:24:02,274 - INFO - Decode progress: request=7c8f911970 generated_tokens=720 elapsed=45.542s rate=15.9 tok/s
+2026-10-05 19:24:02,913 - INFO - Decode progress: request=7c8f911970 generated_tokens=730 elapsed=46.182s rate=15.8 tok/s
+2026-10-05 19:24:03,552 - INFO - Decode progress: request=7c8f911970 generated_tokens=740 elapsed=46.820s rate=15.8 tok/s
+2026-10-05 19:24:04,195 - INFO - Decode progress: request=7c8f911970 generated_tokens=750 elapsed=47.464s rate=15.3 tok/s
+2026-10-05 19:24:04,833 - INFO - Decode progress: request=7c8f911970 generated_tokens=760 elapsed=48.102s rate=15.8 tok/s
+2026-10-05 19:24:05,473 - INFO - Decode progress: request=7c8f911970 generated_tokens=770 elapsed=48.742s rate=15.9 tok/s
+2026-10-05 19:24:06,110 - INFO - Decode progress: request=7c8f911970 generated_tokens=780 elapsed=49.379s rate=15.4 tok/s
+2026-10-05 19:24:06,750 - INFO - Decode progress: request=7c8f911970 generated_tokens=790 elapsed=50.018s rate=15.7 tok/s
+2026-10-05 19:24:07,390 - INFO - Decode completed: request=7c8f911970 generated_tokens=800 elapsed=50.658s rate=15.8 tok/s finish_reason=stop
+2026-10-05 19:24:07,390 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=True backend=continuous_batching prompt_tokens=12045 generated_tokens=800 elapsed=52.183s prefill=8693.7 tok/s decode=15.8 tok/s finish_reason=stop in_flight=0
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [45650]

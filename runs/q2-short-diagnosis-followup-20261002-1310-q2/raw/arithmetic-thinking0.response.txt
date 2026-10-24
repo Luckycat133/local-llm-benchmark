@@ -1,0 +1,21 @@
+To determine the result, I need to evaluate the expression step by step, adhering to standard order of operations (performing the multiplication before the addition).
+
+1.  **Multiply**: Calculate `17 * 23`.
+    *   $17 \times 23 = 391$
+2.  **Add**: Take the result from the multiplication and add 9.
+    *   $391 + 9 = 399$
+
+The question specifically asks for the integer result of the calculation.
+
+To find the final answer for the calculation `17 * 23 + 9`, we follow the logic of arithmetic operations where multiplication is evaluated first, and then addition:
+
+1.  Calculate `17 * 23`:
+    $$ 17 \times 23 = 391 $$
+2.  Add 9 to the result:
+    $$ 391 + 9 = 399 $$
+
+Since `399` is the integer value of the final expression:
+
+```json
+{'instrument': 'calculator', 'result': 399}
+```

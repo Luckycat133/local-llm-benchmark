@@ -1,0 +1,33 @@
+{
+  "model": "Q2",
+  "model_path": "/Volumes/Models/HuggingFace/hub/models--PocketAiHub--Qwen3.8-27B-MLX/snapshots/dcc3732f8c93ccf5580bf7a55e4ae639a40f194c/2bit",
+  "targets": [
+    16384
+  ],
+  "mtp": false,
+  "thinking": true,
+  "thinking_budget": null,
+  "output_policy": "262144 minus actual prompt tokens; natural EOS",
+  "sampler": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "frequency_penalty": 0.0
+  },
+  "seed": 380027,
+  "prefill_step_size": 256,
+  "cache_scope": "independent cold prompt; no reused KV",
+  "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
+  "metal_max_ops_per_buffer": null,
+  "metal_max_mb_per_buffer": null,
+  "metal_submission": "default",
+  "tonight_authorized": false,
+  "background_darkbloom_accepted": true,
+  "revision": "dcc3732f8c93ccf5580bf7a55e4ae639a40f194c",
+  "quantization": "AWQ calibrated affine 2-bit group32; BF16 vision",
+  "purpose": "speed only; row validation is output integrity, not context quality",
+  "script_sha256": "b1c6d8b7e38fff1a9eb09d901dd3a69b33441b670f3473e12ff6d1ddbe33e454"
+}

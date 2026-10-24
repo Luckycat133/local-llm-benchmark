@@ -1,0 +1,80 @@
+### Browser `01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648` opened with pid 79647.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:4173');
+```
+### Page
+- Page URL: http://127.0.0.1:4173/
+- Page Title: Three.js Ocean Benchmark
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-10-01T05-09-12-262Z.yml)
+### Events
+- New console entries: .playwright-cli/console-2026-10-01T05-09-12-209Z.log#L1
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 1440, height: 900 });
+```
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/Shared/projects/local-llm-benchmark/frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/desktop-1440x900.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/Shared/projects/local-llm-benchmark/frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/desktop-1440x900.png
+await page.screenshot({
+  path: '../../../../../../../../Users/Shared/projects/local-llm-benchmark/frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/desktop-1440x900.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+0
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/Shared/projects/local-llm-benchmark/frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/desktop-mid-scroll.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/Shared/projects/local-llm-benchmark/frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/desktop-mid-scroll.png
+await page.screenshot({
+  path: '../../../../../../../../Users/Shared/projects/local-llm-benchmark/frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/desktop-mid-scroll.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+0
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/Shared/projects/local-llm-benchmark/frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/desktop-end-scroll.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/Shared/projects/local-llm-benchmark/frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/desktop-end-scroll.png
+await page.screenshot({
+  path: '../../../../../../../../Users/Shared/projects/local-llm-benchmark/frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/desktop-end-scroll.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+0
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 390, height: 844 });
+```
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/Shared/projects/local-llm-benchmark/frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/mobile-390x844.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/Shared/projects/local-llm-benchmark/frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/mobile-390x844.png
+await page.screenshot({
+  path: '../../../../../../../../Users/Shared/projects/local-llm-benchmark/frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/mobile-390x844.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+0
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/Shared/projects/local-llm-benchmark/frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/mobile-mid-scroll.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/Shared/projects/local-llm-benchmark/frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/mobile-mid-scroll.png
+await page.screenshot({
+  path: '../../../../../../../../Users/Shared/projects/local-llm-benchmark/frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/mobile-mid-scroll.png',
+  scale: 'css',
+  type: 'png'
+});
+```

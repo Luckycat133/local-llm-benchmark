@@ -1,0 +1,32 @@
+0.00.047.785 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.047.843 I srv          init: The UI is disabled
+0.00.047.843 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.047.901 W srv  llama_server: -----------------
+0.00.047.902 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.047.902 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.047.902 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.047.902 W srv  llama_server: -----------------
+0.00.049.498 I srv    load_model: loading model '/Users/jack/.ollama/models/blobs/sha256-8c606b61b527df9f6a47c67cae40392c9a19c0ad42407d0a1aa625dd9b06d7f3'
+0.06.758.974 I common_speculative_init_result: loading draft model '/Users/jack/deepseek-v4-benchmark/models/dspark/dspark-DeepSeek-V4-Flash-0731-Q8_0.gguf'
+0.06.875.667 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --no-mmap for better performance
+0.18.509.977 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.18.510.007 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dspark'
+0.18.510.010 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00
+0.18.510.010 I common_speculative_impl_draft_dflash: - block_size=5, mask_token_id=128799, n_extract=3
+0.18.690.277 I srv  llama_server: model loaded
+0.18.690.287 I srv  llama_server: listening on http://127.0.0.1:18080
+0.20.087.868 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.20.087.907 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.26.167.023 I slot print_timing: id  0 | task 0 | n_decoded =    103, tg =  19.59 t/s, tg_3s =  19.59 t/s
+0.29.201.980 I slot print_timing: id  0 | task 0 | n_decoded =    168, tg =  20.26 t/s, tg_3s =  21.42 t/s
+0.32.264.280 I slot print_timing: id  0 | task 0 | n_decoded =    253, tg =  22.28 t/s, tg_3s =  27.76 t/s
+0.35.271.588 I slot print_timing: id  0 | task 0 | n_decoded =    326, tg =  22.70 t/s, tg_3s =  24.27 t/s
+0.38.304.651 I slot print_timing: id  0 | task 0 | n_decoded =    401, tg =  23.05 t/s, tg_3s =  24.73 t/s
+0.41.373.515 I slot print_timing: id  0 | task 0 | n_decoded =    478, tg =  23.36 t/s, tg_3s =  25.09 t/s
+0.42.613.079 I slot print_timing: id  0 | task 0 | prompt eval time =     821.73 ms /    64 tokens (   12.84 ms per token,    77.88 tokens per second)
+0.42.613.084 I slot print_timing: id  0 | task 0 |        eval time =   21703.41 ms /   512 tokens (   42.39 ms per token,    23.59 tokens per second)
+0.42.613.084 I slot print_timing: id  0 | task 0 |       total time =   22525.14 ms /   576 tokens
+0.42.613.084 I slot print_timing: id  0 | task 0 |    graphs reused =        171
+0.42.613.089 I slot print_timing: id  0 | task 0 | draft acceptance = 0.61524 (  331 accepted /   538 generated), mean len =  2.84
+0.42.613.207 I slot      release: id  0 | task 0 | stop processing: n_tokens = 575, truncated = 0
+0.42.615.255 I srv    operator(): operator(): cleaning up before exit...

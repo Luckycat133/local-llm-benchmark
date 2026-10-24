@@ -1,0 +1,16 @@
+{
+  "base_source": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit",
+  "base_config_sha256": "8f80874ac3ad8fa386d3f6dc0ea85377f703376e009a03dee0360e08e289a25d",
+  "donor": {
+    "repo": "mlx-community/Qwen3.8-27B-OptiQ-4bit",
+    "revision": "a97e1450285cb818b0572a3515f0fc59b8cd7228",
+    "file": "optiq/mtp.safetensors",
+    "local_path": "/Volumes/Models/HuggingFace/hub/models--mlx-community--Qwen3.8-27B-OptiQ-4bit/snapshots/a97e1450285cb818b0572a3515f0fc59b8cd7228/optiq/mtp.safetensors",
+    "sha256": "e3054bcb1b6fa35f482f6cca7cb3032ba9aa31a3cfb4d1e358d5ebb20b78d0f8",
+    "size_bytes": 314300461,
+    "acquisition_evidence": "runs/qwen-q8-mtp-acquisition-20261001/state.json",
+    "verified_compatible": false,
+    "rule": "Do not overwrite Q8 quantization config; exact base identity, shapes, loading and actual drafts must pass"
+  },
+  "policy": "base weights/config are read-only links, donor sidecar only"
+}

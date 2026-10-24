@@ -1,0 +1,19 @@
+--- fixtures/agent_tasks/cross_file_flow/app/config.py	2026-08-10 08:46:08
++++ runs/qwen38-mtp-q8-20260827/raw/agent_tasks/cross_file_flow/workspace/app/config.py	2026-08-28 08:49:22
+@@ -1,2 +1,16 @@
+ def parse_enabled(value):
++    """Interpret a raw feature-flag value as a boolean.
++
++    Strings are matched against the boolean literals
++    case-insensitively, so ``"false"`` (in any casing) disables the
++    feature while ``"true"`` (in any casing) enables it. Strings that
++    are not boolean literals keep standard truthiness, and non-string
++    values fall through to :func:`bool`.
++    """
++    if isinstance(value, str):
++        normalized = value.strip().lower()
++        if normalized == "false":
++            return False
++        if normalized == "true":
++            return True
+     return bool(value)

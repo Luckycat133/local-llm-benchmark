@@ -1,0 +1,11 @@
+{
+  "status": "prepared_only",
+  "model": "bonsai",
+  "pid": 40862,
+  "current_case": null,
+  "completed": [],
+  "worker_finished": true,
+  "native_video_gate": "NOT_RUN",
+  "video_transport": "video_as_timestamped_frames",
+  "updated_at": "2026-10-02T09:33:04.831778+00:00"
+}

@@ -1,0 +1,6 @@
+{
+  "status": "pending_manual_agent_run",
+  "task": "/Users/jack/deepseek-v4-benchmark/runs/smoke-20260809/raw/agent_workspace/AGENT_TASK.md",
+  "validation": "PYTHONPATH=. python3 -m unittest discover -s tests -v",
+  "workspace": "/Users/jack/deepseek-v4-benchmark/runs/smoke-20260809/raw/agent_workspace"
+}

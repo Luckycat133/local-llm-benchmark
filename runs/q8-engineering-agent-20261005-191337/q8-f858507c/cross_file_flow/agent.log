@@ -1,0 +1,118 @@
+[system] commands_changed
+[system] init
+[system] status
+[claude-code:unrecognized_model] {"model":"qwen3.8-27b","query_source":"sdk"}
+[tool] Bash ls -la && find . -type f -name "*.py" -not -path "*/node_modules/*" -not -path "*/.git/*" | head -50
+[system] status
+[tool] Read /home/jack/feature-flag-app/TASK.md
+[tool] Read /home/jack/feature-flag-app/app/config.py
+[tool] Read /home/jack/feature-flag-app/app/models.py
+[tool] Read /home/jack/feature-flag-app/app/service.py
+[system] status
+[tool] Read /Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/TASK.md
+[tool] Read /Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/app/config.py
+[tool] Read /Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/app/models.py
+[tool] Read /Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/app/service.py
+[system] status
+[tool] Read /Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/app/repository.py
+[tool] Read /Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/tests/test_service.py
+[tool] Read /Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/app/__init__.py
+[system] status
+
+
+I've traced the flow:
+
+1. **`app/service.py:5`** — filters with `feature.enabled` (no problem)
+2. **`app/repository.py:6`** — builds `Feature(..., enabled=parse_enabled(row["enabled"]))` (no problem)
+3. **`app/config.py:2`** — `parse_enabled` returns `bool(value)` → `bool("false")` is `True`, because it's a non-empty string. **This is the root cause.**
+
+Let me first confirm that the tests fail:
+
+
+[tool] Bash python3 -m unittest discover -s tests -v 2>&1
+[system] status
+
+
+Both tests fail as expected. Fixing the root cause at `config.py`:
+
+
+[tool] Edit /Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/app/config.py
+[system] status
+[tool] Bash python3 -m unittest discover -s tests -v 2>&1
+[system] status
+
+
+All tests pass. Quick sanity check on edge cases:
+
+
+[tool] Bash python3 -c "
+from app.config import parse_enabled
+cases = ['false', 'False', 'FALSE', 'true', 'True', 'TRUE', ' true ', 'yes', '', None, True, False]
+for c in cases:
+    print(repr
+[system] status
+
+
+Fixed and verified. Summary:
+
+## Root cause
+
+The bug lived at the lowest layer of the flow, not in the service:
+
+- `app/service.py:5` filters on `feature.enabled` — fine
+- `app/repository.py:6` delegates to `parse_enabled(row["enabled"])` — fine
+- **`app/config.py:2`** did `return bool(value)` — any non-empty string is truthy in Python, so `"false"` (and `"FALSE"`, `"no"`, anything) became `True`
+
+## Fix
+
+In `app/config.py` only:
+
+```python
+def parse_enabled(value):
+    if isinstance(value, str):
+        return value.strip().lower() == "true"
+    return bool(value)
+```
+
+- Strings are parsed by value, case-insensitively (`"true"`, `"True"`, `"TRUE"` → enabled; anything else disabled)
+- Non-string values still go through `bool()`, so real booleans pass through unchanged — the fix is in the config layer, so no service special-casing was needed
+- No dependencies added
+
+## Verification
+
+- Before: both tests failed (`"false"` enabled `alpha`; `"False"` enabled `beta`)
+- After: `python3 -m unittest discover -s tests -v` → **2/2 OK**
+- Edge-case check confirmed: `"false"`/`"False"`/`"FALSE"`/`""`/`"yes"` → `False`; case variants of `"true"` → `True`; `True`/`False`/`None` pass through `bool()` as-is
+[result] subtype=success turns=17 cost=0.1265195
+
+
+Fixed and verified. Summary:
+
+## Root cause
+
+The bug lived at the lowest layer of the flow, not in the service:
+
+- `app/service.py:5` filters on `feature.enabled` — fine
+- `app/repository.py:6` delegates to `parse_enabled(row["enabled"])` — fine
+- **`app/config.py:2`** did `return bool(value)` — any non-empty string is truthy in Python, so `"false"` (and `"FALSE"`, `"no"`, anything) became `True`
+
+## Fix
+
+In `app/config.py` only:
+
+```python
+def parse_enabled(value):
+    if isinstance(value, str):
+        return value.strip().lower() == "true"
+    return bool(value)
+```
+
+- Strings are parsed by value, case-insensitively (`"true"`, `"True"`, `"TRUE"` → enabled; anything else disabled)
+- Non-string values still go through `bool()`, so real booleans pass through unchanged — the fix is in the config layer, so no service special-casing was needed
+- No dependencies added
+
+## Verification
+
+- Before: both tests failed (`"false"` enabled `alpha`; `"False"` enabled `beta`)
+- After: `python3 -m unittest discover -s tests -v` → **2/2 OK**
+- Edge-case check confirmed: `"false"`/`"False"`/`"FALSE"`/`""`/`"yes"` → `False`; case variants of `"true"` → `True`; `True`/`False`/`None` pass through `bool()` as-is

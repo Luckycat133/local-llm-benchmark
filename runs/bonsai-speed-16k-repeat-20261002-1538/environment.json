@@ -1,0 +1,13 @@
+{
+  "versions": {
+    "mlx": "0.32.2",
+    "mlx-vlm": "0.6.8",
+    "mlx-lm": "0.31.3",
+    "transformers": "5.17.0"
+  },
+  "model_sha256": "130de5925082c168b7866b2e91b52e44abbafc99017e3ca352b77b5b55a269ed",
+  "weight_sha256": {
+    "model.safetensors": "130de5925082c168b7866b2e91b52e44abbafc99017e3ca352b77b5b55a269ed"
+  },
+  "load_seconds": 1.9375259170192294
+}

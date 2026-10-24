@@ -1,0 +1,93 @@
+paused: queue stop requested while waiting for native run
+paused: queue stop requested while waiting for native run
+paused: queue stop requested while waiting for native run
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+start 1k-r1: planned_prompt=1024, output_cap=2048
+complete 1k-r1: 1024 in, 2048 out
+start 128k-r1: planned_prompt=131072, output_cap=2048
+complete 128k-r1: 131072 in, 2048 out
+start 256k-r1: planned_prompt=253952, output_cap=2048
+complete 256k-r1: 253952 in, 2048 out
+start 512k-r1: planned_prompt=507904, output_cap=2048
+received signal 2; stopping current request and preserving state
+paused: current request interrupted
+paused: stopped during yarn2
+paused: queue stop requested while deferring yarn2
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+skip completed 1k-r1
+skip completed 128k-r1
+skip completed 256k-r1
+start 512k-r1: planned_prompt=507904, output_cap=2048
+error: SuiteError: AttributeError: 'NoneType' object has no attribute 'close'
+error: RuntimeError: yarn2 exited with 1
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+skip completed 1k-r1
+skip completed 128k-r1
+skip completed 256k-r1
+start 512k-r1: planned_prompt=507904, output_cap=2048
+error: SuiteError: AttributeError: 'NoneType' object has no attribute 'close'
+error: RuntimeError: yarn2 exited with 1
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+skip completed 1k-r1
+skip completed 128k-r1
+skip completed 256k-r1
+start 512k-r1: planned_prompt=507904, output_cap=2048
+received signal 2; stopping current request and preserving state
+paused: current request interrupted
+paused: stopped during yarn2
+received signal 2; stopping current request and preserving state
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+paused: stop requested between cases
+paused: stopped during yarn2
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+skip completed 1k-r1
+skip completed 128k-r1
+skip completed 256k-r1
+start 512k-r1: planned_prompt=507904, output_cap=2048
+error: SuiteError: SuiteError: stream ended without terminal usage
+error: RuntimeError: yarn2 exited with 1
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+skip completed 1k-r1
+skip completed 128k-r1
+skip completed 256k-r1
+start 512k-r1: planned_prompt=507904, output_cap=2048
+error: SuiteError: SuiteError: stream ended without terminal usage
+error: RuntimeError: yarn2 exited with 1
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+skip completed 1k-r1
+skip completed 128k-r1
+skip completed 256k-r1
+start 512k-r1: planned_prompt=507904, output_cap=2048
+error: SuiteError: SuiteError: stream ended without terminal usage
+error: RuntimeError: yarn2 exited with 1
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+skip completed 1k-r1
+skip completed 128k-r1
+skip completed 256k-r1
+start 512k-r1: planned_prompt=507904, output_cap=2048
+received signal 2; stopping current request and preserving state
+paused: current request interrupted
+paused: stopped during yarn2
+received signal 2; stopping current request and preserving state
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+paused: stop requested between cases
+paused: stopped during yarn2
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+skip completed 1k-r1
+skip completed 128k-r1
+skip completed 256k-r1
+start 512k-r1: planned_prompt=507904, output_cap=2048
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+skip completed 1k-r1
+skip completed 128k-r1
+skip completed 256k-r1
+start 512k-r1: planned_prompt=507904, output_cap=2048
+complete 512k-r1: 507864 in, 2048 out
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+start 1m-r1: planned_prompt=983040, output_cap=2048
+error: SuiteError: SuiteError: stream ended without terminal usage
+error: RuntimeError: yarn4 exited with 1
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+start 1m-r1: planned_prompt=983040, output_cap=2048
+error: SuiteError: SuiteError: stream ended without terminal usage
+error: RuntimeError: yarn4 exited with 1

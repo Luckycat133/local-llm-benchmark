@@ -1,0 +1,3 @@
+count-thinking1 93 stop {'answer': '1,2,3,4,5,6,7,8,9,10', 'expected': '1,2,3,4,5,6,7,8,9,10', 'pass': True, 'thinking_closed': True}
+format-thinking1 78 stop {'answer': 'ROW 001 | RETAIN\nROW 002 | RETAIN\nROW 003 | RETAIN', 'expected': 'ROW 001 | RETAIN\nROW 002 | RETAIN\nROW 003 | RETAIN', 'pass': True, 'thinking_closed': True}
+arithmetic-thinking1 39 stop {'answer': '400', 'expected': '400', 'pass': True, 'thinking_closed': True}

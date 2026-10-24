@@ -1,0 +1,52 @@
+{
+  "allocation": {
+    "max_success": 1048576,
+    "min_failure": null
+  },
+  "chars_per_token": 4.0,
+  "completed_at": "2026-08-10T00:48:33.754138+00:00",
+  "completed_case_ids": [
+    "allocation-1048576",
+    "allocation-262144",
+    "allocation-327680",
+    "allocation-393216",
+    "allocation-458752",
+    "allocation-524288",
+    "allocation-655360",
+    "allocation-786432",
+    "allocation-917504",
+    "cache-131072-cold",
+    "cache-131072-warm",
+    "cache-8192-cold",
+    "cache-8192-warm",
+    "context-131072-s1",
+    "context-196608-s1",
+    "context-262144-s1",
+    "context-32768-s1",
+    "context-327680-s1",
+    "context-393216-s1",
+    "context-524288-s1",
+    "context-65536-s1",
+    "context-655360-s1",
+    "context-786432-s1",
+    "context-8192-s1",
+    "context-917504-s1",
+    "context-983040-s1",
+    "context-991232-s1"
+  ],
+  "config_hash": "5b4ab8039be7cf9266b9fe7aaf4b857b16a17ce5f18abc96614f1315390d84dd",
+  "context": {
+    "max_processed_actual": 991232,
+    "max_success_actual": 991232,
+    "max_success_target": 991232,
+    "min_failure_target": null
+  },
+  "created_at": "2026-08-10T00:48:33.136288+00:00",
+  "current_case": null,
+  "current_phase": null,
+  "run_id": "cache-ttft-dry-20260810",
+  "run_mode": "dry_run",
+  "run_status": "complete",
+  "schema_version": 1,
+  "updated_at": "2026-08-10T00:48:33.754144+00:00"
+}

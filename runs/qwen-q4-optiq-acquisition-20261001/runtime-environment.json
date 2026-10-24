@@ -1,0 +1,14 @@
+{
+  "status": "installed_and_import_checked",
+  "python": "/Users/Shared/projects/local-llm-benchmark/.venv-optiq/bin/python",
+  "versions": {"mlx-optiq": "0.5.19", "mlx": "0.32.2", "mlx-lm": "0.31.3", "transformers": "5.12.1"},
+  "pip_check": "PASS",
+  "cli_version_and_serve_help": "PASS",
+  "requirements": "configs/runtime-requirements/optiq.txt",
+  "server_entry": "scripts/benchmark/q4_optiq_server.py",
+  "regression_tests": "6 profile tests PASS; includes actual wrapper forwarding Prefill256",
+  "model_inference": "NOT_RUN",
+  "mtp_actual_acceptance": "NOT_RUN",
+  "image_cache_and_video": "NOT_RUN",
+  "remaining_source_audit": "MTP engine first-token sampler and text/image paths must match effective official sampling before formal tests"
+}

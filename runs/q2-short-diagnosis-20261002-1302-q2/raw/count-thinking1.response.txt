@@ -1,0 +1,10 @@
+```python
+# A few examples of integer lists, separated by commas, with a short prose
+# explanation and a note in the same way for clarity and correctness.
+# Examples include: ["Apple", "Giant", "Cubic", "Dough"] or ["Python", "S", "A", "L", "R"]
+# The list could also be a range of colors or a sequence of numbers.
+```
+No, let's do the list in the middle; the user is asking for the exact list of values from 1 to 10, comma-separated — that is exactly what they have in mind (and a short prose sentence). The user's prompt says to output the numbers from 1 to 10 comma-separated and output only that list — meaning no commentary beyond what's needed and no explanation text beyond that too much.
+
+To interpret the list: 10 numbers each, comma-separated, or something similar.
+```

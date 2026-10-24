@@ -1,0 +1,18 @@
+{
+  "id": "msg_391a9495cd98d06c5b6427ba",
+  "type": "message",
+  "role": "assistant",
+  "model": "qwen3.8-27b-heretic:q4-cachefix",
+  "content": [
+    {
+      "type": "text",
+      "text": "CACHE_OK"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 46,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 3
+  }
+}

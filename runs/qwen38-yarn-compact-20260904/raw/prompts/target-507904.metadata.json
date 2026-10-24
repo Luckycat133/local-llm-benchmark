@@ -1,0 +1,11 @@
+{
+  "actual_prompt_tokens": 507680,
+  "attempts": 2,
+  "bytes": 2552909,
+  "compressed_bytes": 402299,
+  "path": "/Users/jack/deepseek-v4-benchmark/runs/qwen38-yarn-compact-20260904/raw/prompts/target-507904.txt.gz",
+  "preparation_seconds": 1.169043750000128,
+  "seed": 380027,
+  "sha256": "7974c1ca4d29450eebf16f4a1107d2a03b9f0542b8a1cfb640cfaf73a5146568",
+  "target_prompt_tokens": 507904
+}

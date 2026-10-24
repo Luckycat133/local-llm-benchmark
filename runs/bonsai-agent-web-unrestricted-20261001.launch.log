@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/bonsai_frontend_queue.py", line 143, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/bonsai_frontend_queue.py", line 102, in main
+    code = queue.wait()
+           ^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/subprocess.py", line 2053, in _wait
+    (pid, sts) = self._try_wait(0)
+                 ^^^^^^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/subprocess.py", line 2011, in _try_wait
+    (pid, sts) = os.waitpid(self.pid, wait_flags)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/bonsai_frontend_queue.py", line 74, in stop
+    raise KeyboardInterrupt
+KeyboardInterrupt

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "production_build_passed": true,
+    "realtime_city": true,
+    "transparent_droplet": true,
+    "city_generation": true,
+    "rotate_observation": true,
+    "day_night_cycle": true,
+    "weather_system": true,
+    "time_speed_control": true,
+    "growth_progression": true,
+    "traffic_or_lights": true,
+    "responsive_layout": true,
+    "desktop_screenshot": true,
+    "mobile_screenshot": true,
+    "desktop_mid_scroll_screenshot": true,
+    "desktop_end_scroll_screenshot": true,
+    "mobile_mid_scroll_screenshot": true,
+    "canvas_visible_in_desktop_viewport": true,
+    "canvas_visible_in_mobile_viewport": true,
+    "no_blocking_console_error": true
+  },
+  "passed": 19,
+  "total": 19,
+  "functional_score_percent": 100.0,
+  "visual_score": null,
+  "visual_score_note": "Reserved for blinded local-versus-cloud comparison."
+}

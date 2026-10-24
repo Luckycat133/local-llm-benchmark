@@ -1,0 +1,174 @@
+{
+  "cases": [
+    {
+      "model": "Q4 OptiQ",
+      "target": 8192,
+      "mtp_depth": 0,
+      "actual_prompt_tokens": 8192,
+      "actual_output_tokens": 1290,
+      "cached_tokens": 0,
+      "prefill_seconds": 42.06985087500652,
+      "prefill_tok_s": 194.72377081485743,
+      "decode_seconds": 63.1538751659682,
+      "decode_tok_s": 20.42629999520827,
+      "ttft_seconds": 42.19073691597441,
+      "wall_seconds": 105.22372604097473,
+      "mlx_peak_memory_gb": 21.345388632,
+      "finish_reason": "stop",
+      "terminal_event": true,
+      "output_integrity": true,
+      "actual_rows": 128,
+      "thinking_end_present": true,
+      "resources": {
+        "sample_count": 22,
+        "server_rss_peak_gib": 18.70062255859375,
+        "swap_start_gib": 8.5414453125,
+        "swap_peak_gib": 8.5414453125,
+        "memory_free_min_percent": 54.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "rolling_decode": [
+        {
+          "tokens": 129,
+          "tokens_per_second": 22.693354917395794
+        },
+        {
+          "tokens": 257,
+          "tokens_per_second": 23.892359691642607
+        },
+        {
+          "tokens": 385,
+          "tokens_per_second": 23.910213972505993
+        },
+        {
+          "tokens": 513,
+          "tokens_per_second": 23.956629331517703
+        },
+        {
+          "tokens": 641,
+          "tokens_per_second": 23.74842128168283
+        },
+        {
+          "tokens": 769,
+          "tokens_per_second": 13.29942701078725
+        },
+        {
+          "tokens": 897,
+          "tokens_per_second": 18.004844815337265
+        },
+        {
+          "tokens": 1025,
+          "tokens_per_second": 19.366204641546915
+        },
+        {
+          "tokens": 1153,
+          "tokens_per_second": 18.588164071820366
+        },
+        {
+          "tokens": 1281,
+          "tokens_per_second": 23.766260501963
+        }
+      ],
+      "drafts_attempted": 0,
+      "accepted_emitted": 0
+    },
+    {
+      "model": "Q4 OptiQ",
+      "target": 8192,
+      "mtp_depth": 1,
+      "actual_prompt_tokens": 8192,
+      "actual_output_tokens": 2051,
+      "cached_tokens": 0,
+      "prefill_seconds": 36.995722874999046,
+      "prefill_tok_s": 221.43100238043968,
+      "decode_seconds": 111.96247137500905,
+      "decode_tok_s": 18.31863815447897,
+      "ttft_seconds": 37.11505504199886,
+      "wall_seconds": 148.9581942500081,
+      "mlx_peak_memory_gb": 21.56913699,
+      "finish_reason": "stop",
+      "terminal_event": true,
+      "output_integrity": false,
+      "actual_rows": 154,
+      "thinking_end_present": true,
+      "resources": {
+        "sample_count": 31,
+        "server_rss_peak_gib": 18.704071044921875,
+        "swap_start_gib": 8.5414453125,
+        "swap_peak_gib": 8.5414453125,
+        "memory_free_min_percent": 54.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "rolling_decode": [
+        {
+          "tokens": 129,
+          "tokens_per_second": 22.1649309090579
+        },
+        {
+          "tokens": 257,
+          "tokens_per_second": 21.02770772401163
+        },
+        {
+          "tokens": 385,
+          "tokens_per_second": 11.067816924139612
+        },
+        {
+          "tokens": 513,
+          "tokens_per_second": 23.07704043561587
+        },
+        {
+          "tokens": 641,
+          "tokens_per_second": 26.21029380625902
+        },
+        {
+          "tokens": 769,
+          "tokens_per_second": 21.46568178314114
+        },
+        {
+          "tokens": 897,
+          "tokens_per_second": 19.834845214085174
+        },
+        {
+          "tokens": 1025,
+          "tokens_per_second": 18.497735215762553
+        },
+        {
+          "tokens": 1153,
+          "tokens_per_second": 19.497809296415024
+        },
+        {
+          "tokens": 1281,
+          "tokens_per_second": 18.690190590678245
+        },
+        {
+          "tokens": 1409,
+          "tokens_per_second": 16.675682228758436
+        },
+        {
+          "tokens": 1537,
+          "tokens_per_second": 17.24129212386538
+        },
+        {
+          "tokens": 1665,
+          "tokens_per_second": 16.45823180569546
+        },
+        {
+          "tokens": 1793,
+          "tokens_per_second": 16.605520655294324
+        },
+        {
+          "tokens": 1921,
+          "tokens_per_second": 17.431555312981033
+        },
+        {
+          "tokens": 2049,
+          "tokens_per_second": 17.69725139300237
+        }
+      ],
+      "drafts_attempted": 1427,
+      "accepted_emitted": 624
+    }
+  ]
+}

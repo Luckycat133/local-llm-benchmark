@@ -1,0 +1,42 @@
+{
+  "id": "chatcmpl-5dfafcc3-b4e5-4ae2-ab4d-f116c80d06a6",
+  "object": "chat.completion",
+  "created": 1789204495,
+  "model": "qwen3.8-27b",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"code\": \"CAL-8830\",\n  \"start_seconds\": 3,\n  \"end_seconds\": 6\n}\n```",
+        "reasoning_content": null,
+        "reasoning": null,
+        "tool_calls": null,
+        "tool_call_id": null,
+        "name": null
+      },
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5156,
+    "completion_tokens": 39,
+    "total_tokens": 5195,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "prompt_n": 5156,
+    "cache_n": 0,
+    "predicted_n": 39,
+    "prompt_ms": 22080.020663008327,
+    "prompt_per_token_ms": 4.282393456751033,
+    "prompt_per_second": 233.51427422520865,
+    "predicted_ms": 1823.522101977065,
+    "predicted_per_token_ms": 46.7569769737709,
+    "predicted_per_second": 21.387182506708392,
+    "peak_memory": 63.944994346
+  }
+}

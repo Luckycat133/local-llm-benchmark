@@ -1,0 +1,17 @@
+{
+  "completed_at": "2026-08-11T03:52:07+00:00",
+  "completed_case_ids": [],
+  "config_hash": "cd4ebdf5a0a36d054662e39a210d4c7c192fca5ee288dc75836089a4f135a9a7",
+  "created_at": "2026-08-11T02:05:52.428795+00:00",
+  "current_case": null,
+  "current_phase": null,
+  "first_chunk_seen": false,
+  "interrupted_at": "2026-08-11T03:52:07+00:00",
+  "interruption_reason": "client_transport_disconnected",
+  "last_observed_prompt_tokens": 252928,
+  "run_id": "boundary-384k-cold-20260811",
+  "run_mode": "input_memory_boundary",
+  "run_status": "interrupted",
+  "schema_version": 1,
+  "updated_at": "2026-08-11T02:05:52.431751+00:00"
+}

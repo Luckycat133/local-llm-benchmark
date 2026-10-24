@@ -1,0 +1,44 @@
+{
+  "reviewed_at": "2026-10-02T03:10:18.288942+00:00",
+  "runs": [
+    {
+      "run": "q4-speed-remainder-20261002-110447",
+      "recorded_state": {
+        "status": "complete",
+        "pid": 90981,
+        "completed": [
+          "32768-mtp0"
+        ],
+        "agent_queue": "paused",
+        "current_case": null,
+        "worker_finished": true
+      },
+      "cases": [
+        {
+          "run": "q4-speed-remainder-20261002-110447",
+          "case": "32768-mtp0",
+          "source": "runs/q4-speed-remainder-20261002-110447/raw/32768-mtp0.response.txt",
+          "classification": "valid_fixed_output_speed",
+          "metrics": {
+            "actual_prompt_tokens": 32768,
+            "actual_output_tokens": 3422,
+            "prefill_tok_s": 224.4257877438248,
+            "decode_tok_s": 21.78013892470281,
+            "wall_seconds": 303.1237949589995
+          },
+          "checks": {
+            "row128_exact": true,
+            "declared_integrity_matches_raw": true,
+            "natural_stop": true,
+            "raw_token_count": 3422,
+            "raw_done": true,
+            "token_count_matches": true,
+            "prefill_formula_matches": true,
+            "decode_formula_matches": true
+          }
+        }
+      ],
+      "not_terminal_cases": []
+    }
+  ]
+}

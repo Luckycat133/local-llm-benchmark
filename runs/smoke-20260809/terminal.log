@@ -1,0 +1,46 @@
+
+[2026-08-09T06:07:03.013913+00:00] command: benchmark.py run --smoke --run-id smoke-20260809
+Run: /Users/jack/deepseek-v4-benchmark/runs/smoke-20260809
+
+[baseline]
+  ✓ baseline-32-r1: success (54.0s)
+  ✓ baseline-32-r2: success (1.5s)
+  ✓ baseline-32-r3: success (1.5s)
+  ✓ baseline-64-r1: success (13.2s)
+
+[allocation]
+  ✓ allocation-32768: success (9.9s)
+
+[context]
+  ✓ context-calibration: success (17.3s)
+  ✓ context-2048-s1: success (22.9s)
+  ✓ context-4096-s1: success (30.2s)
+  ✓ context-16384-s1: success (94.1s)
+  ✓ context-16384-s2: success (91.5s)
+  ✓ context-16384-s3: success (92.0s)
+
+[cache]
+  ✓ cache-2048-cold: success (22.4s)
+  ✓ cache-2048-warm: success (8.8s)
+
+[output]
+  ✓ output-64: success (13.3s)
+  ✓ output-128: success (16.2s)
+
+[combined]
+  ✓ combined-2048in-0out: success (89.8s)
+
+[reasoning]
+  ✓ reasoning-logic_schedule-2048-p5: success (69.1s)
+  ✓ reasoning-logic_dependency-2048-p50: success (15.5s)
+  ✓ reasoning-logic_inventory-2048-p95: success (17.5s)
+
+[repo]
+  ✓ repo-pure-model: success (59.9s)
+
+[stability]
+  ✓ stability-cold-r1: success (61.7s)
+  ✓ stability-cold-r2: success (22.7s)
+  ✓ stability-warm-r3: success (12.8s)
+
+Complete: /Users/jack/deepseek-v4-benchmark/runs/smoke-20260809

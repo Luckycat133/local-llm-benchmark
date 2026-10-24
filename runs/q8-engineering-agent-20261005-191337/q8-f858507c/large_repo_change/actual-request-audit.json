@@ -1,0 +1,185 @@
+{
+  "passed": true,
+  "requests": [
+    {
+      "request": "/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/actual-requests/235c58a7387a4b7ea8c37ae26e495859",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 10271,
+        "completion_tokens": 92,
+        "total_tokens": 10363,
+        "prompt_tokens_details": {
+          "cached_tokens": 9906
+        }
+      }
+    },
+    {
+      "request": "/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/actual-requests/2fb42a81eed54fff8b532b94f74651f6",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 8417,
+        "completion_tokens": 1007,
+        "total_tokens": 9424,
+        "prompt_tokens_details": {
+          "cached_tokens": 7825
+        }
+      }
+    },
+    {
+      "request": "/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/actual-requests/3e384bd7dea44dcf96f5b59e9a01c625",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 11199,
+        "completion_tokens": 353,
+        "total_tokens": 11552,
+        "prompt_tokens_details": {
+          "cached_tokens": 10446
+        }
+      }
+    },
+    {
+      "request": "/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/actual-requests/5e187a7987de4b4babde1c88aa7397a9",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 9514,
+        "completion_tokens": 302,
+        "total_tokens": 9816,
+        "prompt_tokens_details": {
+          "cached_tokens": 8417
+        }
+      }
+    },
+    {
+      "request": "/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/actual-requests/74517dea54af4583a741a43dad2ecc80",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 5277,
+        "completion_tokens": 397,
+        "total_tokens": 5674,
+        "prompt_tokens_details": {
+          "cached_tokens": 4805
+        }
+      }
+    },
+    {
+      "request": "/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/actual-requests/8b1d3b59392747dc9579e560bcec416a",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 6297,
+        "completion_tokens": 693,
+        "total_tokens": 6990,
+        "prompt_tokens_details": {
+          "cached_tokens": 5277
+        }
+      }
+    },
+    {
+      "request": "/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/actual-requests/9b2d04acee914c41ab4ffc02217819a2",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 4805,
+        "completion_tokens": 232,
+        "total_tokens": 5037,
+        "prompt_tokens_details": {
+          "cached_tokens": 4497
+        }
+      }
+    },
+    {
+      "request": "/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/actual-requests/a0f67c8e839a490d965cfae8a3aab483",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 4400,
+        "completion_tokens": 66,
+        "total_tokens": 4466,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "request": "/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/actual-requests/a325a02cbcd244f6a1fac1d0745d2b0a",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 4497,
+        "completion_tokens": 60,
+        "total_tokens": 4557,
+        "prompt_tokens_details": {
+          "cached_tokens": 4400
+        }
+      }
+    },
+    {
+      "request": "/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/actual-requests/b864a97eb44742518c5c230164161b83",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 7825,
+        "completion_tokens": 187,
+        "total_tokens": 8012,
+        "prompt_tokens_details": {
+          "cached_tokens": 7291
+        }
+      }
+    },
+    {
+      "request": "/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/actual-requests/d2f771d64e1f4620af7480abde6f1e69",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 11797,
+        "completion_tokens": 217,
+        "total_tokens": 12014,
+        "prompt_tokens_details": {
+          "cached_tokens": 11199
+        }
+      }
+    },
+    {
+      "request": "/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/actual-requests/d3b18b2ec1544b218cee44342a4c6c82",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 10446,
+        "completion_tokens": 542,
+        "total_tokens": 10988,
+        "prompt_tokens_details": {
+          "cached_tokens": 10271
+        }
+      }
+    },
+    {
+      "request": "/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/actual-requests/e2747528c8bb404fa11f8cf2dd41c64e",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 12045,
+        "completion_tokens": 800,
+        "total_tokens": 12845,
+        "prompt_tokens_details": {
+          "cached_tokens": 11797
+        }
+      }
+    },
+    {
+      "request": "/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/actual-requests/e7b6a196b27342f0a913a5913e309a72",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 9906,
+        "completion_tokens": 275,
+        "total_tokens": 10181,
+        "prompt_tokens_details": {
+          "cached_tokens": 9514
+        }
+      }
+    },
+    {
+      "request": "/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/actual-requests/f72a4364db4e41899847953c927b9684",
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 7291,
+        "completion_tokens": 245,
+        "total_tokens": 7536,
+        "prompt_tokens_details": {
+          "cached_tokens": 6297
+        }
+      }
+    }
+  ]
+}

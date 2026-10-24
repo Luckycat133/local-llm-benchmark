@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "production_build_passed": true,
+    "realtime_planet": true,
+    "planet_scene": true,
+    "dream_state_system": true,
+    "pointer_response": true,
+    "dwell_time_response": true,
+    "user_choice": true,
+    "surface_variation": true,
+    "sky_variation": true,
+    "creature_variation": true,
+    "sound_variation": true,
+    "responsive_layout": true,
+    "desktop_screenshot": true,
+    "mobile_screenshot": true,
+    "desktop_mid_scroll_screenshot": true,
+    "desktop_end_scroll_screenshot": true,
+    "mobile_mid_scroll_screenshot": true,
+    "canvas_visible_in_desktop_viewport": true,
+    "canvas_visible_in_mobile_viewport": true,
+    "no_blocking_console_error": true
+  },
+  "passed": 20,
+  "total": 20,
+  "functional_score_percent": 100.0,
+  "visual_score": null,
+  "visual_score_note": "Reserved for blinded local-versus-cloud comparison."
+}

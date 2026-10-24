@@ -1,0 +1,21 @@
+{
+  "case": "off-warm",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 581,
+    "completion_tokens": 43,
+    "total_tokens": 624,
+    "prompt_tokens_details": {
+      "cached_tokens": 579
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 39
+    }
+  },
+  "ttft_s": 2.777328166994266,
+  "wall_s": 2.8660698749881703,
+  "content": "\n\nREADY",
+  "reasoning": "",
+  "tool_calls": [],
+  "independent_answer_pass": true
+}

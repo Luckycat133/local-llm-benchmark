@@ -1,0 +1,46 @@
+{
+  "completed_at": "2026-08-13T13:33:24.291858+00:00",
+  "completed_case_ids": [
+    "input-memory-360448"
+  ],
+  "config_hash": "cd4ebdf5a0a36d054662e39a210d4c7c192fca5ee288dc75836089a4f135a9a7",
+  "created_at": "2026-08-13T10:37:49.140750+00:00",
+  "current_case": null,
+  "current_phase": null,
+  "input_memory_boundary": {
+    "actual_output_tokens": 693,
+    "chars_per_token": 6.866722548197821,
+    "completed_at": "2026-08-13T13:33:24.291283+00:00",
+    "done_reason": "stop",
+    "dry_run": false,
+    "fixed_num_ctx": 1048576,
+    "high_target_tokens": 360448,
+    "known_success_actual_tokens": 251197,
+    "known_success_target_tokens": 262144,
+    "low_success_target_tokens": 360448,
+    "max_success_actual_tokens": 355325,
+    "min_failure_target_tokens": null,
+    "model_limit_passed": true,
+    "num_predict": -1,
+    "resolution_tokens": 16384,
+    "schema_version": 1,
+    "source_model_digest": "3b69ec0648ca61f115e1f35fc7631e99d15f5f9acccbc0e9851ab805999ba548",
+    "source_run": "formal-20260809",
+    "started_at": "2026-08-13T10:37:49.143720+00:00",
+    "trials": [
+      {
+        "actual": 355325,
+        "actual_output_tokens": 693,
+        "generation_status": "success",
+        "input_status": "success",
+        "target": 360448
+      }
+    ],
+    "unlimited_generation_status": "success"
+  },
+  "run_id": "boundary-352k-cold-20260813",
+  "run_mode": "input_memory_boundary",
+  "run_status": "complete",
+  "schema_version": 1,
+  "updated_at": "2026-08-13T13:33:24.291870+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "captured_at": "2026-09-12T09:13:44.222491+00:00",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.12.13 (main, Mar 25 2026, 03:16:06) [Clang 22.1.1 ]",
+  "mlx_vlm": "0.6.8",
+  "server_pid": 35221,
+  "server_health": {
+    "status": "healthy",
+    "loaded_model": "qwen3.8-27b",
+    "loaded_adapter": null,
+    "loaded_models": {
+      "text_generation": {
+        "model": "qwen3.8-27b",
+        "adapter": null,
+        "model_kind": "text_generation"
+      }
+    },
+    "loaded_context_size": 262144,
+    "configured_context_limit": null,
+    "effective_context_limit": 262144,
+    "loaded_tool_parser": "qwen3_coder",
+    "continuous_batching_enabled": true,
+    "apc_enabled": false
+  },
+  "config_sha256": "3926ca1783afe7c27cbe2eeae2aa6adb5bba316dd8a59d47bfbf15ec1605b3d1",
+  "asset_manifest_sha256": "c0a3cf8d5594fc16ad86b05bcb04929ab74a454b23c86c91af7d88cb106f6677"
+}

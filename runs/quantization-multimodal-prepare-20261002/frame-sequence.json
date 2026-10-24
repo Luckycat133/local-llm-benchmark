@@ -1,0 +1,177 @@
+{
+  "transport": "video_as_timestamped_frames",
+  "source_sha256": "6d5615994d3d8cde90566bb38ae1c80fd0dabe905604d09d783cd9791477a03b",
+  "fps": 3,
+  "frame_count": 24,
+  "fingerprint": "34ecd2fdbf5fc383214a031a7fe0df67305ab88ede6bdb5b742ffc5aab262b54",
+  "frames": [
+    {
+      "index": 0,
+      "timestamp_seconds": 0.0,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-001.png",
+      "sha256": "c089aa8ed5f22ef800791f395a8cdc38ecfb76d24077dbb519d4a4f1922b037a",
+      "bytes": 27366
+    },
+    {
+      "index": 1,
+      "timestamp_seconds": 0.3333333333333333,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-002.png",
+      "sha256": "d8f5a99496e998788a1ec7cf89bb675b0c94ea9eed47bbe1f1364588361aa5ed",
+      "bytes": 27896
+    },
+    {
+      "index": 2,
+      "timestamp_seconds": 0.6666666666666666,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-003.png",
+      "sha256": "e58483ef741a21072a75086e274fe2831c0022dd2aa4117c49e20c4d66074186",
+      "bytes": 27917
+    },
+    {
+      "index": 3,
+      "timestamp_seconds": 1.0,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-004.png",
+      "sha256": "a632bf09536df6412f351615fe635f4cda94905cc5224882dfeef5081bfb0a83",
+      "bytes": 27335
+    },
+    {
+      "index": 4,
+      "timestamp_seconds": 1.3333333333333333,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-005.png",
+      "sha256": "40b8650a3194858081b3c6f5d61b75a5ab524c42bae5bfcceae5eb6ca78e1fe1",
+      "bytes": 27106
+    },
+    {
+      "index": 5,
+      "timestamp_seconds": 1.6666666666666667,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-006.png",
+      "sha256": "3b269af85e50b42311aa0397dda5867bac19bbe882465c223056c90a25d24327",
+      "bytes": 27456
+    },
+    {
+      "index": 6,
+      "timestamp_seconds": 2.0,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-007.png",
+      "sha256": "71630c10aef4b884e9a39585cccf7671945815665f149cb4c935b4a26d9fbed8",
+      "bytes": 27090
+    },
+    {
+      "index": 7,
+      "timestamp_seconds": 2.3333333333333335,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-008.png",
+      "sha256": "5791c48fb57d52cf0c2ea9f65cc241785b68ade65c208e4ed14e19762b92a6fa",
+      "bytes": 27727
+    },
+    {
+      "index": 8,
+      "timestamp_seconds": 2.6666666666666665,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-009.png",
+      "sha256": "abc99e1464bc387d29f03b7acaeb8a18bca84d188e4c33dcd9e661c5da5800f2",
+      "bytes": 27752
+    },
+    {
+      "index": 9,
+      "timestamp_seconds": 3.0,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-010.png",
+      "sha256": "4370720cf1e284d4e28c8af1e90e64d5e2bcc33b7cfc58d693f87f4d791c9768",
+      "bytes": 26437
+    },
+    {
+      "index": 10,
+      "timestamp_seconds": 3.3333333333333335,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-011.png",
+      "sha256": "baf99f9de5c47f83d6123518061c8c6417923604420ccdd75da40c51878bcfc0",
+      "bytes": 24576
+    },
+    {
+      "index": 11,
+      "timestamp_seconds": 3.6666666666666665,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-012.png",
+      "sha256": "fb4783124bad021031c8bc86bb60e8e7e7afbab7c916b013a78b5d3adb180261",
+      "bytes": 22949
+    },
+    {
+      "index": 12,
+      "timestamp_seconds": 4.0,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-013.png",
+      "sha256": "00c252c7437c2ac9ed1e6a758c5b188cae2df6c5e5303ab79c125eecd12609df",
+      "bytes": 21109
+    },
+    {
+      "index": 13,
+      "timestamp_seconds": 4.333333333333333,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-014.png",
+      "sha256": "931e07c6ca620db2f8d422fe1fd585bc3e71e1bd62919bb1e01dfdff649d24ac",
+      "bytes": 23729
+    },
+    {
+      "index": 14,
+      "timestamp_seconds": 4.666666666666667,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-015.png",
+      "sha256": "7db418f0cb88fba0bb541a6d0ed2f5af373e2a5caaf28a8a219f6c97a55960b4",
+      "bytes": 25345
+    },
+    {
+      "index": 15,
+      "timestamp_seconds": 5.0,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-016.png",
+      "sha256": "be392a01bacaa8375431eff3498da61f0dc44220c0ef9b97127f63d5e2cba44c",
+      "bytes": 27452
+    },
+    {
+      "index": 16,
+      "timestamp_seconds": 5.333333333333333,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-017.png",
+      "sha256": "22d271821be107fbab0487d8729e015e24f8b6a1e8b4a9ae1c8192e0711736d8",
+      "bytes": 28486
+    },
+    {
+      "index": 17,
+      "timestamp_seconds": 5.666666666666667,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-018.png",
+      "sha256": "98037a2844ca721eae10e8118a1a62678f658260f7416bfeb7256387894556a6",
+      "bytes": 28507
+    },
+    {
+      "index": 18,
+      "timestamp_seconds": 6.0,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-019.png",
+      "sha256": "5a6a067f837225437c0f5e5597ee94885334c9f8327c7d30b7a1ff5f68b90baa",
+      "bytes": 28233
+    },
+    {
+      "index": 19,
+      "timestamp_seconds": 6.333333333333333,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-020.png",
+      "sha256": "a0cb683dfce5ecf05ef6e9679d4eee364bf20b12f55660dbdeeff2bca1645940",
+      "bytes": 28223
+    },
+    {
+      "index": 20,
+      "timestamp_seconds": 6.666666666666667,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-021.png",
+      "sha256": "cc4359cd8cc553b5be67db78b771d2cda8b21cfad317349219cbd6cdaca2dcf1",
+      "bytes": 28516
+    },
+    {
+      "index": 21,
+      "timestamp_seconds": 7.0,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-022.png",
+      "sha256": "26554c29da67427c452c28714dfe344e1b5ec18b7a13b838b8000eb3cc5ae945",
+      "bytes": 28103
+    },
+    {
+      "index": 22,
+      "timestamp_seconds": 7.333333333333333,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-023.png",
+      "sha256": "11c8269e51b6d58ec2863f21f85b24c192805f6bc5e4cafe5c0b1d6470e1db52",
+      "bytes": 28276
+    },
+    {
+      "index": 23,
+      "timestamp_seconds": 7.666666666666667,
+      "path": "/Users/Shared/projects/local-llm-benchmark/runs/quantization-multimodal-prepare-20261002/frames/frame-024.png",
+      "sha256": "c184d0abc005638b9168ade0bf5f2a80757808caae69ff3afc7255fd1458e157",
+      "bytes": 28123
+    }
+  ]
+}

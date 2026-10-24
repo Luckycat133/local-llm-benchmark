@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "pid": 81530,
+  "completed": [
+    32768
+  ],
+  "current_target": null,
+  "worker_finished": true
+}

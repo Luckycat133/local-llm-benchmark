@@ -1,0 +1,7 @@
+{
+  "checks": {
+    "claude_code_image": true,
+    "claude_code_video": true
+  },
+  "passed": true
+}

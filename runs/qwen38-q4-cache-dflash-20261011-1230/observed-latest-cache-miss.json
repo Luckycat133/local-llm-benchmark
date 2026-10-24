@@ -1,0 +1,99 @@
+{
+  "captured_at": "2026-10-11T12:42:28.770853+08:00",
+  "task_id": 15671,
+  "evidence": [
+    {
+      "source_line": 10115,
+      "line": "slot   operator(): id  0 | task 15671 | new prompt, n_ctx_slot = 262144, n_keep = 4, task.n_tokens = 192021"
+    },
+    {
+      "source_line": 10116,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [191461, 191461] against 37787..."
+    },
+    {
+      "source_line": 10117,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [189417, 189417] against 37787..."
+    },
+    {
+      "source_line": 10118,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [189223, 189223] against 37787..."
+    },
+    {
+      "source_line": 10119,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [187528, 187528] against 37787..."
+    },
+    {
+      "source_line": 10120,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [187505, 187505] against 37787..."
+    },
+    {
+      "source_line": 10121,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [186374, 186374] against 37787..."
+    },
+    {
+      "source_line": 10122,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [185786, 185786] against 37787..."
+    },
+    {
+      "source_line": 10123,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [184719, 184719] against 37787..."
+    },
+    {
+      "source_line": 10124,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [183208, 183208] against 37787..."
+    },
+    {
+      "source_line": 10125,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [182213, 182213] against 37787..."
+    },
+    {
+      "source_line": 10126,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [180791, 180791] against 37787..."
+    },
+    {
+      "source_line": 10127,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [178963, 178963] against 37787..."
+    },
+    {
+      "source_line": 10128,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [178405, 178405] against 37787..."
+    },
+    {
+      "source_line": 10129,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [176738, 176738] against 37787..."
+    },
+    {
+      "source_line": 10130,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [174694, 174694] against 37787..."
+    },
+    {
+      "source_line": 10131,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [172300, 172300] against 37787..."
+    },
+    {
+      "source_line": 10132,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [142168, 142168] against 37787..."
+    },
+    {
+      "source_line": 10133,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [110279, 110279] against 37787..."
+    },
+    {
+      "source_line": 10134,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [95243, 95243] against 37787..."
+    },
+    {
+      "source_line": 10135,
+      "line": "slot   operator(): id  0 | task 15671 | checking checkpoint with [37788, 37788] against 37787..."
+    },
+    {
+      "source_line": 10136,
+      "line": "slot   operator(): id  0 | task 15671 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)"
+    },
+    {
+      "source_line": 10157,
+      "line": "slot   operator(): id  0 | task 15671 | cached n_tokens = 0, memory_seq_rm [0, end)"
+    }
+  ],
+  "runtime_unmodified": true
+}

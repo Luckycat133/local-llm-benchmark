@@ -1,0 +1,346 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-24T09:28:45Z",
+  "reason": "Preserve authored benchmark task outputs from embedded unborn Git workspaces without changing their Git markers or creating gitlinks.",
+  "original_git_directories_unchanged": true,
+  "workspace_count": 6,
+  "file_count": 56,
+  "files": [
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/index.html",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/index.html",
+      "bytes": 335,
+      "sha256": "72a62c569b51b3a93b74b02c36801e7779c5cbc04b607ca87cebdf98c7fbee7e"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/package-lock.json",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/package-lock.json",
+      "bytes": 25003,
+      "sha256": "e5e5aa7698e9c588ad4ada665342f3e58e4a1373d4dfca04ff0947616812d509"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/package.json",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/package.json",
+      "bytes": 325,
+      "sha256": "83726e30ded91b643b40a4679231f071f640cdf9a079f985d4dbfce874d27d44"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/TASK.md",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/TASK.md",
+      "bytes": 59,
+      "sha256": "2c262ec602a4175642b6606abf76b4095c07e364239dfc37c48a3c1df55d8d9d"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/dist/index.html",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/dist/index.html",
+      "bytes": 434,
+      "sha256": "994b51b1b1758b7aae21a57220ef2272052440bbc673dcebf5978c4a3e9d442a"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/dist/assets/index-2BSV2j8S.css",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/dist/assets/index-2BSV2j8S.css",
+      "bytes": 126,
+      "sha256": "6e0d65573958735f41957aac73e9eca2b01656a1d7eeb288999a86fbd3cdae3e"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/dist/assets/index-b3ZL6U6A.js",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/dist/assets/index-b3ZL6U6A.js",
+      "bytes": 670,
+      "sha256": "418c206484b89b68ef5f067277831e583fc9193a62aadf4de269acaaeb12a85f"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/.playwright-cli/page-2026-10-01T05-09-12-262Z.yml",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/playwright-evidence/page-2026-10-01T05-09-12-262Z.yml",
+      "bytes": 51,
+      "sha256": "16d6439b86d43ed713c8212424acddfb1c91393bfb31c7c6274f91185ff46347"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/.playwright-cli/console-2026-10-01T05-09-12-209Z.log",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/playwright-evidence/console-2026-10-01T05-09-12-209Z.log",
+      "bytes": 138,
+      "sha256": "469cd5b57531192b95439925a29ef0d100aaff4aabadd6c3af96ebcb31637cc5"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/src/main.js",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/src/main.js",
+      "bytes": 6625,
+      "sha256": "86dcf6c428e452836fbdd555357a1b132d3a4929745bf20055f1bba04d4b36ad"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/src/style.css",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-112648/src/style.css",
+      "bytes": 167,
+      "sha256": "e6391525224a0cceda42a61aa042ff024cba0cab311f7979b722069fab68e7b9"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824/index.html",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824/index.html",
+      "bytes": 335,
+      "sha256": "72a62c569b51b3a93b74b02c36801e7779c5cbc04b607ca87cebdf98c7fbee7e"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824/package-lock.json",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824/package-lock.json",
+      "bytes": 25003,
+      "sha256": "e5e5aa7698e9c588ad4ada665342f3e58e4a1373d4dfca04ff0947616812d509"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824/package.json",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824/package.json",
+      "bytes": 325,
+      "sha256": "83726e30ded91b643b40a4679231f071f640cdf9a079f985d4dbfce874d27d44"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824/TASK.md",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824/TASK.md",
+      "bytes": 59,
+      "sha256": "2c262ec602a4175642b6606abf76b4095c07e364239dfc37c48a3c1df55d8d9d"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824/.playwright-cli/page-2026-10-01T05-09-12-262Z.yml",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824/playwright-evidence/page-2026-10-01T05-09-12-262Z.yml",
+      "bytes": 51,
+      "sha256": "16d6439b86d43ed713c8212424acddfb1c91393bfb31c7c6274f91185ff46347"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824/.playwright-cli/console-2026-10-01T05-09-12-209Z.log",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824/playwright-evidence/console-2026-10-01T05-09-12-209Z.log",
+      "bytes": 138,
+      "sha256": "469cd5b57531192b95439925a29ef0d100aaff4aabadd6c3af96ebcb31637cc5"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824/src/main.js",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824/src/main.js",
+      "bytes": 15305,
+      "sha256": "6eea5b0a06d7208b5e25e0cff5fecaa2f97d09cf14f3d5936a4259e29f99335e"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824/src/style.css",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824/src/style.css",
+      "bytes": 167,
+      "sha256": "e6391525224a0cceda42a61aa042ff024cba0cab311f7979b722069fab68e7b9"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423/index.html",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423/index.html",
+      "bytes": 335,
+      "sha256": "72a62c569b51b3a93b74b02c36801e7779c5cbc04b607ca87cebdf98c7fbee7e"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423/package-lock.json",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423/package-lock.json",
+      "bytes": 25003,
+      "sha256": "e5e5aa7698e9c588ad4ada665342f3e58e4a1373d4dfca04ff0947616812d509"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423/package.json",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423/package.json",
+      "bytes": 325,
+      "sha256": "83726e30ded91b643b40a4679231f071f640cdf9a079f985d4dbfce874d27d44"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423/TASK.md",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423/TASK.md",
+      "bytes": 59,
+      "sha256": "2c262ec602a4175642b6606abf76b4095c07e364239dfc37c48a3c1df55d8d9d"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423/.playwright-cli/page-2026-10-01T05-09-12-262Z.yml",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423/playwright-evidence/page-2026-10-01T05-09-12-262Z.yml",
+      "bytes": 51,
+      "sha256": "16d6439b86d43ed713c8212424acddfb1c91393bfb31c7c6274f91185ff46347"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423/.playwright-cli/console-2026-10-01T05-09-12-209Z.log",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423/playwright-evidence/console-2026-10-01T05-09-12-209Z.log",
+      "bytes": 138,
+      "sha256": "469cd5b57531192b95439925a29ef0d100aaff4aabadd6c3af96ebcb31637cc5"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423/src/main.js",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423/src/main.js",
+      "bytes": 15305,
+      "sha256": "6eea5b0a06d7208b5e25e0cff5fecaa2f97d09cf14f3d5936a4259e29f99335e"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423/src/style.css",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423/src/style.css",
+      "bytes": 167,
+      "sha256": "e6391525224a0cceda42a61aa042ff024cba0cab311f7979b722069fab68e7b9"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733/index.html",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733/index.html",
+      "bytes": 335,
+      "sha256": "72a62c569b51b3a93b74b02c36801e7779c5cbc04b607ca87cebdf98c7fbee7e"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733/package-lock.json",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733/package-lock.json",
+      "bytes": 25003,
+      "sha256": "e5e5aa7698e9c588ad4ada665342f3e58e4a1373d4dfca04ff0947616812d509"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733/package.json",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733/package.json",
+      "bytes": 325,
+      "sha256": "83726e30ded91b643b40a4679231f071f640cdf9a079f985d4dbfce874d27d44"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733/TASK.md",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733/TASK.md",
+      "bytes": 59,
+      "sha256": "2c262ec602a4175642b6606abf76b4095c07e364239dfc37c48a3c1df55d8d9d"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733/.playwright-cli/page-2026-10-01T05-09-12-262Z.yml",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733/playwright-evidence/page-2026-10-01T05-09-12-262Z.yml",
+      "bytes": 51,
+      "sha256": "16d6439b86d43ed713c8212424acddfb1c91393bfb31c7c6274f91185ff46347"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733/.playwright-cli/console-2026-10-01T05-09-12-209Z.log",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733/playwright-evidence/console-2026-10-01T05-09-12-209Z.log",
+      "bytes": 138,
+      "sha256": "469cd5b57531192b95439925a29ef0d100aaff4aabadd6c3af96ebcb31637cc5"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733/src/main.js",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733/src/main.js",
+      "bytes": 15305,
+      "sha256": "6eea5b0a06d7208b5e25e0cff5fecaa2f97d09cf14f3d5936a4259e29f99335e"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733/src/style.css",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733/src/style.css",
+      "bytes": 167,
+      "sha256": "e6391525224a0cceda42a61aa042ff024cba0cab311f7979b722069fab68e7b9"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/shot1.png",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/shot1.png",
+      "bytes": 8516,
+      "sha256": "6726165cad3ae7d8124a77d2fdad38826bb2225f0b91bdf4237c909b19f28fe4"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/index.html",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/index.html",
+      "bytes": 335,
+      "sha256": "43ae6a561c31a54e6de6a7b32a8873d5a9111aea4a855c01f0d6ef433396352f"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/package-lock.json",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/package-lock.json",
+      "bytes": 25003,
+      "sha256": "e5e5aa7698e9c588ad4ada665342f3e58e4a1373d4dfca04ff0947616812d509"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/package.json",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/package.json",
+      "bytes": 325,
+      "sha256": "83726e30ded91b643b40a4679231f071f640cdf9a079f985d4dbfce874d27d44"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/TASK.md",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/TASK.md",
+      "bytes": 59,
+      "sha256": "2c262ec602a4175642b6606abf76b4095c07e364239dfc37c48a3c1df55d8d9d"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/dist/index.html",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/dist/index.html",
+      "bytes": 434,
+      "sha256": "76613f64f88353721279d1c4789079d788779604e201b55f3048495e9e9ee93e"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/dist/assets/index-DQcwWuCE.js",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/dist/assets/index-DQcwWuCE.js",
+      "bytes": 526048,
+      "sha256": "8815179b1366d65127cc726ffc55c6cff04028f644c4406294bd4523ce981fb7"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/dist/assets/index-2BSV2j8S.css",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/dist/assets/index-2BSV2j8S.css",
+      "bytes": 126,
+      "sha256": "6e0d65573958735f41957aac73e9eca2b01656a1d7eeb288999a86fbd3cdae3e"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/.playwright-cli/page-2026-10-01T05-09-12-262Z.yml",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/playwright-evidence/page-2026-10-01T05-09-12-262Z.yml",
+      "bytes": 51,
+      "sha256": "16d6439b86d43ed713c8212424acddfb1c91393bfb31c7c6274f91185ff46347"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/.playwright-cli/console-2026-10-01T05-09-12-209Z.log",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/playwright-evidence/console-2026-10-01T05-09-12-209Z.log",
+      "bytes": 138,
+      "sha256": "469cd5b57531192b95439925a29ef0d100aaff4aabadd6c3af96ebcb31637cc5"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/src/main.js",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/src/main.js",
+      "bytes": 15305,
+      "sha256": "6eea5b0a06d7208b5e25e0cff5fecaa2f97d09cf14f3d5936a4259e29f99335e"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/src/style.css",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643/src/style.css",
+      "bytes": 167,
+      "sha256": "e6391525224a0cceda42a61aa042ff024cba0cab311f7979b722069fab68e7b9"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/shot1.png",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/shot1.png",
+      "bytes": 8516,
+      "sha256": "6726165cad3ae7d8124a77d2fdad38826bb2225f0b91bdf4237c909b19f28fe4"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/index.html",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/index.html",
+      "bytes": 335,
+      "sha256": "43ae6a561c31a54e6de6a7b32a8873d5a9111aea4a855c01f0d6ef433396352f"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/package-lock.json",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/package-lock.json",
+      "bytes": 25003,
+      "sha256": "e5e5aa7698e9c588ad4ada665342f3e58e4a1373d4dfca04ff0947616812d509"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/package.json",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/package.json",
+      "bytes": 325,
+      "sha256": "83726e30ded91b643b40a4679231f071f640cdf9a079f985d4dbfce874d27d44"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/TASK.md",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/TASK.md",
+      "bytes": 59,
+      "sha256": "2c262ec602a4175642b6606abf76b4095c07e364239dfc37c48a3c1df55d8d9d"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/.playwright-cli/page-2026-10-01T05-09-12-262Z.yml",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/playwright-evidence/page-2026-10-01T05-09-12-262Z.yml",
+      "bytes": 51,
+      "sha256": "16d6439b86d43ed713c8212424acddfb1c91393bfb31c7c6274f91185ff46347"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/.playwright-cli/console-2026-10-01T05-09-12-209Z.log",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/playwright-evidence/console-2026-10-01T05-09-12-209Z.log",
+      "bytes": 138,
+      "sha256": "469cd5b57531192b95439925a29ef0d100aaff4aabadd6c3af96ebcb31637cc5"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/src/main.js",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/src/main.js",
+      "bytes": 15305,
+      "sha256": "6eea5b0a06d7208b5e25e0cff5fecaa2f97d09cf14f3d5936a4259e29f99335e"
+    },
+    {
+      "source_path": "frontend-comparison/workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/src/style.css",
+      "preserved_path": "artifacts/migration-preservation-20261024/unborn-workspaces/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905/src/style.css",
+      "bytes": 167,
+      "sha256": "e6391525224a0cceda42a61aa042ff024cba0cab311f7979b722069fab68e7b9"
+    }
+  ]
+}

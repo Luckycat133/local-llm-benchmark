@@ -1,0 +1,30 @@
+provider:    bonsai
+description: Local Ternary Bonsai 2 (27B MLX 2-bit Hadamard)
+config file: /Users/Shared/projects/crouter/providers/bonsai.sh
+
+endpoint:    http://127.0.0.1:11438
+default:     ternary-bonsai-2-27b
+context:     262144 tokens
+auto compact: <unset> tokens
+effort:      max
+
+aliases:
+  opus:      ternary-bonsai-2-27b
+  sonnet:    ternary-bonsai-2-27b
+  haiku:     ternary-bonsai-2-27b
+  subagent:  ternary-bonsai-2-27b
+  extras:    ternary-bonsai-2-27b bonsai
+
+auth:        none
+
+extra env:
+  ANTHROPIC_AUTH_TOKEN=<redacted>
+  ANTHROPIC_API_KEY=<redacted>
+  API_TIMEOUT_MS=<redacted>
+  CLAUDE_STREAM_IDLE_TIMEOUT_MS=<redacted>
+  CLAUDE_BYTE_STREAM_IDLE_TIMEOUT_MS=<redacted>
+
+hooks:
+  PRE_START:        <configured>
+  POST_STOP:        <configured>
+  HEALTH_CHECK_URL: <configured>

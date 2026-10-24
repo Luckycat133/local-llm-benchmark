@@ -1,0 +1,18 @@
+{
+  "purpose": "Qwen3.8-27B Q2 MLX AR versus DFlash2 8K compatibility and speed pair",
+  "target_model": "/Volumes/Models/HuggingFace/hub/models--PocketAiHub--Qwen3.8-27B-MLX/snapshots/dcc3732f8c93ccf5580bf7a55e4ae639a40f194c/2bit",
+  "target_revision": "dcc3732f8c93ccf5580bf7a55e4ae639a40f194c",
+  "target_quantization": "AWQ calibrated affine 2-bit group32",
+  "target_loader": "standard",
+  "drafter": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-DFlash2-4bit-g64-50307d4c",
+  "drafter_revision": "50307d4c4cde6860d4eee73e2547cd786fe8e8a4",
+  "target_tokens": 8192,
+  "prefill_step_size": 256,
+  "concurrency": 1,
+  "cache": "cold KV per arm",
+  "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "repetition_penalty": 1.0, "seed": 380027},
+  "thinking": true,
+  "reasoning_effort": "xhigh",
+  "thinking_budget": null,
+  "dflash_max_block_size": 5
+}

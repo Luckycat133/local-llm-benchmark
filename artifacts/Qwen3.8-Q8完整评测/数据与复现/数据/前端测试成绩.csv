@@ -1,0 +1,8 @@
+﻿项目,功能分,视觉分,墙钟秒,工具调用,输出tokens,成品,源run
+海洋,100.0,8.6,6294.942,82,104612,前端成品/前端成品-海洋.html,frontend-comparison/runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524
+AURA耳机,100.0,8.8,3481.564,43,73297,前端成品/前端成品-AURA耳机.html,frontend-comparison/runs/02-product-landing-local-qwen38-27b-mtp-q8-max-20260831-102649
+一镜世界列车,100.0,8.7,6162.512,16,100001,前端成品/前端成品-一镜世界列车.html,frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104
+机械生命博物馆,100.0,7.5,4217.122,27,94123,前端成品/前端成品-机械生命博物馆.html,frontend-comparison/runs/05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520
+数字生命实验室,100.0,8.5,2510.22,21,63396,前端成品/前端成品-数字生命实验室.html,frontend-comparison/runs/06-digital-life-lab-local-qwen38-27b-mtp-q8-max-20260831-165658
+水滴之城,100.0,8.6,8597.962,102,132913,前端成品/前端成品-水滴之城.html,frontend-comparison/runs/07-droplet-city-local-qwen38-27b-mtp-q8-max-20260831-173957
+梦境星球,100.0,9.0,5474.024,59,101267,前端成品/前端成品-梦境星球.html,frontend-comparison/runs/08-dreaming-planet-local-qwen38-27b-mtp-q8-max-20260904-100343

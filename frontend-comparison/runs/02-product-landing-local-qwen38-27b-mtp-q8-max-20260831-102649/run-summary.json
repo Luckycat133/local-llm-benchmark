@@ -1,0 +1,106 @@
+{
+  "agent_exit_code": 0,
+  "build_exit_code": 0,
+  "tool_calls": 43,
+  "failed_tool_results": 1,
+  "claude_result": {
+    "subtype": "success",
+    "num_turns": 51,
+    "duration_ms": 3477094,
+    "duration_api_ms": 3432261,
+    "total_cost_usd": 12.771925000000001,
+    "usage": {
+      "input_tokens": 2182745,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 73297,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "",
+      "iterations": [],
+      "speed": "standard"
+    }
+  },
+  "resources": {
+    "started_at": "2026-08-31T02:26:59.429544+00:00",
+    "completed_at": "2026-08-31T03:25:00.979231+00:00",
+    "wall_seconds": 3481.564,
+    "sample_count": 692,
+    "first_effective_file_change_at": "2026-08-31T02:50:38.057281+00:00",
+    "final_changed_files": [
+      "index.html",
+      "src/main.js",
+      "src/style.css"
+    ]
+  },
+  "power": {
+    "samples": 0,
+    "average_watts": null,
+    "peak_watts": null,
+    "watt_hours_for_agent": null
+  },
+  "mactop": {
+    "samples": 2625,
+    "average_total_watts": 187.0761261834832,
+    "peak_total_watts": 220.4473876953125,
+    "average_gpu_watts": 71.83689411992336,
+    "average_gpu_utilization_percent": 97.2376122250107,
+    "maximum_memory_gib": 98.45478820800781,
+    "maximum_swap_gib": 0.0,
+    "maximum_soc_celsius": 80.43854,
+    "energy_wh_for_agent": 180.92152949440904,
+    "joules_per_output_token": 8.886004968550862
+  },
+  "artifacts": [
+    "agent-validation.json",
+    "agent-validation.txt",
+    "agent.exit-code",
+    "backend.txt",
+    "build.exit-code",
+    "build.log",
+    "claude.stream.jsonl",
+    "console.txt",
+    "desktop-1440x900.png",
+    "desktop-page-facts.json",
+    "desktop.snapshot.txt",
+    "effort.txt",
+    "full-run-screen.mov",
+    "mactop.json",
+    "mactop.stderr.log",
+    "mobile-390x844.png",
+    "mobile-page-facts.json",
+    "model-version.txt",
+    "model.txt",
+    "npm-ci.log",
+    "ollama-model-list.txt",
+    "ollama-model-show.txt",
+    "ollama-server-delta.log",
+    "playwright.log",
+    "powermetrics.txt",
+    "preview.log",
+    "prompt.txt",
+    "provider-config-redacted.txt",
+    "provider.txt",
+    "resource-summary.json",
+    "resources.jsonl",
+    "run-summary.txt",
+    "run.id",
+    "run.started-at",
+    "scorecard.json",
+    "scorecard.txt",
+    "screen-recording.log",
+    "starter.sha256",
+    "workspace-archive-path.txt",
+    "workspace-runtime-path.txt"
+  ]
+}

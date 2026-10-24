@@ -1,0 +1,14 @@
+{
+  "status": "needs_diagnosis",
+  "pid": 75417,
+  "completed": [
+    "8192-mtp0"
+  ],
+  "agent_queue": "paused",
+  "current_case": "8192-mtp1",
+  "deferred": [
+    "32768-mtp0"
+  ],
+  "error": "RuntimeError('8192-mtp1: terminal/output integrity failed')",
+  "worker_finished": true
+}

@@ -1,0 +1,16 @@
+{
+  "animation": {
+    "passed": true,
+    "evidence": "初始、10 秒后和控制操作后三张截图 SHA-256 均不同；68 秒浏览器视频记录了持续波浪动画。"
+  },
+  "orbit_controls": {
+    "passed": true,
+    "evidence": "Playwright 在 canvas 上执行鼠标拖拽与滚轮操作，页面持续渲染且未产生阻断错误。"
+  },
+  "responsive_canvas": {
+    "passed": true,
+    "evidence": "桌面 canvas rect 为 0,0,1440x900；手机为 0,0,390x844。"
+  },
+  "blocking_console_errors": false,
+  "console_note": "仅有 THREE.Clock、PCFSoftShadowMap 弃用警告和默认 favicon.ico 404。"
+}

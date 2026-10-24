@@ -1,0 +1,21 @@
+{
+  "baseline_files": {
+    "TASK.md": "a61c568be72aa5de16226018b9d7d5f4cff677ac4991d9b0f40aa6a65c99ff50",
+    "app/__init__.py": "63248399345eff5f30ba172303a694f7bc4d5d078a706b2a077231ec17949445",
+    "app/router.py": "b279f334a9da9f58849fb02481d037e996ebacf1a2e9f0b27a63ec552f62b4d5",
+    "tests/test_router.py": "4c585301d2e498f1d18f1934f57a17af4317ce6805e621a9dc5d62fda10e235a"
+  },
+  "prepared_at": "2026-08-10T13:51:42.847382+00:00",
+  "task_file": "/Users/jack/deepseek-v4-benchmark/runs/coding-agent-20260810/raw/agent_tasks/rest_endpoint/workspace/TASK.md",
+  "task_id": "rest_endpoint",
+  "test_command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "workspace": "/Users/jack/deepseek-v4-benchmark/runs/coding-agent-20260810/raw/agent_tasks/rest_endpoint/workspace"
+}

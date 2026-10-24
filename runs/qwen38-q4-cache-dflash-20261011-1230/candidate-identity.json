@@ -1,0 +1,14 @@
+{
+  "source_sha256": "7c443c8910022bc6a11ce0dce1a0157f46df10f7f8030119fb82603dbf836bb7",
+  "candidate_sha256": "a4a8666d9944132d3e3afed0a9d063a1ead7393a8c8546663d10ed939a9b4d33",
+  "size_bytes": 16253248992,
+  "template_offset": 10934569,
+  "template_bytes": 8952,
+  "changed_bytes": 7888,
+  "all_other_bytes_identical": true,
+  "candidate_template_sha256": "1c901e23b01719fdbdd8673957ffa401c89d1dbab2d7d1d94879b3ad5567183f",
+  "original_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+  "source_opened_read_only": true,
+  "registered": false,
+  "inference_started": false
+}

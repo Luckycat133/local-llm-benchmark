@@ -1,0 +1,5 @@
+model_version,quantization,requested_tokens,actual_prompt_tokens,output_tokens,status,done_reason,notes
+DeepSeek V4 Flash Preview,Q8,327680,323231,376,terminal_success,stop,received terminal response
+DeepSeek V4 Flash Preview,Q8,360448,355325,693,terminal_success,stop,highest confirmed successful prompt
+DeepSeek V4 Flash Preview,Q8,393216,,,terminal_failure,,stream ended without terminal done; no actual prompt count
+DeepSeek V4 Flash Preview,Q8,373760,,,configuration_only,,365K practical crouter context; not a measured run

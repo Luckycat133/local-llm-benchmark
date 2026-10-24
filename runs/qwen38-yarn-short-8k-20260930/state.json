@@ -1,0 +1,21 @@
+{
+  "completed_at": "2026-09-30T11:18:37.556233+00:00",
+  "completed_case_ids": [
+    "native-8192",
+    "yarn2-8192"
+  ],
+  "config_hash": "00f16c14520d72b11b00731fb78e550237e4fcd9b1a450bb198e6e86a2323bd0",
+  "current_case": null,
+  "current_profile": "yarn2",
+  "matrix": "quick",
+  "profiles": [
+    "native",
+    "yarn2"
+  ],
+  "remaining_case_ids": [],
+  "run_id": "qwen38-yarn-short-8k-20260930",
+  "schema_version": 1,
+  "started_at": "2026-09-30T11:15:11.817725+00:00",
+  "status": "complete",
+  "updated_at": "2026-09-30T11:18:37.556244+00:00"
+}

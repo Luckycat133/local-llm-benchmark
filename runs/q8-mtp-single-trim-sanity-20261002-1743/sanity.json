@@ -1,0 +1,10 @@
+{
+  "prompt_tokens": 56,
+  "output_tokens": 29,
+  "response": "We need to respond to user: \"Return exactly READY.\" Must output exactly READY likely no extra. Final: READY.\n</think>\n\nREADY<|im_end|>",
+  "mtp": true,
+  "head_loaded": true,
+  "drafts_attempted": 17,
+  "accepted_emitted": 11,
+  "terminal_event": true
+}

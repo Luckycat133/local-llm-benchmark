@@ -1,0 +1,30 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "/Volumes/Models/HuggingFace/hub/models--mlx-community--Qwen3.8-27B-OptiQ-4bit/snapshots/a97e1450285cb818b0572a3515f0fc59b8cd7228",
+      "object": "model",
+      "created": 1790933227
+    },
+    {
+      "id": "/Volumes/Models/HuggingFace/hub/models--mlx-community--Qwen3.8-27B-OptiQ-4bit/snapshots/a97e1450285cb818b0572a3515f0fc59b8cd7228:think",
+      "object": "model",
+      "created": 1790933227
+    },
+    {
+      "id": "/Volumes/Models/HuggingFace/hub/models--mlx-community--Qwen3.8-27B-OptiQ-4bit/snapshots/a97e1450285cb818b0572a3515f0fc59b8cd7228:no-think",
+      "object": "model",
+      "created": 1790933227
+    },
+    {
+      "id": "/Volumes/Models/HuggingFace/hub/models--mlx-community--Qwen3.8-27B-OptiQ-4bit/snapshots/a97e1450285cb818b0572a3515f0fc59b8cd7228:precise",
+      "object": "model",
+      "created": 1790933227
+    },
+    {
+      "id": "/Volumes/Models/HuggingFace/hub/models--mlx-community--Qwen3.8-27B-OptiQ-4bit/snapshots/a97e1450285cb818b0572a3515f0fc59b8cd7228:creative",
+      "object": "model",
+      "created": 1790933227
+    }
+  ]
+}

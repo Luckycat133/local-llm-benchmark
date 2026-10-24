@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "pid": 10844,
+  "completed": [
+    "count-thinking0",
+    "format-thinking0",
+    "arithmetic-thinking0"
+  ],
+  "scope": "short diagnostics only; not formal benchmark",
+  "current_case": null,
+  "worker_finished": true
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "benchmark_frontend_run_id": "01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524",
+  "benchmark_completed_at": "2026-08-28T20:31:13+08:00",
+  "benchmark_closeout_check": {
+    "observed_at": "2026-08-28T20:42:57+08:00",
+    "ollama_api_ps": {
+      "models": []
+    },
+    "frontend_runner_active": false,
+    "preview_active": false,
+    "sampler_active": false,
+    "llama_server_active": false,
+    "second_frontend_task_started": false
+  },
+  "later_external_request": {
+    "observed_at": "2026-08-28T20:47:38+08:00",
+    "ollama_api_ps_model_name": "qwen3.8-27b:latest",
+    "model_digest": "8a15828773037bdbb79b103ca20344c67a05251521b918a534c135ca76f1f04d",
+    "context_length": 262144,
+    "llama_server_pid": 72567,
+    "llama_server_started_at": "2026-08-28T20:46:09+08:00",
+    "relay_pid": 21265,
+    "relay_path": "/Users/jack/.local/state/crouter/ollama-vm-relay.mjs",
+    "network_path": "10.211.55.3 -> 10.211.55.2:11436 -> 127.0.0.1:11434",
+    "initial_prompt_tokens": 37326,
+    "belongs_to_benchmark": false,
+    "action_taken": "read_only_observation"
+  }
+}

@@ -1,0 +1,45 @@
+--- fixtures/agent_tasks/large_repo_change/app/api.py	2026-08-10 08:46:08
++++ runs/qwen38-mtp-q8-20260827/raw/agent_tasks/large_repo_change/workspace/app/api.py	2026-08-28 08:56:44
+@@ -1,6 +1,11 @@
+ from app.models import Invoice
+-from app.service import total_cents
++from app.service import subtotal_cents, tax_cents, total_cents
+ 
+ 
+ def invoice_payload(invoice: Invoice) -> dict:
+-    return {"invoice_id": invoice.invoice_id, "total_cents": total_cents(invoice)}
++    return {
++        "invoice_id": invoice.invoice_id,
++        "subtotal_cents": subtotal_cents(invoice),
++        "tax_cents": tax_cents(invoice),
++        "total_cents": total_cents(invoice),
++    }
+--- fixtures/agent_tasks/large_repo_change/app/models.py	2026-08-10 08:46:08
++++ runs/qwen38-mtp-q8-20260827/raw/agent_tasks/large_repo_change/workspace/app/models.py	2026-08-28 08:56:34
+@@ -11,3 +11,12 @@
+ class Invoice:
+     invoice_id: str
+     items: tuple[LineItem, ...]
++    tax_basis_points: int = 0
++
++    def __post_init__(self) -> None:
++        if (
++            not isinstance(self.tax_basis_points, int)
++            or isinstance(self.tax_basis_points, bool)
++            or self.tax_basis_points < 0
++        ):
++            raise ValueError("tax_basis_points must be a non-negative integer")
+--- fixtures/agent_tasks/large_repo_change/app/service.py	2026-08-10 08:46:08
++++ runs/qwen38-mtp-q8-20260827/raw/agent_tasks/large_repo_change/workspace/app/service.py	2026-08-28 08:56:40
+@@ -5,5 +5,10 @@
+     return sum(item.cents for item in invoice.items)
+ 
+ 
++def tax_cents(invoice: Invoice) -> int:
++    """Tax rounded to the nearest cent using integer arithmetic (half up)."""
++    return (subtotal_cents(invoice) * invoice.tax_basis_points + 5000) // 10000
++
++
+ def total_cents(invoice: Invoice) -> int:
+-    return subtotal_cents(invoice)
++    return subtotal_cents(invoice) + tax_cents(invoice)

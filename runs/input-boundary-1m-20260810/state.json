@@ -1,0 +1,47 @@
+{
+  "completed_at": null,
+  "completed_case_ids": [],
+  "config_hash": "0fe19c340a0319b90599c1e268096416f7fad82a1bc9544384975b6d7b31ea63",
+  "created_at": "2026-08-10T00:43:32.057627+00:00",
+  "current_case": null,
+  "current_phase": null,
+  "input_memory_boundary": {
+    "chars_per_token": 6.866722548197821,
+    "dry_run": false,
+    "fixed_num_ctx": 1048576,
+    "high_target_tokens": 1040384,
+    "known_success_actual_tokens": 251197,
+    "known_success_target_tokens": 262144,
+    "low_success_target_tokens": 262144,
+    "max_success_actual_tokens": 251197,
+    "min_failure_target_tokens": 1040384,
+    "num_predict": -1,
+    "resolution_tokens": 16384,
+    "schema_version": 1,
+    "source_model_digest": "3b69ec0648ca61f115e1f35fc7631e99d15f5f9acccbc0e9851ab805999ba548",
+    "source_run": "formal-20260809",
+    "started_at": "2026-08-10T02:18:39.708904+00:00",
+    "trials": [
+      {
+        "actual": null,
+        "error": "user reported severe system lag before first output chunk",
+        "status": "interrupted",
+        "target": 1040384
+      }
+    ],
+    "upper_failure_kind": "user_reported_system_lag"
+  },
+  "interrupted_by": "SIGINT",
+  "model_unload": {
+    "method": "ollama stop",
+    "requested": true
+  },
+  "run_id": "input-boundary-1m-20260810",
+  "run_mode": "input_memory_boundary",
+  "run_status": "stopped_for_plan_change",
+  "schema_version": 1,
+  "stop_reason": "switch_to_warm_prefix_cache",
+  "stopped_at": "2026-08-10T02:40:47.041039+00:00",
+  "stopped_case": "input-memory-638976",
+  "updated_at": "2026-08-10T02:40:35.014630+00:00"
+}

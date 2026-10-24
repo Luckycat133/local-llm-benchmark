@@ -1,0 +1,18 @@
+{
+  "observed_at": "2026-10-02T04:01:14Z",
+  "run": "q8-speed-remainder-20261002-110447",
+  "case": "8192-mtp1",
+  "exit_code": -9,
+  "actual_terminal": false,
+  "last_generation_index": 35184,
+  "last_elapsed_seconds": 1962.0021289999859,
+  "last_swap_gib": 61.33447265625,
+  "last_pressure": 4,
+  "classification": "SIGKILL after extended repeating output with memory pressure; sender unconfirmed; not proven Metal OOM",
+  "completed_preserved": ["8192-mtp0", "32768-mtp0"],
+  "dependent_queue": "quantization-speed-queue-20261002-112751 stopped before any 64K model launch",
+  "candidate_repair": "Materialize all committed KV/GDN state and clear temporary allocator cache at each AR/MTP event, in addition to per256 prefill materialization",
+  "candidate_tests": "13 no-model regressions passed; actual MTP repair not validated and no formal retry scheduled",
+  "recovery_scope": "System pressure recovered to1; new serial64K OFF-only queue, each OptiQ short sanity required; original states/logs not overwritten",
+  "orphan_cleanup": "Exact orphan mactop91903 stopped; model already absent; Darkbloom unchanged"
+}

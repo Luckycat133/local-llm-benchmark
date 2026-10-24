@@ -1,0 +1,29 @@
+{
+  "run_id": "qwen38-q8-dflash2-sanity-20261004-103704",
+  "status": "complete",
+  "stage": "independently_scored",
+  "model_loaded": false,
+  "request_started": true,
+  "terminal": true,
+  "independently_scored": true,
+  "updated_at": "2026-10-04T13:34:30+08:00",
+  "ready_to_run": true,
+  "wait_reason": null,
+  "darkbloom_paused_for_pair": true,
+  "darkbloom_restored": true,
+  "score": {
+    "passed": true,
+    "greedy_token_parity": true,
+    "ar_decode_tps_median": 19.926618162065253,
+    "dflash_decode_tps_median": 30.931596081495805,
+    "decode_speedup": 1.5522752445962442,
+    "acceptance_rate_median": 0.56,
+    "completion_tokens_per_round_median": 2.226086956521739
+  },
+  "evidence": {
+    "raw": "raw-results.json",
+    "log": "runner.jsonl",
+    "independent_score": "score.json",
+    "drafter_acquisition": "drafter-acquisition.json"
+  }
+}

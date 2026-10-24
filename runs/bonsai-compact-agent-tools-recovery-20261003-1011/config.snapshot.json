@@ -1,0 +1,84 @@
+{
+  "models": [
+    "bonsai"
+  ],
+  "tasks": [
+    "05-mechanical-life-museum",
+    "07-droplet-city",
+    "08-dreaming-planet"
+  ],
+  "plans": {
+    "bonsai": {
+      "profile": "bonsai",
+      "mtp_requested": false,
+      "command": [
+        "/Users/Shared/projects/local-llm-benchmark/.venv/bin/python",
+        "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/bonsai_agent_server.py",
+        "--model",
+        "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--prefill-step-size",
+        "256",
+        "--max-tokens",
+        "262144",
+        "--enable-thinking"
+      ],
+      "environment": {
+        "APC_ENABLED": "1",
+        "APC_EXACT_CACHE_ENTRIES": "2",
+        "APC_TEXT_EMBED_HASH_FIX": "1",
+        "APC_TRACE": "1",
+        "MLX_VLM_TOKEN_QUEUE_TIMEOUT": "0"
+      },
+      "request_settings": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0,
+        "frequency_penalty": 0.0,
+        "max_tokens": 262144,
+        "reasoning_effort": "xhigh",
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "preserve_thinking": true,
+          "reasoning_effort": "xhigh"
+        }
+      },
+      "runtime_verified": false,
+      "pending": [
+        "formal Agent tool/image roundtrip under repaired runtime",
+        "hard multimodal quality and native video gates"
+      ],
+      "launch_allowed": false,
+      "purpose": "prepared plan; runtime gates required before formal queue"
+    }
+  },
+  "mtp_policy": "verified-on",
+  "sanity_only": false,
+  "recovery": {
+    "source": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-compact-agent-fixed-stream-20261002-1753/bonsai-f8197d63/05-mechanical-life-museum",
+    "workspace": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-compact-agent-fixed-stream-20261002-1753/bonsai-f8197d63/05-mechanical-life-museum/workspace",
+    "session": "73604d4e-68f0-4dfa-90af-851ac247ca8b",
+    "command_sha256": "320154b7be9321f82e7cbc6db952b4160d778777be138957b481f1dc9bb88d6a"
+  },
+  "batch_cache_eval_interval": 1,
+  "agent_tools": [
+    "Bash",
+    "Edit",
+    "Write",
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "profile_sha256": "4763afb00a3c826ffd5a7c126a86ea6e1e77d7e300d737e0c06f3c0547f8809a",
+  "script_sha256": "cfe5ba69ad5d2177dd02c265976a4595d899bbcfdc41c748b6ca53ae7ba3ccd1",
+  "adapter_sha256": "201f33a2044932556993c07b6f648bbda5af876780ca96935dad1c3e6df1c588",
+  "metal": "defaults",
+  "agent_timeout": null,
+  "mtp_gate_sha256": null
+}

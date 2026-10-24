@@ -1,0 +1,18 @@
+{
+  "status": "needs_diagnosis",
+  "pid": 94413,
+  "completed": [],
+  "failures": [],
+  "models": [
+    "bonsai",
+    "q2",
+    "q4",
+    "q8"
+  ],
+  "targets": [
+    65536
+  ],
+  "after_queue": "quantization-speed-queue-20261002-110447",
+  "scope": "remaining fixed speed only; Agent and multimodal paused",
+  "error": "dependency exited without acceptable terminal"
+}

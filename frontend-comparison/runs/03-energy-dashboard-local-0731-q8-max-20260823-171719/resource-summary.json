@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-08-23T09:17:28.439525+00:00",
+  "completed_at": "2026-08-23T10:24:27.672036+00:00",
+  "wall_seconds": 4019.286,
+  "sample_count": 799,
+  "first_effective_file_change_at": "2026-08-23T09:45:18.525495+00:00",
+  "final_changed_files": [
+    "index.html",
+    "src/main.js",
+    "src/style.css"
+  ]
+}

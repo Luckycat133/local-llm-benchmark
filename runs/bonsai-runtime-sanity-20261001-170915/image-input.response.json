@@ -1,0 +1,42 @@
+{
+  "id": "chatcmpl-5f4bbaeb-f952-4ee7-9a64-ea3821a78b9d",
+  "object": "chat.completion",
+  "created": 1790845769,
+  "model": "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "Red",
+        "reasoning_content": "The user wants the color name. The image is a uniform solid field. Looking at the hex value or visual appearance, it's a vivid, saturated red—classic pure red (around #FF0000). The instruction is to reply with only the English color name. So the answer should be just \"Red\". No extra text. I'll provide a concise final answer.",
+        "reasoning": "The user wants the color name. The image is a uniform solid field. Looking at the hex value or visual appearance, it's a vivid, saturated red—classic pure red (around #FF0000). The instruction is to reply with only the English color name. So the answer should be just \"Red\". No extra text. I'll provide a concise final answer.",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "name": null
+      },
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 132,
+    "completion_tokens": 82,
+    "total_tokens": 214,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "prompt_n": 132,
+    "cache_n": 0,
+    "predicted_n": 82,
+    "prompt_ms": 855.9922920030658,
+    "prompt_per_token_ms": 6.484790090932317,
+    "prompt_per_second": 154.2069960596412,
+    "predicted_ms": 9600.953759957194,
+    "predicted_per_token_ms": 117.08480195069748,
+    "predicted_per_second": 8.540818136422896,
+    "peak_memory": 9.33613527
+  }
+}

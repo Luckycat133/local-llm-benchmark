@@ -1,0 +1,12 @@
+[
+  {
+    "original_path": "runs/qwen38-mlx-8bit-yarn2-decay-20260906/raw/mactop.json",
+    "original_size": 119832741,
+    "original_sha256": "8d0a1d201030854ffacf275d0ca6f88a6bd97779e31b027c5062b64f2c352b52",
+    "compressed_path": "runs/qwen38-mlx-8bit-yarn2-decay-20260906/raw/mactop.json.migration-backup.gz",
+    "compressed_size": 11244151,
+    "compressed_sha256": "4ce76c2087ec2a24ee583584e07201c0774f35e8b7dc7bdd7f85dbcbc1e530c0",
+    "decompression_sha256_verified": true,
+    "original_unchanged": true
+  }
+]

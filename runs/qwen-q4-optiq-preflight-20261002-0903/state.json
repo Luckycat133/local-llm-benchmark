@@ -1,0 +1,15 @@
+{
+  "status": "deferred_competing_model",
+  "stage": "Q4 integration preflight, no inference launched",
+  "acquisition_run": "qwen-q4-optiq-acquisition-20261001",
+  "model_revision": "a97e1450285cb818b0572a3515f0fc59b8cd7228",
+  "runtime_ready": false,
+  "runtime_sanity": "NOT_RUN",
+  "formal_tests": "paused",
+  "pending": ["image/messages Prefill256 repair", "actual text/cache/image/MTP integration", "native video validation"],
+  "environment_check": "PASS",
+  "regression_tests": {"passed": 7, "failed": 0},
+  "competing_model": {"service": "Darkbloom", "pid": 62646, "inference_active": true, "request_work_pending": true},
+  "ollama": "port 11434 not listening",
+  "other_model_services_modified": false
+}

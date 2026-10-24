@@ -1,0 +1,51 @@
+{
+  "status": "retry_limit_reached_or_finished",
+  "source_run": "bonsai-agent-web-recovery-20261001",
+  "max_additional_continuations": 2,
+  "attempts": [
+    {
+      "attempt": 1,
+      "run_id": "bonsai-agent-web-recovery-20261001-runtime-retry1",
+      "task": "01-threejs-ocean",
+      "source_agent_run": "01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-132824"
+    },
+    {
+      "attempt": 2,
+      "run_id": "bonsai-agent-web-recovery-20261001-runtime-retry2",
+      "task": "01-threejs-ocean",
+      "source_agent_run": "01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-135423"
+    }
+  ],
+  "current_run": "bonsai-agent-web-recovery-20261001-runtime-retry2",
+  "queue_pid": 95915,
+  "updated_at": "2026-10-01T06:19:56Z",
+  "final_queue_state": {
+    "status": "needs_attention",
+    "tasks": [
+      "01-threejs-ocean",
+      "02-product-landing",
+      "03-energy-dashboard",
+      "04-one-take-worlds",
+      "05-mechanical-life-museum",
+      "06-digital-life-lab",
+      "07-droplet-city",
+      "08-dreaming-planet"
+    ],
+    "completed": [
+      {
+        "task": "01-threejs-ocean",
+        "exit_code": 2,
+        "run_paths": [
+          "frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733"
+        ],
+        "wall_seconds": 738.5865361249962
+      }
+    ],
+    "current_task": "01-threejs-ocean",
+    "updated_at": "2026-10-01T06:19:52Z",
+    "server_pid": 95924,
+    "server_stopped": true,
+    "agent_harness_pid": 95936,
+    "error": "runtime request failure; harness success is not runtime success"
+  }
+}

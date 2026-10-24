@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "pid": 10922,
+  "completed": [
+    "count-thinking1",
+    "format-thinking1",
+    "arithmetic-thinking1"
+  ],
+  "scope": "short diagnostics only; not formal benchmark",
+  "ollama_preflight": "URLError(ConnectionRefusedError(61, 'Connection refused'))",
+  "current_case": null,
+  "worker_finished": true
+}

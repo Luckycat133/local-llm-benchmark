@@ -1,0 +1,27 @@
+{
+  "allocation": {
+    "max_success": 262144,
+    "min_failure": null
+  },
+  "chars_per_token": 6.866722548197821,
+  "completed_at": null,
+  "completed_case_ids": [
+    "allocation-262144",
+    "context-calibration",
+    "depth-decode-131072",
+    "depth-decode-196608",
+    "depth-decode-262144"
+  ],
+  "config_hash": "c4c36e5c956e8ec9aeda4aa8e785d9aeb395afae0aadabe9461a3aa6eeba31e4",
+  "created_at": "2026-08-14T01:23:29.101790+00:00",
+  "current_case": null,
+  "current_phase": null,
+  "interrupted_by": "SIGTERM",
+  "run_id": "medium-tail-20260814",
+  "paused_after": "depth-decode-196608",
+  "paused_at": "2026-08-14T03:19:50Z",
+  "run_mode": "formal",
+  "run_status": "user_paused",
+  "schema_version": 1,
+  "updated_at": "2026-08-14T03:19:50Z"
+}

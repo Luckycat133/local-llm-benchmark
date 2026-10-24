@@ -1,0 +1,47 @@
+{
+  "status": "needs_diagnosis",
+  "pid": 90980,
+  "completed": [
+    {
+      "model": "q4",
+      "run": "q4-speed-remainder-20261002-110447",
+      "exit_code": 0,
+      "state": {
+        "status": "complete",
+        "pid": 90981,
+        "completed": [
+          "32768-mtp0"
+        ],
+        "agent_queue": "paused",
+        "current_case": null,
+        "worker_finished": true
+      }
+    }
+  ],
+  "failures": [
+    {
+      "model": "q8",
+      "run": "q8-speed-remainder-20261002-110447",
+      "exit_code": -9,
+      "state": {
+        "status": "running",
+        "pid": 91884,
+        "completed": [
+          "8192-mtp0",
+          "32768-mtp0"
+        ],
+        "agent_queue": "paused",
+        "current_case": "8192-mtp1"
+      }
+    }
+  ],
+  "models": [
+    "q4",
+    "q8"
+  ],
+  "scope": "remaining fixed speed only; Agent and multimodal paused",
+  "current_model": "q8",
+  "current_run": "q8-speed-remainder-20261002-110447",
+  "child_pid": null,
+  "error": "runtime child failure; do not advance another model"
+}

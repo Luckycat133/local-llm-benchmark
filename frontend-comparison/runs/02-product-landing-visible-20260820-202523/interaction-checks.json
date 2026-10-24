@@ -1,0 +1,16 @@
+{
+  "color_switcher": {
+    "passed": true,
+    "evidence": "点击 Pearl White 后 active option 和 active product view 均从 midnight 变为 pearl，Hero SVG 同步重绘。"
+  },
+  "mobile_menu": {
+    "passed": true,
+    "evidence": "390x844 下点击菜单后 class 从 nav-links 变为 nav-links open，图标从 ☰ 变为 ✕。"
+  },
+  "purchase_toast": {
+    "passed": true,
+    "evidence": "点击 Add to Cart 后页面生成文字为 ✓ Added to cart — thank you! 的 Toast。"
+  },
+  "blocking_console_errors": false,
+  "console_note": "仅有浏览器默认请求 /favicon.ico 的 404，不影响页面功能。"
+}

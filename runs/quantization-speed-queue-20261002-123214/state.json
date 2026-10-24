@@ -1,0 +1,49 @@
+{
+  "status": "complete",
+  "pid": 99585,
+  "completed": [
+    {
+      "model": "q4",
+      "run": "q4-speed-remainder-20261002-123214",
+      "exit_code": 0,
+      "state": {
+        "status": "complete",
+        "pid": 99587,
+        "completed": [
+          "65536-mtp0"
+        ],
+        "agent_queue": "paused",
+        "current_case": null,
+        "worker_finished": true
+      }
+    },
+    {
+      "model": "q8",
+      "run": "q8-speed-remainder-20261002-123214",
+      "exit_code": 0,
+      "state": {
+        "status": "complete",
+        "pid": 1279,
+        "completed": [
+          "65536-mtp0"
+        ],
+        "agent_queue": "paused",
+        "current_case": null,
+        "worker_finished": true
+      }
+    }
+  ],
+  "failures": [],
+  "models": [
+    "q4",
+    "q8"
+  ],
+  "targets": [
+    65536
+  ],
+  "after_queue": null,
+  "scope": "remaining fixed speed only; Agent and multimodal paused",
+  "current_model": null,
+  "current_run": "q8-speed-remainder-20261002-123214",
+  "child_pid": null
+}

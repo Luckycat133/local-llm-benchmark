@@ -1,0 +1,160 @@
+{
+  "reviewed_at": "2026-10-02T03:07:01.290618+00:00",
+  "runs": [
+    {
+      "run": "bonsai-speed-remainder-20261002-102225",
+      "recorded_state": {
+        "status": "complete",
+        "pid": 81530,
+        "completed": [
+          32768
+        ],
+        "current_target": null,
+        "worker_finished": true
+      },
+      "cases": [
+        {
+          "run": "bonsai-speed-remainder-20261002-102225",
+          "case": "32768",
+          "source": "runs/bonsai-speed-remainder-20261002-102225/raw/32768.response.txt",
+          "classification": "valid_fixed_output_speed",
+          "metrics": {
+            "actual_prompt_tokens": 32768,
+            "actual_output_tokens": 1537,
+            "prefill_tok_s": 202.61483645235643,
+            "decode_tok_s": 11.823287745213026,
+            "wall_seconds": 291.7901448749908
+          },
+          "checks": {
+            "row128_exact": true,
+            "declared_integrity_matches_raw": true,
+            "natural_stop": true,
+            "raw_token_count": null,
+            "raw_done": null,
+            "token_count_matches": true,
+            "prefill_formula_matches": true,
+            "decode_formula_matches": true
+          }
+        }
+      ],
+      "not_terminal_cases": []
+    },
+    {
+      "run": "q2-speed-remainder-20261002-102225",
+      "recorded_state": {
+        "status": "complete_with_invalid_output",
+        "pid": 83327,
+        "completed": [],
+        "current_target": null,
+        "invalid_output": [
+          8192,
+          32768
+        ],
+        "worker_finished": true
+      },
+      "cases": [
+        {
+          "run": "q2-speed-remainder-20261002-102225",
+          "case": "8192",
+          "source": "runs/q2-speed-remainder-20261002-102225/raw/8192.response.txt",
+          "classification": "terminal_output_invalid_speed_observation",
+          "metrics": {
+            "actual_prompt_tokens": 8192,
+            "actual_output_tokens": 7080,
+            "prefill_tok_s": 251.36610609202168,
+            "decode_tok_s": 16.231769118061184,
+            "wall_seconds": 468.79895341700467
+          },
+          "checks": {
+            "row128_exact": false,
+            "declared_integrity_matches_raw": true,
+            "natural_stop": true,
+            "raw_token_count": null,
+            "raw_done": null,
+            "token_count_matches": true,
+            "prefill_formula_matches": true,
+            "decode_formula_matches": true
+          }
+        },
+        {
+          "run": "q2-speed-remainder-20261002-102225",
+          "case": "32768",
+          "source": "runs/q2-speed-remainder-20261002-102225/raw/32768.response.txt",
+          "classification": "terminal_output_invalid_speed_observation",
+          "metrics": {
+            "actual_prompt_tokens": 32768,
+            "actual_output_tokens": 10549,
+            "prefill_tok_s": 213.44378806183917,
+            "decode_tok_s": 14.767597107744487,
+            "wall_seconds": 867.908506000007
+          },
+          "checks": {
+            "row128_exact": false,
+            "declared_integrity_matches_raw": true,
+            "natural_stop": true,
+            "raw_token_count": null,
+            "raw_done": null,
+            "token_count_matches": true,
+            "prefill_formula_matches": true,
+            "decode_formula_matches": true
+          }
+        }
+      ],
+      "not_terminal_cases": []
+    },
+    {
+      "run": "q4-speed-remainder-20261002-102225",
+      "recorded_state": {
+        "status": "running",
+        "pid": 87996,
+        "completed": [],
+        "agent_queue": "paused",
+        "current_case": "32768-mtp0"
+      },
+      "cases": [],
+      "not_terminal_cases": [
+        "32768-mtp0"
+      ]
+    },
+    {
+      "run": "q8-speed-remainder-20261002-102225",
+      "recorded_state": {
+        "status": "running",
+        "pid": 88930,
+        "completed": [
+          "8192-mtp0"
+        ],
+        "agent_queue": "paused",
+        "current_case": "32768-mtp0"
+      },
+      "cases": [
+        {
+          "run": "q8-speed-remainder-20261002-102225",
+          "case": "8192-mtp0",
+          "source": "runs/q8-speed-remainder-20261002-102225/raw/8192-mtp0.response.txt",
+          "classification": "terminal_output_invalid_speed_observation",
+          "metrics": {
+            "actual_prompt_tokens": 8192,
+            "actual_output_tokens": 1388,
+            "prefill_tok_s": 249.3712339946756,
+            "decode_tok_s": 18.71428704258835,
+            "wall_seconds": 107.0185550830065
+          },
+          "checks": {
+            "row128_exact": false,
+            "declared_integrity_matches_raw": false,
+            "natural_stop": true,
+            "raw_token_count": 1388,
+            "raw_done": true,
+            "token_count_matches": true,
+            "prefill_formula_matches": true,
+            "decode_formula_matches": true
+          }
+        }
+      ],
+      "not_terminal_cases": [
+        "32768-mtp0"
+      ]
+    }
+  ]
+}

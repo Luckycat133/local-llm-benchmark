@@ -1,0 +1,15 @@
+2026-08-27T13:40:28Z resume start run=qwen38-mtp-q8-256k-20260827 phases=cache,aggregation mactop_pid=12851
+Run: /Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-256k-20260827
+
+[cache]
+  ✓ cache-245760-cold: success (1833.8s)
+  ! cache-245760-warm: failed (0.1s)
+
+[aggregation]
+  ! aggregation-253952: failed (5.1s)
+
+Complete: /Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-256k-20260827
+报告：/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-256k-20260827/REPORT.md
+视频笔记：/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-256k-20260827/VIDEO_NOTES.md
+图表：/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-256k-20260827/charts
+2026-08-27T14:11:12Z resume complete run=qwen38-mtp-q8-256k-20260827

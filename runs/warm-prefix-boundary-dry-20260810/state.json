@@ -1,0 +1,94 @@
+{
+  "completed_at": "2026-08-10T02:52:27.317451+00:00",
+  "completed_case_ids": [
+    "warm-boundary-1015808",
+    "warm-boundary-1032192",
+    "warm-boundary-638976",
+    "warm-boundary-835584",
+    "warm-boundary-933888",
+    "warm-boundary-983040",
+    "warm-boundary-999424",
+    "warm-seed-262144-e0"
+  ],
+  "config_hash": "cd4ebdf5a0a36d054662e39a210d4c7c192fca5ee288dc75836089a4f135a9a7",
+  "created_at": "2026-08-10T02:52:27.172441+00:00",
+  "current_case": null,
+  "current_phase": null,
+  "run_id": "warm-prefix-boundary-dry-20260810",
+  "run_mode": "warm_prefix_boundary",
+  "run_status": "complete",
+  "schema_version": 1,
+  "updated_at": "2026-08-10T02:52:27.317454+00:00",
+  "warm_prefix_boundary": {
+    "cache_seed_prompt_eval_seconds": null,
+    "cache_seed_target": 262144,
+    "completed_at": "2026-08-10T02:52:27.317005+00:00",
+    "fixed_num_ctx": 1048576,
+    "high_failure_target": 1040384,
+    "known_cold_success": 262144,
+    "known_practical_failure": 1040384,
+    "low_success_target": 1032192,
+    "resolution_tokens": 16384,
+    "schema_version": 1,
+    "shared_master_seed": 20260810,
+    "started_at": "2026-08-10T02:52:27.173921+00:00",
+    "trials": [
+      {
+        "actual_output_tokens": null,
+        "actual_prompt_tokens": null,
+        "passed": true,
+        "prompt_eval_seconds": null,
+        "status": "success",
+        "target": 638976
+      },
+      {
+        "actual_output_tokens": null,
+        "actual_prompt_tokens": null,
+        "passed": true,
+        "prompt_eval_seconds": null,
+        "status": "success",
+        "target": 835584
+      },
+      {
+        "actual_output_tokens": null,
+        "actual_prompt_tokens": null,
+        "passed": true,
+        "prompt_eval_seconds": null,
+        "status": "success",
+        "target": 933888
+      },
+      {
+        "actual_output_tokens": null,
+        "actual_prompt_tokens": null,
+        "passed": true,
+        "prompt_eval_seconds": null,
+        "status": "success",
+        "target": 983040
+      },
+      {
+        "actual_output_tokens": null,
+        "actual_prompt_tokens": null,
+        "passed": true,
+        "prompt_eval_seconds": null,
+        "status": "success",
+        "target": 999424
+      },
+      {
+        "actual_output_tokens": null,
+        "actual_prompt_tokens": null,
+        "passed": true,
+        "prompt_eval_seconds": null,
+        "status": "success",
+        "target": 1015808
+      },
+      {
+        "actual_output_tokens": null,
+        "actual_prompt_tokens": null,
+        "passed": true,
+        "prompt_eval_seconds": null,
+        "status": "success",
+        "target": 1032192
+      }
+    ]
+  }
+}

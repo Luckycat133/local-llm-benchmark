@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "dflash_compatibility_passed": true,
+  "benchmark_output_passed": false,
+  "checks": {
+    "both_present": true,
+    "both_terminal": true,
+    "actual_prompt_8k": true,
+    "cold_kv": true,
+    "token_parity": true,
+    "token_count_matches": true,
+    "draft_rounds_observed": true,
+    "accepted_drafts_observed": true,
+    "output_integrity": false
+  },
+  "metrics": {
+    "actual_prompt_tokens": 8192,
+    "actual_output_tokens": 1024,
+    "ar_prefill_tok_s": 260.8096204399781,
+    "dflash_prefill_tok_s": 262.37734196845696,
+    "ar_decode_tok_s": 26.2262282387514,
+    "dflash_decode_tok_s": 12.892414688375972,
+    "decode_speedup": 0.49158478188359445,
+    "end_to_end_speedup": 0.6368485577081806,
+    "ar_ttft_seconds": 31.437193584017223,
+    "dflash_ttft_seconds": 31.24729387499974,
+    "ar_peak_memory_gb": 22.995337302,
+    "dflash_peak_memory_gb": 24.462111398,
+    "acceptance_rate": 0.79490022172949,
+    "completion_tokens_per_round": 3.3355048859934855
+  }
+}

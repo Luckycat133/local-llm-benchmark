@@ -1,0 +1,19 @@
+
+> droplet-city-agent-benchmark@1.0.0 build
+> vite build
+
+vite v8.2.1 building client environment for production...
+transforming...
+✓ 10 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.97 kB │ gzip:   0.95 kB
+dist/assets/index-2AKlWZ1O.css    3.44 kB │ gzip:   1.28 kB
+dist/assets/index-BO1o6Nt8.js   597.43 kB │ gzip: 151.37 kB
+
+✓ built in 135ms
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

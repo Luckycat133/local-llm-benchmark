@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": {
+    "run_terminal": true,
+    "all_arms_present": true,
+    "all_arms_terminal": true,
+    "all_have_actual_tokens": true,
+    "greedy_token_parity": true,
+    "dflash_has_rounds": true,
+    "dflash_has_accepted_tokens": true,
+    "cold_kv": true
+  },
+  "metrics": {
+    "ar_decode_tps_median": 19.926618162065253,
+    "dflash_decode_tps_median": 30.931596081495805,
+    "decode_speedup": 1.5522752445962442,
+    "dflash_acceptance_rate_median": 0.56,
+    "dflash_completion_tokens_per_round_median": 2.226086956521739
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "classification": "request_configuration_failure",
+  "model_inference_started": false,
+  "http_status": 400,
+  "cause": "request model field used the display alias qwen3.8-27b; MLX-VLM treated it as a new Hugging Face repo and the lookup returned 404",
+  "repair": "use the exact already-loaded local model identity in a new run-id",
+  "replacement_run": "qwen38-q8-native-video-event-20261005-2118"
+}

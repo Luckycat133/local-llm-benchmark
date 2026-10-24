@@ -1,0 +1,5 @@
+[system] commands_changed
+[system] init
+[system] status
+[claude-code:unrecognized_model] {"model":"ternary-bonsai-2-27b","query_source":"sdk"}
+[result] subtype=error_during_execution turns=2 cost=0

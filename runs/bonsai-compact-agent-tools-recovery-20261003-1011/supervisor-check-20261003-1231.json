@@ -1,0 +1,12 @@
+{
+  "observed_at":"2026-10-03T12:31:01+08:00",
+  "kind":"live_observation_not_task_score",
+  "exact_processes":{"queue":43635,"server":43638,"claude":43745},
+  "ollama_loaded_models":[],
+  "current_request":{"request":"71a79cf3b0","prompt_tokens":93479,"cached_tokens":78893,"prefill_seconds":319.687,"generated_tokens_lower_bound":5170,"phase":"decode"},
+  "task_terminal_observed":false,
+  "resources":{"swap_used_gib":12.306337890625,"memory_pressure_level":2,"memory_free_percent":31},
+  "new_runtime_error_observed":false,
+  "action":"Keep active Agent unchanged; inspect warm-cache allocation and mask source only; no parallel model request",
+  "long_run_fix_accepted":false
+}

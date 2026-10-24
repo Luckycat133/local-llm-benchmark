@@ -1,0 +1,34 @@
+Archived dead owner lock: /Users/Shared/projects/local-llm-benchmark/frontend-comparison/.locks/stale-frontend-agent-c0fc57b5e4094f5383319e50c64c11c9
+[system] task_notification
+[system] init
+[result] subtype=success turns=0 cost=6.2255985
+[system] init
+[system] status
+[claude-code:unrecognized_model] {"model":"ternary-bonsai-2-27b","query_source":"sdk"}
+
+
+截图是全黑——legacy headless 的 WebGL 没渲染成功。改用 `--headless=new` + CDP（Chrome DevTools Protocol，Node 内置 WebSocket）来精确控制、打印控制台错误并等待 WebGL 初始化：
+
+
+[tool] Bash pkill -f "Google Chrome.*headless" 2>/dev/null; sleep 1
+cd /private/var/folders/6f/dt9bhd111sv32zcmkhdq1zz00000gp/T/deepseek-frontend-01-threejs-ocean.EbLOKP/01-threejs-ocean-local
+[system] task_started
+[system] task_notification
+[system] status
+
+
+Chrome 已就绪。现在写 CDP 脚本导航到页面、检查 Canvas/WebGL 状态并截图：
+
+
+[tool] Bash cat > /tmp/ocean.cdp.js <<'EOF'
+// CDP 截图验证脚本 (Node 内置 WebSocket, 无额外依赖)
+const sleep = ms => new Promise(r => setTimeout(r, ms))
+
+const pages = await (await fetch('http://127.0.0.1
+[system] task_started
+[system] background_tasks_changed
+[system] task_updated
+[system] status
+[system] background_tasks_changed
+[system] task_updated
+[system] task_notification

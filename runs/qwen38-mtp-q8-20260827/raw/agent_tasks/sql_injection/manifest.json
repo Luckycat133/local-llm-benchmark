@@ -1,0 +1,21 @@
+{
+  "baseline_files": {
+    "TASK.md": "5030d4fefa04b3c587b8fa52402666235b9d67d0af7e274708db911b3012d5a0",
+    "app/__init__.py": "0547dbbf8263990a868336527d2e340dcdedeb357543adabd80a2edd6c1d2656",
+    "app/db.py": "80e606595a317fb51f983f8cf06c4802afa6a7dbb54196f36e37cc5b461d91c9",
+    "tests/test_db.py": "b82840766af8c2f274ebbded2fe65a1155b94310d1402b54801c1375f1a7775b"
+  },
+  "prepared_at": "2026-08-28T00:35:30.872922+00:00",
+  "task_file": "/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/workspace/TASK.md",
+  "task_id": "sql_injection",
+  "test_command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "workspace": "/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/workspace"
+}

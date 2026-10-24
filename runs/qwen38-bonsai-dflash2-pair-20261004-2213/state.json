@@ -1,0 +1,11 @@
+{
+  "run_id": "qwen38-bonsai-dflash2-pair-20261004-2213",
+  "status": "prepared",
+  "stage": "preflight_complete",
+  "terminal": false,
+  "independently_scored": false,
+  "completed_cases": [],
+  "darkbloom_pause_authorized": true,
+  "darkbloom_restored": false,
+  "created_at": "2026-10-04T22:13:00+08:00"
+}

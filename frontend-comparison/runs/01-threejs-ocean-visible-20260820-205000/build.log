@@ -1,0 +1,18 @@
+
+> threejs-ocean-agent-benchmark@1.0.0 build
+> vite build
+
+vite v8.2.1 building client environment for production...
+[2Ktransforming...✓ 8 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.30 kB
+dist/assets/index-2BSV2j8S.css    0.12 kB │ gzip:   0.12 kB
+dist/assets/index-B0R9fhTv.js   557.08 kB │ gzip: 139.76 kB
+
+✓ built in 120ms
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

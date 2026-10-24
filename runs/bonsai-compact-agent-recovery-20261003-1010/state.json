@@ -1,0 +1,11 @@
+{
+  "status": "interrupted",
+  "completed": [],
+  "pid": 43371,
+  "updated_at": "2026-10-03T10:07:04.778838+08:00",
+  "server_pid": 43380,
+  "model": "bonsai",
+  "task": "05-mechanical-life-museum",
+  "error": "",
+  "worker_finished": true
+}

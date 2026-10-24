@@ -1,0 +1,114 @@
+{
+  "model": "bonsai",
+  "profile": {
+    "repo": "prism-ml/Ternary-Bonsai-2-27B-mlx-2bit",
+    "model_path": "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+    "runtime": "mlx_vlm_hadamard_loader",
+    "runtime_installed": true,
+    "quantization": "Hadamard ternary; packed MLX 2-bit",
+    "weight_sha256": "130de5925082c168b7866b2e91b52e44abbafc99017e3ca352b77b5b55a269ed",
+    "mtp_requested": false,
+    "runtime_ready": false,
+    "pending": [
+      "formal Agent tool/image roundtrip under repaired runtime",
+      "hard multimodal quality and native video gates"
+    ],
+    "runtime_repair_validation": {
+      "deep_image_run": "bonsai-runtime-sanity-20261001-202520",
+      "cache_integrity_run": "bonsai-runtime-sanity-20261001-204339",
+      "actual_deep_prompt_tokens": 86137,
+      "actual_image_cached_tokens": 8121,
+      "image_cache_opt_in_flag": "--image-apc",
+      "scope": "runtime repair sanity; not formal Agent success or model quality score"
+    },
+    "notes": [
+      "Custom loader mandatory; ordinary affine loader gives incorrect output",
+      "xhigh kept; official Bonsai low reasoning effort is unsupported"
+    ],
+    "source": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-mlx-2bit"
+  },
+  "common": {
+    "context_tokens": 262144,
+    "output_policy": "native_context_minus_actual_prompt_tokens",
+    "thinking_budget": null,
+    "thinking": true,
+    "reasoning_effort": "xhigh",
+    "preserve_thinking": true,
+    "sampler": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repetition_penalty": 1.0,
+      "frequency_penalty": 0.0
+    },
+    "agent_concurrency": 1,
+    "prefill_step_size": 256,
+    "extra_kv_quantization": null,
+    "agent_wall_timeout": null,
+    "prefix_cache_required": true,
+    "stable_prefix_required": true,
+    "stable_tool_call_ids_required": true,
+    "stream_usage_required": true,
+    "preserve_reasoning_in_history_required": true,
+    "vision_cache_size": 20,
+    "mlx_vlm_environment": {
+      "APC_ENABLED": "1",
+      "APC_EXACT_CACHE_ENTRIES": "2",
+      "APC_TEXT_EMBED_HASH_FIX": "1",
+      "APC_TRACE": "1",
+      "MLX_VLM_TOKEN_QUEUE_TIMEOUT": "0"
+    },
+    "required_runtime_gates": [
+      "exact_model_identity_and_weight_digest",
+      "effective_sampler_and_no_thinking_budget",
+      "context_remaining_output_envelope",
+      "cache_enabled_and_real_prefix_restored",
+      "image_history_position_preserved_and_real_prefix_restored",
+      "changed_image_invalidates_and_same_payload_cold_warm_answer_agrees",
+      "real_agent_tool_roundtrip_prefix_restored",
+      "multi_turn_tool_call_and_result_binding",
+      "reasoning_history_preserved",
+      "image_input_real_pixels",
+      "native_video_input_temporal_check",
+      "terminal_actual_token_usage",
+      "resource_and_power_metric_scope"
+    ],
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-mlx-2bit",
+      "https://github.com/Blaizzy/mlx-vlm"
+    ]
+  },
+  "request_settings": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "frequency_penalty": 0.0,
+    "max_tokens": 262144,
+    "reasoning_effort": "xhigh",
+    "chat_template_kwargs": {
+      "enable_thinking": true,
+      "preserve_thinking": true,
+      "reasoning_effort": "xhigh"
+    }
+  },
+  "seed": 380027,
+  "cases": [
+    "hard_image_chart_rule_binding",
+    "hard_video_crossing_occlusion"
+  ],
+  "thinking_budget": null,
+  "mtp": false,
+  "metal_submission": "device defaults",
+  "manifest_sha256": "c0a3cf8d5594fc16ad86b05bcb04929ab74a454b23c86c91af7d88cb106f6677",
+  "script_sha256": "63cb71bbd41f69652f5d124827cd93639404166f41680cbb7002f7f7c6d6aea3",
+  "video_transport": "video_as_timestamped_frames",
+  "native_video_gate": "NOT_RUN",
+  "frame_fingerprint": "34ecd2fdbf5fc383214a031a7fe0df67305ab88ede6bdb5b742ffc5aab262b54",
+  "accepted_darkbloom": false
+}

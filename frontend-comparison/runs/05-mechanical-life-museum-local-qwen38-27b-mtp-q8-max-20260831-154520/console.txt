@@ -1,0 +1,15 @@
+### Result
+Total messages: 2 (Errors: 2, Warnings: 0)
+
+[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:4177/favicon.ico:0
+TypeError: gl.log is not a function
+    at il.onLog (http://127.0.0.1:4177/assets/index-RyQ0-KrR.js:4125:6358)
+    at $c.update (http://127.0.0.1:4177/assets/index-RyQ0-KrR.js:4108:65958)
+    at il.update (http://127.0.0.1:4177/assets/index-RyQ0-KrR.js:4108:68335)
+    at Ql (http://127.0.0.1:4177/assets/index-RyQ0-KrR.js:4125:9985)
+### Page
+- Page URL: http://127.0.0.1:4177/
+- Page Title: 从未存在过的机械生命博物馆
+- Console: 2 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-08-31T08-55-46-486Z.log#L2-L6

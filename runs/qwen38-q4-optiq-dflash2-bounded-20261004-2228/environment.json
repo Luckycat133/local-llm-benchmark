@@ -1,0 +1,18 @@
+{
+  "model_label": "Q4-OptiQ-weights",
+  "target_model": "/Volumes/Models/HuggingFace/hub/models--mlx-community--Qwen3.8-27B-OptiQ-4bit/snapshots/a97e1450285cb818b0572a3515f0fc59b8cd7228",
+  "target_loader": "standard",
+  "drafter": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-DFlash2-4bit-g64-50307d4c",
+  "versions": {
+    "mlx": "0.32.3",
+    "mlx-vlm": "0.7.4",
+    "mlx-lm": null,
+    "transformers": "5.18.0"
+  },
+  "target_config_sha256": "0f6a17ffb0a9adeb0add6945c07ec3f9274478ade6103173cc523c3d1ece9397",
+  "target_tokenizer_sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+  "target_load_seconds": 3.869749250006862,
+  "drafter_load_seconds": 0.0550237089919392,
+  "draft_kind": "dflash",
+  "dflash_max_block_size": 5
+}

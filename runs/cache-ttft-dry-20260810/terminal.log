@@ -1,0 +1,38 @@
+
+[2026-08-10T00:48:33.136851+00:00] command: benchmark.py run --phase allocation,context,cache --dry-run --run-id cache-ttft-dry-20260810
+Run: /Users/jack/deepseek-v4-benchmark/runs/cache-ttft-dry-20260810
+
+[allocation]
+  ✓ allocation-262144: success (0.0s)
+  ✓ allocation-327680: success (0.0s)
+  ✓ allocation-393216: success (0.0s)
+  ✓ allocation-458752: success (0.0s)
+  ✓ allocation-524288: success (0.0s)
+  ✓ allocation-655360: success (0.0s)
+  ✓ allocation-786432: success (0.0s)
+  ✓ allocation-917504: success (0.0s)
+  ✓ allocation-1048576: success (0.0s)
+
+[context]
+  ✓ context-8192-s1: success (0.0s)
+  ✓ context-32768-s1: success (0.0s)
+  ✓ context-65536-s1: success (0.0s)
+  ✓ context-131072-s1: success (0.0s)
+  ✓ context-196608-s1: success (0.0s)
+  ✓ context-262144-s1: success (0.0s)
+  ✓ context-327680-s1: success (0.0s)
+  ✓ context-393216-s1: success (0.0s)
+  ✓ context-524288-s1: success (0.0s)
+  ✓ context-655360-s1: success (0.0s)
+  ✓ context-786432-s1: success (0.0s)
+  ✓ context-917504-s1: success (0.0s)
+  ✓ context-983040-s1: success (0.0s)
+  ✓ context-991232-s1: success (0.0s)
+
+[cache]
+  ✓ cache-8192-cold: success (0.0s)
+  ✓ cache-8192-warm: success (0.0s)
+  ✓ cache-131072-cold: success (0.0s)
+  ✓ cache-131072-warm: success (0.0s)
+
+Complete: /Users/jack/deepseek-v4-benchmark/runs/cache-ttft-dry-20260810

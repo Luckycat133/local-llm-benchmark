@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "pid": 69857,
+  "completed": [
+    "off-text",
+    "off-warm",
+    "off-tool",
+    "off-image-red",
+    "off-image-blue"
+  ],
+  "formal_tests": "paused",
+  "accepted_background": "Darkbloom",
+  "runtime_ready": false,
+  "server_pid": null,
+  "mtp": "off",
+  "active_case": null,
+  "image_cache": "unsupported",
+  "video": "NOT_RUN",
+  "worker_finished": true
+}

@@ -1,0 +1,33 @@
+2026-10-05 21:18:51,995 - INFO - Request started: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=False in_flight=1
+2026-10-05 21:18:52,304 - INFO - Generation queued: request=11b508470 prompt_tokens=4650 max_tokens=256 images=0 audio=0 videos=1
+2026-10-05 21:18:52,304 - INFO - Prefill started: request=11b508470 backend=continuous_batching prompt_tokens=4650 images=0 audio=0 videos=1
+2026-10-05 21:18:55,177 - INFO - Prefill progress: request=11b508470 tokens=256/4650 (5.5%)
+2026-10-05 21:18:56,174 - INFO - Prefill progress: request=11b508470 tokens=512/4650 (11.0%)
+2026-10-05 21:18:57,196 - INFO - Prefill progress: request=11b508470 tokens=768/4650 (16.5%)
+2026-10-05 21:18:58,209 - INFO - Prefill progress: request=11b508470 tokens=1024/4650 (22.0%)
+2026-10-05 21:18:59,234 - INFO - Prefill progress: request=11b508470 tokens=1280/4650 (27.5%)
+2026-10-05 21:19:00,256 - INFO - Prefill progress: request=11b508470 tokens=1536/4650 (33.0%)
+2026-10-05 21:19:01,289 - INFO - Prefill progress: request=11b508470 tokens=1792/4650 (38.5%)
+2026-10-05 21:19:02,312 - INFO - Prefill progress: request=11b508470 tokens=2048/4650 (44.0%)
+2026-10-05 21:19:03,347 - INFO - Prefill progress: request=11b508470 tokens=2304/4650 (49.5%)
+2026-10-05 21:19:04,374 - INFO - Prefill progress: request=11b508470 tokens=2560/4650 (55.1%)
+2026-10-05 21:19:05,412 - INFO - Prefill progress: request=11b508470 tokens=2816/4650 (60.6%)
+2026-10-05 21:19:06,440 - INFO - Prefill progress: request=11b508470 tokens=3072/4650 (66.1%)
+2026-10-05 21:19:07,486 - INFO - Prefill progress: request=11b508470 tokens=3328/4650 (71.6%)
+2026-10-05 21:19:08,522 - INFO - Prefill progress: request=11b508470 tokens=3584/4650 (77.1%)
+2026-10-05 21:19:09,570 - INFO - Prefill progress: request=11b508470 tokens=3840/4650 (82.6%)
+2026-10-05 21:19:10,610 - INFO - Prefill progress: request=11b508470 tokens=4096/4650 (88.1%)
+2026-10-05 21:19:11,663 - INFO - Prefill progress: request=11b508470 tokens=4352/4650 (93.6%)
+2026-10-05 21:19:12,709 - INFO - Prefill progress: request=11b508470 tokens=4608/4650 (99.1%)
+2026-10-05 21:19:13,130 - INFO - Prefill completed: request=11b508470 prompt_tokens=4650 cached_tokens=0 elapsed=20.366s rate=228.3 tok/s
+2026-10-05 21:19:13,369 - INFO - Decode started: request=11b508470 time_to_first_token=21.374s
+2026-10-05 21:19:13,860 - INFO - Decode progress: request=11b508470 generated_tokens=10 elapsed=0.491s rate=19.9 tok/s
+2026-10-05 21:19:14,369 - INFO - Decode progress: request=11b508470 generated_tokens=20 elapsed=1.000s rate=19.9 tok/s
+2026-10-05 21:19:14,879 - INFO - Decode progress: request=11b508470 generated_tokens=30 elapsed=1.510s rate=19.6 tok/s
+2026-10-05 21:19:15,389 - INFO - Decode progress: request=11b508470 generated_tokens=40 elapsed=2.020s rate=19.4 tok/s
+2026-10-05 21:19:15,909 - INFO - Decode progress: request=11b508470 generated_tokens=50 elapsed=2.540s rate=16.7 tok/s
+2026-10-05 21:19:16,419 - INFO - Decode progress: request=11b508470 generated_tokens=60 elapsed=3.050s rate=19.8 tok/s
+2026-10-05 21:19:16,931 - INFO - Decode progress: request=11b508470 generated_tokens=70 elapsed=3.562s rate=20.1 tok/s
+2026-10-05 21:19:17,039 - INFO - Decode completed: request=11b508470 generated_tokens=72 elapsed=3.670s rate=19.3 tok/s finish_reason=stop
+2026-10-05 21:19:17,069 - INFO - Request completed: endpoint=/chat/completions model=/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit stream=False backend=continuous_batching prompt_tokens=4650 generated_tokens=72 elapsed=25.100s prefill=228.3 tok/s decode=19.6 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:49788 - "POST /v1/chat/completions HTTP/1.1" 200 OK

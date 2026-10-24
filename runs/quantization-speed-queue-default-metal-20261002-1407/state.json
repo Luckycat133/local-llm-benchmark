@@ -1,0 +1,55 @@
+{
+  "status": "finished_with_failures",
+  "pid": 19801,
+  "completed": [
+    {
+      "model": "bonsai",
+      "run": "bonsai-speed-remainder-default-metal-20261002-1407",
+      "exit_code": 0,
+      "state": {
+        "status": "complete",
+        "pid": 19802,
+        "completed": [
+          8192,
+          32768,
+          65536
+        ],
+        "current_target": null,
+        "worker_finished": true
+      }
+    }
+  ],
+  "failures": [
+    {
+      "model": "q2",
+      "run": "q2-speed-remainder-default-metal-20261002-1407",
+      "exit_code": 0,
+      "state": {
+        "status": "complete_with_invalid_output",
+        "pid": 22398,
+        "completed": [],
+        "current_target": null,
+        "invalid_output": [
+          8192,
+          32768,
+          65536
+        ],
+        "worker_finished": true
+      }
+    }
+  ],
+  "models": [
+    "bonsai",
+    "q2"
+  ],
+  "targets": [
+    8192,
+    32768,
+    65536
+  ],
+  "after_queue": null,
+  "scope": "remaining fixed speed only; Agent and multimodal paused",
+  "current_model": null,
+  "current_run": "q2-speed-remainder-default-metal-20261002-1407",
+  "child_pid": null
+}

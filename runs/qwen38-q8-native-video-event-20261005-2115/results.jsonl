@@ -1,0 +1,4 @@
+{"event": "run_started", "at": "2026-10-05T13:15:01.661872+00:00", "resume": false, "server_pid": 61269}
+{"event": "case_started", "at": "2026-10-05T13:15:01.662799+00:00", "case_id": "hard_video_event_sequence", "modality": "video", "transport": ["video_url"], "media": ["/Users/Shared/projects/local-llm-benchmark/runs/qwen38-multimodal-assets-hard-v2-20260912/media/hard-video-03-event-sequence.mp4"]}
+{"event": "case_end", "at": "2026-10-05T13:15:03.278613+00:00", "case_id": "hard_video_event_sequence", "status": "runner_failure", "error": "HTTPError: HTTP Error 400: Bad Request"}
+{"event": "run_failed", "at": "2026-10-05T13:15:03.278899+00:00", "case_id": "hard_video_event_sequence", "error": "HTTPError: HTTP Error 400: Bad Request"}

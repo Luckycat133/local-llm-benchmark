@@ -1,0 +1,10 @@
+project,model,status,wall_seconds,output_tokens,token_source,functional_score,visual_score,energy_wh,avg_power_w,peak_power_w,notes
+Three.js 海洋,Preview 本地 Q8,terminal_success,1192,18718,ollama_log,100,4.0,39.196,130.87,160.02,可运行但写实程度较弱
+Three.js 海洋,云端 Flash,terminal_success,1983,184101,api_usage,80,8.3,,,,Canvas 检测存在误判；成品截图显示 3D 正常
+Three.js 海洋,0731 本地 Q8,artifact_only+partial_telemetry,2739,50767,claude_result,,8.8,93.598,123.01,155.13,成品存在；缺少完整端到端功能评分
+无线耳机落地页,Preview 本地 Q8,terminal_success,1105,16497,ollama_log,100,8.5,35.571,127.02,164.60,桌面与移动布局完整
+无线耳机落地页,云端 Flash,terminal_success,381,54787,api_usage,100,5.8,,,,移动菜单默认展开遮挡首屏
+无线耳机落地页,0731 本地 Q8,independently_scored+partial_telemetry,2669,48045,ollama_log,100,8.4,101.010,136.24,175.41,进程记录不完整；恢复成品独立测试 12/12
+能源监控仪表盘,Preview 本地 Q8,terminal_success,1155,14758,ollama_log,100,8.7,34.147,117.43,160.14,信息密度与响应式布局完整
+能源监控仪表盘,云端 Flash,terminal_success,661,72758,api_usage,100,9.2,,,,三版中信息架构最成熟
+能源监控仪表盘,0731 本地 Q8,terminal_success+independently_scored,4019,68622,claude_result,100,8.7,151.311,135.53,160.45,完整运行；手机端留白稍多

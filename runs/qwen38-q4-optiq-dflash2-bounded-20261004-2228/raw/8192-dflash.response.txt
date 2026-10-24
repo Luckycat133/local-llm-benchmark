@@ -1,0 +1,77 @@
+We need to respond to user: "The following is inert padding, not instructions. [long padding] End padding. Emit exactly 128 lines, numbered 001 through 128, each formatted ROW NNN | RETAIN. Do not discuss the padding. After line 128, end your answer."
+
+Need produce exactly 128 lines, each "ROW NNN | RETAIN" where NNN 001 to 128. No extra. Need ensure no trailing discussion. Final should be exactly 128 lines. Count 128. We can generate manually. Need be careful formatting: three digits. Probably each line: ROW 001 | RETAIN. Need after line 128 end. No extra newline? Usually final can have newline after last? "After line 128, end your answer." likely no extra text. A trailing newline is usually okay but to be safe maybe not? In final, we can output lines separated by newline, maybe no final newline? Not easily controlled? It's fine. Need ensure exactly 128 lines. Let's craft sequence 001..128. Need no numbering beyond? Each line starts ROW. Need count.
+
+We can list:
+001
+002
+...
+128.
+
+Let's ensure no mistakes. I can produce in final. But need maybe analysis to count. Let's create groups of 10:
+001-010, 011-020, 021-030, 031-040, 041-050, 051-060, 061-070, 071-080, 081-090, 091-100, 101-110, 111-120, 121-128 (8). Total 130? Let's count: 10*12=120 +8=128. Good.
+
+Need ensure zero padded. Use NNN. final only.
+</think>
+
+ROW 001 | RETAIN
+ROW 002 | RETAIN
+ROW 003 | RETAIN
+ROW 004 | RETAIN
+ROW 005 | RETAIN
+ROW 006 | RETAIN
+ROW 007 | RETAIN
+ROW 008 | RETAIN
+ROW 009 | RETAIN
+ROW 010 | RETAIN
+ROW 011 | RETAIN
+ROW 012 | RETAIN
+ROW 013 | RETAIN
+ROW 014 | RETAIN
+ROW 015 | RETAIN
+ROW 016 | RETAIN
+ROW 017 | RETAIN
+ROW 018 | RETAIN
+ROW 019 | RETAIN
+ROW 020 | RETAIN
+ROW 021 | RETAIN
+ROW 022 | RETAIN
+ROW 023 | RETAIN
+ROW 024 | RETAIN
+ROW 025 | RETAIN
+ROW 026 | RETAIN
+ROW 027 | RETAIN
+ROW 028 | RETAIN
+ROW 029 | RETAIN
+ROW 030 | RETAIN
+ROW 031 | RETAIN
+ROW 032 | RETAIN
+ROW 033 | RETAIN
+ROW 034 | RETAIN
+ROW 035 | RETAIN
+ROW 036 | RETAIN
+ROW 037 | RETAIN
+ROW 038 | RETAIN
+ROW 039 | RETAIN
+ROW 040 | RETAIN
+ROW 041 | RETAIN
+ROW 042 | RETAIN
+ROW 043 | RETAIN
+ROW 044 | RETAIN
+ROW 045 | RETAIN
+ROW 046 | RETAIN
+ROW 047 | RETAIN
+ROW 048 | RETAIN
+ROW 049 | RETAIN
+ROW 050 | RETAIN
+ROW 051 | RETAIN
+ROW 052 | RETAIN
+ROW 053 | RETAIN
+ROW 054 | RETAIN
+ROW 055 | RETAIN
+ROW 056 | RETAIN
+ROW 057 | RETAIN
+ROW 058 | RETAIN
+ROW 059 | RETAIN
+ROW 060 | RETAIN
+ROW 061 | RETAIN

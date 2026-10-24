@@ -1,0 +1,3 @@
+FROM qwen3.8-27b-heretic:q4
+DRAFT /Volumes/Models/HuggingFace/derived/Qwen3.8-27B-DFlash2-Q8_0-50307d4c.gguf
+PARAMETER draft_num_predict 5

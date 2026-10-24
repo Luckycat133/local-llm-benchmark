@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "run_id": "qwen38-q8-native-video-event-20261005-2118",
+  "status": "complete",
+  "current_case": null,
+  "completed_case_ids": [
+    "hard_video_event_sequence"
+  ],
+  "updated_at": "2026-10-05T13:19:17.072308+00:00",
+  "completed_at": "2026-10-05T13:19:17.072305+00:00"
+}

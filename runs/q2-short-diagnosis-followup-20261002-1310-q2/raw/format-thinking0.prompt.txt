@@ -1,0 +1,10 @@
+<|im_start|>user
+Output exactly these three lines, with no other text:
+ROW 001 | RETAIN
+ROW 002 | RETAIN
+ROW 003 | RETAIN<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+

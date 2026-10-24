@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-08-22T10:56:11.906339+00:00",
+  "completed_at": "2026-08-22T13:58:16.248087+00:00",
+  "wall_seconds": 10924.012,
+  "sample_count": 2160,
+  "first_effective_file_change_at": "2026-08-22T11:54:04.699610+00:00",
+  "final_changed_files": [
+    "index.html",
+    "public/favicon.svg",
+    "src/main.js"
+  ]
+}

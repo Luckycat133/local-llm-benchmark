@@ -1,0 +1,20 @@
+{
+  "status": "interrupted",
+  "tasks": [
+    "01-threejs-ocean",
+    "02-product-landing",
+    "03-energy-dashboard",
+    "04-one-take-worlds",
+    "05-mechanical-life-museum",
+    "06-digital-life-lab",
+    "07-droplet-city",
+    "08-dreaming-planet"
+  ],
+  "completed": [],
+  "current_task": "01-threejs-ocean",
+  "updated_at": "2026-10-01T10:17:32Z",
+  "server_pid": 43810,
+  "server_stopped": true,
+  "agent_harness_pid": 44102,
+  "error": ""
+}

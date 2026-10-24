@@ -1,0 +1,227 @@
+{
+  "run_id": "coding-agent-0731-ab-20260822",
+  "schema_version": 1,
+  "scored_at": "2026-08-22T05:17:57.534522+00:00",
+  "solved": 5,
+  "success_rate": 1.0,
+  "tasks": [
+    {
+      "agent_run": {
+        "client_metrics": null,
+        "command": [
+          "/usr/bin/env",
+          "ANTHROPIC_BASE_URL=http://127.0.0.1:11434",
+          "ANTHROPIC_API_KEY=ollama",
+          "claude",
+          "--bare",
+          "--safe-mode",
+          "--model",
+          "deepseek-v4-flash:q8",
+          "--tools",
+          "Bash,Edit,Read,Glob,Grep",
+          "--allowedTools",
+          "Bash,Edit,Read,Glob,Grep",
+          "--permission-mode",
+          "acceptEdits",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "-p",
+          "Read TASK.md, inspect the repository, implement the requested fix, and run the full test suite. Work autonomously until the tests pass. Do not modify TASK.md or tests. Work only inside the current directory."
+        ],
+        "completed_at": "2026-08-22T05:01:35.414711+00:00",
+        "returncode": 0,
+        "started_at": "2026-08-22T04:59:24.903285+00:00",
+        "status": "completed",
+        "task_id": "failing_test_fix",
+        "timeout_seconds": null,
+        "wall_seconds": 130.507575
+      },
+      "changed_files": [
+        ".pytest_cache/.gitignore",
+        ".pytest_cache/CACHEDIR.TAG",
+        ".pytest_cache/README.md",
+        ".pytest_cache/v/cache/lastfailed",
+        ".pytest_cache/v/cache/nodeids",
+        "app/ranges.py"
+      ],
+      "solved": true,
+      "status": "scored",
+      "task_id": "failing_test_fix",
+      "test_returncode": 0,
+      "test_wall_seconds": 0.039686
+    },
+    {
+      "agent_run": {
+        "client_metrics": null,
+        "command": [
+          "/usr/bin/env",
+          "ANTHROPIC_BASE_URL=http://127.0.0.1:11434",
+          "ANTHROPIC_API_KEY=ollama",
+          "claude",
+          "--bare",
+          "--safe-mode",
+          "--model",
+          "deepseek-v4-flash:q8",
+          "--tools",
+          "Bash,Edit,Read,Glob,Grep",
+          "--allowedTools",
+          "Bash,Edit,Read,Glob,Grep",
+          "--permission-mode",
+          "acceptEdits",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "-p",
+          "Read TASK.md, inspect the repository, implement the requested fix, and run the full test suite. Work autonomously until the tests pass. Do not modify TASK.md or tests. Work only inside the current directory."
+        ],
+        "completed_at": "2026-08-22T05:04:07.785814+00:00",
+        "returncode": 0,
+        "started_at": "2026-08-22T05:01:51.635137+00:00",
+        "status": "completed",
+        "task_id": "rest_endpoint",
+        "timeout_seconds": null,
+        "wall_seconds": 136.146623
+      },
+      "changed_files": [
+        "app/router.py"
+      ],
+      "solved": true,
+      "status": "scored",
+      "task_id": "rest_endpoint",
+      "test_returncode": 0,
+      "test_wall_seconds": 0.039477
+    },
+    {
+      "agent_run": {
+        "client_metrics": null,
+        "command": [
+          "/usr/bin/env",
+          "ANTHROPIC_BASE_URL=http://127.0.0.1:11434",
+          "ANTHROPIC_API_KEY=ollama",
+          "claude",
+          "--bare",
+          "--safe-mode",
+          "--model",
+          "deepseek-v4-flash:q8",
+          "--tools",
+          "Bash,Edit,Read,Glob,Grep",
+          "--allowedTools",
+          "Bash,Edit,Read,Glob,Grep",
+          "--permission-mode",
+          "acceptEdits",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "-p",
+          "Read TASK.md, inspect the repository, implement the requested fix, and run the full test suite. Work autonomously until the tests pass. Do not modify TASK.md or tests. Work only inside the current directory."
+        ],
+        "completed_at": "2026-08-22T05:08:32.053768+00:00",
+        "returncode": 0,
+        "started_at": "2026-08-22T05:04:27.852658+00:00",
+        "status": "completed",
+        "task_id": "cross_file_flow",
+        "timeout_seconds": null,
+        "wall_seconds": 244.193807
+      },
+      "changed_files": [
+        ".pytest_cache/.gitignore",
+        ".pytest_cache/CACHEDIR.TAG",
+        ".pytest_cache/README.md",
+        ".pytest_cache/v/cache/lastfailed",
+        ".pytest_cache/v/cache/nodeids",
+        "app/config.py"
+      ],
+      "solved": true,
+      "status": "scored",
+      "task_id": "cross_file_flow",
+      "test_returncode": 0,
+      "test_wall_seconds": 0.043589
+    },
+    {
+      "agent_run": {
+        "client_metrics": null,
+        "command": [
+          "/usr/bin/env",
+          "ANTHROPIC_BASE_URL=http://127.0.0.1:11434",
+          "ANTHROPIC_API_KEY=ollama",
+          "claude",
+          "--bare",
+          "--safe-mode",
+          "--model",
+          "deepseek-v4-flash:q8",
+          "--tools",
+          "Bash,Edit,Read,Glob,Grep",
+          "--allowedTools",
+          "Bash,Edit,Read,Glob,Grep",
+          "--permission-mode",
+          "acceptEdits",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "-p",
+          "Read TASK.md, inspect the repository, implement the requested fix, and run the full test suite. Work autonomously until the tests pass. Do not modify TASK.md or tests. Work only inside the current directory."
+        ],
+        "completed_at": "2026-08-22T05:10:56.755817+00:00",
+        "returncode": 0,
+        "started_at": "2026-08-22T05:08:46.108583+00:00",
+        "status": "completed",
+        "task_id": "sql_injection",
+        "timeout_seconds": null,
+        "wall_seconds": 130.643352
+      },
+      "changed_files": [
+        "app/db.py"
+      ],
+      "solved": true,
+      "status": "scored",
+      "task_id": "sql_injection",
+      "test_returncode": 0,
+      "test_wall_seconds": 0.038362
+    },
+    {
+      "agent_run": {
+        "client_metrics": null,
+        "command": [
+          "/usr/bin/env",
+          "ANTHROPIC_BASE_URL=http://127.0.0.1:11434",
+          "ANTHROPIC_API_KEY=ollama",
+          "claude",
+          "--bare",
+          "--safe-mode",
+          "--model",
+          "deepseek-v4-flash:q8",
+          "--tools",
+          "Bash,Edit,Read,Glob,Grep",
+          "--allowedTools",
+          "Bash,Edit,Read,Glob,Grep",
+          "--permission-mode",
+          "acceptEdits",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "-p",
+          "Read TASK.md, inspect the repository, implement the requested fix, and run the full test suite. Work autonomously until the tests pass. Do not modify TASK.md or tests. Work only inside the current directory."
+        ],
+        "completed_at": "2026-08-22T05:17:42.637918+00:00",
+        "returncode": 0,
+        "started_at": "2026-08-22T05:11:09.154082+00:00",
+        "status": "completed",
+        "task_id": "large_repo_change",
+        "timeout_seconds": null,
+        "wall_seconds": 393.472073
+      },
+      "changed_files": [
+        "app/api.py",
+        "app/models.py",
+        "app/service.py"
+      ],
+      "solved": true,
+      "status": "scored",
+      "task_id": "large_repo_change",
+      "test_returncode": 0,
+      "test_wall_seconds": 0.045157
+    }
+  ],
+  "total": 5
+}

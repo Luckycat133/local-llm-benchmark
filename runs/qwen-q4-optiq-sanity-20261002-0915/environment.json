@@ -1,0 +1,4 @@
+{
+  "swap": "vm.swapusage: total = 2048.00M  used = 632.81M  free = 1415.19M  (encrypted)\n",
+  "pressure": "kern.memorystatus_vm_pressure_level: 1\n"
+}

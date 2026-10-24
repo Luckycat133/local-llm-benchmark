@@ -1,0 +1,11 @@
+{
+  "actual_prompt_tokens": 8185,
+  "attempts": 3,
+  "bytes": 37157,
+  "compressed_bytes": 7884,
+  "path": "/Users/Shared/projects/local-llm-benchmark/runs/qwen38-yarn-short-8k-20260930/raw/prompts/target-8192.txt.gz",
+  "preparation_seconds": 0.04229545899999998,
+  "seed": 380027,
+  "sha256": "c034a82cbc280b26e476750511d1cee8613aa6638d328590e82252b886428172",
+  "target_prompt_tokens": 8192
+}

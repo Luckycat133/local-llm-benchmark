@@ -1,0 +1,14 @@
+
+> one-take-worlds-agent-benchmark@1.0.0 build
+> vite build
+
+vite v8.2.1 building client environment for production...
+transforming...
+✓ 5 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  1.86 kB │ gzip: 0.94 kB
+dist/assets/index-DW7i9Ybi.css   3.99 kB │ gzip: 1.48 kB
+dist/assets/index-CrG5M1_M.js   23.09 kB │ gzip: 8.74 kB
+
+✓ built in 35ms

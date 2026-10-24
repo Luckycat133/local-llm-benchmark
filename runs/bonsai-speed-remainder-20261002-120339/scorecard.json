@@ -1,0 +1,110 @@
+{
+  "cases": [
+    {
+      "model": "Bonsai",
+      "target": 65536,
+      "status": "terminal",
+      "actual_prompt_tokens": 65536,
+      "actual_output_tokens": 2537,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "prefill_tok_s": 154.5621547871207,
+      "decode_tok_s": 8.754212435660707,
+      "prefill_seconds": 424.01065183299943,
+      "decode_seconds": 289.80333966598846,
+      "ttft_seconds": 424.10072670900263,
+      "wall_seconds": 713.9068569170195,
+      "mlx_peak_memory_gb": 19.735051844,
+      "resources": {
+        "sample_count": 143,
+        "server_rss_peak_gib": 8.567550659179688,
+        "swap_start_gib": 21.954892578125,
+        "swap_peak_gib": 21.954892578125,
+        "memory_free_min_percent": 64.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "output_integrity": true,
+      "actual_rows": 128,
+      "rolling_decode": [
+        {
+          "tokens": 128,
+          "tokens_per_second": 9.144974667618342
+        },
+        {
+          "tokens": 256,
+          "tokens_per_second": 9.121196743763042
+        },
+        {
+          "tokens": 384,
+          "tokens_per_second": 8.854098813518638
+        },
+        {
+          "tokens": 512,
+          "tokens_per_second": 8.408618709180269
+        },
+        {
+          "tokens": 640,
+          "tokens_per_second": 8.562387583643469
+        },
+        {
+          "tokens": 768,
+          "tokens_per_second": 8.67781078358883
+        },
+        {
+          "tokens": 896,
+          "tokens_per_second": 8.816614260023194
+        },
+        {
+          "tokens": 1024,
+          "tokens_per_second": 8.350487691270851
+        },
+        {
+          "tokens": 1152,
+          "tokens_per_second": 8.57798826723698
+        },
+        {
+          "tokens": 1280,
+          "tokens_per_second": 8.654096343821665
+        },
+        {
+          "tokens": 1408,
+          "tokens_per_second": 8.971957795640803
+        },
+        {
+          "tokens": 1536,
+          "tokens_per_second": 7.8428075878712455
+        },
+        {
+          "tokens": 1664,
+          "tokens_per_second": 8.868562430802092
+        },
+        {
+          "tokens": 1792,
+          "tokens_per_second": 9.015772662840934
+        },
+        {
+          "tokens": 1920,
+          "tokens_per_second": 8.873763512772374
+        },
+        {
+          "tokens": 2048,
+          "tokens_per_second": 8.938688531915352
+        },
+        {
+          "tokens": 2176,
+          "tokens_per_second": 8.797235919528697
+        },
+        {
+          "tokens": 2304,
+          "tokens_per_second": 9.083635543300783
+        },
+        {
+          "tokens": 2432,
+          "tokens_per_second": 8.808783958377614
+        }
+      ],
+      "response": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-speed-remainder-20261002-120339/raw/65536.response.txt"
+    }
+  ]
+}

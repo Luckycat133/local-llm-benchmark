@@ -1,0 +1,74 @@
+[
+  {
+    "original_symlink_path": "artifacts/deepseek-v4-evaluation-20260821/evidence/boundary/01-320k-success-results.jsonl",
+    "target_repository": "deepseek-v4-benchmark",
+    "target_repository_relative_path": "runs/boundary-320k-cold-20260813/results.jsonl",
+    "preserved_path": "artifacts/migration-preservation-20261024/linked-evidence/boundary/01-320k-success-results.jsonl",
+    "bytes": 3175,
+    "sha256": "f965f40bbed2d9f921e55751cec96c69cde03aae2bcd9eb5986049acbf49fa0a",
+    "original_symlink_unchanged": true
+  },
+  {
+    "original_symlink_path": "artifacts/deepseek-v4-evaluation-20260821/evidence/boundary/02-320k-success-launcher.log",
+    "target_repository": "deepseek-v4-benchmark",
+    "target_repository_relative_path": "runs/boundary-320k-cold-20260813/launcher.log",
+    "preserved_path": "artifacts/migration-preservation-20261024/linked-evidence/boundary/02-320k-success-launcher.log",
+    "bytes": 107,
+    "sha256": "f3c25f95a48aed3e123b5d5186999208bf0ce6d6f2ac1b7d21518e9047b05998",
+    "original_symlink_unchanged": true
+  },
+  {
+    "original_symlink_path": "artifacts/deepseek-v4-evaluation-20260821/evidence/boundary/03-352k-success-results.jsonl",
+    "target_repository": "deepseek-v4-benchmark",
+    "target_repository_relative_path": "runs/boundary-352k-cold-20260813/results.jsonl",
+    "preserved_path": "artifacts/migration-preservation-20261024/linked-evidence/boundary/03-352k-success-results.jsonl",
+    "bytes": 3305,
+    "sha256": "a68b9de384b0bb2688c85c3d1b6a07af131c6ea49ddb9deb7ce8c028d265711c",
+    "original_symlink_unchanged": true
+  },
+  {
+    "original_symlink_path": "artifacts/deepseek-v4-evaluation-20260821/evidence/boundary/04-352k-success-launcher.log",
+    "target_repository": "deepseek-v4-benchmark",
+    "target_repository_relative_path": "runs/boundary-352k-cold-20260813/launcher.log",
+    "preserved_path": "artifacts/migration-preservation-20261024/linked-evidence/boundary/04-352k-success-launcher.log",
+    "bytes": 108,
+    "sha256": "9691aabd9519e0518633af736f28deb5e2ec8ceff318312b9726f036cb19c68d",
+    "original_symlink_unchanged": true
+  },
+  {
+    "original_symlink_path": "artifacts/deepseek-v4-evaluation-20260821/evidence/boundary/05-384k-target-failed-results.jsonl",
+    "target_repository": "deepseek-v4-benchmark",
+    "target_repository_relative_path": "runs/boundary-384k-cold-retry3-20260811/results.jsonl",
+    "preserved_path": "artifacts/migration-preservation-20261024/linked-evidence/boundary/05-384k-target-failed-results.jsonl",
+    "bytes": 1498,
+    "sha256": "750a0f76aa9e1f53166cda9277bc3389a59631497c7e97d79ec239365844f3d8",
+    "original_symlink_unchanged": true
+  },
+  {
+    "original_symlink_path": "artifacts/deepseek-v4-evaluation-20260821/evidence/boundary/06-384k-target-failed-state.json",
+    "target_repository": "deepseek-v4-benchmark",
+    "target_repository_relative_path": "runs/boundary-384k-cold-retry3-20260811/state.json",
+    "preserved_path": "artifacts/migration-preservation-20261024/linked-evidence/boundary/06-384k-target-failed-state.json",
+    "bytes": 1478,
+    "sha256": "23036d3766e3c85f17332df1f69b6201f5a5cde7fd4d96f32e346bc0eddcd09d",
+    "original_symlink_unchanged": true
+  },
+  {
+    "original_symlink_path": "artifacts/deepseek-v4-evaluation-20260821/evidence/coding-agent/01-initial-scorecard.json",
+    "target_repository": "deepseek-v4-benchmark",
+    "target_repository_relative_path": "runs/coding-agent-20260810/raw/agent_tasks/scorecard.json",
+    "preserved_path": "artifacts/migration-preservation-20261024/linked-evidence/coding-agent/01-initial-scorecard.json",
+    "bytes": 7353,
+    "sha256": "3e3754722d0b192eb8c795c7f8ded2ee37a4bc73ab91f68775a5c72da93e7dcc",
+    "original_symlink_unchanged": true
+  },
+  {
+    "original_symlink_path": "artifacts/deepseek-v4-evaluation-20260821/evidence/coding-agent/02-large-task-no-timeout-scorecard.json",
+    "target_repository": "deepseek-v4-benchmark",
+    "target_repository_relative_path": "runs/coding-agent-large-unlimited-20260811/raw/agent_tasks/scorecard.json",
+    "preserved_path": "artifacts/migration-preservation-20261024/linked-evidence/coding-agent/02-large-task-no-timeout-scorecard.json",
+    "bytes": 1734,
+    "sha256": "7ee36de3ef6d5dfb11c29ffa2ad0749d4d1aed27afd149ada6f585fcd90e160d",
+    "original_symlink_unchanged": true
+  }
+]

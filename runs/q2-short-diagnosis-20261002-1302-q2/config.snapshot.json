@@ -1,0 +1,60 @@
+{
+  "model": {
+    "repo": "PocketAiHub/Qwen3.8-27B-MLX",
+    "revision": "dcc3732f8c93ccf5580bf7a55e4ae639a40f194c",
+    "subfolder": "2bit",
+    "model_path": "/Volumes/Models/HuggingFace/hub/models--PocketAiHub--Qwen3.8-27B-MLX/snapshots/dcc3732f8c93ccf5580bf7a55e4ae639a40f194c/2bit",
+    "runtime": "mlx_vlm",
+    "runtime_installed": true,
+    "quantization": "AWQ calibrated affine 2-bit group32; BF16 vision",
+    "mtp_requested": false,
+    "runtime_ready": false,
+    "pending": [
+      "full cache/tool/image/video runtime gates"
+    ],
+    "notes": [
+      "Publisher marks Q2 experimental; published temporal video gate failed",
+      "Follow base Qwen thinking sampler, not publisher's short greedy smoke example"
+    ],
+    "source": "https://huggingface.co/PocketAiHub/Qwen3.8-27B-MLX"
+  },
+  "cases": [
+    [
+      "count",
+      "Output the integers from 1 through 10, separated by commas. Output only that list.",
+      "1,2,3,4,5,6,7,8,9,10"
+    ],
+    [
+      "format",
+      "Output exactly these three lines, with no other text:\nROW 001 | RETAIN\nROW 002 | RETAIN\nROW 003 | RETAIN",
+      "ROW 001 | RETAIN\nROW 002 | RETAIN\nROW 003 | RETAIN"
+    ],
+    [
+      "arithmetic",
+      "What is 17 * 23 + 9? Output only the integer answer.",
+      "400"
+    ]
+  ],
+  "thinking_modes": [
+    true,
+    false
+  ],
+  "sampler": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "frequency_penalty": 0.0
+  },
+  "seed": 380027,
+  "prefill_step_size": 256,
+  "thinking_budget": null,
+  "mtp": false,
+  "kv_quantization": null,
+  "output_policy": "native context minus actual prompt; no wall timeout",
+  "cache": "fresh per request",
+  "runtime": "MLX-VLM; custom Hadamard loader for Bonsai",
+  "script_sha256": "8a0bfb68a8028db8325370480c0391a0c21044971e45e259b3a93432872e2837"
+}

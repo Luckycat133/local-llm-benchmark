@@ -1,0 +1,7 @@
+round,mode,n_max,status,prefill_tps,decode_tps,acceptance_pct,output_tokens,output_exact_match,notes
+1,OFF,,terminal_success,76.8245,22.8598,,512,true,cold paired baseline
+1,ON CPU drafter MoE,3,terminal_success,77.8846,23.5908,61.524,512,true,3 drafter MoE layers on CPU
+2,OFF,,terminal_success,95.3776,22.8711,,512,true,warm paired baseline
+2,ON CPU drafter MoE,3,terminal_success,76.6535,23.3953,61.524,512,true,warm paired run
+extra,ON CPU drafter MoE,2,terminal_success,73.1987,22.7304,72.249,512,true,n max 2 was slightly slower than OFF
+initial,ON all Metal,3,terminal_failure,,,,,,Metal out of memory

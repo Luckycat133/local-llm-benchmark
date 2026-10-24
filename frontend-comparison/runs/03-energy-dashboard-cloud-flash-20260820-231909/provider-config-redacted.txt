@@ -1,0 +1,27 @@
+provider:    deepseek-flash
+description: DeepSeek V4 Flash API (all Claude Code tiers pinned to Flash)
+config file: /Users/Shared/projects/crouter/providers/deepseek-flash.sh
+
+endpoint:    https://api.deepseek.com/anthropic
+default:     deepseek-v4-flash
+context:     1000000 tokens
+auto compact: 786432 tokens
+effort:      max
+
+aliases:
+  opus:      deepseek-v4-flash
+  sonnet:    deepseek-v4-flash
+  haiku:     deepseek-v4-flash
+  subagent:  deepseek-v4-flash
+
+auth:        Token Plan / API key surfaces
+  API URL:   https://api.deepseek.com/anthropic
+    type:    x-api-key
+    key env: DEEPSEEK_API_KEY
+    keychain: deepseek-api-key
+    model:   deepseek-v4-flash
+    tiers:   opus=deepseek-v4-flash sonnet=deepseek-v4-flash haiku=deepseek-v4-flash subagent=deepseek-v4-flash
+  live now:  api
+
+extra env:
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1

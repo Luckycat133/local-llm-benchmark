@@ -1,0 +1,8 @@
+{
+  "checks": {
+    "claude_code_video_answer": true,
+    "native_video_transport": true,
+    "terminal_usage": true
+  },
+  "passed": true
+}

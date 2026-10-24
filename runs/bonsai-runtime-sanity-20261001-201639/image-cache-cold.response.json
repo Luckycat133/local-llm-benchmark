@@ -1,0 +1,42 @@
+{
+  "id": "chatcmpl-22ac5de0-a597-427f-a632-7ca1a9f8a553",
+  "object": "chat.completion",
+  "created": 1790857089,
+  "model": "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "Red",
+        "reasoning_content": "The user wants the color name for the image. The image is a solid square of bright red. The instruction says to reply with only the English color name, ignoring filler text. The dominant hue is clearly red. I'll provide just \"Red\".",
+        "reasoning": "The user wants the color name for the image. The image is a solid square of bright red. The instruction says to reply with only the English color name, ignoring filler text. The dominant hue is clearly red. I'll provide just \"Red\".",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "name": null
+      },
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8137,
+    "completion_tokens": 55,
+    "total_tokens": 8192,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "prompt_n": 8137,
+    "cache_n": 0,
+    "predicted_n": 55,
+    "prompt_ms": 31570.519003027584,
+    "prompt_per_token_ms": 3.8798720662440194,
+    "prompt_per_second": 257.74045714039954,
+    "predicted_ms": 5952.871484994291,
+    "predicted_per_token_ms": 108.2340269998962,
+    "predicted_per_second": 9.23923859916031,
+    "peak_memory": 14.824913446
+  }
+}

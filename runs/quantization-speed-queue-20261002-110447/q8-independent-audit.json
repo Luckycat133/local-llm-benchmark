@@ -1,0 +1,69 @@
+{
+  "reviewed_at": "2026-10-02T04:04:24.794201+00:00",
+  "runs": [
+    {
+      "run": "q8-speed-remainder-20261002-110447",
+      "recorded_state": {
+        "status": "running",
+        "pid": 91884,
+        "completed": [
+          "8192-mtp0",
+          "32768-mtp0"
+        ],
+        "agent_queue": "paused",
+        "current_case": "8192-mtp1"
+      },
+      "cases": [
+        {
+          "run": "q8-speed-remainder-20261002-110447",
+          "case": "8192-mtp0",
+          "source": "runs/q8-speed-remainder-20261002-110447/raw/8192-mtp0.response.txt",
+          "classification": "valid_fixed_output_speed",
+          "metrics": {
+            "actual_prompt_tokens": 8192,
+            "actual_output_tokens": 1388,
+            "prefill_tok_s": 244.95706106731242,
+            "decode_tok_s": 18.510973902993484,
+            "wall_seconds": 108.42514445800043
+          },
+          "checks": {
+            "row128_exact": true,
+            "declared_integrity_matches_raw": true,
+            "natural_stop": true,
+            "raw_token_count": 1388,
+            "raw_done": true,
+            "token_count_matches": true,
+            "prefill_formula_matches": true,
+            "decode_formula_matches": true
+          }
+        },
+        {
+          "run": "q8-speed-remainder-20261002-110447",
+          "case": "32768-mtp0",
+          "source": "runs/q8-speed-remainder-20261002-110447/raw/32768-mtp0.response.txt",
+          "classification": "valid_fixed_output_speed",
+          "metrics": {
+            "actual_prompt_tokens": 32768,
+            "actual_output_tokens": 1605,
+            "prefill_tok_s": 222.9763097912591,
+            "decode_tok_s": 17.153181778271495,
+            "wall_seconds": 240.52596229099436
+          },
+          "checks": {
+            "row128_exact": true,
+            "declared_integrity_matches_raw": true,
+            "natural_stop": true,
+            "raw_token_count": 1605,
+            "raw_done": true,
+            "token_count_matches": true,
+            "prefill_formula_matches": true,
+            "decode_formula_matches": true
+          }
+        }
+      ],
+      "not_terminal_cases": [
+        "8192-mtp1"
+      ]
+    }
+  ]
+}

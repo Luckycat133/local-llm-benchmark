@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "completed": [],
+  "pid": 42015,
+  "updated_at": "2026-10-02T17:49:53.761242+08:00",
+  "server_pid": 42019,
+  "model": "bonsai",
+  "error": "'NoneType' object is not iterable",
+  "worker_finished": true
+}

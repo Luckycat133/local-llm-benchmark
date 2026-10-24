@@ -1,0 +1,4 @@
+==> 08-dreaming-planet
+Frontend Agent lock is active: /Users/jack/deepseek-v4-benchmark/frontend-comparison/.locks/frontend-agent-exclusive
+pid=12419 task=08-dreaming-planet started=2026-09-01T10:03:07Z
+Queue stopped at 08-dreaming-planet (exit 75). Later tasks were not started.

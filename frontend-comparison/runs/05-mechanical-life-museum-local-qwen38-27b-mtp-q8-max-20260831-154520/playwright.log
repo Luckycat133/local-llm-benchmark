@@ -1,0 +1,92 @@
+### Browser `05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520` opened with pid 46422.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:4177');
+```
+### Page
+- Page URL: http://127.0.0.1:4177/
+- Page Title: 从未存在过的机械生命博物馆
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-08-31T08-55-46-979Z.yml)
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 1440, height: 900 });
+```
+### Events
+- New console entries: .playwright-cli/console-2026-08-31T08-55-46-486Z.log#L1
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520/desktop-1440x900.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520/desktop-1440x900.png
+await page.screenshot({
+  path: '../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520/desktop-1440x900.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+0
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520/desktop-mid-scroll.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520/desktop-mid-scroll.png
+await page.screenshot({
+  path: '../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520/desktop-mid-scroll.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+### Page
+- Page URL: http://127.0.0.1:4177/
+- Page Title: 从未存在过的机械生命博物馆
+- Console: 3 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-08-31T08-55-46-486Z.log#L7-L11
+0
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520/desktop-end-scroll.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520/desktop-end-scroll.png
+await page.screenshot({
+  path: '../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520/desktop-end-scroll.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+### Page
+- Page URL: http://127.0.0.1:4177/
+- Page Title: 从未存在过的机械生命博物馆
+- Console: 4 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-08-31T08-55-46-486Z.log#L12-L16
+0
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 390, height: 844 });
+```
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520/mobile-390x844.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520/mobile-390x844.png
+await page.screenshot({
+  path: '../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520/mobile-390x844.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+0
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520/mobile-mid-scroll.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520/mobile-mid-scroll.png
+await page.screenshot({
+  path: '../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/05-mechanical-life-museum-local-qwen38-27b-mtp-q8-max-20260831-154520/mobile-mid-scroll.png',
+  scale: 'css',
+  type: 'png'
+});
+```

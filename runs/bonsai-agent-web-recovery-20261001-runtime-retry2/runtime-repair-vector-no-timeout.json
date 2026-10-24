@@ -1,0 +1,31 @@
+{
+  "status": "agent_continuing",
+  "source_run": "bonsai-agent-web-recovery-20261001-runtime-retry2",
+  "source_agent_run": "01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-140733",
+  "task": "01-threejs-ocean",
+  "prefill_step_size": 256,
+  "metal_max_ops": 1,
+  "metal_max_mb": 1,
+  "events": [
+    {
+      "time": "2026-10-01T08:03:26Z",
+      "status": "diagnostic_running"
+    },
+    {
+      "time": "2026-10-01T08:15:56Z",
+      "status": "diagnostic_passed"
+    },
+    {
+      "time": "2026-10-01T08:15:56Z",
+      "status": "agent_continuing"
+    }
+  ],
+  "long_kv_vector_attention": true,
+  "diagnosis": "Separate command buffers before considering a single long SDPA kernel failure",
+  "automatic_continuation_requires": "76K terminal response, READY, actual tokens, APC hit, server stopped",
+  "updated_at": "2026-10-01T08:15:56Z",
+  "diagnostic_pid": 18593,
+  "diagnostic_run": "bonsai-runtime-sanity-20261001-160326",
+  "current_run": "bonsai-agent-web-metal-submit-20261001-161556",
+  "queue_pid": 20646
+}

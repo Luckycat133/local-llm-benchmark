@@ -1,0 +1,42 @@
+{
+  "run_id": "qwen38-q8-dflash2-sanity-20261004-103704",
+  "purpose": "Qwen3.8-27B Q8 MLX baseline versus DFlash2 minimal paired validation",
+  "target": {
+    "repo": "mlx-community/Qwen3.8-27B-8bit",
+    "local_path": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit",
+    "quantization": "8-bit affine group_size 64"
+  },
+  "drafter": {
+    "repo": "z-lab/Qwen3.8-27B-DFlash2",
+    "revision": "50307d4c4cde6860d4eee73e2547cd786fe8e8a4",
+    "source_dtype": "bfloat16",
+    "planned_runtime_quantization": "4-bit group_size 64"
+  },
+  "runtime": {
+    "environment": ".venv-dflash",
+    "mlx_vlm": "0.7.4",
+    "prefill_step_size": 256,
+    "concurrency": 1,
+    "kv_quantization": null,
+    "prompt_cache": false,
+    "draft_block_size": "mlx-vlm adaptive default 3-5"
+  },
+  "pair": {
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "seed": 1234,
+    "cache_state": "cold KV per arm",
+    "required_checks": [
+      "terminal completion",
+      "actual prompt and output tokens",
+      "token-id parity",
+      "prefill throughput",
+      "decode throughput",
+      "TTFT",
+      "draft rounds and accepted drafts",
+      "peak MLX memory",
+      "system memory pressure and swap"
+    ]
+  },
+  "scope": "New isolated DFlash2 sanity only; does not resume the paused quality matrix"
+}

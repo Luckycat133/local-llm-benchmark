@@ -1,0 +1,33 @@
+{
+  "command": [
+    "/Users/Shared/projects/local-llm-benchmark/.venv/bin/python",
+    "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/bonsai_agent_server.py",
+    "--model",
+    "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000",
+    "--prefill-step-size",
+    "256",
+    "--max-tokens",
+    "262144",
+    "--enable-thinking"
+  ],
+  "purpose": "runtime sanity only; no context quality scoring",
+  "prefill_step_size": 256,
+  "deep_repeats": 12500,
+  "verify_apc": true,
+  "apc_text_embed_hash_fix": true,
+  "metal_command_buffer_limits": {
+    "ops": 1,
+    "mb": 1
+  },
+  "long_kv_vector_attention": true,
+  "token_queue_timeout": 0,
+  "verify_image": false,
+  "verify_image_cache": true,
+  "skip_deep": true,
+  "image_patch_sha256": "9303a4a51d3e7ccbadf6c48f856cf79e1821aede77050d64adcc4c90c3a23fbf",
+  "attention_patch_sha256": "2cd2155979153bd270843f9d7d2aa3cdd4432c5bd18217133d625822bf6ded1e"
+}

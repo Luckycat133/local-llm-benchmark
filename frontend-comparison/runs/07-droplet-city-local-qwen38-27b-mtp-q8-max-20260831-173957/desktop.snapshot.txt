@@ -1,0 +1,52 @@
+### Page
+- Page URL: http://127.0.0.1:4179/
+- Page Title: 水滴之城 · Droplet City
+- Console: 1 errors, 0 warnings
+### Snapshot
+```yaml
+- generic [active] [ref=e1]:
+  - banner:
+    - heading "水滴之城" [level=1]
+    - paragraph: DROPLET CITY · 一滴水中的微型未来城市
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]: 第 1 天
+      - generic [ref=e7]: 建设中
+    - generic [ref=e8]: 18:27
+  - generic [ref=e9]:
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - text: 昼夜时间
+        - generic [ref=e12]: 18:27
+      - slider [ref=e13] [cursor=pointer]: "18.45"
+      - generic [ref=e14]:
+        - generic [ref=e15]: "00"
+        - generic [ref=e16]: "06"
+        - generic [ref=e17]: "12"
+        - generic [ref=e18]: "18"
+        - generic [ref=e19]: "24"
+    - generic [ref=e20]:
+      - generic [ref=e21]: 时间流速
+      - generic [ref=e22]:
+        - button "⏸ 暂停" [ref=e23] [cursor=pointer]
+        - button "0.5×" [ref=e24] [cursor=pointer]
+        - button "1×" [ref=e25] [cursor=pointer]
+        - button "2×" [ref=e26] [cursor=pointer]
+        - button "4×" [ref=e27] [cursor=pointer]
+        - button "8×" [ref=e28] [cursor=pointer]
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - text: 天气
+        - generic [ref=e31]: ☀️ 晴
+      - slider [ref=e32] [cursor=pointer]: "0"
+      - generic [ref=e33]:
+        - generic [ref=e34]: 晴
+        - generic [ref=e35]: 微雨
+        - generic [ref=e36]: 雨
+        - generic [ref=e37]: 暴风雨
+    - generic [ref=e38]:
+      - button "⚡ 召唤暴风雨" [ref=e39] [cursor=pointer]
+      - button "🌱 重新生长" [ref=e40] [cursor=pointer]
+      - button "🔄 自动旋转" [ref=e41] [cursor=pointer]
+  - generic: 拖拽旋转 · 滚轮缩放（可探入水滴） · 双击重置视角
+```

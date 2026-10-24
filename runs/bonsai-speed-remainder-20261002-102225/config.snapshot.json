@@ -1,0 +1,32 @@
+{
+  "model": "Bonsai",
+  "model_path": "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+  "targets": [
+    32768
+  ],
+  "mtp": false,
+  "thinking": true,
+  "thinking_budget": null,
+  "output_policy": "262144 minus actual prompt tokens; natural EOS",
+  "sampler": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "frequency_penalty": 0.0
+  },
+  "seed": 380027,
+  "prefill_step_size": 256,
+  "cache_scope": "independent cold prompt; no reused KV",
+  "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
+  "metal_max_ops_per_buffer": 1,
+  "metal_max_mb_per_buffer": 1,
+  "tonight_authorized": false,
+  "background_darkbloom_accepted": true,
+  "revision": null,
+  "quantization": "Hadamard ternary; packed MLX 2-bit",
+  "purpose": "speed only; row validation is output integrity, not context quality",
+  "script_sha256": "fa84d03643f738ab6ab6b3ac3907a0b2ab4f111545c2e54bb40843d56ea11299"
+}

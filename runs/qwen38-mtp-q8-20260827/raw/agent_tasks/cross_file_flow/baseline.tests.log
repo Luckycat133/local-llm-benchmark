@@ -1,0 +1,37 @@
+test_false_string_is_disabled (test_service.FeatureTests) ... FAIL
+test_true_is_case_insensitive (test_service.FeatureTests) ... FAIL
+
+======================================================================
+FAIL: test_false_string_is_disabled (test_service.FeatureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827/raw/agent_tasks/cross_file_flow/workspace/tests/test_service.py", line 9, in test_false_string_is_disabled
+    self.assertEqual(active_feature_names(rows), [])
+AssertionError: Lists differ: ['alpha'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'alpha'
+
+- ['alpha']
++ []
+
+======================================================================
+FAIL: test_true_is_case_insensitive (test_service.FeatureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827/raw/agent_tasks/cross_file_flow/workspace/tests/test_service.py", line 16, in test_true_is_case_insensitive
+    self.assertEqual(active_feature_names(rows), ["alpha"])
+AssertionError: Lists differ: ['alpha', 'beta'] != ['alpha']
+
+First list contains 1 additional elements.
+First extra element 1:
+'beta'
+
+- ['alpha', 'beta']
++ ['alpha']
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (failures=2)

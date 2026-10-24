@@ -1,0 +1,100 @@
+{
+  "anchor_buckets": {
+    "beginning": [
+      "ANCHOR_01",
+      "ANCHOR_02",
+      "ANCHOR_03",
+      "ANCHOR_04",
+      "ANCHOR_05"
+    ],
+    "end": [
+      "ANCHOR_11",
+      "ANCHOR_12",
+      "ANCHOR_13",
+      "ANCHOR_14",
+      "ANCHOR_15"
+    ],
+    "middle": [
+      "ANCHOR_06",
+      "ANCHOR_07",
+      "ANCHOR_08",
+      "ANCHOR_09",
+      "ANCHOR_10"
+    ]
+  },
+  "anchor_evidence": {
+    "ANCHOR_01": "REC-A01",
+    "ANCHOR_02": "REC-A02",
+    "ANCHOR_03": "REC-A03",
+    "ANCHOR_04": "REC-A04",
+    "ANCHOR_05": "REC-A05",
+    "ANCHOR_06": "REC-A06",
+    "ANCHOR_07": "REC-A07",
+    "ANCHOR_08": "REC-A08",
+    "ANCHOR_09": "REC-A09",
+    "ANCHOR_10": "REC-A10",
+    "ANCHOR_11": "REC-A11",
+    "ANCHOR_12": "REC-A12",
+    "ANCHOR_13": "REC-A13",
+    "ANCHOR_14": "REC-A14",
+    "ANCHOR_15": "REC-A15"
+  },
+  "anchors": {
+    "ANCHOR_01": "V4852662682",
+    "ANCHOR_02": "V8610606718",
+    "ANCHOR_03": "V1850790126",
+    "ANCHOR_04": "V8597966043",
+    "ANCHOR_05": "V0622383099",
+    "ANCHOR_06": "V7790287416",
+    "ANCHOR_07": "V4955866056",
+    "ANCHOR_08": "V7784232668",
+    "ANCHOR_09": "V4364108679",
+    "ANCHOR_10": "V2575323888",
+    "ANCHOR_11": "V9959169512",
+    "ANCHOR_12": "V9729298997",
+    "ANCHOR_13": "V0304335339",
+    "ANCHOR_14": "V0994052610",
+    "ANCHOR_15": "V2200454751"
+  },
+  "bridge_path": [
+    "BRIDGE_ROOT",
+    "NODE_485868",
+    "NODE_060295",
+    "NODE_308739"
+  ],
+  "bridge_secret": "S1300476002",
+  "chronology": [
+    "EVT_F",
+    "EVT_B",
+    "EVT_D",
+    "EVT_A",
+    "EVT_E",
+    "EVT_C"
+  ],
+  "events": {
+    "EVT_A": "2034-06-12T08:30:00Z",
+    "EVT_B": "2031-02-18T11:00:00Z",
+    "EVT_C": "2036-09-01T03:15:00Z",
+    "EVT_D": "2032-11-27T19:45:00Z",
+    "EVT_E": "2035-04-03T14:20:00Z",
+    "EVT_F": "2030-01-09T07:05:00Z"
+  },
+  "ledger_rows": 128,
+  "metric_sum": 2101,
+  "metric_values": {
+    "M1": 137,
+    "M2": 281,
+    "M3": 419,
+    "M4": 563,
+    "M5": 701
+  },
+  "metric_weighted_sum": 14864,
+  "metric_weights": {
+    "M1": 2,
+    "M2": 3,
+    "M3": 5,
+    "M4": 7,
+    "M5": 11
+  },
+  "missing": "NOT_FOUND"
+}

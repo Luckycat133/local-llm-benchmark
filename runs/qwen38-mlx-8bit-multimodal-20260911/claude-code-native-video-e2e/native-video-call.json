@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "success",
+  "transport": "video_url",
+  "endpoint": "http://10.211.55.2:18080/v1/chat/completions",
+  "model": "qwen3.8-27b",
+  "video": "/Users/Shared/projects/local-llm-benchmark/runs/qwen38-mlx-8bit-multimodal-20260911/claude-code-native-video-e2e/red-green-blue.mp4",
+  "video_uri": "file:///Users/Shared/projects/local-llm-benchmark/runs/qwen38-mlx-8bit-multimodal-20260911/claude-code-native-video-e2e/red-green-blue.mp4",
+  "usage": {
+    "prompt_tokens": 1355,
+    "completion_tokens": 6,
+    "total_tokens": 1361,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

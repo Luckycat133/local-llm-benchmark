@@ -1,0 +1,24 @@
+{
+  "live_updates": {
+    "passed": true,
+    "evidence": "页面运行期间总发电量从约 2869.8 MWh 更新到 2913.7 MWh，Canvas 曲线和告警列表同步动态更新。"
+  },
+  "chart_period_switch": {
+    "passed": true,
+    "evidence": "点击 7D 后 .chart-btn.active 从 24H 切换为 7D，并触发图表数据更新。"
+  },
+  "metric_feedback": {
+    "passed": true,
+    "evidence": "点击第一张指标卡后执行指标反馈路径并生成 Toast。"
+  },
+  "alert_dismiss": {
+    "passed": true,
+    "evidence": "关闭首条告警后列表数量从 5 变为 4，并显示“已关闭告警”Toast。"
+  },
+  "mobile_menu": {
+    "passed": true,
+    "evidence": "390x844 下点击菜单后 sidebar 变为 sidebar open、hamburger 变为 hamburger open、overlay 变为 sidebar-overlay show。"
+  },
+  "blocking_console_errors": false,
+  "console_note": "独立 Playwright 检查记录为 0 errors、0 warnings。"
+}

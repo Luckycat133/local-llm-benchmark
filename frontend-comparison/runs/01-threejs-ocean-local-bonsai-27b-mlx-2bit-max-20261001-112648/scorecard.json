@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "production_build_passed": true,
+    "threejs_html_scene": false,
+    "ocean_scene": true,
+    "animated_rendering": false,
+    "responsive_viewport": false,
+    "desktop_screenshot": true,
+    "mobile_screenshot": true,
+    "canvas_visible_in_desktop_viewport": false,
+    "canvas_visible_in_mobile_viewport": false,
+    "no_blocking_console_error": true
+  },
+  "passed": 5,
+  "total": 10,
+  "functional_score_percent": 50.0,
+  "visual_score": null,
+  "visual_score_note": "Reserved for blinded local-versus-cloud comparison."
+}

@@ -1,0 +1,3 @@
+```json
+{"red": {"start": "left", "end": "right", "direction": "right"}, "blue": {"start": "right", "end": "left", "direction": "left"}}
+```

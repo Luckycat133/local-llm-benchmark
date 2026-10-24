@@ -1,0 +1,26 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": "\n\n",
+    "reasoning_content": "The user is asking to call report_status once with status READY. This is a clear instruction. The long filler text is just \"ignore it\".\n",
+    "tool_calls": [
+      {
+        "id": "d99b40a6-a9ab-48bd-ac26-23c0a4a39aca",
+        "type": "function",
+        "function": {
+          "name": "report_status",
+          "arguments": "{\"status\": \"READY\"}"
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 1353,
+    "completion_tokens": 58,
+    "total_tokens": 1411,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "finish_reason": "tool_calls"
+}

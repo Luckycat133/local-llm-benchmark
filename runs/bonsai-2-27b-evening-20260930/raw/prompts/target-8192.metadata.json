@@ -1,0 +1,11 @@
+{
+  "actual_prompt_tokens": 8173,
+  "attempts": 4,
+  "bytes": 37137,
+  "compressed_bytes": 7909,
+  "path": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-2-27b-evening-20260930/raw/prompts/target-8192.txt.gz",
+  "preparation_seconds": 0.04520508299901849,
+  "seed": 380027,
+  "sha256": "8db1ed069f2782befd6094831212a2ad2cbeb59f1afe386a47a406e693c9b666",
+  "target_prompt_tokens": 8192
+}

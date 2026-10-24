@@ -1,0 +1,21 @@
+{
+  "captured_at": "2026-10-05T13:15:48.310518+00:00",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "python": "3.12.13 (main, Mar 25 2026, 03:16:06) [Clang 22.1.1 ]",
+  "mlx_vlm": "0.6.8",
+  "server_pid": 61269,
+  "server_health": {
+    "status": "healthy",
+    "loaded_model": null,
+    "loaded_adapter": null,
+    "loaded_models": {},
+    "loaded_context_size": null,
+    "configured_context_limit": null,
+    "effective_context_limit": null,
+    "loaded_tool_parser": null,
+    "continuous_batching_enabled": false,
+    "apc_enabled": false
+  },
+  "config_sha256": "3b03a0eee36be85dae32034fb789e6b2367ec73a1e82cdab72680e605d2e00a5",
+  "asset_manifest_sha256": "c0a3cf8d5594fc16ad86b05bcb04929ab74a454b23c86c91af7d88cb106f6677"
+}

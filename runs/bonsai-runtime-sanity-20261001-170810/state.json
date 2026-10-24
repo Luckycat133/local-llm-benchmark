@@ -1,0 +1,21 @@
+{
+  "status": "failed",
+  "error": "runtime sanity failed",
+  "cases": [
+    {
+      "case": "image-input",
+      "wall_seconds": 9.175662207999267,
+      "usage": {
+        "prompt_tokens": 132,
+        "completion_tokens": 64,
+        "total_tokens": 196,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "answer": "The user wants the color name. The image is a uniform solid field. Looking at the hex value or visual appearance, it's a vivid, saturated red—classic pure red (around #FF0000). The instruction is to reply with only the English color name. So the answer should be just \"Red",
+      "passed": false
+    }
+  ],
+  "server_pid": 38664
+}

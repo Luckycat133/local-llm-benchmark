@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-09-04T21:07:46+08:00",
+  "automation_id": "qwen3-8",
+  "status": "handoff_ready",
+  "date_range": {
+    "start": "2026-08-31",
+    "end": "2026-09-04",
+    "timezone": "Asia/Shanghai"
+  },
+  "daytime_window": "10:00-18:00",
+  "hard_stop": "21:00",
+  "plan_file": "frontend-comparison/runs/_automation/qwen38-week-loop/PLAN_CN.md",
+  "pipeline_stage": "yarn_compact",
+  "pipeline": {
+    "creative_showcase": {
+      "status": "complete",
+      "tasks_total": 5
+    },
+    "remaining_core": {
+      "status": "stopped_sufficient_data",
+      "run_id": "qwen38-mtp-q8-20260827",
+      "phases": ["output", "combined", "reasoning", "repo", "stability"]
+    },
+    "yarn_full": {
+      "status": "stopped_deadline_partial",
+      "run_id": "qwen38-yarn-compact-20260904",
+      "matrix": "compact",
+      "requests_total": 6,
+      "requests_completed": 2,
+      "requests_incomplete": 4
+    },
+    "final_report": {
+      "status": "complete_partial",
+      "path": "runs/qwen38-yarn-compact-20260904/REPORT_CN.md"
+    }
+  },
+  "tasks_total": 5,
+  "tasks_completed": 5,
+  "current_task": "none",
+  "current_run_id": "qwen38-yarn-compact-20260904",
+  "current_state": "deadline_stop_clean_partial_evidence",
+  "current_metrics": {
+    "completed_case_ids": ["native-245760", "yarn2-245760"],
+    "interrupted_case_id": "yarn2-507904",
+    "prompt_tokens_observed": 434176,
+    "output_tokens_observed": 0,
+    "model_oom": false,
+    "launchd_job_removed": true,
+    "port_11439_closed": true,
+    "model_unloaded": true,
+    "relay_preserved": true
+  },
+  "next_action": "none; automation retired after the 21:00 hard-stop cleanup"
+}

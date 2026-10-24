@@ -1,0 +1,3 @@
+{"timestamp":"2026-10-02T05:09:42.602475+00:00","server_pid":10922,"server_rss_gib":8.337478637695312,"swap_used_gib":9.055966796875,"memory_free_percent":80.0,"memory_pressure_level":1}
+{"timestamp":"2026-10-02T05:09:47.639071+00:00","server_pid":10922,"server_rss_gib":8.337570190429688,"swap_used_gib":9.055966796875,"memory_free_percent":80.0,"memory_pressure_level":1}
+{"timestamp":"2026-10-02T05:09:50.557865+00:00","server_pid":10922,"server_rss_gib":8.337539672851562,"swap_used_gib":9.055966796875,"memory_free_percent":80.0,"memory_pressure_level":1}

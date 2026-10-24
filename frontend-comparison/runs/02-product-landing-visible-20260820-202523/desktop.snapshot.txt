@@ -1,0 +1,143 @@
+### Page
+- Page URL: http://127.0.0.1:4173/
+- Page Title: AuraBuds Pro · 沉浸声学
+- Console: 1 errors, 0 warnings
+### Snapshot
+```yaml
+- generic [ref=e2]:
+  - navigation [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]: ✦
+      - text: AuraBuds
+    - list [ref=e6]:
+      - listitem [ref=e7]:
+        - link "Features" [ref=e8] [cursor=pointer]:
+          - /url: "#features"
+      - listitem [ref=e9]:
+        - link "Specs" [ref=e10] [cursor=pointer]:
+          - /url: "#specs"
+      - listitem [ref=e11]:
+        - link "Reviews" [ref=e12] [cursor=pointer]:
+          - /url: "#reviews"
+      - listitem [ref=e13]:
+        - link "Buy Now" [ref=e14] [cursor=pointer]:
+          - /url: "#buy"
+  - generic [ref=e19]:
+    - generic [ref=e20]:
+      - generic [ref=e21]: Available Now
+      - heading "Feel the Sound of Silence" [level=1] [ref=e23]: Feel theSound of Silence
+      - paragraph [ref=e24]: Introducing AuraBuds Pro — premium wireless earbuds with adaptive noise cancellation, spatial audio, and 40 hours of battery life. Engineered for pure immersion.
+      - generic [ref=e25]:
+        - button "Shop Now →" [ref=e26] [cursor=pointer]
+        - button "Learn More" [ref=e27] [cursor=pointer]
+    - generic [ref=e29]:
+      - generic [ref=e52]:
+        - generic [ref=e53]: ✓
+        - text: 40h Battery
+      - generic [ref=e54]:
+        - generic [ref=e55]: ♪
+        - text: Spatial Audio
+      - generic [ref=e56]:
+        - generic [ref=e57]: ⚡
+        - text: 60ms Latency
+  - generic [ref=e59]:
+    - heading "Choose Your Color" [level=2] [ref=e60]
+    - paragraph [ref=e61]: Four stunning finishes, each crafted to match your style.
+    - generic [ref=e62]:
+      - button "Midnight Black" [ref=e63] [cursor=pointer]
+      - button "Pearl White" [ref=e67] [cursor=pointer]
+      - button "Sage Green" [ref=e71] [cursor=pointer]
+      - button "Rose Gold" [ref=e75] [cursor=pointer]
+  - generic [ref=e165]:
+    - heading "Engineered for Excellence" [level=2] [ref=e166]
+    - paragraph [ref=e167]: Every detail meticulously designed to elevate your audio experience.
+    - generic [ref=e168]:
+      - generic [ref=e169]:
+        - generic [ref=e170]: 🎵
+        - heading "Immersive Sound" [level=3] [ref=e171]
+        - paragraph [ref=e172]: Custom 11mm drivers with dual-layer diaphragms deliver studio-grade clarity across the entire frequency spectrum.
+        - generic [ref=e173]: 11mm
+      - generic [ref=e174]:
+        - generic [ref=e175]: 🔇
+        - heading "Adaptive ANC" [level=3] [ref=e176]
+        - paragraph [ref=e177]: Real-time noise cancellation that adapts to your environment, reducing ambient noise by up to 42dB.
+        - generic [ref=e178]: "-42dB"
+      - generic [ref=e179]:
+        - generic [ref=e180]: 🔋
+        - heading "40H Battery Life" [level=3] [ref=e181]
+        - paragraph [ref=e182]: 10 hours per charge with 30 additional hours from the compact wireless charging case.
+        - generic [ref=e183]: 40h
+      - generic [ref=e184]:
+        - generic [ref=e185]: 🌊
+        - heading "IPX5 Waterproof" [level=3] [ref=e186]
+        - paragraph [ref=e187]: Sweat and water resistant for intense workouts and unexpected weather conditions.
+        - generic [ref=e188]: IPX5
+      - generic [ref=e189]:
+        - generic [ref=e190]: ⚡
+        - heading "Low Latency" [level=3] [ref=e191]
+        - paragraph [ref=e192]: Game-ready 60ms low-latency mode ensures perfectly synchronized audio for gaming and video.
+        - generic [ref=e193]: 60ms
+      - generic [ref=e194]:
+        - generic [ref=e195]: ✨
+        - heading "Spatial Audio" [level=3] [ref=e196]
+        - paragraph [ref=e197]: Head-tracking spatial audio with dynamic surround sound creates a cinematic listening experience.
+        - generic [ref=e198]: 360°
+  - generic [ref=e200]:
+    - heading "Technical Specifications" [level=2] [ref=e201]
+    - paragraph [ref=e202]: Built with cutting-edge technology for uncompromising performance.
+    - generic [ref=e203]:
+      - generic [ref=e204]:
+        - generic [ref=e205]: 📡
+        - generic [ref=e206]:
+          - generic [ref=e207]: Connectivity
+          - generic [ref=e208]: Bluetooth 5.3 · Multipoint
+      - generic [ref=e209]:
+        - generic [ref=e210]: 🎤
+        - generic [ref=e211]:
+          - generic [ref=e212]: Microphones
+          - generic [ref=e213]: 6-mic array + AI noise suppression
+      - generic [ref=e214]:
+        - generic [ref=e215]: 📦
+        - generic [ref=e216]:
+          - generic [ref=e217]: Case Charging
+          - generic [ref=e218]: USB-C · Qi Wireless · 2h full charge
+      - generic [ref=e219]:
+        - generic [ref=e220]: ⚖️
+        - generic [ref=e221]:
+          - generic [ref=e222]: Weight
+          - generic [ref=e223]: 4.8g per earbud · 48g case
+      - generic [ref=e224]:
+        - generic [ref=e225]: 🎛️
+        - generic [ref=e226]:
+          - generic [ref=e227]: Codecs
+          - generic [ref=e228]: LDAC · AAC · SBC · LC3
+      - generic [ref=e229]:
+        - generic [ref=e230]: 🔄
+        - generic [ref=e231]:
+          - generic [ref=e232]: Compatibility
+          - generic [ref=e233]: iOS · Android · Windows · macOS
+  - generic [ref=e237]:
+    - generic [ref=e238]: ★★★★★
+    - paragraph [ref=e239]: "\"The noise cancellation is absolutely incredible. I can finally focus on my music without any distractions. The spatial audio feels like I'm at a live concert. Best earbuds I've ever owned.\""
+    - generic [ref=e240]:
+      - generic [ref=e241]: AL
+      - generic [ref=e242]:
+        - generic [ref=e243]: Alex Liu
+        - generic [ref=e244]: Audio Engineer, Tokyo
+  - generic [ref=e247]:
+    - heading "Start Your Journey" [level=2] [ref=e248]
+    - paragraph [ref=e249]: Free shipping · 30-day risk-free trial · 2-year warranty
+    - generic [ref=e250]:
+      - generic [ref=e251]: $199
+      - generic [ref=e252]: $249
+      - generic [ref=e253]: Save 20%
+    - generic [ref=e254]:
+      - button "Add to Cart →" [ref=e255] [cursor=pointer]
+      - button "Learn More" [ref=e256] [cursor=pointer]
+    - generic [ref=e257]:
+      - generic [ref=e258]: Free Shipping
+      - generic [ref=e262]: 30-Day Trial
+      - generic [ref=e266]: 2-Year Warranty
+  - contentinfo [ref=e270]:
+    - paragraph [ref=e272]: © 2026 AuraBuds. All rights reserved. Designed for the discerning ear.
+```

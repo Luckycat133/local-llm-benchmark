@@ -1,0 +1,2 @@
+{"event": "model_loaded", "load_seconds": 7.324681583006168, "head_loaded": true, "time": "2026-10-02T02:50:27.507705+00:00"}
+{"event": "case_start", "case": "32768-mtp0", "prompt_tokens": 32768, "prompt_sha256": "7aa099b4268d6108c69be06434867a6d4fb6eb589158fce66b422a5b3b0abfa5", "time": "2026-10-02T02:50:29.138366+00:00"}

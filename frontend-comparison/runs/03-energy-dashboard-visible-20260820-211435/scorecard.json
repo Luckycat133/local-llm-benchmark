@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "production_build_passed": true,
+    "energy_identity": true,
+    "chart_visualization": true,
+    "metric_cards": true,
+    "device_status": true,
+    "alert_list": true,
+    "responsive_layout": true,
+    "live_behavior": true,
+    "interactive_feedback": true,
+    "desktop_screenshot": true,
+    "mobile_screenshot": true,
+    "no_blocking_console_error": true
+  },
+  "passed": 12,
+  "total": 12,
+  "functional_score_percent": 100.0,
+  "visual_score": 8.7,
+  "visual_score_note": "深色 SCADA 风格统一，指标卡、发光折线图、设备状态与告警层级清晰，信息密度高但不杂乱；桌面与手机布局均完整成立。扣分点是图标主要依赖 Emoji，品牌辨识度与精细动效仍不及成熟商业产品。"
+}

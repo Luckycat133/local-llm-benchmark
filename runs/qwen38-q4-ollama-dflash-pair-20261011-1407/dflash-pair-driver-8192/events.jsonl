@@ -1,0 +1,10 @@
+{"event": "warmup_started", "mode": "off", "server_pid": 94378, "launch": "001-off", "time": "2026-10-11T06:07:30.631557+00:00"}
+{"event": "warmup_passed", "mode": "off", "server_pid": 94378, "launch": "001-off", "time": "2026-10-11T06:07:31.209566+00:00"}
+{"event": "arm_finished", "arm": "off_1", "time": "2026-10-11T06:08:23.454138+00:00"}
+{"event": "warmup_started", "mode": "on", "server_pid": 94637, "launch": "002-on", "time": "2026-10-11T06:08:39.125167+00:00"}
+{"event": "warmup_passed", "mode": "on", "server_pid": 94637, "launch": "002-on", "time": "2026-10-11T06:08:39.771312+00:00"}
+{"event": "arm_finished", "arm": "on_1", "time": "2026-10-11T06:09:30.490892+00:00"}
+{"event": "arm_finished", "arm": "on_2", "time": "2026-10-11T06:10:17.475495+00:00"}
+{"event": "warmup_started", "mode": "off", "server_pid": 95116, "launch": "003-off", "time": "2026-10-11T06:10:32.211547+00:00"}
+{"event": "warmup_passed", "mode": "off", "server_pid": 95116, "launch": "003-off", "time": "2026-10-11T06:10:32.724122+00:00"}
+{"event": "arm_finished", "arm": "off_2", "time": "2026-10-11T06:11:24.420226+00:00"}

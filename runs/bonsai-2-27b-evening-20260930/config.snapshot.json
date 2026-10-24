@@ -1,0 +1,16 @@
+{
+  "admission": "2x conservative prediction + 5 minute reserve; no scheduled mid-case stop",
+  "backend": "MLX-VLM with bundled Hadamard runtime",
+  "candidates": [
+    "sanity",
+    "quality-8k",
+    "output-8k",
+    "quality-32k",
+    "quality-128k",
+    "quality-256k"
+  ],
+  "cutoff": "2026-09-30T21:00:00+08:00",
+  "model_path": "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+  "seed": 380027,
+  "temperature": 0
+}

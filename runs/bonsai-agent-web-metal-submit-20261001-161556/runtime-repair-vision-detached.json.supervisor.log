@@ -1,0 +1,2 @@
+{"status": "diagnostic_running", "diagnostic_pid": 38399}
+{"status": "needs_diagnosis", "diagnostic_exit_code": 1, "next_action": "Inspect diagnostic Metal failure; do not blindly repeat 256 or advance another task"}

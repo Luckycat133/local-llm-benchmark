@@ -1,0 +1,9 @@
+{
+  "status": "sanity_complete",
+  "completed": [],
+  "pid": 9172,
+  "updated_at": "2026-10-02T20:33:09.612541+08:00",
+  "server_pid": 9247,
+  "model": "bonsai",
+  "worker_finished": true
+}

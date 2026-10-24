@@ -1,0 +1,43 @@
+### Browser `02-product-landing-visible-20260820-202523` opened with pid 81050.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:4173');
+```
+### Page
+- Page URL: http://127.0.0.1:4173/
+- Page Title: AuraBuds Pro · 沉浸声学
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-08-20T12-43-28-748Z.yml)
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 1440, height: 900 });
+```
+### Events
+- New console entries: .playwright-cli/console-2026-08-20T12-43-26-582Z.log#L1
+### Result
+- [Screenshot of viewport](../../runs/02-product-landing-visible-20260820-202523/desktop-1440x900.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../runs/02-product-landing-visible-20260820-202523/desktop-1440x900.png
+await page.screenshot({
+  path: '../../runs/02-product-landing-visible-20260820-202523/desktop-1440x900.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 390, height: 844 });
+```
+### Result
+- [Screenshot of viewport](../../runs/02-product-landing-visible-20260820-202523/mobile-390x844.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../runs/02-product-landing-visible-20260820-202523/mobile-390x844.png
+await page.screenshot({
+  path: '../../runs/02-product-landing-visible-20260820-202523/mobile-390x844.png',
+  scale: 'css',
+  type: 'png'
+});
+```

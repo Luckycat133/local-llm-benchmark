@@ -1,0 +1,1245 @@
+{"token": 1596, "text": "", "generation_tokens": 1, "finish_reason": null, "done": false, "elapsed_seconds": 36.24678820799454}
+{"token": 1144, "text": "We", "generation_tokens": 2, "finish_reason": null, "done": false, "elapsed_seconds": 36.29501791700022}
+{"token": 4087, "text": " need", "generation_tokens": 3, "finish_reason": null, "done": false, "elapsed_seconds": 36.37744049998582}
+{"token": 1156, "text": " answer", "generation_tokens": 4, "finish_reason": null, "done": false, "elapsed_seconds": 36.43087479198584}
+{"token": 579, "text": "", "generation_tokens": 5, "finish_reason": null, "done": false, "elapsed_seconds": 36.493687041976955}
+{"token": 1622, "text": " user's", "generation_tokens": 6, "finish_reason": null, "done": false, "elapsed_seconds": 36.54291066699079}
+{"token": 13, "text": "", "generation_tokens": 7, "finish_reason": null, "done": false, "elapsed_seconds": 36.607756457990035}
+{"token": 14235, "text": " request.", "generation_tokens": 8, "finish_reason": null, "done": false, "elapsed_seconds": 36.655445041978965}
+{"token": 16201, "text": " Need", "generation_tokens": 9, "finish_reason": null, "done": false, "elapsed_seconds": 36.71675812499598}
+{"token": 6681, "text": " emit", "generation_tokens": 10, "finish_reason": null, "done": false, "elapsed_seconds": 36.778183541988255}
+{"token": 220, "text": " exactly", "generation_tokens": 11, "finish_reason": null, "done": false, "elapsed_seconds": 36.84201616697828}
+{"token": 16, "text": "", "generation_tokens": 12, "finish_reason": null, "done": false, "elapsed_seconds": 36.89070333298878}
+{"token": 17, "text": "", "generation_tokens": 13, "finish_reason": null, "done": false, "elapsed_seconds": 36.95289170797332}
+{"token": 23, "text": "", "generation_tokens": 14, "finish_reason": null, "done": false, "elapsed_seconds": 36.999003624980105}
+{"token": 4965, "text": " 128", "generation_tokens": 15, "finish_reason": null, "done": false, "elapsed_seconds": 37.061128457979066}
+{"token": 47193, "text": " lines", "generation_tokens": 16, "finish_reason": null, "done": false, "elapsed_seconds": 37.11100754200015}
+{"token": 220, "text": " numbered", "generation_tokens": 17, "finish_reason": null, "done": false, "elapsed_seconds": 37.17339604199515}
+{"token": 15, "text": "", "generation_tokens": 18, "finish_reason": null, "done": false, "elapsed_seconds": 37.22607345797587}
+{"token": 15, "text": "", "generation_tokens": 19, "finish_reason": null, "done": false, "elapsed_seconds": 37.287031999992905}
+{"token": 16, "text": "", "generation_tokens": 20, "finish_reason": null, "done": false, "elapsed_seconds": 37.34164449997479}
+{"token": 1472, "text": " 001", "generation_tokens": 21, "finish_reason": null, "done": false, "elapsed_seconds": 37.40225987500162}
+{"token": 220, "text": " through", "generation_tokens": 22, "finish_reason": null, "done": false, "elapsed_seconds": 37.45636987499893}
+{"token": 16, "text": "", "generation_tokens": 23, "finish_reason": null, "done": false, "elapsed_seconds": 37.512497957999585}
+{"token": 17, "text": "", "generation_tokens": 24, "finish_reason": null, "done": false, "elapsed_seconds": 37.57083591699484}
+{"token": 23, "text": "", "generation_tokens": 25, "finish_reason": null, "done": false, "elapsed_seconds": 37.629566832998535}
+{"token": 11, "text": "", "generation_tokens": 26, "finish_reason": null, "done": false, "elapsed_seconds": 37.68809041698114}
+{"token": 1754, "text": " 128,", "generation_tokens": 27, "finish_reason": null, "done": false, "elapsed_seconds": 37.747324041993124}
+{"token": 22405, "text": " each", "generation_tokens": 28, "finish_reason": null, "done": false, "elapsed_seconds": 37.804051082988735}
+{"token": 44193, "text": " formatted", "generation_tokens": 29, "finish_reason": null, "done": false, "elapsed_seconds": 37.85842408298049}
+{"token": 443, "text": " ROW", "generation_tokens": 30, "finish_reason": null, "done": false, "elapsed_seconds": 37.9203905419854}
+{"token": 9455, "text": "", "generation_tokens": 31, "finish_reason": null, "done": false, "elapsed_seconds": 37.9809227079968}
+{"token": 735, "text": " NNN", "generation_tokens": 32, "finish_reason": null, "done": false, "elapsed_seconds": 38.03833566699177}
+{"token": 17944, "text": " |", "generation_tokens": 33, "finish_reason": null, "done": false, "elapsed_seconds": 38.09519545797957}
+{"token": 6622, "text": "", "generation_tokens": 34, "finish_reason": null, "done": false, "elapsed_seconds": 38.157136957976036}
+{"token": 13, "text": "", "generation_tokens": 35, "finish_reason": null, "done": false, "elapsed_seconds": 38.2170210419863}
+{"token": 2233, "text": " RETAIN.", "generation_tokens": 36, "finish_reason": null, "done": false, "elapsed_seconds": 38.27332412498072}
+{"token": 9915, "text": " No", "generation_tokens": 37, "finish_reason": null, "done": false, "elapsed_seconds": 38.33433724998031}
+{"token": 13, "text": "", "generation_tokens": 38, "finish_reason": null, "done": false, "elapsed_seconds": 38.38961270797881}
+{"token": 4486, "text": " discussion.", "generation_tokens": 39, "finish_reason": null, "done": false, "elapsed_seconds": 38.45037737497478}
+{"token": 1500, "text": " After", "generation_tokens": 40, "finish_reason": null, "done": false, "elapsed_seconds": 38.50466337497346}
+{"token": 220, "text": " line", "generation_tokens": 41, "finish_reason": null, "done": false, "elapsed_seconds": 38.56653208300122}
+{"token": 16, "text": "", "generation_tokens": 42, "finish_reason": null, "done": false, "elapsed_seconds": 38.620307707984466}
+{"token": 17, "text": "", "generation_tokens": 43, "finish_reason": null, "done": false, "elapsed_seconds": 38.678790957987076}
+{"token": 23, "text": "", "generation_tokens": 44, "finish_reason": null, "done": false, "elapsed_seconds": 38.7366376669961}
+{"token": 809, "text": " 128", "generation_tokens": 45, "finish_reason": null, "done": false, "elapsed_seconds": 38.79401024998515}
+{"token": 13, "text": "", "generation_tokens": 46, "finish_reason": null, "done": false, "elapsed_seconds": 38.85391616699053}
+{"token": 14235, "text": " end.", "generation_tokens": 47, "finish_reason": null, "done": false, "elapsed_seconds": 38.91183766699396}
+{"token": 4222, "text": " Need", "generation_tokens": 48, "finish_reason": null, "done": false, "elapsed_seconds": 38.97080433298834}
+{"token": 9738, "text": " likely", "generation_tokens": 49, "finish_reason": null, "done": false, "elapsed_seconds": 39.032820541993715}
+{"token": 5132, "text": " ignore", "generation_tokens": 50, "finish_reason": null, "done": false, "elapsed_seconds": 39.08698929197271}
+{"token": 13, "text": "", "generation_tokens": 51, "finish_reason": null, "done": false, "elapsed_seconds": 39.14564070798224}
+{"token": 14235, "text": " padding.", "generation_tokens": 52, "finish_reason": null, "done": false, "elapsed_seconds": 39.20219237499987}
+{"token": 5790, "text": " Need", "generation_tokens": 53, "finish_reason": null, "done": false, "elapsed_seconds": 39.25884749999386}
+{"token": 6681, "text": " ensure", "generation_tokens": 54, "finish_reason": null, "done": false, "elapsed_seconds": 39.31818841697532}
+{"token": 220, "text": " exactly", "generation_tokens": 55, "finish_reason": null, "done": false, "elapsed_seconds": 39.379463207995286}
+{"token": 16, "text": "", "generation_tokens": 56, "finish_reason": null, "done": false, "elapsed_seconds": 39.43594016699353}
+{"token": 17, "text": "", "generation_tokens": 57, "finish_reason": null, "done": false, "elapsed_seconds": 39.492277749988716}
+{"token": 23, "text": "", "generation_tokens": 58, "finish_reason": null, "done": false, "elapsed_seconds": 39.552555791975465}
+{"token": 4965, "text": " 128", "generation_tokens": 59, "finish_reason": null, "done": false, "elapsed_seconds": 39.60874087497359}
+{"token": 13, "text": "", "generation_tokens": 60, "finish_reason": null, "done": false, "elapsed_seconds": 39.67019799997797}
+{"token": 8618, "text": " lines.", "generation_tokens": 61, "finish_reason": null, "done": false, "elapsed_seconds": 39.72050549997948}
+{"token": 1500, "text": " Each", "generation_tokens": 62, "finish_reason": null, "done": false, "elapsed_seconds": 39.784426582977176}
+{"token": 25, "text": "", "generation_tokens": 63, "finish_reason": null, "done": false, "elapsed_seconds": 39.83136183299939}
+{"token": 44193, "text": " line:", "generation_tokens": 64, "finish_reason": null, "done": false, "elapsed_seconds": 39.89585237498977}
+{"token": 220, "text": " ROW", "generation_tokens": 65, "finish_reason": null, "done": false, "elapsed_seconds": 39.95078141699196}
+{"token": 15, "text": "", "generation_tokens": 66, "finish_reason": null, "done": false, "elapsed_seconds": 40.0183290829882}
+{"token": 15, "text": "", "generation_tokens": 67, "finish_reason": null, "done": false, "elapsed_seconds": 40.065284624986816}
+{"token": 16, "text": "", "generation_tokens": 68, "finish_reason": null, "done": false, "elapsed_seconds": 40.12910858300165}
+{"token": 735, "text": " 001", "generation_tokens": 69, "finish_reason": null, "done": false, "elapsed_seconds": 40.204253291973146}
+{"token": 17944, "text": " |", "generation_tokens": 70, "finish_reason": null, "done": false, "elapsed_seconds": 40.263887999986764}
+{"token": 6622, "text": "", "generation_tokens": 71, "finish_reason": null, "done": false, "elapsed_seconds": 40.32523558297544}
+{"token": 2423, "text": " RETAIN", "generation_tokens": 72, "finish_reason": null, "done": false, "elapsed_seconds": 40.379615999991074}
+{"token": 44193, "text": " ...", "generation_tokens": 73, "finish_reason": null, "done": false, "elapsed_seconds": 40.43252087497967}
+{"token": 220, "text": " ROW", "generation_tokens": 74, "finish_reason": null, "done": false, "elapsed_seconds": 40.49693566697533}
+{"token": 16, "text": "", "generation_tokens": 75, "finish_reason": null, "done": false, "elapsed_seconds": 40.55806695797946}
+{"token": 17, "text": "", "generation_tokens": 76, "finish_reason": null, "done": false, "elapsed_seconds": 40.61522591699031}
+{"token": 23, "text": "", "generation_tokens": 77, "finish_reason": null, "done": false, "elapsed_seconds": 40.66968049999559}
+{"token": 735, "text": " 128", "generation_tokens": 78, "finish_reason": null, "done": false, "elapsed_seconds": 40.7309524169832}
+{"token": 17944, "text": " |", "generation_tokens": 79, "finish_reason": null, "done": false, "elapsed_seconds": 40.78161291699507}
+{"token": 6622, "text": "", "generation_tokens": 80, "finish_reason": null, "done": false, "elapsed_seconds": 40.84684254199965}
+{"token": 13, "text": "", "generation_tokens": 81, "finish_reason": null, "done": false, "elapsed_seconds": 40.89982783299638}
+{"token": 14235, "text": " RETAIN.", "generation_tokens": 82, "finish_reason": null, "done": false, "elapsed_seconds": 40.96086316698347}
+{"token": 874, "text": " Need", "generation_tokens": 83, "finish_reason": null, "done": false, "elapsed_seconds": 41.00772212498123}
+{"token": 4799, "text": " no", "generation_tokens": 84, "finish_reason": null, "done": false, "elapsed_seconds": 41.07217933298671}
+{"token": 13, "text": "", "generation_tokens": 85, "finish_reason": null, "done": false, "elapsed_seconds": 41.11708970798645}
+{"token": 12650, "text": " extra.", "generation_tokens": 86, "finish_reason": null, "done": false, "elapsed_seconds": 41.18091433297377}
+{"token": 1132, "text": " Final", "generation_tokens": 87, "finish_reason": null, "done": false, "elapsed_seconds": 41.22569820799981}
+{"token": 1782, "text": " only", "generation_tokens": 88, "finish_reason": null, "done": false, "elapsed_seconds": 41.290685499989195}
+{"token": 4965, "text": " those", "generation_tokens": 89, "finish_reason": null, "done": false, "elapsed_seconds": 41.33547195798019}
+{"token": 13, "text": "", "generation_tokens": 90, "finish_reason": null, "done": false, "elapsed_seconds": 41.39670791698154}
+{"token": 198, "text": "", "generation_tokens": 91, "finish_reason": null, "done": false, "elapsed_seconds": 41.44967862498015}
+{"token": 248069, "text": "", "generation_tokens": 92, "finish_reason": null, "done": false, "elapsed_seconds": 41.51275937497849}
+{"token": 271, "text": "", "generation_tokens": 93, "finish_reason": null, "done": false, "elapsed_seconds": 41.56456137498026}
+{"token": 14654, "text": "", "generation_tokens": 94, "finish_reason": null, "done": false, "elapsed_seconds": 41.61718737499905}
+{"token": 220, "text": " lines.\n</think>\n\nROW", "generation_tokens": 95, "finish_reason": null, "done": false, "elapsed_seconds": 41.682756333000725}
+{"token": 15, "text": "", "generation_tokens": 96, "finish_reason": null, "done": false, "elapsed_seconds": 41.74379312497331}
+{"token": 15, "text": "", "generation_tokens": 97, "finish_reason": null, "done": false, "elapsed_seconds": 41.79904970797361}
+{"token": 16, "text": "", "generation_tokens": 98, "finish_reason": null, "done": false, "elapsed_seconds": 41.8600442079769}
+{"token": 735, "text": " 001", "generation_tokens": 99, "finish_reason": null, "done": false, "elapsed_seconds": 41.91550133298733}
+{"token": 17944, "text": " |", "generation_tokens": 100, "finish_reason": null, "done": false, "elapsed_seconds": 41.97416729197721}
+{"token": 6622, "text": "", "generation_tokens": 101, "finish_reason": null, "done": false, "elapsed_seconds": 42.03350758299348}
+{"token": 198, "text": "", "generation_tokens": 102, "finish_reason": null, "done": false, "elapsed_seconds": 42.08964258298511}
+{"token": 14654, "text": "", "generation_tokens": 103, "finish_reason": null, "done": false, "elapsed_seconds": 42.15142929198919}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 104, "finish_reason": null, "done": false, "elapsed_seconds": 42.20915545799653}
+{"token": 15, "text": "", "generation_tokens": 105, "finish_reason": null, "done": false, "elapsed_seconds": 42.26877370799775}
+{"token": 15, "text": "", "generation_tokens": 106, "finish_reason": null, "done": false, "elapsed_seconds": 42.322050082992064}
+{"token": 17, "text": "", "generation_tokens": 107, "finish_reason": null, "done": false, "elapsed_seconds": 42.383979124977486}
+{"token": 735, "text": " 002", "generation_tokens": 108, "finish_reason": null, "done": false, "elapsed_seconds": 42.43823891697684}
+{"token": 17944, "text": " |", "generation_tokens": 109, "finish_reason": null, "done": false, "elapsed_seconds": 42.501781667000614}
+{"token": 6622, "text": "", "generation_tokens": 110, "finish_reason": null, "done": false, "elapsed_seconds": 42.55377724999562}
+{"token": 198, "text": "", "generation_tokens": 111, "finish_reason": null, "done": false, "elapsed_seconds": 42.61774591699941}
+{"token": 14654, "text": "", "generation_tokens": 112, "finish_reason": null, "done": false, "elapsed_seconds": 42.66484987500007}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 113, "finish_reason": null, "done": false, "elapsed_seconds": 42.729698666982586}
+{"token": 15, "text": "", "generation_tokens": 114, "finish_reason": null, "done": false, "elapsed_seconds": 42.78543487499701}
+{"token": 15, "text": "", "generation_tokens": 115, "finish_reason": null, "done": false, "elapsed_seconds": 42.85003591698478}
+{"token": 18, "text": "", "generation_tokens": 116, "finish_reason": null, "done": false, "elapsed_seconds": 42.89800999997533}
+{"token": 735, "text": " 003", "generation_tokens": 117, "finish_reason": null, "done": false, "elapsed_seconds": 42.96275779197458}
+{"token": 17944, "text": " |", "generation_tokens": 118, "finish_reason": null, "done": false, "elapsed_seconds": 43.011004667001544}
+{"token": 6622, "text": "", "generation_tokens": 119, "finish_reason": null, "done": false, "elapsed_seconds": 43.075360457994975}
+{"token": 198, "text": "", "generation_tokens": 120, "finish_reason": null, "done": false, "elapsed_seconds": 43.121521832974395}
+{"token": 14654, "text": "", "generation_tokens": 121, "finish_reason": null, "done": false, "elapsed_seconds": 43.18323841699748}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 122, "finish_reason": null, "done": false, "elapsed_seconds": 43.23287558299489}
+{"token": 15, "text": "", "generation_tokens": 123, "finish_reason": null, "done": false, "elapsed_seconds": 43.29742574997363}
+{"token": 15, "text": "", "generation_tokens": 124, "finish_reason": null, "done": false, "elapsed_seconds": 43.344895332993474}
+{"token": 19, "text": "", "generation_tokens": 125, "finish_reason": null, "done": false, "elapsed_seconds": 43.409605249995366}
+{"token": 735, "text": " 004", "generation_tokens": 126, "finish_reason": null, "done": false, "elapsed_seconds": 43.458870416972786}
+{"token": 17944, "text": " |", "generation_tokens": 127, "finish_reason": null, "done": false, "elapsed_seconds": 43.51758245797828}
+{"token": 6622, "text": "", "generation_tokens": 128, "finish_reason": null, "done": false, "elapsed_seconds": 43.57402400000137}
+{"token": 198, "text": "", "generation_tokens": 129, "finish_reason": null, "done": false, "elapsed_seconds": 43.63615866698092}
+{"token": 14654, "text": "", "generation_tokens": 130, "finish_reason": null, "done": false, "elapsed_seconds": 43.69132387498394}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 131, "finish_reason": null, "done": false, "elapsed_seconds": 43.74988091699197}
+{"token": 15, "text": "", "generation_tokens": 132, "finish_reason": null, "done": false, "elapsed_seconds": 43.808628499973565}
+{"token": 15, "text": "", "generation_tokens": 133, "finish_reason": null, "done": false, "elapsed_seconds": 43.86699108299217}
+{"token": 20, "text": "", "generation_tokens": 134, "finish_reason": null, "done": false, "elapsed_seconds": 43.92540220799856}
+{"token": 735, "text": " 005", "generation_tokens": 135, "finish_reason": null, "done": false, "elapsed_seconds": 43.98143204199732}
+{"token": 17944, "text": " |", "generation_tokens": 136, "finish_reason": null, "done": false, "elapsed_seconds": 44.04234670798178}
+{"token": 6622, "text": "", "generation_tokens": 137, "finish_reason": null, "done": false, "elapsed_seconds": 44.098216999991564}
+{"token": 198, "text": "", "generation_tokens": 138, "finish_reason": null, "done": false, "elapsed_seconds": 44.1578532079875}
+{"token": 14654, "text": "", "generation_tokens": 139, "finish_reason": null, "done": false, "elapsed_seconds": 44.21008645798429}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 140, "finish_reason": null, "done": false, "elapsed_seconds": 44.275152499991236}
+{"token": 15, "text": "", "generation_tokens": 141, "finish_reason": null, "done": false, "elapsed_seconds": 44.32684354198864}
+{"token": 15, "text": "", "generation_tokens": 142, "finish_reason": null, "done": false, "elapsed_seconds": 44.3926912919851}
+{"token": 21, "text": "", "generation_tokens": 143, "finish_reason": null, "done": false, "elapsed_seconds": 44.43912233298761}
+{"token": 735, "text": " 006", "generation_tokens": 144, "finish_reason": null, "done": false, "elapsed_seconds": 44.50162891700165}
+{"token": 17944, "text": " |", "generation_tokens": 145, "finish_reason": null, "done": false, "elapsed_seconds": 44.544629624986555}
+{"token": 6622, "text": "", "generation_tokens": 146, "finish_reason": null, "done": false, "elapsed_seconds": 44.60993945799419}
+{"token": 198, "text": "", "generation_tokens": 147, "finish_reason": null, "done": false, "elapsed_seconds": 44.654091541975504}
+{"token": 14654, "text": "", "generation_tokens": 148, "finish_reason": null, "done": false, "elapsed_seconds": 44.730574374989374}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 149, "finish_reason": null, "done": false, "elapsed_seconds": 44.78081395800109}
+{"token": 15, "text": "", "generation_tokens": 150, "finish_reason": null, "done": false, "elapsed_seconds": 44.846200125000905}
+{"token": 15, "text": "", "generation_tokens": 151, "finish_reason": null, "done": false, "elapsed_seconds": 44.893914374988526}
+{"token": 22, "text": "", "generation_tokens": 152, "finish_reason": null, "done": false, "elapsed_seconds": 44.95720383297885}
+{"token": 735, "text": " 007", "generation_tokens": 153, "finish_reason": null, "done": false, "elapsed_seconds": 45.005492291995324}
+{"token": 17944, "text": " |", "generation_tokens": 154, "finish_reason": null, "done": false, "elapsed_seconds": 45.069028375000926}
+{"token": 6622, "text": "", "generation_tokens": 155, "finish_reason": null, "done": false, "elapsed_seconds": 45.11497816699557}
+{"token": 198, "text": "", "generation_tokens": 156, "finish_reason": null, "done": false, "elapsed_seconds": 45.17956474999664}
+{"token": 14654, "text": "", "generation_tokens": 157, "finish_reason": null, "done": false, "elapsed_seconds": 45.231551957986085}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 158, "finish_reason": null, "done": false, "elapsed_seconds": 45.29540162498597}
+{"token": 15, "text": "", "generation_tokens": 159, "finish_reason": null, "done": false, "elapsed_seconds": 45.34976283297874}
+{"token": 15, "text": "", "generation_tokens": 160, "finish_reason": null, "done": false, "elapsed_seconds": 45.41218379198108}
+{"token": 23, "text": "", "generation_tokens": 161, "finish_reason": null, "done": false, "elapsed_seconds": 45.46048791697831}
+{"token": 735, "text": " 008", "generation_tokens": 162, "finish_reason": null, "done": false, "elapsed_seconds": 45.524971457984066}
+{"token": 17944, "text": " |", "generation_tokens": 163, "finish_reason": null, "done": false, "elapsed_seconds": 45.576232541992795}
+{"token": 6622, "text": "", "generation_tokens": 164, "finish_reason": null, "done": false, "elapsed_seconds": 45.63826066697948}
+{"token": 198, "text": "", "generation_tokens": 165, "finish_reason": null, "done": false, "elapsed_seconds": 45.68704695798806}
+{"token": 14654, "text": "", "generation_tokens": 166, "finish_reason": null, "done": false, "elapsed_seconds": 45.748050875001354}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 167, "finish_reason": null, "done": false, "elapsed_seconds": 45.801757999986876}
+{"token": 15, "text": "", "generation_tokens": 168, "finish_reason": null, "done": false, "elapsed_seconds": 45.86241879197769}
+{"token": 15, "text": "", "generation_tokens": 169, "finish_reason": null, "done": false, "elapsed_seconds": 45.91914670797996}
+{"token": 24, "text": "", "generation_tokens": 170, "finish_reason": null, "done": false, "elapsed_seconds": 45.98030229198048}
+{"token": 735, "text": " 009", "generation_tokens": 171, "finish_reason": null, "done": false, "elapsed_seconds": 46.03669045798597}
+{"token": 17944, "text": " |", "generation_tokens": 172, "finish_reason": null, "done": false, "elapsed_seconds": 46.08854899997823}
+{"token": 6622, "text": "", "generation_tokens": 173, "finish_reason": null, "done": false, "elapsed_seconds": 46.151038707990665}
+{"token": 198, "text": "", "generation_tokens": 174, "finish_reason": null, "done": false, "elapsed_seconds": 46.201900249987375}
+{"token": 14654, "text": "", "generation_tokens": 175, "finish_reason": null, "done": false, "elapsed_seconds": 46.266400916996645}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 176, "finish_reason": null, "done": false, "elapsed_seconds": 46.315967249975074}
+{"token": 15, "text": "", "generation_tokens": 177, "finish_reason": null, "done": false, "elapsed_seconds": 46.380671666993294}
+{"token": 16, "text": "", "generation_tokens": 178, "finish_reason": null, "done": false, "elapsed_seconds": 46.42785466698115}
+{"token": 15, "text": "", "generation_tokens": 179, "finish_reason": null, "done": false, "elapsed_seconds": 46.490437374974135}
+{"token": 735, "text": " 010", "generation_tokens": 180, "finish_reason": null, "done": false, "elapsed_seconds": 46.53684654197423}
+{"token": 17944, "text": " |", "generation_tokens": 181, "finish_reason": null, "done": false, "elapsed_seconds": 46.59977579198312}
+{"token": 6622, "text": "", "generation_tokens": 182, "finish_reason": null, "done": false, "elapsed_seconds": 46.651571291993605}
+{"token": 198, "text": "", "generation_tokens": 183, "finish_reason": null, "done": false, "elapsed_seconds": 46.71544604198425}
+{"token": 14654, "text": "", "generation_tokens": 184, "finish_reason": null, "done": false, "elapsed_seconds": 46.76675441698171}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 185, "finish_reason": null, "done": false, "elapsed_seconds": 46.83290779197705}
+{"token": 15, "text": "", "generation_tokens": 186, "finish_reason": null, "done": false, "elapsed_seconds": 46.88165395800024}
+{"token": 16, "text": "", "generation_tokens": 187, "finish_reason": null, "done": false, "elapsed_seconds": 46.94319758299389}
+{"token": 16, "text": "", "generation_tokens": 188, "finish_reason": null, "done": false, "elapsed_seconds": 47.00285220798105}
+{"token": 735, "text": " 011", "generation_tokens": 189, "finish_reason": null, "done": false, "elapsed_seconds": 47.06691104199854}
+{"token": 17944, "text": " |", "generation_tokens": 190, "finish_reason": null, "done": false, "elapsed_seconds": 47.113800499995705}
+{"token": 6622, "text": "", "generation_tokens": 191, "finish_reason": null, "done": false, "elapsed_seconds": 47.1780497499858}
+{"token": 198, "text": "", "generation_tokens": 192, "finish_reason": null, "done": false, "elapsed_seconds": 47.2247670419747}
+{"token": 14654, "text": "", "generation_tokens": 193, "finish_reason": null, "done": false, "elapsed_seconds": 47.286200207978254}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 194, "finish_reason": null, "done": false, "elapsed_seconds": 47.337543499976164}
+{"token": 15, "text": "", "generation_tokens": 195, "finish_reason": null, "done": false, "elapsed_seconds": 47.39942716699443}
+{"token": 16, "text": "", "generation_tokens": 196, "finish_reason": null, "done": false, "elapsed_seconds": 47.45289537499775}
+{"token": 17, "text": "", "generation_tokens": 197, "finish_reason": null, "done": false, "elapsed_seconds": 47.512014082982205}
+{"token": 735, "text": " 012", "generation_tokens": 198, "finish_reason": null, "done": false, "elapsed_seconds": 47.57011912498274}
+{"token": 17944, "text": " |", "generation_tokens": 199, "finish_reason": null, "done": false, "elapsed_seconds": 47.62457341697882}
+{"token": 6622, "text": "", "generation_tokens": 200, "finish_reason": null, "done": false, "elapsed_seconds": 47.68533449998358}
+{"token": 198, "text": "", "generation_tokens": 201, "finish_reason": null, "done": false, "elapsed_seconds": 47.73696795798605}
+{"token": 14654, "text": "", "generation_tokens": 202, "finish_reason": null, "done": false, "elapsed_seconds": 47.801478666980984}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 203, "finish_reason": null, "done": false, "elapsed_seconds": 47.85437824999099}
+{"token": 15, "text": "", "generation_tokens": 204, "finish_reason": null, "done": false, "elapsed_seconds": 47.916765457979636}
+{"token": 16, "text": "", "generation_tokens": 205, "finish_reason": null, "done": false, "elapsed_seconds": 47.96131024998613}
+{"token": 18, "text": "", "generation_tokens": 206, "finish_reason": null, "done": false, "elapsed_seconds": 48.02472229200066}
+{"token": 735, "text": " 013", "generation_tokens": 207, "finish_reason": null, "done": false, "elapsed_seconds": 48.070766041986644}
+{"token": 17944, "text": " |", "generation_tokens": 208, "finish_reason": null, "done": false, "elapsed_seconds": 48.135353874997236}
+{"token": 6622, "text": "", "generation_tokens": 209, "finish_reason": null, "done": false, "elapsed_seconds": 48.183022749988595}
+{"token": 198, "text": "", "generation_tokens": 210, "finish_reason": null, "done": false, "elapsed_seconds": 48.243864499992924}
+{"token": 14654, "text": "", "generation_tokens": 211, "finish_reason": null, "done": false, "elapsed_seconds": 48.29463766698609}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 212, "finish_reason": null, "done": false, "elapsed_seconds": 48.35819299999275}
+{"token": 15, "text": "", "generation_tokens": 213, "finish_reason": null, "done": false, "elapsed_seconds": 48.410830624983646}
+{"token": 16, "text": "", "generation_tokens": 214, "finish_reason": null, "done": false, "elapsed_seconds": 48.46910950000165}
+{"token": 19, "text": "", "generation_tokens": 215, "finish_reason": null, "done": false, "elapsed_seconds": 48.526149541983614}
+{"token": 735, "text": " 014", "generation_tokens": 216, "finish_reason": null, "done": false, "elapsed_seconds": 48.58322437497554}
+{"token": 17944, "text": " |", "generation_tokens": 217, "finish_reason": null, "done": false, "elapsed_seconds": 48.64234900000156}
+{"token": 6622, "text": "", "generation_tokens": 218, "finish_reason": null, "done": false, "elapsed_seconds": 48.6984980829875}
+{"token": 198, "text": "", "generation_tokens": 219, "finish_reason": null, "done": false, "elapsed_seconds": 48.75924904199201}
+{"token": 14654, "text": "", "generation_tokens": 220, "finish_reason": null, "done": false, "elapsed_seconds": 48.80681820798782}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 221, "finish_reason": null, "done": false, "elapsed_seconds": 48.87211070797639}
+{"token": 15, "text": "", "generation_tokens": 222, "finish_reason": null, "done": false, "elapsed_seconds": 48.9241156669741}
+{"token": 16, "text": "", "generation_tokens": 223, "finish_reason": null, "done": false, "elapsed_seconds": 48.990665374993114}
+{"token": 20, "text": "", "generation_tokens": 224, "finish_reason": null, "done": false, "elapsed_seconds": 49.0430633329961}
+{"token": 735, "text": " 015", "generation_tokens": 225, "finish_reason": null, "done": false, "elapsed_seconds": 49.10950820799917}
+{"token": 17944, "text": " |", "generation_tokens": 226, "finish_reason": null, "done": false, "elapsed_seconds": 49.152598957996815}
+{"token": 6622, "text": "", "generation_tokens": 227, "finish_reason": null, "done": false, "elapsed_seconds": 49.214806791977026}
+{"token": 198, "text": "", "generation_tokens": 228, "finish_reason": null, "done": false, "elapsed_seconds": 49.264870582992444}
+{"token": 14654, "text": "", "generation_tokens": 229, "finish_reason": null, "done": false, "elapsed_seconds": 49.32726554200053}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 230, "finish_reason": null, "done": false, "elapsed_seconds": 49.37821304198587}
+{"token": 15, "text": "", "generation_tokens": 231, "finish_reason": null, "done": false, "elapsed_seconds": 49.443912291986635}
+{"token": 16, "text": "", "generation_tokens": 232, "finish_reason": null, "done": false, "elapsed_seconds": 49.506999416975304}
+{"token": 21, "text": "", "generation_tokens": 233, "finish_reason": null, "done": false, "elapsed_seconds": 49.56852829197305}
+{"token": 735, "text": " 016", "generation_tokens": 234, "finish_reason": null, "done": false, "elapsed_seconds": 49.61578133297735}
+{"token": 17944, "text": " |", "generation_tokens": 235, "finish_reason": null, "done": false, "elapsed_seconds": 49.678498957975535}
+{"token": 6622, "text": "", "generation_tokens": 236, "finish_reason": null, "done": false, "elapsed_seconds": 49.72759099997347}
+{"token": 198, "text": "", "generation_tokens": 237, "finish_reason": null, "done": false, "elapsed_seconds": 49.789871624991065}
+{"token": 14654, "text": "", "generation_tokens": 238, "finish_reason": null, "done": false, "elapsed_seconds": 49.839408791973256}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 239, "finish_reason": null, "done": false, "elapsed_seconds": 49.9032944169885}
+{"token": 15, "text": "", "generation_tokens": 240, "finish_reason": null, "done": false, "elapsed_seconds": 49.95141224999679}
+{"token": 16, "text": "", "generation_tokens": 241, "finish_reason": null, "done": false, "elapsed_seconds": 50.01419362498564}
+{"token": 22, "text": "", "generation_tokens": 242, "finish_reason": null, "done": false, "elapsed_seconds": 50.067203624988906}
+{"token": 735, "text": " 017", "generation_tokens": 243, "finish_reason": null, "done": false, "elapsed_seconds": 50.13055995799368}
+{"token": 17944, "text": " |", "generation_tokens": 244, "finish_reason": null, "done": false, "elapsed_seconds": 50.1822038749815}
+{"token": 6622, "text": "", "generation_tokens": 245, "finish_reason": null, "done": false, "elapsed_seconds": 50.242209832998924}
+{"token": 198, "text": "", "generation_tokens": 246, "finish_reason": null, "done": false, "elapsed_seconds": 50.3000491669809}
+{"token": 14654, "text": "", "generation_tokens": 247, "finish_reason": null, "done": false, "elapsed_seconds": 50.35395424999297}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 248, "finish_reason": null, "done": false, "elapsed_seconds": 50.417915707977954}
+{"token": 15, "text": "", "generation_tokens": 249, "finish_reason": null, "done": false, "elapsed_seconds": 50.47705916699488}
+{"token": 16, "text": "", "generation_tokens": 250, "finish_reason": null, "done": false, "elapsed_seconds": 50.53492274999735}
+{"token": 23, "text": "", "generation_tokens": 251, "finish_reason": null, "done": false, "elapsed_seconds": 50.58803600000101}
+{"token": 735, "text": " 018", "generation_tokens": 252, "finish_reason": null, "done": false, "elapsed_seconds": 50.65212829198572}
+{"token": 17944, "text": " |", "generation_tokens": 253, "finish_reason": null, "done": false, "elapsed_seconds": 50.70436937498744}
+{"token": 6622, "text": "", "generation_tokens": 254, "finish_reason": null, "done": false, "elapsed_seconds": 50.76736383300158}
+{"token": 198, "text": "", "generation_tokens": 255, "finish_reason": null, "done": false, "elapsed_seconds": 50.817625957977725}
+{"token": 14654, "text": "", "generation_tokens": 256, "finish_reason": null, "done": false, "elapsed_seconds": 50.87883129197871}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 257, "finish_reason": null, "done": false, "elapsed_seconds": 50.938525457982905}
+{"token": 15, "text": "", "generation_tokens": 258, "finish_reason": null, "done": false, "elapsed_seconds": 51.008875291998265}
+{"token": 16, "text": "", "generation_tokens": 259, "finish_reason": null, "done": false, "elapsed_seconds": 51.06637437499012}
+{"token": 24, "text": "", "generation_tokens": 260, "finish_reason": null, "done": false, "elapsed_seconds": 51.12624112499179}
+{"token": 735, "text": " 019", "generation_tokens": 261, "finish_reason": null, "done": false, "elapsed_seconds": 51.18118716697791}
+{"token": 17944, "text": " |", "generation_tokens": 262, "finish_reason": null, "done": false, "elapsed_seconds": 51.24409937497694}
+{"token": 6622, "text": "", "generation_tokens": 263, "finish_reason": null, "done": false, "elapsed_seconds": 51.2942959999782}
+{"token": 198, "text": "", "generation_tokens": 264, "finish_reason": null, "done": false, "elapsed_seconds": 51.35914249997586}
+{"token": 14654, "text": "", "generation_tokens": 265, "finish_reason": null, "done": false, "elapsed_seconds": 51.40858291697805}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 266, "finish_reason": null, "done": false, "elapsed_seconds": 51.47203245799756}
+{"token": 15, "text": "", "generation_tokens": 267, "finish_reason": null, "done": false, "elapsed_seconds": 51.51548804200138}
+{"token": 17, "text": "", "generation_tokens": 268, "finish_reason": null, "done": false, "elapsed_seconds": 51.57701691699913}
+{"token": 15, "text": "", "generation_tokens": 269, "finish_reason": null, "done": false, "elapsed_seconds": 51.62734533299226}
+{"token": 735, "text": " 020", "generation_tokens": 270, "finish_reason": null, "done": false, "elapsed_seconds": 51.69097124997643}
+{"token": 17944, "text": " |", "generation_tokens": 271, "finish_reason": null, "done": false, "elapsed_seconds": 51.739655249984935}
+{"token": 6622, "text": "", "generation_tokens": 272, "finish_reason": null, "done": false, "elapsed_seconds": 51.801413249981124}
+{"token": 198, "text": "", "generation_tokens": 273, "finish_reason": null, "done": false, "elapsed_seconds": 51.85024729199358}
+{"token": 14654, "text": "", "generation_tokens": 274, "finish_reason": null, "done": false, "elapsed_seconds": 51.91055720800068}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 275, "finish_reason": null, "done": false, "elapsed_seconds": 51.96898212499218}
+{"token": 15, "text": "", "generation_tokens": 276, "finish_reason": null, "done": false, "elapsed_seconds": 52.0276162919763}
+{"token": 17, "text": "", "generation_tokens": 277, "finish_reason": null, "done": false, "elapsed_seconds": 52.08065154199721}
+{"token": 16, "text": "", "generation_tokens": 278, "finish_reason": null, "done": false, "elapsed_seconds": 52.13882766698953}
+{"token": 735, "text": " 021", "generation_tokens": 279, "finish_reason": null, "done": false, "elapsed_seconds": 52.19387637497857}
+{"token": 17944, "text": " |", "generation_tokens": 280, "finish_reason": null, "done": false, "elapsed_seconds": 52.25195308297407}
+{"token": 6622, "text": "", "generation_tokens": 281, "finish_reason": null, "done": false, "elapsed_seconds": 52.310924791992875}
+{"token": 198, "text": "", "generation_tokens": 282, "finish_reason": null, "done": false, "elapsed_seconds": 52.37386612498085}
+{"token": 14654, "text": "", "generation_tokens": 283, "finish_reason": null, "done": false, "elapsed_seconds": 52.429842416982865}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 284, "finish_reason": null, "done": false, "elapsed_seconds": 52.48825837500044}
+{"token": 15, "text": "", "generation_tokens": 285, "finish_reason": null, "done": false, "elapsed_seconds": 52.54604816698702}
+{"token": 17, "text": "", "generation_tokens": 286, "finish_reason": null, "done": false, "elapsed_seconds": 52.60598083297373}
+{"token": 17, "text": "", "generation_tokens": 287, "finish_reason": null, "done": false, "elapsed_seconds": 52.66630412498489}
+{"token": 735, "text": " 022", "generation_tokens": 288, "finish_reason": null, "done": false, "elapsed_seconds": 52.72862012498081}
+{"token": 17944, "text": " |", "generation_tokens": 289, "finish_reason": null, "done": false, "elapsed_seconds": 52.783548999985214}
+{"token": 6622, "text": "", "generation_tokens": 290, "finish_reason": null, "done": false, "elapsed_seconds": 52.84647708298871}
+{"token": 198, "text": "", "generation_tokens": 291, "finish_reason": null, "done": false, "elapsed_seconds": 52.903332874993794}
+{"token": 14654, "text": "", "generation_tokens": 292, "finish_reason": null, "done": false, "elapsed_seconds": 52.96050666697556}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 293, "finish_reason": null, "done": false, "elapsed_seconds": 53.02008254197426}
+{"token": 15, "text": "", "generation_tokens": 294, "finish_reason": null, "done": false, "elapsed_seconds": 53.08095662499545}
+{"token": 17, "text": "", "generation_tokens": 295, "finish_reason": null, "done": false, "elapsed_seconds": 53.137182499980554}
+{"token": 18, "text": "", "generation_tokens": 296, "finish_reason": null, "done": false, "elapsed_seconds": 53.19972091697855}
+{"token": 735, "text": " 023", "generation_tokens": 297, "finish_reason": null, "done": false, "elapsed_seconds": 53.2545734999876}
+{"token": 17944, "text": " |", "generation_tokens": 298, "finish_reason": null, "done": false, "elapsed_seconds": 53.31088366699987}
+{"token": 6622, "text": "", "generation_tokens": 299, "finish_reason": null, "done": false, "elapsed_seconds": 53.373345374973724}
+{"token": 198, "text": "", "generation_tokens": 300, "finish_reason": null, "done": false, "elapsed_seconds": 53.43262183299521}
+{"token": 14654, "text": "", "generation_tokens": 301, "finish_reason": null, "done": false, "elapsed_seconds": 53.49123862499255}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 302, "finish_reason": null, "done": false, "elapsed_seconds": 53.54934604198206}
+{"token": 15, "text": "", "generation_tokens": 303, "finish_reason": null, "done": false, "elapsed_seconds": 53.6080504579877}
+{"token": 17, "text": "", "generation_tokens": 304, "finish_reason": null, "done": false, "elapsed_seconds": 53.654600499983644}
+{"token": 19, "text": "", "generation_tokens": 305, "finish_reason": null, "done": false, "elapsed_seconds": 53.7184854579973}
+{"token": 735, "text": " 024", "generation_tokens": 306, "finish_reason": null, "done": false, "elapsed_seconds": 53.77670416698675}
+{"token": 17944, "text": " |", "generation_tokens": 307, "finish_reason": null, "done": false, "elapsed_seconds": 53.84650587500073}
+{"token": 6622, "text": "", "generation_tokens": 308, "finish_reason": null, "done": false, "elapsed_seconds": 53.90959329198813}
+{"token": 198, "text": "", "generation_tokens": 309, "finish_reason": null, "done": false, "elapsed_seconds": 53.96163933299249}
+{"token": 14654, "text": "", "generation_tokens": 310, "finish_reason": null, "done": false, "elapsed_seconds": 54.023917624988826}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 311, "finish_reason": null, "done": false, "elapsed_seconds": 54.076775707973866}
+{"token": 15, "text": "", "generation_tokens": 312, "finish_reason": null, "done": false, "elapsed_seconds": 54.138430791994324}
+{"token": 17, "text": "", "generation_tokens": 313, "finish_reason": null, "done": false, "elapsed_seconds": 54.19150629200158}
+{"token": 20, "text": "", "generation_tokens": 314, "finish_reason": null, "done": false, "elapsed_seconds": 54.25192104198504}
+{"token": 735, "text": " 025", "generation_tokens": 315, "finish_reason": null, "done": false, "elapsed_seconds": 54.3072950419737}
+{"token": 17944, "text": " |", "generation_tokens": 316, "finish_reason": null, "done": false, "elapsed_seconds": 54.36786399999983}
+{"token": 6622, "text": "", "generation_tokens": 317, "finish_reason": null, "done": false, "elapsed_seconds": 54.42467824998312}
+{"token": 198, "text": "", "generation_tokens": 318, "finish_reason": null, "done": false, "elapsed_seconds": 54.485129082982894}
+{"token": 14654, "text": "", "generation_tokens": 319, "finish_reason": null, "done": false, "elapsed_seconds": 54.54054470799747}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 320, "finish_reason": null, "done": false, "elapsed_seconds": 54.60089229198638}
+{"token": 15, "text": "", "generation_tokens": 321, "finish_reason": null, "done": false, "elapsed_seconds": 54.65768591698725}
+{"token": 17, "text": "", "generation_tokens": 322, "finish_reason": null, "done": false, "elapsed_seconds": 54.71705437498167}
+{"token": 21, "text": "", "generation_tokens": 323, "finish_reason": null, "done": false, "elapsed_seconds": 54.77303087498876}
+{"token": 735, "text": " 026", "generation_tokens": 324, "finish_reason": null, "done": false, "elapsed_seconds": 54.834690499992575}
+{"token": 17944, "text": " |", "generation_tokens": 325, "finish_reason": null, "done": false, "elapsed_seconds": 54.889471207978204}
+{"token": 6622, "text": "", "generation_tokens": 326, "finish_reason": null, "done": false, "elapsed_seconds": 54.9511215419916}
+{"token": 198, "text": "", "generation_tokens": 327, "finish_reason": null, "done": false, "elapsed_seconds": 55.00499137499719}
+{"token": 14654, "text": "", "generation_tokens": 328, "finish_reason": null, "done": false, "elapsed_seconds": 55.06804399998509}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 329, "finish_reason": null, "done": false, "elapsed_seconds": 55.12130858298042}
+{"token": 15, "text": "", "generation_tokens": 330, "finish_reason": null, "done": false, "elapsed_seconds": 55.1827022919897}
+{"token": 17, "text": "", "generation_tokens": 331, "finish_reason": null, "done": false, "elapsed_seconds": 55.23685783299152}
+{"token": 22, "text": "", "generation_tokens": 332, "finish_reason": null, "done": false, "elapsed_seconds": 55.2976051250007}
+{"token": 735, "text": " 027", "generation_tokens": 333, "finish_reason": null, "done": false, "elapsed_seconds": 55.3541180829925}
+{"token": 17944, "text": " |", "generation_tokens": 334, "finish_reason": null, "done": false, "elapsed_seconds": 55.414757541992}
+{"token": 6622, "text": "", "generation_tokens": 335, "finish_reason": null, "done": false, "elapsed_seconds": 55.47417399997357}
+{"token": 198, "text": "", "generation_tokens": 336, "finish_reason": null, "done": false, "elapsed_seconds": 55.53255241698935}
+{"token": 14654, "text": "", "generation_tokens": 337, "finish_reason": null, "done": false, "elapsed_seconds": 55.593209082988324}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 338, "finish_reason": null, "done": false, "elapsed_seconds": 55.65421629199409}
+{"token": 15, "text": "", "generation_tokens": 339, "finish_reason": null, "done": false, "elapsed_seconds": 55.70898191697779}
+{"token": 17, "text": "", "generation_tokens": 340, "finish_reason": null, "done": false, "elapsed_seconds": 55.76878216699697}
+{"token": 23, "text": "", "generation_tokens": 341, "finish_reason": null, "done": false, "elapsed_seconds": 55.82490987499477}
+{"token": 735, "text": " 028", "generation_tokens": 342, "finish_reason": null, "done": false, "elapsed_seconds": 55.885415332973935}
+{"token": 17944, "text": " |", "generation_tokens": 343, "finish_reason": null, "done": false, "elapsed_seconds": 55.94214470798033}
+{"token": 6622, "text": "", "generation_tokens": 344, "finish_reason": null, "done": false, "elapsed_seconds": 56.00190199998906}
+{"token": 198, "text": "", "generation_tokens": 345, "finish_reason": null, "done": false, "elapsed_seconds": 56.05992191698169}
+{"token": 14654, "text": "", "generation_tokens": 346, "finish_reason": null, "done": false, "elapsed_seconds": 56.11907587497262}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 347, "finish_reason": null, "done": false, "elapsed_seconds": 56.17595995799638}
+{"token": 15, "text": "", "generation_tokens": 348, "finish_reason": null, "done": false, "elapsed_seconds": 56.23692995798774}
+{"token": 17, "text": "", "generation_tokens": 349, "finish_reason": null, "done": false, "elapsed_seconds": 56.291724457987584}
+{"token": 24, "text": "", "generation_tokens": 350, "finish_reason": null, "done": false, "elapsed_seconds": 56.34994766698219}
+{"token": 735, "text": " 029", "generation_tokens": 351, "finish_reason": null, "done": false, "elapsed_seconds": 56.41017745799036}
+{"token": 17944, "text": " |", "generation_tokens": 352, "finish_reason": null, "done": false, "elapsed_seconds": 56.46793970797444}
+{"token": 6622, "text": "", "generation_tokens": 353, "finish_reason": null, "done": false, "elapsed_seconds": 56.52749633300118}
+{"token": 198, "text": "", "generation_tokens": 354, "finish_reason": null, "done": false, "elapsed_seconds": 56.58764945800067}
+{"token": 14654, "text": "", "generation_tokens": 355, "finish_reason": null, "done": false, "elapsed_seconds": 56.645249416993465}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 356, "finish_reason": null, "done": false, "elapsed_seconds": 56.70573320798576}
+{"token": 15, "text": "", "generation_tokens": 357, "finish_reason": null, "done": false, "elapsed_seconds": 56.762228957988555}
+{"token": 18, "text": "", "generation_tokens": 358, "finish_reason": null, "done": false, "elapsed_seconds": 56.82355991698569}
+{"token": 15, "text": "", "generation_tokens": 359, "finish_reason": null, "done": false, "elapsed_seconds": 56.88583604199812}
+{"token": 735, "text": " 030", "generation_tokens": 360, "finish_reason": null, "done": false, "elapsed_seconds": 56.94855087497854}
+{"token": 17944, "text": " |", "generation_tokens": 361, "finish_reason": null, "done": false, "elapsed_seconds": 56.99813524997444}
+{"token": 6622, "text": "", "generation_tokens": 362, "finish_reason": null, "done": false, "elapsed_seconds": 57.06441895797616}
+{"token": 198, "text": "", "generation_tokens": 363, "finish_reason": null, "done": false, "elapsed_seconds": 57.11874174998957}
+{"token": 14654, "text": "", "generation_tokens": 364, "finish_reason": null, "done": false, "elapsed_seconds": 57.18325195799116}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 365, "finish_reason": null, "done": false, "elapsed_seconds": 57.23058829197544}
+{"token": 15, "text": "", "generation_tokens": 366, "finish_reason": null, "done": false, "elapsed_seconds": 57.29435245797504}
+{"token": 18, "text": "", "generation_tokens": 367, "finish_reason": null, "done": false, "elapsed_seconds": 57.346281749982154}
+{"token": 16, "text": "", "generation_tokens": 368, "finish_reason": null, "done": false, "elapsed_seconds": 57.411557457991876}
+{"token": 735, "text": " 031", "generation_tokens": 369, "finish_reason": null, "done": false, "elapsed_seconds": 57.461379291984485}
+{"token": 17944, "text": " |", "generation_tokens": 370, "finish_reason": null, "done": false, "elapsed_seconds": 57.52449629199691}
+{"token": 6622, "text": "", "generation_tokens": 371, "finish_reason": null, "done": false, "elapsed_seconds": 57.57726987497881}
+{"token": 198, "text": "", "generation_tokens": 372, "finish_reason": null, "done": false, "elapsed_seconds": 57.63606599997729}
+{"token": 14654, "text": "", "generation_tokens": 373, "finish_reason": null, "done": false, "elapsed_seconds": 57.69308145798277}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 374, "finish_reason": null, "done": false, "elapsed_seconds": 57.752218707988504}
+{"token": 15, "text": "", "generation_tokens": 375, "finish_reason": null, "done": false, "elapsed_seconds": 57.808698457985884}
+{"token": 18, "text": "", "generation_tokens": 376, "finish_reason": null, "done": false, "elapsed_seconds": 57.867609582986915}
+{"token": 17, "text": "", "generation_tokens": 377, "finish_reason": null, "done": false, "elapsed_seconds": 57.92725424998207}
+{"token": 735, "text": " 032", "generation_tokens": 378, "finish_reason": null, "done": false, "elapsed_seconds": 57.98603033297695}
+{"token": 17944, "text": " |", "generation_tokens": 379, "finish_reason": null, "done": false, "elapsed_seconds": 58.043558166973526}
+{"token": 6622, "text": "", "generation_tokens": 380, "finish_reason": null, "done": false, "elapsed_seconds": 58.103954124992015}
+{"token": 198, "text": "", "generation_tokens": 381, "finish_reason": null, "done": false, "elapsed_seconds": 58.160798749973765}
+{"token": 14654, "text": "", "generation_tokens": 382, "finish_reason": null, "done": false, "elapsed_seconds": 58.221295999974245}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 383, "finish_reason": null, "done": false, "elapsed_seconds": 58.279125332977856}
+{"token": 15, "text": "", "generation_tokens": 384, "finish_reason": null, "done": false, "elapsed_seconds": 58.33737395799835}
+{"token": 18, "text": "", "generation_tokens": 385, "finish_reason": null, "done": false, "elapsed_seconds": 58.39585199998692}
+{"token": 18, "text": "", "generation_tokens": 386, "finish_reason": null, "done": false, "elapsed_seconds": 58.45468445797451}
+{"token": 735, "text": " 033", "generation_tokens": 387, "finish_reason": null, "done": false, "elapsed_seconds": 58.5150375419762}
+{"token": 17944, "text": " |", "generation_tokens": 388, "finish_reason": null, "done": false, "elapsed_seconds": 58.56960429198807}
+{"token": 6622, "text": "", "generation_tokens": 389, "finish_reason": null, "done": false, "elapsed_seconds": 58.63205037498847}
+{"token": 198, "text": "", "generation_tokens": 390, "finish_reason": null, "done": false, "elapsed_seconds": 58.68594124997617}
+{"token": 14654, "text": "", "generation_tokens": 391, "finish_reason": null, "done": false, "elapsed_seconds": 58.74939499999164}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 392, "finish_reason": null, "done": false, "elapsed_seconds": 58.79686337499879}
+{"token": 15, "text": "", "generation_tokens": 393, "finish_reason": null, "done": false, "elapsed_seconds": 58.86046958298539}
+{"token": 18, "text": "", "generation_tokens": 394, "finish_reason": null, "done": false, "elapsed_seconds": 58.902638624975225}
+{"token": 19, "text": "", "generation_tokens": 395, "finish_reason": null, "done": false, "elapsed_seconds": 58.9661574169877}
+{"token": 735, "text": " 034", "generation_tokens": 396, "finish_reason": null, "done": false, "elapsed_seconds": 59.01851749999332}
+{"token": 17944, "text": " |", "generation_tokens": 397, "finish_reason": null, "done": false, "elapsed_seconds": 59.08038720799959}
+{"token": 6622, "text": "", "generation_tokens": 398, "finish_reason": null, "done": false, "elapsed_seconds": 59.137956249993294}
+{"token": 198, "text": "", "generation_tokens": 399, "finish_reason": null, "done": false, "elapsed_seconds": 59.20175916698645}
+{"token": 14654, "text": "", "generation_tokens": 400, "finish_reason": null, "done": false, "elapsed_seconds": 59.24967491699499}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 401, "finish_reason": null, "done": false, "elapsed_seconds": 59.31246783299139}
+{"token": 15, "text": "", "generation_tokens": 402, "finish_reason": null, "done": false, "elapsed_seconds": 59.36636637497577}
+{"token": 18, "text": "", "generation_tokens": 403, "finish_reason": null, "done": false, "elapsed_seconds": 59.42948737498955}
+{"token": 20, "text": "", "generation_tokens": 404, "finish_reason": null, "done": false, "elapsed_seconds": 59.48333904199535}
+{"token": 735, "text": " 035", "generation_tokens": 405, "finish_reason": null, "done": false, "elapsed_seconds": 59.538912582997}
+{"token": 17944, "text": " |", "generation_tokens": 406, "finish_reason": null, "done": false, "elapsed_seconds": 59.6006045419781}
+{"token": 6622, "text": "", "generation_tokens": 407, "finish_reason": null, "done": false, "elapsed_seconds": 59.66030512499856}
+{"token": 198, "text": "", "generation_tokens": 408, "finish_reason": null, "done": false, "elapsed_seconds": 59.71891358299763}
+{"token": 14654, "text": "", "generation_tokens": 409, "finish_reason": null, "done": false, "elapsed_seconds": 59.75622174999444}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 410, "finish_reason": null, "done": false, "elapsed_seconds": 59.81936462500016}
+{"token": 15, "text": "", "generation_tokens": 411, "finish_reason": null, "done": false, "elapsed_seconds": 59.87657091699657}
+{"token": 18, "text": "", "generation_tokens": 412, "finish_reason": null, "done": false, "elapsed_seconds": 59.94162962498376}
+{"token": 21, "text": "", "generation_tokens": 413, "finish_reason": null, "done": false, "elapsed_seconds": 59.99169829199673}
+{"token": 735, "text": " 036", "generation_tokens": 414, "finish_reason": null, "done": false, "elapsed_seconds": 60.055484291980974}
+{"token": 17944, "text": " |", "generation_tokens": 415, "finish_reason": null, "done": false, "elapsed_seconds": 60.10562099999515}
+{"token": 6622, "text": "", "generation_tokens": 416, "finish_reason": null, "done": false, "elapsed_seconds": 60.16713570797583}
+{"token": 198, "text": "", "generation_tokens": 417, "finish_reason": null, "done": false, "elapsed_seconds": 60.215250499983085}
+{"token": 14654, "text": "", "generation_tokens": 418, "finish_reason": null, "done": false, "elapsed_seconds": 60.279171791975386}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 419, "finish_reason": null, "done": false, "elapsed_seconds": 60.32966183297685}
+{"token": 15, "text": "", "generation_tokens": 420, "finish_reason": null, "done": false, "elapsed_seconds": 60.388406082987785}
+{"token": 18, "text": "", "generation_tokens": 421, "finish_reason": null, "done": false, "elapsed_seconds": 60.44844095798908}
+{"token": 22, "text": "", "generation_tokens": 422, "finish_reason": null, "done": false, "elapsed_seconds": 60.52097754197894}
+{"token": 735, "text": " 037", "generation_tokens": 423, "finish_reason": null, "done": false, "elapsed_seconds": 60.57053891697433}
+{"token": 17944, "text": " |", "generation_tokens": 424, "finish_reason": null, "done": false, "elapsed_seconds": 60.63558545798878}
+{"token": 6622, "text": "", "generation_tokens": 425, "finish_reason": null, "done": false, "elapsed_seconds": 60.68493841699092}
+{"token": 198, "text": "", "generation_tokens": 426, "finish_reason": null, "done": false, "elapsed_seconds": 60.74777045799419}
+{"token": 14654, "text": "", "generation_tokens": 427, "finish_reason": null, "done": false, "elapsed_seconds": 60.80008687498048}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 428, "finish_reason": null, "done": false, "elapsed_seconds": 60.85938170799636}
+{"token": 15, "text": "", "generation_tokens": 429, "finish_reason": null, "done": false, "elapsed_seconds": 60.91872416698607}
+{"token": 18, "text": "", "generation_tokens": 430, "finish_reason": null, "done": false, "elapsed_seconds": 60.97952237498248}
+{"token": 23, "text": "", "generation_tokens": 431, "finish_reason": null, "done": false, "elapsed_seconds": 61.03615574998548}
+{"token": 735, "text": " 038", "generation_tokens": 432, "finish_reason": null, "done": false, "elapsed_seconds": 61.09683758299798}
+{"token": 17944, "text": " |", "generation_tokens": 433, "finish_reason": null, "done": false, "elapsed_seconds": 61.15111233299831}
+{"token": 6622, "text": "", "generation_tokens": 434, "finish_reason": null, "done": false, "elapsed_seconds": 61.20898083297652}
+{"token": 198, "text": "", "generation_tokens": 435, "finish_reason": null, "done": false, "elapsed_seconds": 61.26972474998911}
+{"token": 14654, "text": "", "generation_tokens": 436, "finish_reason": null, "done": false, "elapsed_seconds": 61.32403587497538}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 437, "finish_reason": null, "done": false, "elapsed_seconds": 61.387985541980015}
+{"token": 15, "text": "", "generation_tokens": 438, "finish_reason": null, "done": false, "elapsed_seconds": 61.43940012497478}
+{"token": 18, "text": "", "generation_tokens": 439, "finish_reason": null, "done": false, "elapsed_seconds": 61.505542749975575}
+{"token": 24, "text": "", "generation_tokens": 440, "finish_reason": null, "done": false, "elapsed_seconds": 61.555643416999374}
+{"token": 735, "text": " 039", "generation_tokens": 441, "finish_reason": null, "done": false, "elapsed_seconds": 61.61800379198394}
+{"token": 17944, "text": " |", "generation_tokens": 442, "finish_reason": null, "done": false, "elapsed_seconds": 61.6666656669986}
+{"token": 6622, "text": "", "generation_tokens": 443, "finish_reason": null, "done": false, "elapsed_seconds": 61.73121020797407}
+{"token": 198, "text": "", "generation_tokens": 444, "finish_reason": null, "done": false, "elapsed_seconds": 61.7740474579914}
+{"token": 14654, "text": "", "generation_tokens": 445, "finish_reason": null, "done": false, "elapsed_seconds": 61.83570558298379}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 446, "finish_reason": null, "done": false, "elapsed_seconds": 61.88698591699358}
+{"token": 15, "text": "", "generation_tokens": 447, "finish_reason": null, "done": false, "elapsed_seconds": 61.95108595798956}
+{"token": 19, "text": "", "generation_tokens": 448, "finish_reason": null, "done": false, "elapsed_seconds": 62.00131795799825}
+{"token": 15, "text": "", "generation_tokens": 449, "finish_reason": null, "done": false, "elapsed_seconds": 62.06385366700124}
+{"token": 735, "text": " 040", "generation_tokens": 450, "finish_reason": null, "done": false, "elapsed_seconds": 62.11448470799951}
+{"token": 17944, "text": " |", "generation_tokens": 451, "finish_reason": null, "done": false, "elapsed_seconds": 62.17610512499232}
+{"token": 6622, "text": "", "generation_tokens": 452, "finish_reason": null, "done": false, "elapsed_seconds": 62.22931474997313}
+{"token": 198, "text": "", "generation_tokens": 453, "finish_reason": null, "done": false, "elapsed_seconds": 62.28581049997592}
+{"token": 14654, "text": "", "generation_tokens": 454, "finish_reason": null, "done": false, "elapsed_seconds": 62.34588062498369}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 455, "finish_reason": null, "done": false, "elapsed_seconds": 62.39515624998603}
+{"token": 15, "text": "", "generation_tokens": 456, "finish_reason": null, "done": false, "elapsed_seconds": 62.461620624992065}
+{"token": 19, "text": "", "generation_tokens": 457, "finish_reason": null, "done": false, "elapsed_seconds": 62.50969274999807}
+{"token": 16, "text": "", "generation_tokens": 458, "finish_reason": null, "done": false, "elapsed_seconds": 62.57905145798577}
+{"token": 735, "text": " 041", "generation_tokens": 459, "finish_reason": null, "done": false, "elapsed_seconds": 62.62803520797752}
+{"token": 17944, "text": " |", "generation_tokens": 460, "finish_reason": null, "done": false, "elapsed_seconds": 62.694647541997256}
+{"token": 6622, "text": "", "generation_tokens": 461, "finish_reason": null, "done": false, "elapsed_seconds": 62.73996704199817}
+{"token": 198, "text": "", "generation_tokens": 462, "finish_reason": null, "done": false, "elapsed_seconds": 62.80418770798133}
+{"token": 14654, "text": "", "generation_tokens": 463, "finish_reason": null, "done": false, "elapsed_seconds": 62.85529687500093}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 464, "finish_reason": null, "done": false, "elapsed_seconds": 62.92128291699919}
+{"token": 15, "text": "", "generation_tokens": 465, "finish_reason": null, "done": false, "elapsed_seconds": 62.96705549999024}
+{"token": 19, "text": "", "generation_tokens": 466, "finish_reason": null, "done": false, "elapsed_seconds": 63.026158416992985}
+{"token": 17, "text": "", "generation_tokens": 467, "finish_reason": null, "done": false, "elapsed_seconds": 63.07204387499951}
+{"token": 735, "text": " 042", "generation_tokens": 468, "finish_reason": null, "done": false, "elapsed_seconds": 63.12634687498212}
+{"token": 17944, "text": " |", "generation_tokens": 469, "finish_reason": null, "done": false, "elapsed_seconds": 63.18116608299897}
+{"token": 6622, "text": "", "generation_tokens": 470, "finish_reason": null, "done": false, "elapsed_seconds": 63.23685329197906}
+{"token": 198, "text": "", "generation_tokens": 471, "finish_reason": null, "done": false, "elapsed_seconds": 63.29315108299488}
+{"token": 14654, "text": "", "generation_tokens": 472, "finish_reason": null, "done": false, "elapsed_seconds": 63.352671874978114}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 473, "finish_reason": null, "done": false, "elapsed_seconds": 63.40952158297296}
+{"token": 15, "text": "", "generation_tokens": 474, "finish_reason": null, "done": false, "elapsed_seconds": 63.46858395799063}
+{"token": 19, "text": "", "generation_tokens": 475, "finish_reason": null, "done": false, "elapsed_seconds": 63.52636908297427}
+{"token": 18, "text": "", "generation_tokens": 476, "finish_reason": null, "done": false, "elapsed_seconds": 63.587608041998465}
+{"token": 735, "text": " 043", "generation_tokens": 477, "finish_reason": null, "done": false, "elapsed_seconds": 63.64481929197791}
+{"token": 17944, "text": " |", "generation_tokens": 478, "finish_reason": null, "done": false, "elapsed_seconds": 63.70369879200007}
+{"token": 6622, "text": "", "generation_tokens": 479, "finish_reason": null, "done": false, "elapsed_seconds": 63.7615315419971}
+{"token": 198, "text": "", "generation_tokens": 480, "finish_reason": null, "done": false, "elapsed_seconds": 63.81806125000003}
+{"token": 14654, "text": "", "generation_tokens": 481, "finish_reason": null, "done": false, "elapsed_seconds": 63.87790154200047}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 482, "finish_reason": null, "done": false, "elapsed_seconds": 63.93602770799771}
+{"token": 15, "text": "", "generation_tokens": 483, "finish_reason": null, "done": false, "elapsed_seconds": 63.995600791997276}
+{"token": 19, "text": "", "generation_tokens": 484, "finish_reason": null, "done": false, "elapsed_seconds": 64.05728666699724}
+{"token": 19, "text": "", "generation_tokens": 485, "finish_reason": null, "done": false, "elapsed_seconds": 64.11176962498575}
+{"token": 735, "text": " 044", "generation_tokens": 486, "finish_reason": null, "done": false, "elapsed_seconds": 64.16892783300136}
+{"token": 17944, "text": " |", "generation_tokens": 487, "finish_reason": null, "done": false, "elapsed_seconds": 64.22724216699135}
+{"token": 6622, "text": "", "generation_tokens": 488, "finish_reason": null, "done": false, "elapsed_seconds": 64.25948479198269}
+{"token": 198, "text": "", "generation_tokens": 489, "finish_reason": null, "done": false, "elapsed_seconds": 64.29366012499668}
+{"token": 14654, "text": "", "generation_tokens": 490, "finish_reason": null, "done": false, "elapsed_seconds": 64.35069145797752}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 491, "finish_reason": null, "done": false, "elapsed_seconds": 64.41126862500096}
+{"token": 15, "text": "", "generation_tokens": 492, "finish_reason": null, "done": false, "elapsed_seconds": 64.47257095799432}
+{"token": 19, "text": "", "generation_tokens": 493, "finish_reason": null, "done": false, "elapsed_seconds": 64.52958758297609}
+{"token": 20, "text": "", "generation_tokens": 494, "finish_reason": null, "done": false, "elapsed_seconds": 64.59491370798787}
+{"token": 735, "text": " 045", "generation_tokens": 495, "finish_reason": null, "done": false, "elapsed_seconds": 64.6714032079908}
+{"token": 17944, "text": " |", "generation_tokens": 496, "finish_reason": null, "done": false, "elapsed_seconds": 64.73270979197696}
+{"token": 6622, "text": "", "generation_tokens": 497, "finish_reason": null, "done": false, "elapsed_seconds": 64.79276029198081}
+{"token": 198, "text": "", "generation_tokens": 498, "finish_reason": null, "done": false, "elapsed_seconds": 64.85175649999292}
+{"token": 14654, "text": "", "generation_tokens": 499, "finish_reason": null, "done": false, "elapsed_seconds": 64.91023266699631}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 500, "finish_reason": null, "done": false, "elapsed_seconds": 64.96845220797695}
+{"token": 15, "text": "", "generation_tokens": 501, "finish_reason": null, "done": false, "elapsed_seconds": 65.02563445799751}
+{"token": 19, "text": "", "generation_tokens": 502, "finish_reason": null, "done": false, "elapsed_seconds": 65.08599695799057}
+{"token": 21, "text": "", "generation_tokens": 503, "finish_reason": null, "done": false, "elapsed_seconds": 65.14430762498523}
+{"token": 735, "text": " 046", "generation_tokens": 504, "finish_reason": null, "done": false, "elapsed_seconds": 65.2035315829853}
+{"token": 17944, "text": " |", "generation_tokens": 505, "finish_reason": null, "done": false, "elapsed_seconds": 65.26269566698465}
+{"token": 6622, "text": "", "generation_tokens": 506, "finish_reason": null, "done": false, "elapsed_seconds": 65.3186369999894}
+{"token": 198, "text": "", "generation_tokens": 507, "finish_reason": null, "done": false, "elapsed_seconds": 65.37609058298403}
+{"token": 14654, "text": "", "generation_tokens": 508, "finish_reason": null, "done": false, "elapsed_seconds": 65.43511441699229}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 509, "finish_reason": null, "done": false, "elapsed_seconds": 65.49259495799197}
+{"token": 15, "text": "", "generation_tokens": 510, "finish_reason": null, "done": false, "elapsed_seconds": 65.55499954198604}
+{"token": 19, "text": "", "generation_tokens": 511, "finish_reason": null, "done": false, "elapsed_seconds": 65.60891679199995}
+{"token": 22, "text": "", "generation_tokens": 512, "finish_reason": null, "done": false, "elapsed_seconds": 65.67230212499271}
+{"token": 735, "text": " 047", "generation_tokens": 513, "finish_reason": null, "done": false, "elapsed_seconds": 65.72895862499718}
+{"token": 17944, "text": " |", "generation_tokens": 514, "finish_reason": null, "done": false, "elapsed_seconds": 65.79912083299132}
+{"token": 6622, "text": "", "generation_tokens": 515, "finish_reason": null, "done": false, "elapsed_seconds": 65.8615595419833}
+{"token": 198, "text": "", "generation_tokens": 516, "finish_reason": null, "done": false, "elapsed_seconds": 65.91736637498252}
+{"token": 14654, "text": "", "generation_tokens": 517, "finish_reason": null, "done": false, "elapsed_seconds": 65.97910904197488}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 518, "finish_reason": null, "done": false, "elapsed_seconds": 66.03472045797389}
+{"token": 15, "text": "", "generation_tokens": 519, "finish_reason": null, "done": false, "elapsed_seconds": 66.0918622079771}
+{"token": 19, "text": "", "generation_tokens": 520, "finish_reason": null, "done": false, "elapsed_seconds": 66.15242154197767}
+{"token": 23, "text": "", "generation_tokens": 521, "finish_reason": null, "done": false, "elapsed_seconds": 66.2036350419803}
+{"token": 735, "text": " 048", "generation_tokens": 522, "finish_reason": null, "done": false, "elapsed_seconds": 66.26774395798566}
+{"token": 17944, "text": " |", "generation_tokens": 523, "finish_reason": null, "done": false, "elapsed_seconds": 66.31457108299946}
+{"token": 6622, "text": "", "generation_tokens": 524, "finish_reason": null, "done": false, "elapsed_seconds": 66.3798049579782}
+{"token": 198, "text": "", "generation_tokens": 525, "finish_reason": null, "done": false, "elapsed_seconds": 66.43254883299232}
+{"token": 14654, "text": "", "generation_tokens": 526, "finish_reason": null, "done": false, "elapsed_seconds": 66.49763058297685}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 527, "finish_reason": null, "done": false, "elapsed_seconds": 66.54258954199031}
+{"token": 15, "text": "", "generation_tokens": 528, "finish_reason": null, "done": false, "elapsed_seconds": 66.60797362498124}
+{"token": 19, "text": "", "generation_tokens": 529, "finish_reason": null, "done": false, "elapsed_seconds": 66.65173812498688}
+{"token": 24, "text": "", "generation_tokens": 530, "finish_reason": null, "done": false, "elapsed_seconds": 66.71697433298687}
+{"token": 735, "text": " 049", "generation_tokens": 531, "finish_reason": null, "done": false, "elapsed_seconds": 66.76906462499755}
+{"token": 17944, "text": " |", "generation_tokens": 532, "finish_reason": null, "done": false, "elapsed_seconds": 66.83378766698297}
+{"token": 6622, "text": "", "generation_tokens": 533, "finish_reason": null, "done": false, "elapsed_seconds": 66.87834991698037}
+{"token": 198, "text": "", "generation_tokens": 534, "finish_reason": null, "done": false, "elapsed_seconds": 66.95875224997872}
+{"token": 14654, "text": "", "generation_tokens": 535, "finish_reason": null, "done": false, "elapsed_seconds": 67.00865687499754}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 536, "finish_reason": null, "done": false, "elapsed_seconds": 67.07404616699205}
+{"token": 15, "text": "", "generation_tokens": 537, "finish_reason": null, "done": false, "elapsed_seconds": 67.12216691698995}
+{"token": 20, "text": "", "generation_tokens": 538, "finish_reason": null, "done": false, "elapsed_seconds": 67.1859582499892}
+{"token": 15, "text": "", "generation_tokens": 539, "finish_reason": null, "done": false, "elapsed_seconds": 67.23225266698864}
+{"token": 735, "text": " 050", "generation_tokens": 540, "finish_reason": null, "done": false, "elapsed_seconds": 67.29497899999842}
+{"token": 17944, "text": " |", "generation_tokens": 541, "finish_reason": null, "done": false, "elapsed_seconds": 67.3427964579896}
+{"token": 6622, "text": "", "generation_tokens": 542, "finish_reason": null, "done": false, "elapsed_seconds": 67.40402916699531}
+{"token": 198, "text": "", "generation_tokens": 543, "finish_reason": null, "done": false, "elapsed_seconds": 67.45845854197978}
+{"token": 14654, "text": "", "generation_tokens": 544, "finish_reason": null, "done": false, "elapsed_seconds": 67.5186211669934}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 545, "finish_reason": null, "done": false, "elapsed_seconds": 67.57435233297292}
+{"token": 15, "text": "", "generation_tokens": 546, "finish_reason": null, "done": false, "elapsed_seconds": 67.63258212499204}
+{"token": 20, "text": "", "generation_tokens": 547, "finish_reason": null, "done": false, "elapsed_seconds": 67.69149958298658}
+{"token": 16, "text": "", "generation_tokens": 548, "finish_reason": null, "done": false, "elapsed_seconds": 67.75142087499262}
+{"token": 735, "text": " 051", "generation_tokens": 549, "finish_reason": null, "done": false, "elapsed_seconds": 67.80912545797764}
+{"token": 17944, "text": " |", "generation_tokens": 550, "finish_reason": null, "done": false, "elapsed_seconds": 67.87052945798496}
+{"token": 6622, "text": "", "generation_tokens": 551, "finish_reason": null, "done": false, "elapsed_seconds": 67.92505374999018}
+{"token": 198, "text": "", "generation_tokens": 552, "finish_reason": null, "done": false, "elapsed_seconds": 67.98463041699142}
+{"token": 14654, "text": "", "generation_tokens": 553, "finish_reason": null, "done": false, "elapsed_seconds": 68.038950999995}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 554, "finish_reason": null, "done": false, "elapsed_seconds": 68.0909516249958}
+{"token": 15, "text": "", "generation_tokens": 555, "finish_reason": null, "done": false, "elapsed_seconds": 68.15423633297905}
+{"token": 20, "text": "", "generation_tokens": 556, "finish_reason": null, "done": false, "elapsed_seconds": 68.20226758299395}
+{"token": 17, "text": "", "generation_tokens": 557, "finish_reason": null, "done": false, "elapsed_seconds": 68.26669687498361}
+{"token": 735, "text": " 052", "generation_tokens": 558, "finish_reason": null, "done": false, "elapsed_seconds": 68.3201388749876}
+{"token": 17944, "text": " |", "generation_tokens": 559, "finish_reason": null, "done": false, "elapsed_seconds": 68.38675733297714}
+{"token": 6622, "text": "", "generation_tokens": 560, "finish_reason": null, "done": false, "elapsed_seconds": 68.43127924998407}
+{"token": 198, "text": "", "generation_tokens": 561, "finish_reason": null, "done": false, "elapsed_seconds": 68.49634254199918}
+{"token": 14654, "text": "", "generation_tokens": 562, "finish_reason": null, "done": false, "elapsed_seconds": 68.54410120798275}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 563, "finish_reason": null, "done": false, "elapsed_seconds": 68.61086412498844}
+{"token": 15, "text": "", "generation_tokens": 564, "finish_reason": null, "done": false, "elapsed_seconds": 68.66198791697389}
+{"token": 20, "text": "", "generation_tokens": 565, "finish_reason": null, "done": false, "elapsed_seconds": 68.72664945799625}
+{"token": 18, "text": "", "generation_tokens": 566, "finish_reason": null, "done": false, "elapsed_seconds": 68.7718120419886}
+{"token": 735, "text": " 053", "generation_tokens": 567, "finish_reason": null, "done": false, "elapsed_seconds": 68.83459899999434}
+{"token": 17944, "text": " |", "generation_tokens": 568, "finish_reason": null, "done": false, "elapsed_seconds": 68.8834444579843}
+{"token": 6622, "text": "", "generation_tokens": 569, "finish_reason": null, "done": false, "elapsed_seconds": 68.94547095798771}
+{"token": 198, "text": "", "generation_tokens": 570, "finish_reason": null, "done": false, "elapsed_seconds": 69.00087483300013}
+{"token": 14654, "text": "", "generation_tokens": 571, "finish_reason": null, "done": false, "elapsed_seconds": 69.0650079579791}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 572, "finish_reason": null, "done": false, "elapsed_seconds": 69.11552812499576}
+{"token": 15, "text": "", "generation_tokens": 573, "finish_reason": null, "done": false, "elapsed_seconds": 69.18009987499681}
+{"token": 20, "text": "", "generation_tokens": 574, "finish_reason": null, "done": false, "elapsed_seconds": 69.2305502499803}
+{"token": 19, "text": "", "generation_tokens": 575, "finish_reason": null, "done": false, "elapsed_seconds": 69.29116804199293}
+{"token": 735, "text": " 054", "generation_tokens": 576, "finish_reason": null, "done": false, "elapsed_seconds": 69.3453959999897}
+{"token": 17944, "text": " |", "generation_tokens": 577, "finish_reason": null, "done": false, "elapsed_seconds": 69.40551745798439}
+{"token": 6622, "text": "", "generation_tokens": 578, "finish_reason": null, "done": false, "elapsed_seconds": 69.46188699998311}
+{"token": 198, "text": "", "generation_tokens": 579, "finish_reason": null, "done": false, "elapsed_seconds": 69.52013241697568}
+{"token": 14654, "text": "", "generation_tokens": 580, "finish_reason": null, "done": false, "elapsed_seconds": 69.57916366698919}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 581, "finish_reason": null, "done": false, "elapsed_seconds": 69.63183870798093}
+{"token": 15, "text": "", "generation_tokens": 582, "finish_reason": null, "done": false, "elapsed_seconds": 69.69584733300144}
+{"token": 20, "text": "", "generation_tokens": 583, "finish_reason": null, "done": false, "elapsed_seconds": 69.75286491698353}
+{"token": 20, "text": "", "generation_tokens": 584, "finish_reason": null, "done": false, "elapsed_seconds": 69.81360574997962}
+{"token": 735, "text": " 055", "generation_tokens": 585, "finish_reason": null, "done": false, "elapsed_seconds": 69.87568666698644}
+{"token": 17944, "text": " |", "generation_tokens": 586, "finish_reason": null, "done": false, "elapsed_seconds": 69.93170045799343}
+{"token": 6622, "text": "", "generation_tokens": 587, "finish_reason": null, "done": false, "elapsed_seconds": 69.98839283298003}
+{"token": 198, "text": "", "generation_tokens": 588, "finish_reason": null, "done": false, "elapsed_seconds": 70.04971712498809}
+{"token": 14654, "text": "", "generation_tokens": 589, "finish_reason": null, "done": false, "elapsed_seconds": 70.10864641697844}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 590, "finish_reason": null, "done": false, "elapsed_seconds": 70.1672944999882}
+{"token": 15, "text": "", "generation_tokens": 591, "finish_reason": null, "done": false, "elapsed_seconds": 70.22314370798995}
+{"token": 20, "text": "", "generation_tokens": 592, "finish_reason": null, "done": false, "elapsed_seconds": 70.28524516697507}
+{"token": 21, "text": "", "generation_tokens": 593, "finish_reason": null, "done": false, "elapsed_seconds": 70.34583433298394}
+{"token": 735, "text": " 056", "generation_tokens": 594, "finish_reason": null, "done": false, "elapsed_seconds": 70.40258179197554}
+{"token": 17944, "text": " |", "generation_tokens": 595, "finish_reason": null, "done": false, "elapsed_seconds": 70.4575054999732}
+{"token": 6622, "text": "", "generation_tokens": 596, "finish_reason": null, "done": false, "elapsed_seconds": 70.52540854198742}
+{"token": 198, "text": "", "generation_tokens": 597, "finish_reason": null, "done": false, "elapsed_seconds": 70.59437199999229}
+{"token": 14654, "text": "", "generation_tokens": 598, "finish_reason": null, "done": false, "elapsed_seconds": 70.64378020798904}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 599, "finish_reason": null, "done": false, "elapsed_seconds": 70.70582287499565}
+{"token": 15, "text": "", "generation_tokens": 600, "finish_reason": null, "done": false, "elapsed_seconds": 70.75967499997932}
+{"token": 20, "text": "", "generation_tokens": 601, "finish_reason": null, "done": false, "elapsed_seconds": 70.8216380829981}
+{"token": 22, "text": "", "generation_tokens": 602, "finish_reason": null, "done": false, "elapsed_seconds": 70.87580474998686}
+{"token": 735, "text": " 057", "generation_tokens": 603, "finish_reason": null, "done": false, "elapsed_seconds": 70.93545820799773}
+{"token": 17944, "text": " |", "generation_tokens": 604, "finish_reason": null, "done": false, "elapsed_seconds": 70.98937979197945}
+{"token": 6622, "text": "", "generation_tokens": 605, "finish_reason": null, "done": false, "elapsed_seconds": 71.04505387498648}
+{"token": 198, "text": "", "generation_tokens": 606, "finish_reason": null, "done": false, "elapsed_seconds": 71.10780991698266}
+{"token": 14654, "text": "", "generation_tokens": 607, "finish_reason": null, "done": false, "elapsed_seconds": 71.16562249997514}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 608, "finish_reason": null, "done": false, "elapsed_seconds": 71.22499562500161}
+{"token": 15, "text": "", "generation_tokens": 609, "finish_reason": null, "done": false, "elapsed_seconds": 71.28263729199534}
+{"token": 20, "text": "", "generation_tokens": 610, "finish_reason": null, "done": false, "elapsed_seconds": 71.34309208299965}
+{"token": 23, "text": "", "generation_tokens": 611, "finish_reason": null, "done": false, "elapsed_seconds": 71.39490979199763}
+{"token": 735, "text": " 058", "generation_tokens": 612, "finish_reason": null, "done": false, "elapsed_seconds": 71.45929091697326}
+{"token": 17944, "text": " |", "generation_tokens": 613, "finish_reason": null, "done": false, "elapsed_seconds": 71.50739258297835}
+{"token": 6622, "text": "", "generation_tokens": 614, "finish_reason": null, "done": false, "elapsed_seconds": 71.5727306669869}
+{"token": 198, "text": "", "generation_tokens": 615, "finish_reason": null, "done": false, "elapsed_seconds": 71.62514854199253}
+{"token": 14654, "text": "", "generation_tokens": 616, "finish_reason": null, "done": false, "elapsed_seconds": 71.68834779199096}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 617, "finish_reason": null, "done": false, "elapsed_seconds": 71.7261647080013}
+{"token": 15, "text": "", "generation_tokens": 618, "finish_reason": null, "done": false, "elapsed_seconds": 71.78912804200081}
+{"token": 20, "text": "", "generation_tokens": 619, "finish_reason": null, "done": false, "elapsed_seconds": 71.84439079198637}
+{"token": 24, "text": "", "generation_tokens": 620, "finish_reason": null, "done": false, "elapsed_seconds": 71.93013687498751}
+{"token": 735, "text": " 059", "generation_tokens": 621, "finish_reason": null, "done": false, "elapsed_seconds": 71.98235224999371}
+{"token": 17944, "text": " |", "generation_tokens": 622, "finish_reason": null, "done": false, "elapsed_seconds": 72.04720929198083}
+{"token": 6622, "text": "", "generation_tokens": 623, "finish_reason": null, "done": false, "elapsed_seconds": 72.10236587497639}
+{"token": 198, "text": "", "generation_tokens": 624, "finish_reason": null, "done": false, "elapsed_seconds": 72.16609499999322}
+{"token": 14654, "text": "", "generation_tokens": 625, "finish_reason": null, "done": false, "elapsed_seconds": 72.21256495799753}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 626, "finish_reason": null, "done": false, "elapsed_seconds": 72.27767224999843}
+{"token": 15, "text": "", "generation_tokens": 627, "finish_reason": null, "done": false, "elapsed_seconds": 72.33238316699862}
+{"token": 21, "text": "", "generation_tokens": 628, "finish_reason": null, "done": false, "elapsed_seconds": 72.40024704198004}
+{"token": 15, "text": "", "generation_tokens": 629, "finish_reason": null, "done": false, "elapsed_seconds": 72.4543944579782}
+{"token": 735, "text": " 060", "generation_tokens": 630, "finish_reason": null, "done": false, "elapsed_seconds": 72.51874374999898}
+{"token": 17944, "text": " |", "generation_tokens": 631, "finish_reason": null, "done": false, "elapsed_seconds": 72.56603062499198}
+{"token": 6622, "text": "", "generation_tokens": 632, "finish_reason": null, "done": false, "elapsed_seconds": 72.6268159999745}
+{"token": 198, "text": "", "generation_tokens": 633, "finish_reason": null, "done": false, "elapsed_seconds": 72.67508233297849}
+{"token": 14654, "text": "", "generation_tokens": 634, "finish_reason": null, "done": false, "elapsed_seconds": 72.73744304198772}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 635, "finish_reason": null, "done": false, "elapsed_seconds": 72.78249095799401}
+{"token": 15, "text": "", "generation_tokens": 636, "finish_reason": null, "done": false, "elapsed_seconds": 72.8483104170009}
+{"token": 21, "text": "", "generation_tokens": 637, "finish_reason": null, "done": false, "elapsed_seconds": 72.89264083298622}
+{"token": 16, "text": "", "generation_tokens": 638, "finish_reason": null, "done": false, "elapsed_seconds": 72.95654941699468}
+{"token": 735, "text": " 061", "generation_tokens": 639, "finish_reason": null, "done": false, "elapsed_seconds": 73.01001008297317}
+{"token": 17944, "text": " |", "generation_tokens": 640, "finish_reason": null, "done": false, "elapsed_seconds": 73.07221229199786}
+{"token": 6622, "text": "", "generation_tokens": 641, "finish_reason": null, "done": false, "elapsed_seconds": 73.12037624997902}
+{"token": 198, "text": "", "generation_tokens": 642, "finish_reason": null, "done": false, "elapsed_seconds": 73.18294041699846}
+{"token": 14654, "text": "", "generation_tokens": 643, "finish_reason": null, "done": false, "elapsed_seconds": 73.23525849997532}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 644, "finish_reason": null, "done": false, "elapsed_seconds": 73.2977408329898}
+{"token": 15, "text": "", "generation_tokens": 645, "finish_reason": null, "done": false, "elapsed_seconds": 73.34982620799565}
+{"token": 21, "text": "", "generation_tokens": 646, "finish_reason": null, "done": false, "elapsed_seconds": 73.41066379199037}
+{"token": 17, "text": "", "generation_tokens": 647, "finish_reason": null, "done": false, "elapsed_seconds": 73.46523499998148}
+{"token": 735, "text": " 062", "generation_tokens": 648, "finish_reason": null, "done": false, "elapsed_seconds": 73.5001835419971}
+{"token": 17944, "text": " |", "generation_tokens": 649, "finish_reason": null, "done": false, "elapsed_seconds": 73.54635499999858}
+{"token": 6622, "text": "", "generation_tokens": 650, "finish_reason": null, "done": false, "elapsed_seconds": 73.60984566700063}
+{"token": 198, "text": "", "generation_tokens": 651, "finish_reason": null, "done": false, "elapsed_seconds": 73.66935012498288}
+{"token": 14654, "text": "", "generation_tokens": 652, "finish_reason": null, "done": false, "elapsed_seconds": 73.7333036249911}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 653, "finish_reason": null, "done": false, "elapsed_seconds": 73.79445137499715}
+{"token": 15, "text": "", "generation_tokens": 654, "finish_reason": null, "done": false, "elapsed_seconds": 73.85583295798278}
+{"token": 21, "text": "", "generation_tokens": 655, "finish_reason": null, "done": false, "elapsed_seconds": 73.9194621249917}
+{"token": 18, "text": "", "generation_tokens": 656, "finish_reason": null, "done": false, "elapsed_seconds": 73.97308916697511}
+{"token": 735, "text": " 063", "generation_tokens": 657, "finish_reason": null, "done": false, "elapsed_seconds": 74.03574062499683}
+{"token": 17944, "text": " |", "generation_tokens": 658, "finish_reason": null, "done": false, "elapsed_seconds": 74.087071499991}
+{"token": 6622, "text": "", "generation_tokens": 659, "finish_reason": null, "done": false, "elapsed_seconds": 74.14928508299636}
+{"token": 198, "text": "", "generation_tokens": 660, "finish_reason": null, "done": false, "elapsed_seconds": 74.19877387498855}
+{"token": 14654, "text": "", "generation_tokens": 661, "finish_reason": null, "done": false, "elapsed_seconds": 74.2597305829986}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 662, "finish_reason": null, "done": false, "elapsed_seconds": 74.3167230830004}
+{"token": 15, "text": "", "generation_tokens": 663, "finish_reason": null, "done": false, "elapsed_seconds": 74.37704904199927}
+{"token": 21, "text": "", "generation_tokens": 664, "finish_reason": null, "done": false, "elapsed_seconds": 74.4322508329933}
+{"token": 19, "text": "", "generation_tokens": 665, "finish_reason": null, "done": false, "elapsed_seconds": 74.49384420798742}
+{"token": 735, "text": " 064", "generation_tokens": 666, "finish_reason": null, "done": false, "elapsed_seconds": 74.54922379198251}
+{"token": 17944, "text": " |", "generation_tokens": 667, "finish_reason": null, "done": false, "elapsed_seconds": 74.61092237499543}
+{"token": 6622, "text": "", "generation_tokens": 668, "finish_reason": null, "done": false, "elapsed_seconds": 74.66590187497786}
+{"token": 198, "text": "", "generation_tokens": 669, "finish_reason": null, "done": false, "elapsed_seconds": 74.7304370419879}
+{"token": 14654, "text": "", "generation_tokens": 670, "finish_reason": null, "done": false, "elapsed_seconds": 74.78911379197962}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 671, "finish_reason": null, "done": false, "elapsed_seconds": 74.8672506249859}
+{"token": 15, "text": "", "generation_tokens": 672, "finish_reason": null, "done": false, "elapsed_seconds": 74.9251089169993}
+{"token": 21, "text": "", "generation_tokens": 673, "finish_reason": null, "done": false, "elapsed_seconds": 75.02952291700058}
+{"token": 20, "text": "", "generation_tokens": 674, "finish_reason": null, "done": false, "elapsed_seconds": 75.10036691697314}
+{"token": 735, "text": " 065", "generation_tokens": 675, "finish_reason": null, "done": false, "elapsed_seconds": 75.19244720798451}
+{"token": 17944, "text": " |", "generation_tokens": 676, "finish_reason": null, "done": false, "elapsed_seconds": 75.23559133298113}
+{"token": 6622, "text": "", "generation_tokens": 677, "finish_reason": null, "done": false, "elapsed_seconds": 75.29871924998588}
+{"token": 198, "text": "", "generation_tokens": 678, "finish_reason": null, "done": false, "elapsed_seconds": 75.34628191697993}
+{"token": 14654, "text": "", "generation_tokens": 679, "finish_reason": null, "done": false, "elapsed_seconds": 75.41167829197366}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 680, "finish_reason": null, "done": false, "elapsed_seconds": 75.48255333298584}
+{"token": 15, "text": "", "generation_tokens": 681, "finish_reason": null, "done": false, "elapsed_seconds": 75.54591520800022}
+{"token": 21, "text": "", "generation_tokens": 682, "finish_reason": null, "done": false, "elapsed_seconds": 75.59544349997304}
+{"token": 21, "text": "", "generation_tokens": 683, "finish_reason": null, "done": false, "elapsed_seconds": 75.66109029197833}
+{"token": 735, "text": " 066", "generation_tokens": 684, "finish_reason": null, "done": false, "elapsed_seconds": 75.70650566698168}
+{"token": 17944, "text": " |", "generation_tokens": 685, "finish_reason": null, "done": false, "elapsed_seconds": 75.77036608298658}
+{"token": 6622, "text": "", "generation_tokens": 686, "finish_reason": null, "done": false, "elapsed_seconds": 75.81560862498009}
+{"token": 198, "text": "", "generation_tokens": 687, "finish_reason": null, "done": false, "elapsed_seconds": 75.8804891249747}
+{"token": 14654, "text": "", "generation_tokens": 688, "finish_reason": null, "done": false, "elapsed_seconds": 75.92918649999774}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 689, "finish_reason": null, "done": false, "elapsed_seconds": 75.9934385829838}
+{"token": 15, "text": "", "generation_tokens": 690, "finish_reason": null, "done": false, "elapsed_seconds": 76.03902733299765}
+{"token": 21, "text": "", "generation_tokens": 691, "finish_reason": null, "done": false, "elapsed_seconds": 76.09965520797414}
+{"token": 22, "text": "", "generation_tokens": 692, "finish_reason": null, "done": false, "elapsed_seconds": 76.15487170798588}
+{"token": 735, "text": " 067", "generation_tokens": 693, "finish_reason": null, "done": false, "elapsed_seconds": 76.2146376669989}
+{"token": 17944, "text": " |", "generation_tokens": 694, "finish_reason": null, "done": false, "elapsed_seconds": 76.27167887499672}
+{"token": 6622, "text": "", "generation_tokens": 695, "finish_reason": null, "done": false, "elapsed_seconds": 76.33326983297593}
+{"token": 198, "text": "", "generation_tokens": 696, "finish_reason": null, "done": false, "elapsed_seconds": 76.38846441698843}
+{"token": 14654, "text": "", "generation_tokens": 697, "finish_reason": null, "done": false, "elapsed_seconds": 76.44480816699797}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 698, "finish_reason": null, "done": false, "elapsed_seconds": 76.50718220797717}
+{"token": 15, "text": "", "generation_tokens": 699, "finish_reason": null, "done": false, "elapsed_seconds": 76.5675727079797}
+{"token": 21, "text": "", "generation_tokens": 700, "finish_reason": null, "done": false, "elapsed_seconds": 76.62582187500084}
+{"token": 23, "text": "", "generation_tokens": 701, "finish_reason": null, "done": false, "elapsed_seconds": 76.68819887499558}
+{"token": 735, "text": " 068", "generation_tokens": 702, "finish_reason": null, "done": false, "elapsed_seconds": 76.74751579199801}
+{"token": 17944, "text": " |", "generation_tokens": 703, "finish_reason": null, "done": false, "elapsed_seconds": 76.82618245799677}
+{"token": 6622, "text": "", "generation_tokens": 704, "finish_reason": null, "done": false, "elapsed_seconds": 76.88589166698512}
+{"token": 198, "text": "", "generation_tokens": 705, "finish_reason": null, "done": false, "elapsed_seconds": 76.95057608297793}
+{"token": 14654, "text": "", "generation_tokens": 706, "finish_reason": null, "done": false, "elapsed_seconds": 77.01123291699332}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 707, "finish_reason": null, "done": false, "elapsed_seconds": 77.06532266698196}
+{"token": 15, "text": "", "generation_tokens": 708, "finish_reason": null, "done": false, "elapsed_seconds": 77.12842733299476}
+{"token": 21, "text": "", "generation_tokens": 709, "finish_reason": null, "done": false, "elapsed_seconds": 77.18267029197887}
+{"token": 24, "text": "", "generation_tokens": 710, "finish_reason": null, "done": false, "elapsed_seconds": 77.24393124997732}
+{"token": 735, "text": " 069", "generation_tokens": 711, "finish_reason": null, "done": false, "elapsed_seconds": 77.29960258299252}
+{"token": 17944, "text": " |", "generation_tokens": 712, "finish_reason": null, "done": false, "elapsed_seconds": 77.35955100000137}
+{"token": 6622, "text": "", "generation_tokens": 713, "finish_reason": null, "done": false, "elapsed_seconds": 77.41544049998629}
+{"token": 198, "text": "", "generation_tokens": 714, "finish_reason": null, "done": false, "elapsed_seconds": 77.47832245798782}
+{"token": 14654, "text": "", "generation_tokens": 715, "finish_reason": null, "done": false, "elapsed_seconds": 77.53233941699727}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 716, "finish_reason": null, "done": false, "elapsed_seconds": 77.5932220419927}
+{"token": 15, "text": "", "generation_tokens": 717, "finish_reason": null, "done": false, "elapsed_seconds": 77.64810391698848}
+{"token": 22, "text": "", "generation_tokens": 718, "finish_reason": null, "done": false, "elapsed_seconds": 77.70797983297962}
+{"token": 15, "text": "", "generation_tokens": 719, "finish_reason": null, "done": false, "elapsed_seconds": 77.76640791699174}
+{"token": 735, "text": " 070", "generation_tokens": 720, "finish_reason": null, "done": false, "elapsed_seconds": 77.8137137919839}
+{"token": 17944, "text": " |", "generation_tokens": 721, "finish_reason": null, "done": false, "elapsed_seconds": 77.87993566697696}
+{"token": 6622, "text": "", "generation_tokens": 722, "finish_reason": null, "done": false, "elapsed_seconds": 77.94225004198961}
+{"token": 198, "text": "", "generation_tokens": 723, "finish_reason": null, "done": false, "elapsed_seconds": 78.00228962500114}
+{"token": 14654, "text": "", "generation_tokens": 724, "finish_reason": null, "done": false, "elapsed_seconds": 78.06153191698832}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 725, "finish_reason": null, "done": false, "elapsed_seconds": 78.11898108298192}
+{"token": 15, "text": "", "generation_tokens": 726, "finish_reason": null, "done": false, "elapsed_seconds": 78.17588783300016}
+{"token": 22, "text": "", "generation_tokens": 727, "finish_reason": null, "done": false, "elapsed_seconds": 78.2369931669964}
+{"token": 16, "text": "", "generation_tokens": 728, "finish_reason": null, "done": false, "elapsed_seconds": 78.28653408298851}
+{"token": 735, "text": " 071", "generation_tokens": 729, "finish_reason": null, "done": false, "elapsed_seconds": 78.34953208299703}
+{"token": 17944, "text": " |", "generation_tokens": 730, "finish_reason": null, "done": false, "elapsed_seconds": 78.40216337499442}
+{"token": 6622, "text": "", "generation_tokens": 731, "finish_reason": null, "done": false, "elapsed_seconds": 78.46689816698199}
+{"token": 198, "text": "", "generation_tokens": 732, "finish_reason": null, "done": false, "elapsed_seconds": 78.51944499998353}
+{"token": 14654, "text": "", "generation_tokens": 733, "finish_reason": null, "done": false, "elapsed_seconds": 78.5836987499788}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 734, "finish_reason": null, "done": false, "elapsed_seconds": 78.63719120799215}
+{"token": 15, "text": "", "generation_tokens": 735, "finish_reason": null, "done": false, "elapsed_seconds": 78.70361358299851}
+{"token": 22, "text": "", "generation_tokens": 736, "finish_reason": null, "done": false, "elapsed_seconds": 78.74977770799887}
+{"token": 17, "text": "", "generation_tokens": 737, "finish_reason": null, "done": false, "elapsed_seconds": 78.81191920797573}
+{"token": 735, "text": " 072", "generation_tokens": 738, "finish_reason": null, "done": false, "elapsed_seconds": 78.85985670797527}
+{"token": 17944, "text": " |", "generation_tokens": 739, "finish_reason": null, "done": false, "elapsed_seconds": 78.92455187498126}
+{"token": 6622, "text": "", "generation_tokens": 740, "finish_reason": null, "done": false, "elapsed_seconds": 78.97231974999886}
+{"token": 198, "text": "", "generation_tokens": 741, "finish_reason": null, "done": false, "elapsed_seconds": 79.03689458299777}
+{"token": 14654, "text": "", "generation_tokens": 742, "finish_reason": null, "done": false, "elapsed_seconds": 79.08458195798448}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 743, "finish_reason": null, "done": false, "elapsed_seconds": 79.14795245797723}
+{"token": 15, "text": "", "generation_tokens": 744, "finish_reason": null, "done": false, "elapsed_seconds": 79.19783162497333}
+{"token": 22, "text": "", "generation_tokens": 745, "finish_reason": null, "done": false, "elapsed_seconds": 79.26259783297428}
+{"token": 18, "text": "", "generation_tokens": 746, "finish_reason": null, "done": false, "elapsed_seconds": 79.31354554198333}
+{"token": 735, "text": " 073", "generation_tokens": 747, "finish_reason": null, "done": false, "elapsed_seconds": 79.37665358299273}
+{"token": 17944, "text": " |", "generation_tokens": 748, "finish_reason": null, "done": false, "elapsed_seconds": 79.42586345798918}
+{"token": 6622, "text": "", "generation_tokens": 749, "finish_reason": null, "done": false, "elapsed_seconds": 79.48755604197504}
+{"token": 198, "text": "", "generation_tokens": 750, "finish_reason": null, "done": false, "elapsed_seconds": 79.54260249997606}
+{"token": 14654, "text": "", "generation_tokens": 751, "finish_reason": null, "done": false, "elapsed_seconds": 79.60132120799972}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 752, "finish_reason": null, "done": false, "elapsed_seconds": 79.65663324997877}
+{"token": 15, "text": "", "generation_tokens": 753, "finish_reason": null, "done": false, "elapsed_seconds": 79.7165170419903}
+{"token": 22, "text": "", "generation_tokens": 754, "finish_reason": null, "done": false, "elapsed_seconds": 79.77266366698314}
+{"token": 19, "text": "", "generation_tokens": 755, "finish_reason": null, "done": false, "elapsed_seconds": 79.82124979197397}
+{"token": 735, "text": " 074", "generation_tokens": 756, "finish_reason": null, "done": false, "elapsed_seconds": 79.88589199999114}
+{"token": 17944, "text": " |", "generation_tokens": 757, "finish_reason": null, "done": false, "elapsed_seconds": 79.92187179200118}
+{"token": 6622, "text": "", "generation_tokens": 758, "finish_reason": null, "done": false, "elapsed_seconds": 79.97285824999562}
+{"token": 198, "text": "", "generation_tokens": 759, "finish_reason": null, "done": false, "elapsed_seconds": 80.0375930829905}
+{"token": 14654, "text": "", "generation_tokens": 760, "finish_reason": null, "done": false, "elapsed_seconds": 80.09732574998634}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 761, "finish_reason": null, "done": false, "elapsed_seconds": 80.15653591699083}
+{"token": 15, "text": "", "generation_tokens": 762, "finish_reason": null, "done": false, "elapsed_seconds": 80.21955204199185}
+{"token": 22, "text": "", "generation_tokens": 763, "finish_reason": null, "done": false, "elapsed_seconds": 80.2770547499822}
+{"token": 20, "text": "", "generation_tokens": 764, "finish_reason": null, "done": false, "elapsed_seconds": 80.33952562499326}
+{"token": 735, "text": " 075", "generation_tokens": 765, "finish_reason": null, "done": false, "elapsed_seconds": 80.39345087498077}
+{"token": 17944, "text": " |", "generation_tokens": 766, "finish_reason": null, "done": false, "elapsed_seconds": 80.4575071669824}
+{"token": 6622, "text": "", "generation_tokens": 767, "finish_reason": null, "done": false, "elapsed_seconds": 80.50543624997954}
+{"token": 198, "text": "", "generation_tokens": 768, "finish_reason": null, "done": false, "elapsed_seconds": 80.56897804199252}
+{"token": 14654, "text": "", "generation_tokens": 769, "finish_reason": null, "done": false, "elapsed_seconds": 80.64523833297426}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 770, "finish_reason": null, "done": false, "elapsed_seconds": 80.71671154198702}
+{"token": 15, "text": "", "generation_tokens": 771, "finish_reason": null, "done": false, "elapsed_seconds": 80.76409104198683}
+{"token": 22, "text": "", "generation_tokens": 772, "finish_reason": null, "done": false, "elapsed_seconds": 80.82746712499647}
+{"token": 21, "text": "", "generation_tokens": 773, "finish_reason": null, "done": false, "elapsed_seconds": 80.87453895798535}
+{"token": 735, "text": " 076", "generation_tokens": 774, "finish_reason": null, "done": false, "elapsed_seconds": 80.93855345799238}
+{"token": 17944, "text": " |", "generation_tokens": 775, "finish_reason": null, "done": false, "elapsed_seconds": 80.98390649998328}
+{"token": 6622, "text": "", "generation_tokens": 776, "finish_reason": null, "done": false, "elapsed_seconds": 81.04688766697655}
+{"token": 198, "text": "", "generation_tokens": 777, "finish_reason": null, "done": false, "elapsed_seconds": 81.09845099999802}
+{"token": 14654, "text": "", "generation_tokens": 778, "finish_reason": null, "done": false, "elapsed_seconds": 81.16240674999426}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 779, "finish_reason": null, "done": false, "elapsed_seconds": 81.21087466698373}
+{"token": 15, "text": "", "generation_tokens": 780, "finish_reason": null, "done": false, "elapsed_seconds": 81.27388358299504}
+{"token": 22, "text": "", "generation_tokens": 781, "finish_reason": null, "done": false, "elapsed_seconds": 81.326874166989}
+{"token": 22, "text": "", "generation_tokens": 782, "finish_reason": null, "done": false, "elapsed_seconds": 81.38587054199888}
+{"token": 735, "text": " 077", "generation_tokens": 783, "finish_reason": null, "done": false, "elapsed_seconds": 81.4441214169783}
+{"token": 17944, "text": " |", "generation_tokens": 784, "finish_reason": null, "done": false, "elapsed_seconds": 81.5000597499893}
+{"token": 6622, "text": "", "generation_tokens": 785, "finish_reason": null, "done": false, "elapsed_seconds": 81.5613159169734}
+{"token": 198, "text": "", "generation_tokens": 786, "finish_reason": null, "done": false, "elapsed_seconds": 81.61904795799637}
+{"token": 14654, "text": "", "generation_tokens": 787, "finish_reason": null, "done": false, "elapsed_seconds": 81.67872516697389}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 788, "finish_reason": null, "done": false, "elapsed_seconds": 81.7280427919759}
+{"token": 15, "text": "", "generation_tokens": 789, "finish_reason": null, "done": false, "elapsed_seconds": 81.79210654197959}
+{"token": 22, "text": "", "generation_tokens": 790, "finish_reason": null, "done": false, "elapsed_seconds": 81.83381770798587}
+{"token": 23, "text": "", "generation_tokens": 791, "finish_reason": null, "done": false, "elapsed_seconds": 81.89800087499316}
+{"token": 735, "text": " 078", "generation_tokens": 792, "finish_reason": null, "done": false, "elapsed_seconds": 81.94708041698323}
+{"token": 17944, "text": " |", "generation_tokens": 793, "finish_reason": null, "done": false, "elapsed_seconds": 82.01042616699124}
+{"token": 6622, "text": "", "generation_tokens": 794, "finish_reason": null, "done": false, "elapsed_seconds": 82.05875129197375}
+{"token": 198, "text": "", "generation_tokens": 795, "finish_reason": null, "done": false, "elapsed_seconds": 82.121379624994}
+{"token": 14654, "text": "", "generation_tokens": 796, "finish_reason": null, "done": false, "elapsed_seconds": 82.17096458299784}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 797, "finish_reason": null, "done": false, "elapsed_seconds": 82.23286983298021}
+{"token": 15, "text": "", "generation_tokens": 798, "finish_reason": null, "done": false, "elapsed_seconds": 82.2829049169959}
+{"token": 22, "text": "", "generation_tokens": 799, "finish_reason": null, "done": false, "elapsed_seconds": 82.34471683297306}
+{"token": 24, "text": "", "generation_tokens": 800, "finish_reason": null, "done": false, "elapsed_seconds": 82.3985763329838}
+{"token": 735, "text": " 079", "generation_tokens": 801, "finish_reason": null, "done": false, "elapsed_seconds": 82.45839591699769}
+{"token": 17944, "text": " |", "generation_tokens": 802, "finish_reason": null, "done": false, "elapsed_seconds": 82.51593249998405}
+{"token": 6622, "text": "", "generation_tokens": 803, "finish_reason": null, "done": false, "elapsed_seconds": 82.57261383297737}
+{"token": 198, "text": "", "generation_tokens": 804, "finish_reason": null, "done": false, "elapsed_seconds": 82.63330233297893}
+{"token": 14654, "text": "", "generation_tokens": 805, "finish_reason": null, "done": false, "elapsed_seconds": 82.68629016698105}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 806, "finish_reason": null, "done": false, "elapsed_seconds": 82.75046820798889}
+{"token": 15, "text": "", "generation_tokens": 807, "finish_reason": null, "done": false, "elapsed_seconds": 82.82212637498742}
+{"token": 23, "text": "", "generation_tokens": 808, "finish_reason": null, "done": false, "elapsed_seconds": 82.87942349998048}
+{"token": 15, "text": "", "generation_tokens": 809, "finish_reason": null, "done": false, "elapsed_seconds": 82.93926470799488}
+{"token": 735, "text": " 080", "generation_tokens": 810, "finish_reason": null, "done": false, "elapsed_seconds": 82.99768658299581}
+{"token": 17944, "text": " |", "generation_tokens": 811, "finish_reason": null, "done": false, "elapsed_seconds": 83.05730933297309}
+{"token": 6622, "text": "", "generation_tokens": 812, "finish_reason": null, "done": false, "elapsed_seconds": 83.11548958299682}
+{"token": 198, "text": "", "generation_tokens": 813, "finish_reason": null, "done": false, "elapsed_seconds": 83.17553954198956}
+{"token": 14654, "text": "", "generation_tokens": 814, "finish_reason": null, "done": false, "elapsed_seconds": 83.23387454199838}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 815, "finish_reason": null, "done": false, "elapsed_seconds": 83.29186083297827}
+{"token": 15, "text": "", "generation_tokens": 816, "finish_reason": null, "done": false, "elapsed_seconds": 83.35272099997383}
+{"token": 23, "text": "", "generation_tokens": 817, "finish_reason": null, "done": false, "elapsed_seconds": 83.41370858298615}
+{"token": 16, "text": "", "generation_tokens": 818, "finish_reason": null, "done": false, "elapsed_seconds": 83.46978508299799}
+{"token": 735, "text": " 081", "generation_tokens": 819, "finish_reason": null, "done": false, "elapsed_seconds": 83.5302124999871}
+{"token": 17944, "text": " |", "generation_tokens": 820, "finish_reason": null, "done": false, "elapsed_seconds": 83.58661920798477}
+{"token": 6622, "text": "", "generation_tokens": 821, "finish_reason": null, "done": false, "elapsed_seconds": 83.63761970799533}
+{"token": 198, "text": "", "generation_tokens": 822, "finish_reason": null, "done": false, "elapsed_seconds": 83.702635499998}
+{"token": 14654, "text": "", "generation_tokens": 823, "finish_reason": null, "done": false, "elapsed_seconds": 83.74962358298944}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 824, "finish_reason": null, "done": false, "elapsed_seconds": 83.81374616699759}
+{"token": 15, "text": "", "generation_tokens": 825, "finish_reason": null, "done": false, "elapsed_seconds": 83.8511339169927}
+{"token": 23, "text": "", "generation_tokens": 826, "finish_reason": null, "done": false, "elapsed_seconds": 83.89653337499476}
+{"token": 17, "text": "", "generation_tokens": 827, "finish_reason": null, "done": false, "elapsed_seconds": 83.96244254198973}
+{"token": 735, "text": " 082", "generation_tokens": 828, "finish_reason": null, "done": false, "elapsed_seconds": 84.0042158329743}
+{"token": 17944, "text": " |", "generation_tokens": 829, "finish_reason": null, "done": false, "elapsed_seconds": 84.06747016697773}
+{"token": 6622, "text": "", "generation_tokens": 830, "finish_reason": null, "done": false, "elapsed_seconds": 84.12825166698894}
+{"token": 198, "text": "", "generation_tokens": 831, "finish_reason": null, "done": false, "elapsed_seconds": 84.1920829169976}
+{"token": 14654, "text": "", "generation_tokens": 832, "finish_reason": null, "done": false, "elapsed_seconds": 84.24771958298516}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 833, "finish_reason": null, "done": false, "elapsed_seconds": 84.31186483299825}
+{"token": 15, "text": "", "generation_tokens": 834, "finish_reason": null, "done": false, "elapsed_seconds": 84.36032129198429}
+{"token": 23, "text": "", "generation_tokens": 835, "finish_reason": null, "done": false, "elapsed_seconds": 84.42502395799966}
+{"token": 18, "text": "", "generation_tokens": 836, "finish_reason": null, "done": false, "elapsed_seconds": 84.47473058299511}
+{"token": 735, "text": " 083", "generation_tokens": 837, "finish_reason": null, "done": false, "elapsed_seconds": 84.5379616249993}
+{"token": 17944, "text": " |", "generation_tokens": 838, "finish_reason": null, "done": false, "elapsed_seconds": 84.58734499997809}
+{"token": 6622, "text": "", "generation_tokens": 839, "finish_reason": null, "done": false, "elapsed_seconds": 84.65246720798314}
+{"token": 198, "text": "", "generation_tokens": 840, "finish_reason": null, "done": false, "elapsed_seconds": 84.70141962499474}
+{"token": 14654, "text": "", "generation_tokens": 841, "finish_reason": null, "done": false, "elapsed_seconds": 84.76509954198264}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 842, "finish_reason": null, "done": false, "elapsed_seconds": 84.81309758298448}
+{"token": 15, "text": "", "generation_tokens": 843, "finish_reason": null, "done": false, "elapsed_seconds": 84.873977249983}
+{"token": 23, "text": "", "generation_tokens": 844, "finish_reason": null, "done": false, "elapsed_seconds": 84.9287015000009}
+{"token": 19, "text": "", "generation_tokens": 845, "finish_reason": null, "done": false, "elapsed_seconds": 84.98985158299911}
+{"token": 735, "text": " 084", "generation_tokens": 846, "finish_reason": null, "done": false, "elapsed_seconds": 85.04342541698134}
+{"token": 17944, "text": " |", "generation_tokens": 847, "finish_reason": null, "done": false, "elapsed_seconds": 85.10177199999453}
+{"token": 6622, "text": "", "generation_tokens": 848, "finish_reason": null, "done": false, "elapsed_seconds": 85.1582258749986}
+{"token": 198, "text": "", "generation_tokens": 849, "finish_reason": null, "done": false, "elapsed_seconds": 85.21750166697893}
+{"token": 14654, "text": "", "generation_tokens": 850, "finish_reason": null, "done": false, "elapsed_seconds": 85.27636141699622}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 851, "finish_reason": null, "done": false, "elapsed_seconds": 85.3310897499905}
+{"token": 15, "text": "", "generation_tokens": 852, "finish_reason": null, "done": false, "elapsed_seconds": 85.39364487497369}
+{"token": 23, "text": "", "generation_tokens": 853, "finish_reason": null, "done": false, "elapsed_seconds": 85.45496474998072}
+{"token": 20, "text": "", "generation_tokens": 854, "finish_reason": null, "done": false, "elapsed_seconds": 85.5116650829732}
+{"token": 735, "text": " 085", "generation_tokens": 855, "finish_reason": null, "done": false, "elapsed_seconds": 85.56337354198331}
+{"token": 17944, "text": " |", "generation_tokens": 856, "finish_reason": null, "done": false, "elapsed_seconds": 85.62821274998714}
+{"token": 6622, "text": "", "generation_tokens": 857, "finish_reason": null, "done": false, "elapsed_seconds": 85.6883079999825}
+{"token": 198, "text": "", "generation_tokens": 858, "finish_reason": null, "done": false, "elapsed_seconds": 85.74987479197443}
+{"token": 14654, "text": "", "generation_tokens": 859, "finish_reason": null, "done": false, "elapsed_seconds": 85.80476170798647}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 860, "finish_reason": null, "done": false, "elapsed_seconds": 85.86827691699727}
+{"token": 15, "text": "", "generation_tokens": 861, "finish_reason": null, "done": false, "elapsed_seconds": 85.92195595797966}
+{"token": 23, "text": "", "generation_tokens": 862, "finish_reason": null, "done": false, "elapsed_seconds": 85.98552108299918}
+{"token": 21, "text": "", "generation_tokens": 863, "finish_reason": null, "done": false, "elapsed_seconds": 86.0364292919985}
+{"token": 735, "text": " 086", "generation_tokens": 864, "finish_reason": null, "done": false, "elapsed_seconds": 86.10377387498738}
+{"token": 17944, "text": " |", "generation_tokens": 865, "finish_reason": null, "done": false, "elapsed_seconds": 86.1527792919951}
+{"token": 6622, "text": "", "generation_tokens": 866, "finish_reason": null, "done": false, "elapsed_seconds": 86.21679808298359}
+{"token": 198, "text": "", "generation_tokens": 867, "finish_reason": null, "done": false, "elapsed_seconds": 86.26102479198016}
+{"token": 14654, "text": "", "generation_tokens": 868, "finish_reason": null, "done": false, "elapsed_seconds": 86.32523487499566}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 869, "finish_reason": null, "done": false, "elapsed_seconds": 86.36714983297861}
+{"token": 15, "text": "", "generation_tokens": 870, "finish_reason": null, "done": false, "elapsed_seconds": 86.4302507499815}
+{"token": 23, "text": "", "generation_tokens": 871, "finish_reason": null, "done": false, "elapsed_seconds": 86.48322633298812}
+{"token": 22, "text": "", "generation_tokens": 872, "finish_reason": null, "done": false, "elapsed_seconds": 86.55834812499234}
+{"token": 735, "text": " 087", "generation_tokens": 873, "finish_reason": null, "done": false, "elapsed_seconds": 86.60606195798027}
+{"token": 17944, "text": " |", "generation_tokens": 874, "finish_reason": null, "done": false, "elapsed_seconds": 86.66746945798513}
+{"token": 6622, "text": "", "generation_tokens": 875, "finish_reason": null, "done": false, "elapsed_seconds": 86.72015820798697}
+{"token": 198, "text": "", "generation_tokens": 876, "finish_reason": null, "done": false, "elapsed_seconds": 86.782391249988}
+{"token": 14654, "text": "", "generation_tokens": 877, "finish_reason": null, "done": false, "elapsed_seconds": 86.8369068329921}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 878, "finish_reason": null, "done": false, "elapsed_seconds": 86.89893920798204}
+{"token": 15, "text": "", "generation_tokens": 879, "finish_reason": null, "done": false, "elapsed_seconds": 86.9558246669767}
+{"token": 23, "text": "", "generation_tokens": 880, "finish_reason": null, "done": false, "elapsed_seconds": 87.0157468749967}
+{"token": 23, "text": "", "generation_tokens": 881, "finish_reason": null, "done": false, "elapsed_seconds": 87.07193479198031}
+{"token": 735, "text": " 088", "generation_tokens": 882, "finish_reason": null, "done": false, "elapsed_seconds": 87.13103754198528}
+{"token": 17944, "text": " |", "generation_tokens": 883, "finish_reason": null, "done": false, "elapsed_seconds": 87.19085308298236}
+{"token": 6622, "text": "", "generation_tokens": 884, "finish_reason": null, "done": false, "elapsed_seconds": 87.2483973329945}
+{"token": 198, "text": "", "generation_tokens": 885, "finish_reason": null, "done": false, "elapsed_seconds": 87.30883416699362}
+{"token": 14654, "text": "", "generation_tokens": 886, "finish_reason": null, "done": false, "elapsed_seconds": 87.36346033299924}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 887, "finish_reason": null, "done": false, "elapsed_seconds": 87.42696708298172}
+{"token": 15, "text": "", "generation_tokens": 888, "finish_reason": null, "done": false, "elapsed_seconds": 87.48462658299832}
+{"token": 23, "text": "", "generation_tokens": 889, "finish_reason": null, "done": false, "elapsed_seconds": 87.54549462499563}
+{"token": 24, "text": "", "generation_tokens": 890, "finish_reason": null, "done": false, "elapsed_seconds": 87.59813404199667}
+{"token": 735, "text": " 089", "generation_tokens": 891, "finish_reason": null, "done": false, "elapsed_seconds": 87.6625377079763}
+{"token": 17944, "text": " |", "generation_tokens": 892, "finish_reason": null, "done": false, "elapsed_seconds": 87.7111440829758}
+{"token": 6622, "text": "", "generation_tokens": 893, "finish_reason": null, "done": false, "elapsed_seconds": 87.77933145797579}
+{"token": 198, "text": "", "generation_tokens": 894, "finish_reason": null, "done": false, "elapsed_seconds": 87.82926549998228}
+{"token": 14654, "text": "", "generation_tokens": 895, "finish_reason": null, "done": false, "elapsed_seconds": 87.8965383329778}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 896, "finish_reason": null, "done": false, "elapsed_seconds": 87.94581499998458}
+{"token": 15, "text": "", "generation_tokens": 897, "finish_reason": null, "done": false, "elapsed_seconds": 88.01451695797732}
+{"token": 24, "text": "", "generation_tokens": 898, "finish_reason": null, "done": false, "elapsed_seconds": 88.06079974997556}
+{"token": 15, "text": "", "generation_tokens": 899, "finish_reason": null, "done": false, "elapsed_seconds": 88.12575254199328}
+{"token": 735, "text": " 090", "generation_tokens": 900, "finish_reason": null, "done": false, "elapsed_seconds": 88.171787957981}
+{"token": 17944, "text": " |", "generation_tokens": 901, "finish_reason": null, "done": false, "elapsed_seconds": 88.23709112498909}
+{"token": 6622, "text": "", "generation_tokens": 902, "finish_reason": null, "done": false, "elapsed_seconds": 88.28614079198451}
+{"token": 198, "text": "", "generation_tokens": 903, "finish_reason": null, "done": false, "elapsed_seconds": 88.34922587499022}
+{"token": 14654, "text": "", "generation_tokens": 904, "finish_reason": null, "done": false, "elapsed_seconds": 88.39535245799925}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 905, "finish_reason": null, "done": false, "elapsed_seconds": 88.45945624998421}
+{"token": 15, "text": "", "generation_tokens": 906, "finish_reason": null, "done": false, "elapsed_seconds": 88.50947337498656}
+{"token": 24, "text": "", "generation_tokens": 907, "finish_reason": null, "done": false, "elapsed_seconds": 88.58796699999948}
+{"token": 16, "text": "", "generation_tokens": 908, "finish_reason": null, "done": false, "elapsed_seconds": 88.63366570798098}
+{"token": 735, "text": " 091", "generation_tokens": 909, "finish_reason": null, "done": false, "elapsed_seconds": 88.69645704198047}
+{"token": 17944, "text": " |", "generation_tokens": 910, "finish_reason": null, "done": false, "elapsed_seconds": 88.74861733298167}
+{"token": 6622, "text": "", "generation_tokens": 911, "finish_reason": null, "done": false, "elapsed_seconds": 88.8126407499949}
+{"token": 198, "text": "", "generation_tokens": 912, "finish_reason": null, "done": false, "elapsed_seconds": 88.86353062497801}
+{"token": 14654, "text": "", "generation_tokens": 913, "finish_reason": null, "done": false, "elapsed_seconds": 88.9270062079886}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 914, "finish_reason": null, "done": false, "elapsed_seconds": 88.97945462499047}
+{"token": 15, "text": "", "generation_tokens": 915, "finish_reason": null, "done": false, "elapsed_seconds": 89.04109833299299}
+{"token": 24, "text": "", "generation_tokens": 916, "finish_reason": null, "done": false, "elapsed_seconds": 89.09589520798181}
+{"token": 17, "text": "", "generation_tokens": 917, "finish_reason": null, "done": false, "elapsed_seconds": 89.15540554199833}
+{"token": 735, "text": " 092", "generation_tokens": 918, "finish_reason": null, "done": false, "elapsed_seconds": 89.2140782919887}
+{"token": 17944, "text": " |", "generation_tokens": 919, "finish_reason": null, "done": false, "elapsed_seconds": 89.2736614169844}
+{"token": 6622, "text": "", "generation_tokens": 920, "finish_reason": null, "done": false, "elapsed_seconds": 89.3319683749869}
+{"token": 198, "text": "", "generation_tokens": 921, "finish_reason": null, "done": false, "elapsed_seconds": 89.38184170797467}
+{"token": 14654, "text": "", "generation_tokens": 922, "finish_reason": null, "done": false, "elapsed_seconds": 89.44744308298687}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 923, "finish_reason": null, "done": false, "elapsed_seconds": 89.49679766700137}
+{"token": 15, "text": "", "generation_tokens": 924, "finish_reason": null, "done": false, "elapsed_seconds": 89.56062716699671}
+{"token": 24, "text": "", "generation_tokens": 925, "finish_reason": null, "done": false, "elapsed_seconds": 89.60789045799174}
+{"token": 18, "text": "", "generation_tokens": 926, "finish_reason": null, "done": false, "elapsed_seconds": 89.67367716698209}
+{"token": 735, "text": " 093", "generation_tokens": 927, "finish_reason": null, "done": false, "elapsed_seconds": 89.71604891697643}
+{"token": 17944, "text": " |", "generation_tokens": 928, "finish_reason": null, "done": false, "elapsed_seconds": 89.77859541698126}
+{"token": 6622, "text": "", "generation_tokens": 929, "finish_reason": null, "done": false, "elapsed_seconds": 89.82754933298565}
+{"token": 198, "text": "", "generation_tokens": 930, "finish_reason": null, "done": false, "elapsed_seconds": 89.88225770799909}
+{"token": 14654, "text": "", "generation_tokens": 931, "finish_reason": null, "done": false, "elapsed_seconds": 89.94421704197885}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 932, "finish_reason": null, "done": false, "elapsed_seconds": 90.00083325000014}
+{"token": 15, "text": "", "generation_tokens": 933, "finish_reason": null, "done": false, "elapsed_seconds": 90.06250691699097}
+{"token": 24, "text": "", "generation_tokens": 934, "finish_reason": null, "done": false, "elapsed_seconds": 90.12531216698699}
+{"token": 19, "text": "", "generation_tokens": 935, "finish_reason": null, "done": false, "elapsed_seconds": 90.17867679198389}
+{"token": 735, "text": " 094", "generation_tokens": 936, "finish_reason": null, "done": false, "elapsed_seconds": 90.24117812499753}
+{"token": 17944, "text": " |", "generation_tokens": 937, "finish_reason": null, "done": false, "elapsed_seconds": 90.29415295799845}
+{"token": 6622, "text": "", "generation_tokens": 938, "finish_reason": null, "done": false, "elapsed_seconds": 90.35355879197596}
+{"token": 198, "text": "", "generation_tokens": 939, "finish_reason": null, "done": false, "elapsed_seconds": 90.41225899997517}
+{"token": 14654, "text": "", "generation_tokens": 940, "finish_reason": null, "done": false, "elapsed_seconds": 90.4696039169794}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 941, "finish_reason": null, "done": false, "elapsed_seconds": 90.53021320799598}
+{"token": 15, "text": "", "generation_tokens": 942, "finish_reason": null, "done": false, "elapsed_seconds": 90.5866378749779}
+{"token": 24, "text": "", "generation_tokens": 943, "finish_reason": null, "done": false, "elapsed_seconds": 90.6483562499925}
+{"token": 20, "text": "", "generation_tokens": 944, "finish_reason": null, "done": false, "elapsed_seconds": 90.70307004198548}
+{"token": 735, "text": " 095", "generation_tokens": 945, "finish_reason": null, "done": false, "elapsed_seconds": 90.76520962498034}
+{"token": 17944, "text": " |", "generation_tokens": 946, "finish_reason": null, "done": false, "elapsed_seconds": 90.8173593749816}
+{"token": 6622, "text": "", "generation_tokens": 947, "finish_reason": null, "done": false, "elapsed_seconds": 90.88383958299528}
+{"token": 198, "text": "", "generation_tokens": 948, "finish_reason": null, "done": false, "elapsed_seconds": 90.9390494999825}
+{"token": 14654, "text": "", "generation_tokens": 949, "finish_reason": null, "done": false, "elapsed_seconds": 91.0016922079958}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 950, "finish_reason": null, "done": false, "elapsed_seconds": 91.05106541697751}
+{"token": 15, "text": "", "generation_tokens": 951, "finish_reason": null, "done": false, "elapsed_seconds": 91.11880133298109}
+{"token": 24, "text": "", "generation_tokens": 952, "finish_reason": null, "done": false, "elapsed_seconds": 91.16704537498299}
+{"token": 21, "text": "", "generation_tokens": 953, "finish_reason": null, "done": false, "elapsed_seconds": 91.23135083299712}
+{"token": 735, "text": " 096", "generation_tokens": 954, "finish_reason": null, "done": false, "elapsed_seconds": 91.28154795797309}
+{"token": 17944, "text": " |", "generation_tokens": 955, "finish_reason": null, "done": false, "elapsed_seconds": 91.34835579199716}
+{"token": 6622, "text": "", "generation_tokens": 956, "finish_reason": null, "done": false, "elapsed_seconds": 91.39461624997784}
+{"token": 198, "text": "", "generation_tokens": 957, "finish_reason": null, "done": false, "elapsed_seconds": 91.4590675419895}
+{"token": 14654, "text": "", "generation_tokens": 958, "finish_reason": null, "done": false, "elapsed_seconds": 91.52141124999616}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 959, "finish_reason": null, "done": false, "elapsed_seconds": 91.58624083298491}
+{"token": 15, "text": "", "generation_tokens": 960, "finish_reason": null, "done": false, "elapsed_seconds": 91.63329879197408}
+{"token": 24, "text": "", "generation_tokens": 961, "finish_reason": null, "done": false, "elapsed_seconds": 91.69654304199503}
+{"token": 22, "text": "", "generation_tokens": 962, "finish_reason": null, "done": false, "elapsed_seconds": 91.74775708297966}
+{"token": 735, "text": " 097", "generation_tokens": 963, "finish_reason": null, "done": false, "elapsed_seconds": 91.81211737499689}
+{"token": 17944, "text": " |", "generation_tokens": 964, "finish_reason": null, "done": false, "elapsed_seconds": 91.86013999997522}
+{"token": 6622, "text": "", "generation_tokens": 965, "finish_reason": null, "done": false, "elapsed_seconds": 91.92429983298643}
+{"token": 198, "text": "", "generation_tokens": 966, "finish_reason": null, "done": false, "elapsed_seconds": 91.97028866698383}
+{"token": 14654, "text": "", "generation_tokens": 967, "finish_reason": null, "done": false, "elapsed_seconds": 92.03410412499215}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 968, "finish_reason": null, "done": false, "elapsed_seconds": 92.08657337498153}
+{"token": 15, "text": "", "generation_tokens": 969, "finish_reason": null, "done": false, "elapsed_seconds": 92.15141879199655}
+{"token": 24, "text": "", "generation_tokens": 970, "finish_reason": null, "done": false, "elapsed_seconds": 92.20039904199075}
+{"token": 23, "text": "", "generation_tokens": 971, "finish_reason": null, "done": false, "elapsed_seconds": 92.26311583298957}
+{"token": 735, "text": " 098", "generation_tokens": 972, "finish_reason": null, "done": false, "elapsed_seconds": 92.31598912499612}
+{"token": 17944, "text": " |", "generation_tokens": 973, "finish_reason": null, "done": false, "elapsed_seconds": 92.37953691699659}
+{"token": 6622, "text": "", "generation_tokens": 974, "finish_reason": null, "done": false, "elapsed_seconds": 92.4336399169988}
+{"token": 198, "text": "", "generation_tokens": 975, "finish_reason": null, "done": false, "elapsed_seconds": 92.49581933298032}
+{"token": 14654, "text": "", "generation_tokens": 976, "finish_reason": null, "done": false, "elapsed_seconds": 92.55120137499762}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 977, "finish_reason": null, "done": false, "elapsed_seconds": 92.61289370799204}
+{"token": 15, "text": "", "generation_tokens": 978, "finish_reason": null, "done": false, "elapsed_seconds": 92.66748608299531}
+{"token": 24, "text": "", "generation_tokens": 979, "finish_reason": null, "done": false, "elapsed_seconds": 92.7266231669928}
+{"token": 24, "text": "", "generation_tokens": 980, "finish_reason": null, "done": false, "elapsed_seconds": 92.7841666249733}
+{"token": 735, "text": " 099", "generation_tokens": 981, "finish_reason": null, "done": false, "elapsed_seconds": 92.84148412497598}
+{"token": 17944, "text": " |", "generation_tokens": 982, "finish_reason": null, "done": false, "elapsed_seconds": 92.90315566697973}
+{"token": 6622, "text": "", "generation_tokens": 983, "finish_reason": null, "done": false, "elapsed_seconds": 92.95412112498889}
+{"token": 198, "text": "", "generation_tokens": 984, "finish_reason": null, "done": false, "elapsed_seconds": 93.01909887499642}
+{"token": 14654, "text": "", "generation_tokens": 985, "finish_reason": null, "done": false, "elapsed_seconds": 93.07021908299066}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 986, "finish_reason": null, "done": false, "elapsed_seconds": 93.13485091697657}
+{"token": 16, "text": "", "generation_tokens": 987, "finish_reason": null, "done": false, "elapsed_seconds": 93.17937524997978}
+{"token": 15, "text": "", "generation_tokens": 988, "finish_reason": null, "done": false, "elapsed_seconds": 93.24271633298486}
+{"token": 15, "text": "", "generation_tokens": 989, "finish_reason": null, "done": false, "elapsed_seconds": 93.29211395798484}
+{"token": 735, "text": " 100", "generation_tokens": 990, "finish_reason": null, "done": false, "elapsed_seconds": 93.3544887919852}
+{"token": 17944, "text": " |", "generation_tokens": 991, "finish_reason": null, "done": false, "elapsed_seconds": 93.40273449997767}
+{"token": 6622, "text": "", "generation_tokens": 992, "finish_reason": null, "done": false, "elapsed_seconds": 93.46481295797275}
+{"token": 198, "text": "", "generation_tokens": 993, "finish_reason": null, "done": false, "elapsed_seconds": 93.51509087497834}
+{"token": 14654, "text": "", "generation_tokens": 994, "finish_reason": null, "done": false, "elapsed_seconds": 93.57626679199166}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 995, "finish_reason": null, "done": false, "elapsed_seconds": 93.63141495798482}
+{"token": 16, "text": "", "generation_tokens": 996, "finish_reason": null, "done": false, "elapsed_seconds": 93.69333554198965}
+{"token": 15, "text": "", "generation_tokens": 997, "finish_reason": null, "done": false, "elapsed_seconds": 93.74689049998415}
+{"token": 16, "text": "", "generation_tokens": 998, "finish_reason": null, "done": false, "elapsed_seconds": 93.80548862498836}
+{"token": 735, "text": " 101", "generation_tokens": 999, "finish_reason": null, "done": false, "elapsed_seconds": 93.86383991700131}
+{"token": 17944, "text": " |", "generation_tokens": 1000, "finish_reason": null, "done": false, "elapsed_seconds": 93.92540987499524}
+{"token": 6622, "text": "", "generation_tokens": 1001, "finish_reason": null, "done": false, "elapsed_seconds": 93.98179341698415}
+{"token": 198, "text": "", "generation_tokens": 1002, "finish_reason": null, "done": false, "elapsed_seconds": 94.0396223749849}
+{"token": 14654, "text": "", "generation_tokens": 1003, "finish_reason": null, "done": false, "elapsed_seconds": 94.09846016697702}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1004, "finish_reason": null, "done": false, "elapsed_seconds": 94.15862566698343}
+{"token": 16, "text": "", "generation_tokens": 1005, "finish_reason": null, "done": false, "elapsed_seconds": 94.21605258298223}
+{"token": 15, "text": "", "generation_tokens": 1006, "finish_reason": null, "done": false, "elapsed_seconds": 94.27679133298807}
+{"token": 17, "text": "", "generation_tokens": 1007, "finish_reason": null, "done": false, "elapsed_seconds": 94.33306287499727}
+{"token": 735, "text": " 102", "generation_tokens": 1008, "finish_reason": null, "done": false, "elapsed_seconds": 94.39574179198826}
+{"token": 17944, "text": " |", "generation_tokens": 1009, "finish_reason": null, "done": false, "elapsed_seconds": 94.45255112499581}
+{"token": 6622, "text": "", "generation_tokens": 1010, "finish_reason": null, "done": false, "elapsed_seconds": 94.51021820798633}
+{"token": 198, "text": "", "generation_tokens": 1011, "finish_reason": null, "done": false, "elapsed_seconds": 94.5698718749918}
+{"token": 14654, "text": "", "generation_tokens": 1012, "finish_reason": null, "done": false, "elapsed_seconds": 94.62269270798424}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1013, "finish_reason": null, "done": false, "elapsed_seconds": 94.68593533299281}
+{"token": 16, "text": "", "generation_tokens": 1014, "finish_reason": null, "done": false, "elapsed_seconds": 94.73312070799875}
+{"token": 15, "text": "", "generation_tokens": 1015, "finish_reason": null, "done": false, "elapsed_seconds": 94.79749020797317}
+{"token": 18, "text": "", "generation_tokens": 1016, "finish_reason": null, "done": false, "elapsed_seconds": 94.84976695798105}
+{"token": 735, "text": " 103", "generation_tokens": 1017, "finish_reason": null, "done": false, "elapsed_seconds": 94.91388737497618}
+{"token": 17944, "text": " |", "generation_tokens": 1018, "finish_reason": null, "done": false, "elapsed_seconds": 94.96070287498878}
+{"token": 6622, "text": "", "generation_tokens": 1019, "finish_reason": null, "done": false, "elapsed_seconds": 95.041955957975}
+{"token": 198, "text": "", "generation_tokens": 1020, "finish_reason": null, "done": false, "elapsed_seconds": 95.08644262497546}
+{"token": 14654, "text": "", "generation_tokens": 1021, "finish_reason": null, "done": false, "elapsed_seconds": 95.15206354198745}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1022, "finish_reason": null, "done": false, "elapsed_seconds": 95.20412358298199}
+{"token": 16, "text": "", "generation_tokens": 1023, "finish_reason": null, "done": false, "elapsed_seconds": 95.2686139579746}
+{"token": 15, "text": "", "generation_tokens": 1024, "finish_reason": null, "done": false, "elapsed_seconds": 95.3193161249801}
+{"token": 19, "text": "", "generation_tokens": 1025, "finish_reason": null, "done": false, "elapsed_seconds": 95.39337487498415}
+{"token": 735, "text": " 104", "generation_tokens": 1026, "finish_reason": null, "done": false, "elapsed_seconds": 95.45543495798483}
+{"token": 17944, "text": " |", "generation_tokens": 1027, "finish_reason": null, "done": false, "elapsed_seconds": 95.5207598329871}
+{"token": 6622, "text": "", "generation_tokens": 1028, "finish_reason": null, "done": false, "elapsed_seconds": 95.57448333298089}
+{"token": 198, "text": "", "generation_tokens": 1029, "finish_reason": null, "done": false, "elapsed_seconds": 95.63921345799463}
+{"token": 14654, "text": "", "generation_tokens": 1030, "finish_reason": null, "done": false, "elapsed_seconds": 95.68995874997927}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1031, "finish_reason": null, "done": false, "elapsed_seconds": 95.75637079199078}
+{"token": 16, "text": "", "generation_tokens": 1032, "finish_reason": null, "done": false, "elapsed_seconds": 95.80967508300091}
+{"token": 15, "text": "", "generation_tokens": 1033, "finish_reason": null, "done": false, "elapsed_seconds": 95.8729817919957}
+{"token": 20, "text": "", "generation_tokens": 1034, "finish_reason": null, "done": false, "elapsed_seconds": 95.91445058298996}
+{"token": 735, "text": " 105", "generation_tokens": 1035, "finish_reason": null, "done": false, "elapsed_seconds": 95.97939808299998}
+{"token": 17944, "text": " |", "generation_tokens": 1036, "finish_reason": null, "done": false, "elapsed_seconds": 96.02575320799951}
+{"token": 6622, "text": "", "generation_tokens": 1037, "finish_reason": null, "done": false, "elapsed_seconds": 96.08653895798489}
+{"token": 198, "text": "", "generation_tokens": 1038, "finish_reason": null, "done": false, "elapsed_seconds": 96.14187704198412}
+{"token": 14654, "text": "", "generation_tokens": 1039, "finish_reason": null, "done": false, "elapsed_seconds": 96.20396916699247}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1040, "finish_reason": null, "done": false, "elapsed_seconds": 96.25200862498605}
+{"token": 16, "text": "", "generation_tokens": 1041, "finish_reason": null, "done": false, "elapsed_seconds": 96.31410591700114}
+{"token": 15, "text": "", "generation_tokens": 1042, "finish_reason": null, "done": false, "elapsed_seconds": 96.36826729198219}
+{"token": 21, "text": "", "generation_tokens": 1043, "finish_reason": null, "done": false, "elapsed_seconds": 96.426752749976}
+{"token": 735, "text": " 106", "generation_tokens": 1044, "finish_reason": null, "done": false, "elapsed_seconds": 96.4849324579991}
+{"token": 17944, "text": " |", "generation_tokens": 1045, "finish_reason": null, "done": false, "elapsed_seconds": 96.5464633749798}
+{"token": 6622, "text": "", "generation_tokens": 1046, "finish_reason": null, "done": false, "elapsed_seconds": 96.60362070798874}
+{"token": 198, "text": "", "generation_tokens": 1047, "finish_reason": null, "done": false, "elapsed_seconds": 96.65938058297615}
+{"token": 14654, "text": "", "generation_tokens": 1048, "finish_reason": null, "done": false, "elapsed_seconds": 96.7202535829856}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1049, "finish_reason": null, "done": false, "elapsed_seconds": 96.76979945797939}
+{"token": 16, "text": "", "generation_tokens": 1050, "finish_reason": null, "done": false, "elapsed_seconds": 96.83130774999154}
+{"token": 15, "text": "", "generation_tokens": 1051, "finish_reason": null, "done": false, "elapsed_seconds": 96.87608283298323}
+{"token": 22, "text": "", "generation_tokens": 1052, "finish_reason": null, "done": false, "elapsed_seconds": 96.94171820799238}
+{"token": 735, "text": " 107", "generation_tokens": 1053, "finish_reason": null, "done": false, "elapsed_seconds": 96.98374687499017}
+{"token": 17944, "text": " |", "generation_tokens": 1054, "finish_reason": null, "done": false, "elapsed_seconds": 97.04757266698289}
+{"token": 6622, "text": "", "generation_tokens": 1055, "finish_reason": null, "done": false, "elapsed_seconds": 97.09610687498935}
+{"token": 198, "text": "", "generation_tokens": 1056, "finish_reason": null, "done": false, "elapsed_seconds": 97.15883958298946}
+{"token": 14654, "text": "", "generation_tokens": 1057, "finish_reason": null, "done": false, "elapsed_seconds": 97.21140004199697}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1058, "finish_reason": null, "done": false, "elapsed_seconds": 97.2718422919861}
+{"token": 16, "text": "", "generation_tokens": 1059, "finish_reason": null, "done": false, "elapsed_seconds": 97.32723470797646}
+{"token": 15, "text": "", "generation_tokens": 1060, "finish_reason": null, "done": false, "elapsed_seconds": 97.38860208299593}
+{"token": 23, "text": "", "generation_tokens": 1061, "finish_reason": null, "done": false, "elapsed_seconds": 97.44420195798739}
+{"token": 735, "text": " 108", "generation_tokens": 1062, "finish_reason": null, "done": false, "elapsed_seconds": 97.50458379197516}
+{"token": 17944, "text": " |", "generation_tokens": 1063, "finish_reason": null, "done": false, "elapsed_seconds": 97.55920687498292}
+{"token": 6622, "text": "", "generation_tokens": 1064, "finish_reason": null, "done": false, "elapsed_seconds": 97.61585808297968}
+{"token": 198, "text": "", "generation_tokens": 1065, "finish_reason": null, "done": false, "elapsed_seconds": 97.6756607919815}
+{"token": 14654, "text": "", "generation_tokens": 1066, "finish_reason": null, "done": false, "elapsed_seconds": 97.7314455419837}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1067, "finish_reason": null, "done": false, "elapsed_seconds": 97.7929946249933}
+{"token": 16, "text": "", "generation_tokens": 1068, "finish_reason": null, "done": false, "elapsed_seconds": 97.83575062497403}
+{"token": 15, "text": "", "generation_tokens": 1069, "finish_reason": null, "done": false, "elapsed_seconds": 97.8996367919899}
+{"token": 24, "text": "", "generation_tokens": 1070, "finish_reason": null, "done": false, "elapsed_seconds": 97.95454374997644}
+{"token": 735, "text": " 109", "generation_tokens": 1071, "finish_reason": null, "done": false, "elapsed_seconds": 98.0177722919907}
+{"token": 17944, "text": " |", "generation_tokens": 1072, "finish_reason": null, "done": false, "elapsed_seconds": 98.06844124998315}
+{"token": 6622, "text": "", "generation_tokens": 1073, "finish_reason": null, "done": false, "elapsed_seconds": 98.13085166699602}
+{"token": 198, "text": "", "generation_tokens": 1074, "finish_reason": null, "done": false, "elapsed_seconds": 98.17442483297782}
+{"token": 14654, "text": "", "generation_tokens": 1075, "finish_reason": null, "done": false, "elapsed_seconds": 98.2351595829823}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1076, "finish_reason": null, "done": false, "elapsed_seconds": 98.28928220798844}
+{"token": 16, "text": "", "generation_tokens": 1077, "finish_reason": null, "done": false, "elapsed_seconds": 98.35049145799712}
+{"token": 16, "text": "", "generation_tokens": 1078, "finish_reason": null, "done": false, "elapsed_seconds": 98.40649462500005}
+{"token": 15, "text": "", "generation_tokens": 1079, "finish_reason": null, "done": false, "elapsed_seconds": 98.46860141700017}
+{"token": 735, "text": " 110", "generation_tokens": 1080, "finish_reason": null, "done": false, "elapsed_seconds": 98.52466083297622}
+{"token": 17944, "text": " |", "generation_tokens": 1081, "finish_reason": null, "done": false, "elapsed_seconds": 98.5851889999758}
+{"token": 6622, "text": "", "generation_tokens": 1082, "finish_reason": null, "done": false, "elapsed_seconds": 98.64310745798866}
+{"token": 198, "text": "", "generation_tokens": 1083, "finish_reason": null, "done": false, "elapsed_seconds": 98.69885629200144}
+{"token": 14654, "text": "", "generation_tokens": 1084, "finish_reason": null, "done": false, "elapsed_seconds": 98.75983349999296}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1085, "finish_reason": null, "done": false, "elapsed_seconds": 98.81491204199847}
+{"token": 16, "text": "", "generation_tokens": 1086, "finish_reason": null, "done": false, "elapsed_seconds": 98.8770852079906}
+{"token": 16, "text": "", "generation_tokens": 1087, "finish_reason": null, "done": false, "elapsed_seconds": 98.9268017919967}
+{"token": 16, "text": "", "generation_tokens": 1088, "finish_reason": null, "done": false, "elapsed_seconds": 98.9910312499851}
+{"token": 735, "text": " 111", "generation_tokens": 1089, "finish_reason": null, "done": false, "elapsed_seconds": 99.03859370798455}
+{"token": 17944, "text": " |", "generation_tokens": 1090, "finish_reason": null, "done": false, "elapsed_seconds": 99.10437654197449}
+{"token": 6622, "text": "", "generation_tokens": 1091, "finish_reason": null, "done": false, "elapsed_seconds": 99.1542620419932}
+{"token": 198, "text": "", "generation_tokens": 1092, "finish_reason": null, "done": false, "elapsed_seconds": 99.21822358298232}
+{"token": 14654, "text": "", "generation_tokens": 1093, "finish_reason": null, "done": false, "elapsed_seconds": 99.2790437079966}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1094, "finish_reason": null, "done": false, "elapsed_seconds": 99.34522712498438}
+{"token": 16, "text": "", "generation_tokens": 1095, "finish_reason": null, "done": false, "elapsed_seconds": 99.39842870799475}
+{"token": 16, "text": "", "generation_tokens": 1096, "finish_reason": null, "done": false, "elapsed_seconds": 99.4634686249774}
+{"token": 17, "text": "", "generation_tokens": 1097, "finish_reason": null, "done": false, "elapsed_seconds": 99.51492929199594}
+{"token": 735, "text": " 112", "generation_tokens": 1098, "finish_reason": null, "done": false, "elapsed_seconds": 99.57887449997361}
+{"token": 17944, "text": " |", "generation_tokens": 1099, "finish_reason": null, "done": false, "elapsed_seconds": 99.62686208297964}
+{"token": 6622, "text": "", "generation_tokens": 1100, "finish_reason": null, "done": false, "elapsed_seconds": 99.69110291698598}
+{"token": 198, "text": "", "generation_tokens": 1101, "finish_reason": null, "done": false, "elapsed_seconds": 99.74102291697636}
+{"token": 14654, "text": "", "generation_tokens": 1102, "finish_reason": null, "done": false, "elapsed_seconds": 99.80444199999329}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1103, "finish_reason": null, "done": false, "elapsed_seconds": 99.85307612500037}
+{"token": 16, "text": "", "generation_tokens": 1104, "finish_reason": null, "done": false, "elapsed_seconds": 99.91472816700116}
+{"token": 16, "text": "", "generation_tokens": 1105, "finish_reason": null, "done": false, "elapsed_seconds": 99.96553774998756}
+{"token": 18, "text": "", "generation_tokens": 1106, "finish_reason": null, "done": false, "elapsed_seconds": 100.0251992919948}
+{"token": 735, "text": " 113", "generation_tokens": 1107, "finish_reason": null, "done": false, "elapsed_seconds": 100.0813183329883}
+{"token": 17944, "text": " |", "generation_tokens": 1108, "finish_reason": null, "done": false, "elapsed_seconds": 100.13963837499614}
+{"token": 6622, "text": "", "generation_tokens": 1109, "finish_reason": null, "done": false, "elapsed_seconds": 100.1993374999729}
+{"token": 198, "text": "", "generation_tokens": 1110, "finish_reason": null, "done": false, "elapsed_seconds": 100.25389670798904}
+{"token": 14654, "text": "", "generation_tokens": 1111, "finish_reason": null, "done": false, "elapsed_seconds": 100.31826962498599}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1112, "finish_reason": null, "done": false, "elapsed_seconds": 100.37413254199782}
+{"token": 16, "text": "", "generation_tokens": 1113, "finish_reason": null, "done": false, "elapsed_seconds": 100.43714524997631}
+{"token": 16, "text": "", "generation_tokens": 1114, "finish_reason": null, "done": false, "elapsed_seconds": 100.48750379198464}
+{"token": 19, "text": "", "generation_tokens": 1115, "finish_reason": null, "done": false, "elapsed_seconds": 100.5516357079905}
+{"token": 735, "text": " 114", "generation_tokens": 1116, "finish_reason": null, "done": false, "elapsed_seconds": 100.59757749998244}
+{"token": 17944, "text": " |", "generation_tokens": 1117, "finish_reason": null, "done": false, "elapsed_seconds": 100.66301012499025}
+{"token": 6622, "text": "", "generation_tokens": 1118, "finish_reason": null, "done": false, "elapsed_seconds": 100.7143363749783}
+{"token": 198, "text": "", "generation_tokens": 1119, "finish_reason": null, "done": false, "elapsed_seconds": 100.78072049998445}
+{"token": 14654, "text": "", "generation_tokens": 1120, "finish_reason": null, "done": false, "elapsed_seconds": 100.82840599998599}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1121, "finish_reason": null, "done": false, "elapsed_seconds": 100.89195599997765}
+{"token": 16, "text": "", "generation_tokens": 1122, "finish_reason": null, "done": false, "elapsed_seconds": 100.93711845797952}
+{"token": 16, "text": "", "generation_tokens": 1123, "finish_reason": null, "done": false, "elapsed_seconds": 101.00087199997506}
+{"token": 20, "text": "", "generation_tokens": 1124, "finish_reason": null, "done": false, "elapsed_seconds": 101.05522620797274}
+{"token": 735, "text": " 115", "generation_tokens": 1125, "finish_reason": null, "done": false, "elapsed_seconds": 101.11871858299128}
+{"token": 17944, "text": " |", "generation_tokens": 1126, "finish_reason": null, "done": false, "elapsed_seconds": 101.16887504199985}
+{"token": 6622, "text": "", "generation_tokens": 1127, "finish_reason": null, "done": false, "elapsed_seconds": 101.22945479198825}
+{"token": 198, "text": "", "generation_tokens": 1128, "finish_reason": null, "done": false, "elapsed_seconds": 101.28693216698593}
+{"token": 14654, "text": "", "generation_tokens": 1129, "finish_reason": null, "done": false, "elapsed_seconds": 101.34783583297394}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1130, "finish_reason": null, "done": false, "elapsed_seconds": 101.40299479197711}
+{"token": 16, "text": "", "generation_tokens": 1131, "finish_reason": null, "done": false, "elapsed_seconds": 101.46428287497838}
+{"token": 16, "text": "", "generation_tokens": 1132, "finish_reason": null, "done": false, "elapsed_seconds": 101.52175537499716}
+{"token": 21, "text": "", "generation_tokens": 1133, "finish_reason": null, "done": false, "elapsed_seconds": 101.58065925000119}
+{"token": 735, "text": " 116", "generation_tokens": 1134, "finish_reason": null, "done": false, "elapsed_seconds": 101.63922862499021}
+{"token": 17944, "text": " |", "generation_tokens": 1135, "finish_reason": null, "done": false, "elapsed_seconds": 101.6969804999826}
+{"token": 6622, "text": "", "generation_tokens": 1136, "finish_reason": null, "done": false, "elapsed_seconds": 101.75804716697894}
+{"token": 198, "text": "", "generation_tokens": 1137, "finish_reason": null, "done": false, "elapsed_seconds": 101.8169346669747}
+{"token": 14654, "text": "", "generation_tokens": 1138, "finish_reason": null, "done": false, "elapsed_seconds": 101.8759693329921}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1139, "finish_reason": null, "done": false, "elapsed_seconds": 101.93754020798951}
+{"token": 16, "text": "", "generation_tokens": 1140, "finish_reason": null, "done": false, "elapsed_seconds": 101.99264208300156}
+{"token": 16, "text": "", "generation_tokens": 1141, "finish_reason": null, "done": false, "elapsed_seconds": 102.05142412497662}
+{"token": 22, "text": "", "generation_tokens": 1142, "finish_reason": null, "done": false, "elapsed_seconds": 102.10904066698276}
+{"token": 735, "text": " 117", "generation_tokens": 1143, "finish_reason": null, "done": false, "elapsed_seconds": 102.15990695799701}
+{"token": 17944, "text": " |", "generation_tokens": 1144, "finish_reason": null, "done": false, "elapsed_seconds": 102.22571937498287}
+{"token": 6622, "text": "", "generation_tokens": 1145, "finish_reason": null, "done": false, "elapsed_seconds": 102.27971754199825}
+{"token": 198, "text": "", "generation_tokens": 1146, "finish_reason": null, "done": false, "elapsed_seconds": 102.34598254199955}
+{"token": 14654, "text": "", "generation_tokens": 1147, "finish_reason": null, "done": false, "elapsed_seconds": 102.40070708299754}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1148, "finish_reason": null, "done": false, "elapsed_seconds": 102.46460566698806}
+{"token": 16, "text": "", "generation_tokens": 1149, "finish_reason": null, "done": false, "elapsed_seconds": 102.51834449998569}
+{"token": 16, "text": "", "generation_tokens": 1150, "finish_reason": null, "done": false, "elapsed_seconds": 102.5820406669809}
+{"token": 23, "text": "", "generation_tokens": 1151, "finish_reason": null, "done": false, "elapsed_seconds": 102.6414982919814}
+{"token": 735, "text": " 118", "generation_tokens": 1152, "finish_reason": null, "done": false, "elapsed_seconds": 102.70269841697882}
+{"token": 17944, "text": " |", "generation_tokens": 1153, "finish_reason": null, "done": false, "elapsed_seconds": 102.76192566700047}
+{"token": 6622, "text": "", "generation_tokens": 1154, "finish_reason": null, "done": false, "elapsed_seconds": 102.82262579197413}
+{"token": 198, "text": "", "generation_tokens": 1155, "finish_reason": null, "done": false, "elapsed_seconds": 102.88154016699991}
+{"token": 14654, "text": "", "generation_tokens": 1156, "finish_reason": null, "done": false, "elapsed_seconds": 102.94133454197436}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1157, "finish_reason": null, "done": false, "elapsed_seconds": 102.9973965419922}
+{"token": 16, "text": "", "generation_tokens": 1158, "finish_reason": null, "done": false, "elapsed_seconds": 103.05903720797505}
+{"token": 16, "text": "", "generation_tokens": 1159, "finish_reason": null, "done": false, "elapsed_seconds": 103.11316454198095}
+{"token": 24, "text": "", "generation_tokens": 1160, "finish_reason": null, "done": false, "elapsed_seconds": 103.17653183298535}
+{"token": 735, "text": " 119", "generation_tokens": 1161, "finish_reason": null, "done": false, "elapsed_seconds": 103.22580937499879}
+{"token": 17944, "text": " |", "generation_tokens": 1162, "finish_reason": null, "done": false, "elapsed_seconds": 103.29087408297346}
+{"token": 6622, "text": "", "generation_tokens": 1163, "finish_reason": null, "done": false, "elapsed_seconds": 103.33491429197602}
+{"token": 198, "text": "", "generation_tokens": 1164, "finish_reason": null, "done": false, "elapsed_seconds": 103.40029304198106}
+{"token": 14654, "text": "", "generation_tokens": 1165, "finish_reason": null, "done": false, "elapsed_seconds": 103.46956216698163}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1166, "finish_reason": null, "done": false, "elapsed_seconds": 103.53338070798782}
+{"token": 16, "text": "", "generation_tokens": 1167, "finish_reason": null, "done": false, "elapsed_seconds": 103.58753029198851}
+{"token": 17, "text": "", "generation_tokens": 1168, "finish_reason": null, "done": false, "elapsed_seconds": 103.65198745799717}
+{"token": 15, "text": "", "generation_tokens": 1169, "finish_reason": null, "done": false, "elapsed_seconds": 103.69954183298978}
+{"token": 735, "text": " 120", "generation_tokens": 1170, "finish_reason": null, "done": false, "elapsed_seconds": 103.76384591698297}
+{"token": 17944, "text": " |", "generation_tokens": 1171, "finish_reason": null, "done": false, "elapsed_seconds": 103.81688454200048}
+{"token": 6622, "text": "", "generation_tokens": 1172, "finish_reason": null, "done": false, "elapsed_seconds": 103.88014174997807}
+{"token": 198, "text": "", "generation_tokens": 1173, "finish_reason": null, "done": false, "elapsed_seconds": 103.9258704999811}
+{"token": 14654, "text": "", "generation_tokens": 1174, "finish_reason": null, "done": false, "elapsed_seconds": 103.991170082998}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1175, "finish_reason": null, "done": false, "elapsed_seconds": 104.0437303329818}
+{"token": 16, "text": "", "generation_tokens": 1176, "finish_reason": null, "done": false, "elapsed_seconds": 104.10831649997272}
+{"token": 17, "text": "", "generation_tokens": 1177, "finish_reason": null, "done": false, "elapsed_seconds": 104.156645207986}
+{"token": 16, "text": "", "generation_tokens": 1178, "finish_reason": null, "done": false, "elapsed_seconds": 104.2204160419933}
+{"token": 735, "text": " 121", "generation_tokens": 1179, "finish_reason": null, "done": false, "elapsed_seconds": 104.26675566699123}
+{"token": 17944, "text": " |", "generation_tokens": 1180, "finish_reason": null, "done": false, "elapsed_seconds": 104.32876062497962}
+{"token": 6622, "text": "", "generation_tokens": 1181, "finish_reason": null, "done": false, "elapsed_seconds": 104.38263799998094}
+{"token": 198, "text": "", "generation_tokens": 1182, "finish_reason": null, "done": false, "elapsed_seconds": 104.44463341697701}
+{"token": 14654, "text": "", "generation_tokens": 1183, "finish_reason": null, "done": false, "elapsed_seconds": 104.50008224998601}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1184, "finish_reason": null, "done": false, "elapsed_seconds": 104.5619531669945}
+{"token": 16, "text": "", "generation_tokens": 1185, "finish_reason": null, "done": false, "elapsed_seconds": 104.61699704200146}
+{"token": 17, "text": "", "generation_tokens": 1186, "finish_reason": null, "done": false, "elapsed_seconds": 104.6758588749799}
+{"token": 17, "text": "", "generation_tokens": 1187, "finish_reason": null, "done": false, "elapsed_seconds": 104.7359239999787}
+{"token": 735, "text": " 122", "generation_tokens": 1188, "finish_reason": null, "done": false, "elapsed_seconds": 104.7954542079824}
+{"token": 17944, "text": " |", "generation_tokens": 1189, "finish_reason": null, "done": false, "elapsed_seconds": 104.85563645799994}
+{"token": 6622, "text": "", "generation_tokens": 1190, "finish_reason": null, "done": false, "elapsed_seconds": 104.9146835829888}
+{"token": 198, "text": "", "generation_tokens": 1191, "finish_reason": null, "done": false, "elapsed_seconds": 104.97179658297682}
+{"token": 14654, "text": "", "generation_tokens": 1192, "finish_reason": null, "done": false, "elapsed_seconds": 105.02634949999629}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1193, "finish_reason": null, "done": false, "elapsed_seconds": 105.08968020798056}
+{"token": 16, "text": "", "generation_tokens": 1194, "finish_reason": null, "done": false, "elapsed_seconds": 105.14630499997293}
+{"token": 17, "text": "", "generation_tokens": 1195, "finish_reason": null, "done": false, "elapsed_seconds": 105.2091918749793}
+{"token": 18, "text": "", "generation_tokens": 1196, "finish_reason": null, "done": false, "elapsed_seconds": 105.26912808298948}
+{"token": 735, "text": " 123", "generation_tokens": 1197, "finish_reason": null, "done": false, "elapsed_seconds": 105.32702562498162}
+{"token": 17944, "text": " |", "generation_tokens": 1198, "finish_reason": null, "done": false, "elapsed_seconds": 105.38753149998956}
+{"token": 6622, "text": "", "generation_tokens": 1199, "finish_reason": null, "done": false, "elapsed_seconds": 105.44560404197546}
+{"token": 198, "text": "", "generation_tokens": 1200, "finish_reason": null, "done": false, "elapsed_seconds": 105.50876633299049}
+{"token": 14654, "text": "", "generation_tokens": 1201, "finish_reason": null, "done": false, "elapsed_seconds": 105.56237116697594}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1202, "finish_reason": null, "done": false, "elapsed_seconds": 105.62487058297847}
+{"token": 16, "text": "", "generation_tokens": 1203, "finish_reason": null, "done": false, "elapsed_seconds": 105.67879837498185}
+{"token": 17, "text": "", "generation_tokens": 1204, "finish_reason": null, "done": false, "elapsed_seconds": 105.7377849999757}
+{"token": 19, "text": "", "generation_tokens": 1205, "finish_reason": null, "done": false, "elapsed_seconds": 105.78924137499416}
+{"token": 735, "text": " 124", "generation_tokens": 1206, "finish_reason": null, "done": false, "elapsed_seconds": 105.85851170797832}
+{"token": 17944, "text": " |", "generation_tokens": 1207, "finish_reason": null, "done": false, "elapsed_seconds": 105.9067039169895}
+{"token": 6622, "text": "", "generation_tokens": 1208, "finish_reason": null, "done": false, "elapsed_seconds": 105.96861862498918}
+{"token": 198, "text": "", "generation_tokens": 1209, "finish_reason": null, "done": false, "elapsed_seconds": 106.01921716699144}
+{"token": 14654, "text": "", "generation_tokens": 1210, "finish_reason": null, "done": false, "elapsed_seconds": 106.08242299998528}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1211, "finish_reason": null, "done": false, "elapsed_seconds": 106.13479599999846}
+{"token": 16, "text": "", "generation_tokens": 1212, "finish_reason": null, "done": false, "elapsed_seconds": 106.19333899999037}
+{"token": 17, "text": "", "generation_tokens": 1213, "finish_reason": null, "done": false, "elapsed_seconds": 106.25346154198633}
+{"token": 20, "text": "", "generation_tokens": 1214, "finish_reason": null, "done": false, "elapsed_seconds": 106.31379162499798}
+{"token": 735, "text": " 125", "generation_tokens": 1215, "finish_reason": null, "done": false, "elapsed_seconds": 106.37063320798916}
+{"token": 17944, "text": " |", "generation_tokens": 1216, "finish_reason": null, "done": false, "elapsed_seconds": 106.43066833299235}
+{"token": 6622, "text": "", "generation_tokens": 1217, "finish_reason": null, "done": false, "elapsed_seconds": 106.48892049997812}
+{"token": 198, "text": "", "generation_tokens": 1218, "finish_reason": null, "done": false, "elapsed_seconds": 106.54708454199135}
+{"token": 14654, "text": "", "generation_tokens": 1219, "finish_reason": null, "done": false, "elapsed_seconds": 106.6079945829988}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1220, "finish_reason": null, "done": false, "elapsed_seconds": 106.66760216699913}
+{"token": 16, "text": "", "generation_tokens": 1221, "finish_reason": null, "done": false, "elapsed_seconds": 106.72639412499848}
+{"token": 17, "text": "", "generation_tokens": 1222, "finish_reason": null, "done": false, "elapsed_seconds": 106.7846797919774}
+{"token": 21, "text": "", "generation_tokens": 1223, "finish_reason": null, "done": false, "elapsed_seconds": 106.84345916699385}
+{"token": 735, "text": " 126", "generation_tokens": 1224, "finish_reason": null, "done": false, "elapsed_seconds": 106.90523908298928}
+{"token": 17944, "text": " |", "generation_tokens": 1225, "finish_reason": null, "done": false, "elapsed_seconds": 106.96157529199263}
+{"token": 6622, "text": "", "generation_tokens": 1226, "finish_reason": null, "done": false, "elapsed_seconds": 107.02454195797327}
+{"token": 198, "text": "", "generation_tokens": 1227, "finish_reason": null, "done": false, "elapsed_seconds": 107.08027095798752}
+{"token": 14654, "text": "", "generation_tokens": 1228, "finish_reason": null, "done": false, "elapsed_seconds": 107.13792854198255}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1229, "finish_reason": null, "done": false, "elapsed_seconds": 107.19752783299191}
+{"token": 16, "text": "", "generation_tokens": 1230, "finish_reason": null, "done": false, "elapsed_seconds": 107.25742124998942}
+{"token": 17, "text": "", "generation_tokens": 1231, "finish_reason": null, "done": false, "elapsed_seconds": 107.31568041699938}
+{"token": 22, "text": "", "generation_tokens": 1232, "finish_reason": null, "done": false, "elapsed_seconds": 107.37594624998746}
+{"token": 735, "text": " 127", "generation_tokens": 1233, "finish_reason": null, "done": false, "elapsed_seconds": 107.43430004199035}
+{"token": 17944, "text": " |", "generation_tokens": 1234, "finish_reason": null, "done": false, "elapsed_seconds": 107.49526229198091}
+{"token": 6622, "text": "", "generation_tokens": 1235, "finish_reason": null, "done": false, "elapsed_seconds": 107.55394899999374}
+{"token": 198, "text": "", "generation_tokens": 1236, "finish_reason": null, "done": false, "elapsed_seconds": 107.61497916697408}
+{"token": 14654, "text": "", "generation_tokens": 1237, "finish_reason": null, "done": false, "elapsed_seconds": 107.67110391697497}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 1238, "finish_reason": null, "done": false, "elapsed_seconds": 107.73176945798332}
+{"token": 16, "text": "", "generation_tokens": 1239, "finish_reason": null, "done": false, "elapsed_seconds": 107.78967974998523}
+{"token": 17, "text": "", "generation_tokens": 1240, "finish_reason": null, "done": false, "elapsed_seconds": 107.85126033297274}
+{"token": 23, "text": "", "generation_tokens": 1241, "finish_reason": null, "done": false, "elapsed_seconds": 107.9131089579896}
+{"token": 735, "text": " 128", "generation_tokens": 1242, "finish_reason": null, "done": false, "elapsed_seconds": 107.97691387499799}
+{"token": 17944, "text": " |", "generation_tokens": 1243, "finish_reason": null, "done": false, "elapsed_seconds": 108.02679208299378}
+{"token": 6622, "text": "", "generation_tokens": 1244, "finish_reason": null, "done": false, "elapsed_seconds": 108.08415783298551}
+{"token": 248046, "text": " RETAIN", "generation_tokens": 1245, "finish_reason": "stop", "done": true, "elapsed_seconds": 108.14277108298847}

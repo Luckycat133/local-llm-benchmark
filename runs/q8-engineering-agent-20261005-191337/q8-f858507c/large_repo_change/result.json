@@ -1,0 +1,148 @@
+{
+  "model": "q8",
+  "task": "large_repo_change",
+  "agent_exit": 0,
+  "terminal": {
+    "duration_api_ms": 389653,
+    "stop_reason": "end_turn",
+    "session_id": "b16c1029-6f92-4e78-a2e4-44df455f0e76",
+    "total_cost_usd": 0.252896,
+    "usage": {
+      "input_tokens": 12045,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 111942,
+      "output_tokens": 5468,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "",
+      "iterations": [],
+      "speed": "standard"
+    },
+    "modelUsage": {
+      "qwen3.8-27b": {
+        "inputTokens": 12045,
+        "outputTokens": 5468,
+        "cacheReadInputTokens": 111942,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.252896,
+        "contextWindow": 262144,
+        "maxOutputTokens": 32000,
+        "thinkingTokens": 0,
+        "canonicalModel": "qwen3.8-27b",
+        "provider": "firstParty",
+        "costBasis": "unknown"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "is_error": false,
+    "num_turns": 22,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "\n\nDone. Summary of the change:\n\n## Changes\n\n**`app/models.py`** — added the field to `Invoice` with a default, plus validation:\n```python\n@dataclass(frozen=True)\nclass Invoice:\n    invoice_id: str\n    items: tuple[LineItem, ...]\n    tax_basis_points: int = 0\n\n    def __post_init__(self):\n        if self.tax_basis_points < 0:\n            raise ValueError(\"tax_basis_points must be non-negative\")\n```\nSince it's a trailing field with a default, all existing positional/keyword constructions keep working. `__post_init__` rejects negative basis points (works fine on a frozen dataclass since it only validates, never assigns).\n\n**`app/service.py`** — tax computed with pure integer arithmetic, half-up rounding to the nearest cent:\n```python\ndef tax_cents(invoice: Invoice) -> int:\n    return (subtotal_cents(invoice) * invoice.tax_basis_points + 5000) // 10000\n\ndef total_cents(invoice: Invoice) -> int:\n    return subtotal_cents(invoice) + tax_cents(invoice)\n```\n`(n + 5000) // 10000` rounds an exact half up (e.g. 12.5 → 13) without ever touching floats.\n\n**`app/api.py`** — `invoice_payload` now exposes all three amounts alongside `invoice_id`:\n```python\nreturn {\n    \"invoice_id\": invoice.invoice_id,\n    \"subtotal_cents\": subtotal_cents(invoice),\n    \"tax_cents\": tax_cents(invoice),\n    \"total_cents\": total_cents(invoice),\n}\n```\n\n## Verification\n\n- All 3 tests pass under both `unittest discover` and `pytest` (3/3 green).\n- Spot-checked rounding edge cases: 12.5 → 13, 1.25 → 1, exact values unchanged, 100% tax on 10⁹ cents correct, empty invoice returns all-zero payload.\n- A grep across the repo confirmed the only callers of `Invoice`/`total_cents`/`invoice_payload` are the three app modules and the test file — all preserved (payload is a strict superset of its former keys).\n- No dependencies added.\n- The `reference/` tree (41 files of generic jargon) contains no invoice/tax-related content, so it required no action.",
+    "ttft_ms": 17597,
+    "type": "result",
+    "duration_ms": 391201,
+    "uuid": "711df889-3af3-468e-8e92-c6519c7bb426",
+    "ttft_stream_ms": 101,
+    "time_to_request_ms": 39,
+    "first_content_frame_ms": 16659,
+    "queued_turn_count": 0,
+    "result_index": 0
+  },
+  "actual_usage": {
+    "input_tokens": 12045,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 111942,
+    "output_tokens": 5468,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard"
+  },
+  "tools": {
+    "output_format": "stream-json",
+    "event_count": 5402,
+    "assistant_events": 44,
+    "user_events": 21,
+    "tool_calls": 21,
+    "tool_results": 21,
+    "failed_tool_results": 1,
+    "tool_names": {
+      "Bash": 10,
+      "Read": 6,
+      "Grep": 2,
+      "Edit": 3
+    }
+  },
+  "changed_files": [
+    "app/api.py",
+    "app/models.py",
+    "app/service.py"
+  ],
+  "wall_seconds": 392.0281449579925,
+  "process_valid": true,
+  "independent_score": {
+    "solved": true,
+    "status": "independently_scored",
+    "fixed_tests_unchanged": true,
+    "workspace_tests_unchanged": true,
+    "test_returncode": 0,
+    "test_wall_seconds": 0.035965457995189354,
+    "test_command": [
+      "/Users/Shared/projects/local-llm-benchmark/.venv/bin/python",
+      "-I",
+      "unittest discover from fixed-scorer/tests"
+    ]
+  },
+  "solved": true,
+  "status": "solved"
+}

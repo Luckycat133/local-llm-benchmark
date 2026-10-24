@@ -1,0 +1,2 @@
+NAME                          ID              SIZE      MODIFIED    
+qwen3.8-27b:latest            8a1582877303    29 GB     4 days ago     

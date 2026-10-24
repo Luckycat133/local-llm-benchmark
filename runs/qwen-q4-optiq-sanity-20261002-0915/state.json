@@ -1,0 +1,19 @@
+{
+  "status": "needs_diagnosis",
+  "pid": 69102,
+  "completed": [
+    "off-text",
+    "off-warm",
+    "off-tool",
+    "off-image",
+    "on-text"
+  ],
+  "formal_tests": "paused",
+  "accepted_background": "Darkbloom",
+  "runtime_ready": false,
+  "server_pid": null,
+  "mtp": "on",
+  "active_case": "on-warm",
+  "error": "RuntimeError: on-warm: no actual cached token evidence",
+  "worker_finished": true
+}

@@ -1,0 +1,87 @@
+{
+  "agent_exit_code": 0,
+  "build_exit_code": 0,
+  "tool_calls": 43,
+  "failed_tool_results": 6,
+  "claude_result": {
+    "subtype": "success",
+    "num_turns": 44,
+    "duration_ms": 660615,
+    "duration_api_ms": 469117,
+    "total_cost_usd": 3.0133110000000007,
+    "usage": {
+      "input_tokens": 19301,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 2195712,
+      "output_tokens": 72758,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "",
+      "iterations": [],
+      "speed": "standard"
+    }
+  },
+  "resources": {
+    "started_at": "2026-08-20T15:19:11.717506+00:00",
+    "completed_at": "2026-08-20T15:30:15.170475+00:00",
+    "wall_seconds": 663.432,
+    "sample_count": 132,
+    "first_effective_file_change_at": "2026-08-20T15:22:02.643598+00:00",
+    "final_changed_files": [
+      "index.html",
+      "preview-desktop.png",
+      "preview-mobile.png",
+      "src/charts.js",
+      "src/main.js",
+      "src/style.css"
+    ]
+  },
+  "power": {
+    "samples": 0,
+    "average_watts": null,
+    "peak_watts": null,
+    "watt_hours_for_agent": null
+  },
+  "artifacts": [
+    "agent-validation.json",
+    "agent-validation.txt",
+    "agent.exit-code",
+    "backend.txt",
+    "build.exit-code",
+    "build.log",
+    "claude.stream.jsonl",
+    "console.txt",
+    "desktop-1440x900.png",
+    "desktop-page-facts.json",
+    "desktop.snapshot.txt",
+    "full-run.mov",
+    "mobile-390x844.png",
+    "mobile-page-facts.json",
+    "model.txt",
+    "npm-ci.log",
+    "playwright.log",
+    "powermetrics.txt",
+    "preview.log",
+    "prompt.txt",
+    "provider-config-redacted.txt",
+    "provider.txt",
+    "resource-summary.json",
+    "resources.jsonl",
+    "run-summary.txt",
+    "run.id",
+    "run.started-at",
+    "scorecard.json",
+    "scorecard.txt",
+    "starter.sha256"
+  ]
+}

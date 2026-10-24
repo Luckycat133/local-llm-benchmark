@@ -1,0 +1,14 @@
+{
+  "repo": "z-lab/Qwen3.8-27B-DFlash2",
+  "revision": "50307d4c4cde6860d4eee73e2547cd786fe8e8a4",
+  "source_path": "/Volumes/Models/HuggingFace/z-lab/Qwen3.8-27B-DFlash2-BF16-50307d4c",
+  "source_weight_bytes": 3848817896,
+  "source_weight_sha256": "67fc76d68dc5a9415511a4f394ef744d67510cd20e93b37cc2cc7d28e4bab65c",
+  "source_tensor_count": 81,
+  "converted_path": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-DFlash2-4bit-g64-50307d4c",
+  "converted_weight_bytes": 1082881523,
+  "converted_weight_sha256": "9a1b93173c039e606d5150bc214934a4d6677496d672e64e77979c0ea205a1e8",
+  "converted_config_sha256": "1489d5a1cb44697e46d3d96a656f05dcec4c0b3dce8b6ec2f7e95c079531fc4e",
+  "quantization": "4-bit affine group_size 64",
+  "reported_effective_bits_per_weight": 4.502
+}

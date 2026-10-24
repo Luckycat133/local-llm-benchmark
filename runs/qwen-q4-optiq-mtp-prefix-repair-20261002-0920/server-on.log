@@ -1,0 +1,51 @@
+[optiq.serve] generation watchdog installed (on death: exit)
+[optiq.serve] rotating-cache merge fix installed (upstream crashes batching-with-history on a zero-length cache)
+[optiq.serve] fp16 KV (no quantization)
+[optiq.serve] Anthropic /v1/messages endpoint enabled (set ANTHROPIC_BASE_URL=http://host:port to use from Claude Code / OpenClaw)
+[optiq.serve] OpenAI /v1/responses endpoint enabled (point Codex / Cursor / Continue / Cline at http://host:port/v1)
+[optiq.serve] auth: requires Bearer sk-optiq-* tokens (missing header allowed for local-dev)
+[optiq.serve] thinking variants: request `<model>:no-think` / `:think` to control chain-of-thought per session
+[optiq.serve] mlx cleanup threshold: 19.20 GB (clears MLX reuse pool when it grows past this)
+[optiq.serve] mlx prompt-cache cap: 28.80 GB (--prompt-cache-bytes; override with the same flag)
+[optiq.serve] concurrency cap: 1 decode / 1 prefill in parallel (--max-concurrent; excess requests queue)
+[optiq.serve] single-model: the request 'model' field is a label (any value serves --model; --allow-model-switch to hot-swap)
+[optiq.serve] MTP speculation enabled (depth=1, model=/Volumes/Models/HuggingFace/hub/models--mlx-community--Qwen3.8-27B-OptiQ-4bit/snapshots/a97e1450285cb818b0572a3515f0fc59b8cd7228)
+[optiq.serve] vision serving enabled (image+text via optiq_vision sidecar)
+[optiq.serve] SSD expert streaming: auto (streams a MoE only if it won't fit resident)
+  [boost] OptiQ Cloud Boost enabled (mode=suggest) -> https://cloud.mlx-optiq.com
+[optiq.serve] Cloud Boost: not connected. Run `optiq cloud login` for 20 free Boosts, then start a message with /boost when a turn gets stuck (no restart needed)
+[optiq.serve] ────────────────────────────────────────────────────────
+[optiq.serve] server is starting at http://127.0.0.1:8000
+[optiq.serve] the model loads on the FIRST request, not now. Expect a one-time pause and memory spike when the first call arrives.
+[optiq.serve] this process stays in the foreground and keeps serving; the mlx-lm warning just below is harmless. Ctrl-C to stop.
+[optiq.serve] ────────────────────────────────────────────────────────
+[optiq.serve] sampling RNG fix applied (per-request temperature/seed now vary on the worker thread)
+[optiq.serve] structured output ready (response_format / guided_json / guided_regex / guided_choice)
+[optiq.serve] tool-call healing ready (malformed tool calls repaired server-side)
+[optiq.serve] model variants ready (append :think / :no-think to the model id)
+[optiq.serve] cacheable conversation: ~122070 tokens in 7.45 GB of prompt cache (longer prompts re-prefill every turn)
+[optiq.serve] memory-safe conversation: ~262144 tokens (prefill transients, not the cache, are the ceiling here)
+/Users/Shared/projects/local-llm-benchmark/.venv-optiq/lib/python3.12/site-packages/mlx_lm/server.py:1723: UserWarning: mlx_lm.server is not recommended for production as it only implements basic security checks.
+  warnings.warn(
+INFO:root:Starting httpd at 127.0.0.1 on port 8000...
+127.0.0.1 - - [02/Oct/2026 09:16:31] "GET /v1/models HTTP/1.1" 200 -
+127.0.0.1 - - [02/Oct/2026 09:16:36] "POST /v1/chat/completions HTTP/1.1" 200 -
+INFO:root:Prompt Cache: 0 sequences, 0.00 GB
+INFO:root:- assistant: 0 sequences, 0.00 GB
+INFO:root:- user: 0 sequences, 0.00 GB
+INFO:root:- system: 0 sequences, 0.00 GB
+[optiq.serve] attaching MTP engine to loaded model (/Volumes/Models/HuggingFace/hub/models--mlx-community--Qwen3.8-27B-OptiQ-4bit/snapshots/a97e1450285cb818b0572a3515f0fc59b8cd7228)...
+INFO:optiq.runtime.mtp.mtp_patch:[MTP inject] Loaded 29 tensors from /Volumes/Models/HuggingFace/hub/models--mlx-community--Qwen3.8-27B-OptiQ-4bit/snapshots/a97e1450285cb818b0572a3515f0fc59b8cd7228/optiq/mtp.safetensors
+[optiq.serve] MTP engine ready (depth=1).
+[benchmark] engine sampler={'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'temp': 1.0}
+[benchmark] OptiQ engine prefill_step=256 tokens=581
+[benchmark] MTP user prefix stored tokens=579
+[benchmark] mtp_actual={"generated": 33, "accepted_emitted": 11, "drafts_attempted": 22, "cycles": 22}
+127.0.0.1 - - [02/Oct/2026 09:16:41] "POST /v1/chat/completions HTTP/1.1" 200 -
+INFO:root:Prompt Cache: 2 sequences, 0.41 GB
+INFO:root:- assistant: 1 sequences, 0.20 GB
+INFO:root:- user: 1 sequences, 0.20 GB
+INFO:root:- system: 0 sequences, 0.00 GB
+[benchmark] engine sampler={'top_p': 0.95, 'top_k': 20, 'min_p': 0.0, 'temp': 1.0}
+[benchmark] OptiQ engine prefill_step=256 tokens=2
+[benchmark] mtp_actual={"generated": 33, "accepted_emitted": 13, "drafts_attempted": 20, "cycles": 20}

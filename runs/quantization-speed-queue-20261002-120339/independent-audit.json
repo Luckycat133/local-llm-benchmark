@@ -1,0 +1,82 @@
+{
+  "reviewed_at": "2026-10-02T04:32:14.821757+00:00",
+  "runs": [
+    {
+      "run": "bonsai-speed-remainder-20261002-120339",
+      "recorded_state": {
+        "status": "complete",
+        "pid": 96674,
+        "completed": [
+          65536
+        ],
+        "current_target": null,
+        "worker_finished": true
+      },
+      "cases": [
+        {
+          "run": "bonsai-speed-remainder-20261002-120339",
+          "case": "65536",
+          "source": "runs/bonsai-speed-remainder-20261002-120339/raw/65536.response.txt",
+          "classification": "valid_fixed_output_speed",
+          "metrics": {
+            "actual_prompt_tokens": 65536,
+            "actual_output_tokens": 2537,
+            "prefill_tok_s": 154.5621547871207,
+            "decode_tok_s": 8.754212435660707,
+            "wall_seconds": 713.9068569170195
+          },
+          "checks": {
+            "row128_exact": true,
+            "declared_integrity_matches_raw": true,
+            "natural_stop": true,
+            "raw_token_count": null,
+            "raw_done": null,
+            "token_count_matches": true,
+            "prefill_formula_matches": true,
+            "decode_formula_matches": true
+          }
+        }
+      ],
+      "not_terminal_cases": []
+    },
+    {
+      "run": "q2-speed-remainder-20261002-120339",
+      "recorded_state": {
+        "status": "complete_with_invalid_output",
+        "pid": 97488,
+        "completed": [],
+        "current_target": null,
+        "invalid_output": [
+          65536
+        ],
+        "worker_finished": true
+      },
+      "cases": [
+        {
+          "run": "q2-speed-remainder-20261002-120339",
+          "case": "65536",
+          "source": "runs/q2-speed-remainder-20261002-120339/raw/65536.response.txt",
+          "classification": "terminal_output_invalid_speed_observation",
+          "metrics": {
+            "actual_prompt_tokens": 65536,
+            "actual_output_tokens": 732,
+            "prefill_tok_s": 185.8202357147266,
+            "decode_tok_s": 16.972231087306586,
+            "wall_seconds": 395.90158887501457
+          },
+          "checks": {
+            "row128_exact": false,
+            "declared_integrity_matches_raw": true,
+            "natural_stop": true,
+            "raw_token_count": null,
+            "raw_done": null,
+            "token_count_matches": true,
+            "prefill_formula_matches": true,
+            "decode_formula_matches": true
+          }
+        }
+      ],
+      "not_terminal_cases": []
+    }
+  ]
+}

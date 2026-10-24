@@ -1,0 +1,15 @@
+{
+  "reason": "User explicitly authorized starting minimal Q4 checks with Darkbloom background serving",
+  "off_evidence": "runs/qwen-q4-optiq-off-final-20261002-0919",
+  "on_evidence": "runs/qwen-q4-optiq-mtp-prefix-repair-20261002-0920",
+  "failed_attempt_preserved": "runs/qwen-q4-optiq-sanity-20261002-0915",
+  "selected_integration_cases": "PASS",
+  "formal_tests": "paused",
+  "automation": "PAUSED verified via app tool",
+  "services_stopped": [69105, 69507, 69788, 69863],
+  "port_8000": "not listening",
+  "swap_start_and_end": "632.81 MiB",
+  "memory_pressure_end": 1,
+  "remaining": ["image prefix cache", "native video", "full Agent history/tool-result continuation"],
+  "runtime_ready": false
+}

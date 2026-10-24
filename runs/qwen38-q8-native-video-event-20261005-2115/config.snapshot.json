@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "suite_name": "Qwen3.8-27B MLX 8-bit native video event-sequence benchmark",
+  "run_id": "qwen38-q8-native-video-event-20261005-2115",
+  "asset_manifest": "runs/qwen38-multimodal-assets-hard-v2-20260912/manifest.json",
+  "base_url": "http://127.0.0.1:18080",
+  "model": "qwen3.8-27b",
+  "temperature": 0.0,
+  "max_tokens": 256,
+  "request_timeout_seconds": 1800,
+  "case_ids": [
+    "hard_video_event_sequence"
+  ]
+}

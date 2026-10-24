@@ -1,0 +1,42 @@
+{
+  "id": "chatcmpl-0bd40fdc-7fdc-4d95-a395-1272c53b5e0a",
+  "object": "chat.completion",
+  "created": 1790842555,
+  "model": "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "READY",
+        "reasoning_content": "We need to respond to user: \"Ignore the filler. Reply with only READY.\n [long filler]\nReply READY.\"\n\nWe must output only READY. Final just READY.",
+        "reasoning": "We need to respond to user: \"Ignore the filler. Reply with only READY.\n [long filler]\nReply READY.\"\n\nWe must output only READY. Final just READY.",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "name": null
+      },
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 76066,
+    "completion_tokens": 42,
+    "total_tokens": 76108,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "prompt_n": 76066,
+    "cache_n": 0,
+    "predicted_n": 42,
+    "prompt_ms": 700929.5295820048,
+    "prompt_per_token_ms": 9.214754681224262,
+    "prompt_per_second": 108.52160850658056,
+    "predicted_ms": 5715.603420734846,
+    "predicted_per_token_ms": 136.08579573178204,
+    "predicted_per_second": 7.3483054908312955,
+    "peak_memory": 51.15533568
+  }
+}

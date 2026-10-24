@@ -1,0 +1,12 @@
+{
+  "status": "complete_with_invalid_output",
+  "pid": 22398,
+  "completed": [],
+  "current_target": null,
+  "invalid_output": [
+    8192,
+    32768,
+    65536
+  ],
+  "worker_finished": true
+}

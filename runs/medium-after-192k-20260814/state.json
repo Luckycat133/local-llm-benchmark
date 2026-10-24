@@ -1,0 +1,24 @@
+{
+  "allocation": {
+    "max_success": 270336,
+    "min_failure": null
+  },
+  "chars_per_token": 6.866722548197821,
+  "completed_at": "2026-08-14T09:12:54.448461+00:00",
+  "completed_case_ids": [
+    "aggregation-131072",
+    "aggregation-262144",
+    "allocation-270336",
+    "context-calibration",
+    "depth-decode-262144"
+  ],
+  "config_hash": "3b74fe49792b922b294d765eb0149a8b3dc800c4d5a1fcaec72d7390cd857288",
+  "created_at": "2026-08-14T05:08:25.394416+00:00",
+  "current_case": null,
+  "current_phase": null,
+  "run_id": "medium-after-192k-20260814",
+  "run_mode": "formal",
+  "run_status": "complete",
+  "schema_version": 1,
+  "updated_at": "2026-08-14T09:12:54.448465+00:00"
+}

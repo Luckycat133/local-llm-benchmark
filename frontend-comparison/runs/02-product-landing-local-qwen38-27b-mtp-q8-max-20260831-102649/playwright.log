@@ -1,0 +1,43 @@
+### Browser `02-product-landing-local-qwen38-27b-mtp-q8-max-20260831-102649` opened with pid 82742.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:4174');
+```
+### Page
+- Page URL: http://127.0.0.1:4174/
+- Page Title: AURA X1 · 旗舰无线降噪耳机
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-08-31T03-25-14-747Z.yml)
+### Events
+- New console entries: .playwright-cli/console-2026-08-31T03-25-14-577Z.log#L1
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 1440, height: 900 });
+```
+### Result
+- [Screenshot of viewport](../../runs/02-product-landing-local-qwen38-27b-mtp-q8-max-20260831-102649/desktop-1440x900.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../runs/02-product-landing-local-qwen38-27b-mtp-q8-max-20260831-102649/desktop-1440x900.png
+await page.screenshot({
+  path: '../../runs/02-product-landing-local-qwen38-27b-mtp-q8-max-20260831-102649/desktop-1440x900.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 390, height: 844 });
+```
+### Result
+- [Screenshot of viewport](../../runs/02-product-landing-local-qwen38-27b-mtp-q8-max-20260831-102649/mobile-390x844.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../runs/02-product-landing-local-qwen38-27b-mtp-q8-max-20260831-102649/mobile-390x844.png
+await page.screenshot({
+  path: '../../runs/02-product-landing-local-qwen38-27b-mtp-q8-max-20260831-102649/mobile-390x844.png',
+  scale: 'css',
+  type: 'png'
+});
+```

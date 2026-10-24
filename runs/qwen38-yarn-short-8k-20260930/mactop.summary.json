@@ -1,0 +1,7 @@
+{
+  "available": false,
+  "error": "disabled by --skip-power",
+  "path": "/Users/Shared/projects/local-llm-benchmark/runs/qwen38-yarn-short-8k-20260930/raw/mactop.json",
+  "returncode": null,
+  "sample_count": 0
+}

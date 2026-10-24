@@ -1,0 +1,47 @@
+{
+  "allocation": {
+    "max_success": 32768,
+    "min_failure": null
+  },
+  "chars_per_token": 6.866722548197821,
+  "completed_at": "2026-08-09T06:21:01.141972+00:00",
+  "completed_case_ids": [
+    "allocation-32768",
+    "baseline-32-r1",
+    "baseline-32-r2",
+    "baseline-32-r3",
+    "baseline-64-r1",
+    "cache-2048-cold",
+    "cache-2048-warm",
+    "combined-2048in-0out",
+    "context-16384-s1",
+    "context-16384-s2",
+    "context-16384-s3",
+    "context-2048-s1",
+    "context-4096-s1",
+    "context-calibration",
+    "output-128",
+    "output-64",
+    "reasoning-logic_dependency-2048-p50",
+    "reasoning-logic_inventory-2048-p95",
+    "reasoning-logic_schedule-2048-p5",
+    "repo-pure-model",
+    "stability-cold-r1",
+    "stability-cold-r2",
+    "stability-warm-r3"
+  ],
+  "config_hash": "821d2f4213efc8a81192b9eb19419e610fed8fd77fb70024434b75ef76f64230",
+  "context": {
+    "max_processed_actual": 16084,
+    "max_success_actual": 16084,
+    "max_success_target": 16384,
+    "min_failure_target": null
+  },
+  "created_at": "2026-08-09T06:07:03.013505+00:00",
+  "current_case": null,
+  "current_phase": null,
+  "run_id": "smoke-20260809",
+  "run_status": "complete",
+  "schema_version": 1,
+  "updated_at": "2026-08-09T06:21:01.141976+00:00"
+}

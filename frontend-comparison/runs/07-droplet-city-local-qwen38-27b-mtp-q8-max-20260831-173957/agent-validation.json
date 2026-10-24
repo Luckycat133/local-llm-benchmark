@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "valid": true,
+  "checks": {
+    "requested_model_initialized": true,
+    "assistant_message_received": true,
+    "tool_call_received": true,
+    "terminal_result_received": true,
+    "no_api_error": true,
+    "project_files_changed": true
+  },
+  "init_models": [
+    "qwen3.8-27b"
+  ],
+  "assistant_messages": 234,
+  "tool_calls": 102,
+  "parse_errors": 0,
+  "changed_files": [
+    "index.html",
+    "src/main.js",
+    "src/style.css"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "run_id": "qwen38-mtp-q8-20260827",
+  "scored_at": "2026-08-28T00:54:21.474264+00:00",
+  "solved": 1,
+  "total": 1,
+  "success_rate": 1.0,
+  "tasks": [
+    {
+      "task_id": "sql_injection",
+      "status": "scored",
+      "solved": true,
+      "test_returncode": 0,
+      "test_wall_seconds": 0.042972,
+      "changed_files": [
+        "app/db.py"
+      ],
+      "agent_run": {
+        "client_metrics": {
+          "api_error_status": null,
+          "duration_api_ms": 206570,
+          "duration_ms": 174199,
+          "is_error": false,
+          "modelUsage": {
+            "qwen3.8:27b-mtp-q8_0": {
+              "cacheCreationInputTokens": 0,
+              "cacheReadInputTokens": 0,
+              "canonicalModel": "qwen3.8:27b-mtp-q8_0",
+              "contextWindow": 262144,
+              "costBasis": "unknown",
+              "costUSD": 0.34393500000000005,
+              "inputTokens": 44272,
+              "maxOutputTokens": 32000,
+              "outputTokens": 4903,
+              "provider": "firstParty",
+              "webSearchRequests": 0
+            }
+          },
+          "num_turns": 15,
+          "permission_denials": [],
+          "queued_turn_count": 0,
+          "session_id": "17880ac2-2481-48e4-8b67-6d4cebfa4eb5",
+          "stop_reason": "end_turn",
+          "subagent_stats": {
+            "by_type": {},
+            "completed": 0,
+            "failed": 0,
+            "killed": {
+              "parent": 0,
+              "system": 0,
+              "user": 0
+            },
+            "max_depth": 0,
+            "refused": {
+              "budget": 0,
+              "concurrency_limit": 0,
+              "depth_limit": 0
+            },
+            "requested": {
+              "background": 0,
+              "foreground": 0,
+              "unset": 0
+            },
+            "spawned": 0,
+            "spawned_by_subagents": 0,
+            "started_in_background": 0
+          },
+          "terminal_reason": "completed",
+          "total_cost_usd": 0.34393500000000005,
+          "ttft_ms": 38660,
+          "ttft_stream_ms": 36640,
+          "usage": {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "inference_geo": "",
+            "input_tokens": 43428,
+            "iterations": [],
+            "output_tokens": 4048,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_fetch_requests": 0,
+              "web_search_requests": 0
+            },
+            "service_tier": "standard",
+            "speed": "standard"
+          }
+        },
+        "command": [
+          "/Users/jack/deepseek-v4-benchmark/scripts/benchmark/run_qwen38_agent.zsh"
+        ],
+        "completed_at": "2026-08-28T00:54:06.653856+00:00",
+        "returncode": 0,
+        "started_at": "2026-08-28T00:51:11.643205+00:00",
+        "status": "completed",
+        "task_id": "sql_injection",
+        "timeout_seconds": null,
+        "transcript_metrics": {
+          "assistant_events": 32,
+          "event_count": 2380,
+          "failed_tool_results": 3,
+          "output_format": "stream-json",
+          "tool_calls": 14,
+          "tool_names": {
+            "Bash": 8,
+            "Edit": 1,
+            "Read": 5
+          },
+          "tool_results": 14,
+          "user_events": 14
+        },
+        "wall_seconds": 175.015033
+      }
+    }
+  ]
+}

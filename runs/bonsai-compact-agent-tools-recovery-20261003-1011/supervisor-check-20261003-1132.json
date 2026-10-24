@@ -1,0 +1,16 @@
+{
+  "observed_at": "2026-10-03T11:32:37+08:00",
+  "kind": "live_observation_not_task_score",
+  "exact_processes": {"queue":43635,"server":43638,"claude":43745},
+  "ollama_loaded_models": [],
+  "request": "71a7e0f7a0",
+  "generated_tokens_lower_bound": 7780,
+  "last_generation_log_at": "2026-10-03T11:32:26+08:00",
+  "agent_stream_delta_type": "thinking_delta",
+  "task_terminal_observed": false,
+  "resources": {"swap_used_gib":10.96966796875,"memory_pressure_level":2,"memory_free_percent":35},
+  "new_runtime_error_observed": false,
+  "action": "Keep current request unchanged; no second model task; source-only review of APC restore and cache allocation paths",
+  "diagnosis": "runtime-slowdown-diagnosis.md",
+  "long_run_fix_accepted": false
+}

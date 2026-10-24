@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b14" />
+    <title>云闪能源 · 智能监控仪表盘</title>
+    <script type="module" crossorigin src="/assets/index-DbWgcK3d.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BfvccJOr.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- 侧边导航 -->
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          <div class="brand-text"><b>云闪能源</b><span>CloudFlash · EMS</span></div>
+        </div>
+        <nav class="nav" id="navDesktop" aria-label="主导航"></nav>
+        <div class="sidebar-foot">
+          <div class="net"><span class="dot"></span><span id="netText">网关连接正常 · 12ms</span></div>
+          <div class="ver">EMS v2.4.0</div>
+        </div>
+      </aside>
+
+      <!-- 主区域 -->
+      <div class="page">
+        <header class="topbar">
+          <div class="page-title">
+            <h1>能源监控总览</h1>
+            <p id="subtitle">云闪智能园区 · 数据每 2 秒自动刷新</p>
+          </div>
+          <div class="topbar-right">
+            <label class="search" id="searchBox">
+              <span class="search-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </span>
+              <input id="searchInput" type="search" placeholder="搜索设备…" autocomplete="off" />
+              <kbd>/</kbd>
+            </label>
+            <div class="clock" id="clock">
+              <div class="clock-time" id="clockTime">--:--:--</div>
+              <div class="clock-date" id="clockDate">----/--/--</div>
+            </div>
+            <button class="icon-btn" id="refreshBtn" aria-label="刷新数据" title="刷新数据">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+            <div class="avatar" title="管理员">管</div>
+          </div>
+        </header>
+
+        <main class="content">
+          <!-- 关键指标卡 -->
+          <section class="kpi-grid" id="kpiGrid" aria-label="关键指标"></section>
+
+          <!-- 图表区 -->
+          <section class="grid2">
+            <article class="card chart-card">
+              <header class="card-head">
+                <div>
+                  <h2>功率实时曲线</h2>
+                  <p class="sub" id="chartSub">园区总负荷 · 单位 kW · 每点 2 秒</p>
+                </div>
+                <div class="head-tools">
+                  <button class="live-badge" id="liveToggle" title="暂停 / 恢复实时数据">
+                    <span class="dot"></span><span id="liveTxt">LIVE 实时</span>
+                  </button>
+                  <div class="tabs" id="periodTabs" role="tablist" aria-label="时间范围">
+                    <button class="tab active" data-period="realtime" role="tab">实时</button>
+                    <button class="tab" data-period="1h" role="tab">1 小时</button>
+                    <button class="tab" data-period="24h" role="tab">24 小时</button>
+                    <button class="tab" data-period="7d" role="tab">7 天</button>
+                  </div>
+                </div>
+              </header>
+              <div class="chart-body" id="mainChart"></div>
+              <footer class="card-foot" id="chartFoot">峰值 486.2 kW · 谷值 214.8 kW · 均值 342.1 kW</footer>
+            </article>
+
+            <article class="card chart-card">
+              <header class="card-head">
+                <div><h2>能源构成</h2><p class="sub" id="donutSub">今日总供应 4,856 kWh</p></div>
+                <button class="text-btn" id="donutReset">重置筛选</button>
+              </header>
+              <div class="donut-wrap">
+                <div class="donut" id="donut" title="点击扇区可按能源类型筛选设备"></div>
+                <ul class="legend" id="donutLegend"></ul>
+              </div>
+            </article>
+          </section>
+
+          <!-- 设备与告警 -->
+          <section class="grid2">
+            <article class="card">
+              <header class="card-head">
+                <div><h2>设备状态</h2><p class="sub" id="deviceSub">共 6 台设备 · 4 台运行中</p></div>
+                <div class="stats" id="deviceStats" aria-hidden="true"></div>
+              </header>
+              <ul class="device-list list-scroll" id="deviceList"></ul>
+            </article>
+
+            <article class="card">
+              <header class="card-head">
+                <div><h2>告警中心</h2><p class="sub" id="alertSub">3 条待处理</p></div>
+                <div class="chips" id="alertFilters" role="tablist" aria-label="告警级别筛选">
+                  <button class="chip active" data-level="all" role="tab">全部</button>
+                  <button class="chip" data-level="critical" role="tab">严重</button>
+                  <button class="chip" data-level="warning" role="tab">警告</button>
+                  <button class="chip" data-level="info" role="tab">提示</button>
+                </div>
+              </header>
+              <ul class="alert-list list-scroll" id="alertList"></ul>
+            </article>
+          </section>
+
+          <footer class="foot">云闪能源 CloudFlash EMS · 演示数据仅供界面评估</footer>
+        </main>
+      </div>
+
+      <!-- 手机端底部导航 -->
+      <nav class="bottom-nav" id="bottomNav" aria-label="移动端导航"></nav>
+
+      <!-- Toast 通知 -->
+      <div class="toasts" id="toasts" aria-live="polite"></div>
+    </div>
+  </body>
+</html>

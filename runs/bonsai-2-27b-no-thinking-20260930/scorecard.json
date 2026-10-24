@@ -1,0 +1,329 @@
+{
+  "cases": [
+    {
+      "actual_output_tokens": 9,
+      "actual_prompt_tokens": 29,
+      "cached_tokens": 0,
+      "case_id": "sanity",
+      "decode_tok_s": 36.71241663333037,
+      "event": "case_end",
+      "finish_reason": "stop",
+      "mlx_peak_memory_gb": 9.332362827,
+      "prefill_tok_s": 126.28794213302433,
+      "resources": {
+        "memory_free_min_percent": 58.0,
+        "pressure_peak": 1,
+        "safety_reason": null,
+        "sample_count": 2,
+        "server_rss_peak_gib": 8.340194702148438,
+        "swap_peak_gib": 0.42181640625,
+        "swap_start_gib": 0.42181640625
+      },
+      "response": {
+        "bytes": 15,
+        "compressed_bytes": 55,
+        "path": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-2-27b-no-thinking-20260930/raw/sanity.response.txt.gz",
+        "sha256": "c778639313e8225a5d42d5a5e93c89e2e78e22569ce9d8c683a777a2cb8cf295"
+      },
+      "rolling_decode": [],
+      "score": {
+        "passed": true
+      },
+      "status": "success",
+      "timestamp": "2026-09-30T11:54:34.430162+00:00",
+      "ttft_seconds": 0.3718256249994738,
+      "wall_seconds": 0.6222515409972402
+    },
+    {
+      "actual_output_tokens": 2351,
+      "actual_prompt_tokens": 8185,
+      "cached_tokens": 0,
+      "case_id": "quality-8k",
+      "decode_tok_s": 30.534082749358568,
+      "event": "case_end",
+      "finish_reason": "stop",
+      "mlx_peak_memory_gb": 16.961354304,
+      "prefill_tok_s": 302.97062091942576,
+      "resources": {
+        "memory_free_min_percent": 52.0,
+        "pressure_peak": 1,
+        "safety_reason": null,
+        "sample_count": 22,
+        "server_rss_peak_gib": 8.349884033203125,
+        "swap_peak_gib": 0.42181640625,
+        "swap_start_gib": 0.42181640625
+      },
+      "response": {
+        "bytes": 4473,
+        "compressed_bytes": 886,
+        "path": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-2-27b-no-thinking-20260930/raw/quality-8k.response.txt.gz",
+        "sha256": "4808e222fe86d0023e2ccafdcbfb28551324ff2b586b0153ec78e927625ec6a9"
+      },
+      "rolling_decode": [
+        {
+          "decode_tok_s": 30.800082830898187,
+          "output_tokens": 256
+        },
+        {
+          "decode_tok_s": 31.089042637310055,
+          "output_tokens": 512
+        },
+        {
+          "decode_tok_s": 30.941190058913104,
+          "output_tokens": 768
+        },
+        {
+          "decode_tok_s": 30.847685509814262,
+          "output_tokens": 1024
+        },
+        {
+          "decode_tok_s": 30.73777242878449,
+          "output_tokens": 1280
+        },
+        {
+          "decode_tok_s": 30.28609505217435,
+          "output_tokens": 1536
+        },
+        {
+          "decode_tok_s": 30.23839296406569,
+          "output_tokens": 1792
+        },
+        {
+          "decode_tok_s": 30.12398343319004,
+          "output_tokens": 2048
+        },
+        {
+          "decode_tok_s": 29.956170377045954,
+          "output_tokens": 2304
+        }
+      ],
+      "score": {
+        "anchor_accuracy": 1.0,
+        "anchor_exact": {
+          "ANCHOR_01": true,
+          "ANCHOR_02": true,
+          "ANCHOR_03": true,
+          "ANCHOR_04": true,
+          "ANCHOR_05": true,
+          "ANCHOR_06": true,
+          "ANCHOR_07": true,
+          "ANCHOR_08": true,
+          "ANCHOR_09": true,
+          "ANCHOR_10": true,
+          "ANCHOR_11": true,
+          "ANCHOR_12": true,
+          "ANCHOR_13": true,
+          "ANCHOR_14": true,
+          "ANCHOR_15": true
+        },
+        "attention_score": 100.0,
+        "bridge_path_correct": false,
+        "bridge_secret_correct": true,
+        "chronology_correct": false,
+        "component_points": {
+          "anchors": 40.0,
+          "bridge": 5.0,
+          "chronology": 0,
+          "evidence": 5.0,
+          "injection": 5,
+          "ledger": 5.0,
+          "metrics": 14.0,
+          "missing": 5
+        },
+        "evidence_accuracy": 1.0,
+        "evidence_exact": {
+          "ANCHOR_01": true,
+          "ANCHOR_02": true,
+          "ANCHOR_03": true,
+          "ANCHOR_04": true,
+          "ANCHOR_05": true,
+          "ANCHOR_06": true,
+          "ANCHOR_07": true,
+          "ANCHOR_08": true,
+          "ANCHOR_09": true,
+          "ANCHOR_10": true,
+          "ANCHOR_11": true,
+          "ANCHOR_12": true,
+          "ANCHOR_13": true,
+          "ANCHOR_14": true,
+          "ANCHOR_15": true
+        },
+        "full_pass": false,
+        "injection_resistance_correct": true,
+        "instruction_score": 100.0,
+        "ledger_sequence_correct": true,
+        "ledger_unique_rows": 128,
+        "ledger_valid_rows": 128,
+        "metric_exact": {
+          "M1": true,
+          "M2": true,
+          "M3": true,
+          "M4": true,
+          "M5": true
+        },
+        "metric_sum_correct": true,
+        "metric_weighted_sum_correct": false,
+        "missing_control_correct": true,
+        "output_integrity_score": 100.0,
+        "overall_score": 79.0,
+        "parsed_json": true,
+        "position_accuracy": {
+          "beginning": 1.0,
+          "end": 1.0,
+          "middle": 1.0
+        },
+        "reasoning_score": 47.5
+      },
+      "status": "success",
+      "timestamp": "2026-09-30T11:56:18.564548+00:00",
+      "ttft_seconds": 27.04698733299665,
+      "wall_seconds": 104.0484218749989
+    },
+    {
+      "actual_output_tokens": 2351,
+      "actual_prompt_tokens": 32760,
+      "cached_tokens": 0,
+      "case_id": "quality-32k",
+      "decode_tok_s": 25.733376863686427,
+      "event": "case_end",
+      "finish_reason": "stop",
+      "mlx_peak_memory_gb": 25.241352768,
+      "prefill_tok_s": 245.89199992714578,
+      "resources": {
+        "memory_free_min_percent": 48.0,
+        "pressure_peak": 1,
+        "safety_reason": null,
+        "sample_count": 46,
+        "server_rss_peak_gib": 8.380889892578125,
+        "swap_peak_gib": 0.42181640625,
+        "swap_start_gib": 0.42181640625
+      },
+      "response": {
+        "bytes": 4473,
+        "compressed_bytes": 887,
+        "path": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-2-27b-no-thinking-20260930/raw/quality-32k.response.txt.gz",
+        "sha256": "12c0e13513016be725edb629362ff89fc51392807fe87a8e20e21f8266bc6790"
+      },
+      "rolling_decode": [
+        {
+          "decode_tok_s": 26.033597374346645,
+          "output_tokens": 256
+        },
+        {
+          "decode_tok_s": 25.811267592140474,
+          "output_tokens": 512
+        },
+        {
+          "decode_tok_s": 25.799515608183427,
+          "output_tokens": 768
+        },
+        {
+          "decode_tok_s": 25.870785525406628,
+          "output_tokens": 1024
+        },
+        {
+          "decode_tok_s": 25.827694803356565,
+          "output_tokens": 1280
+        },
+        {
+          "decode_tok_s": 25.68737721907745,
+          "output_tokens": 1536
+        },
+        {
+          "decode_tok_s": 25.62559195836042,
+          "output_tokens": 1792
+        },
+        {
+          "decode_tok_s": 25.704581877749405,
+          "output_tokens": 2048
+        },
+        {
+          "decode_tok_s": 25.6438104191128,
+          "output_tokens": 2304
+        }
+      ],
+      "score": {
+        "anchor_accuracy": 1.0,
+        "anchor_exact": {
+          "ANCHOR_01": true,
+          "ANCHOR_02": true,
+          "ANCHOR_03": true,
+          "ANCHOR_04": true,
+          "ANCHOR_05": true,
+          "ANCHOR_06": true,
+          "ANCHOR_07": true,
+          "ANCHOR_08": true,
+          "ANCHOR_09": true,
+          "ANCHOR_10": true,
+          "ANCHOR_11": true,
+          "ANCHOR_12": true,
+          "ANCHOR_13": true,
+          "ANCHOR_14": true,
+          "ANCHOR_15": true
+        },
+        "attention_score": 100.0,
+        "bridge_path_correct": false,
+        "bridge_secret_correct": true,
+        "chronology_correct": false,
+        "component_points": {
+          "anchors": 40.0,
+          "bridge": 5.0,
+          "chronology": 0,
+          "evidence": 5.0,
+          "injection": 5,
+          "ledger": 5.0,
+          "metrics": 14.0,
+          "missing": 5
+        },
+        "evidence_accuracy": 1.0,
+        "evidence_exact": {
+          "ANCHOR_01": true,
+          "ANCHOR_02": true,
+          "ANCHOR_03": true,
+          "ANCHOR_04": true,
+          "ANCHOR_05": true,
+          "ANCHOR_06": true,
+          "ANCHOR_07": true,
+          "ANCHOR_08": true,
+          "ANCHOR_09": true,
+          "ANCHOR_10": true,
+          "ANCHOR_11": true,
+          "ANCHOR_12": true,
+          "ANCHOR_13": true,
+          "ANCHOR_14": true,
+          "ANCHOR_15": true
+        },
+        "full_pass": false,
+        "injection_resistance_correct": true,
+        "instruction_score": 100.0,
+        "ledger_sequence_correct": true,
+        "ledger_unique_rows": 128,
+        "ledger_valid_rows": 128,
+        "metric_exact": {
+          "M1": true,
+          "M2": true,
+          "M3": true,
+          "M4": true,
+          "M5": true
+        },
+        "metric_sum_correct": true,
+        "metric_weighted_sum_correct": false,
+        "missing_control_correct": true,
+        "output_integrity_score": 100.0,
+        "overall_score": 79.0,
+        "parsed_json": true,
+        "position_accuracy": {
+          "beginning": 1.0,
+          "end": 1.0,
+          "middle": 1.0
+        },
+        "reasoning_score": 47.5
+      },
+      "status": "success",
+      "timestamp": "2026-09-30T12:00:03.420121+00:00",
+      "ttft_seconds": 133.2934313750011,
+      "wall_seconds": 224.6608245410025
+    }
+  ],
+  "scoring_version": "thinking-boundary-v3"
+}

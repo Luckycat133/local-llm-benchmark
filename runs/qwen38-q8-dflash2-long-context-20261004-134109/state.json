@@ -1,0 +1,36 @@
+{
+  "run_id": "qwen38-q8-dflash2-long-context-20261004-134109",
+  "status": "complete",
+  "stage": "independently_scored",
+  "terminal": true,
+  "independently_scored": true,
+  "completed_cases": [
+    "8192-ar",
+    "8192-dflash",
+    "16384-dflash",
+    "16384-ar",
+    "32768-ar",
+    "32768-dflash",
+    "65536-dflash",
+    "65536-ar"
+  ],
+  "darkbloom_pause_authorized": true,
+  "darkbloom_restored": true,
+  "darkbloom_restore_verified_at": "2026-10-04T14:15:18+08:00",
+  "darkbloom_restore_verified": {
+    "daemon_running": true,
+    "coordinator_online": true,
+    "warm_models": 5,
+    "serving": true,
+    "unfinished_requests": 0
+  },
+  "updated_at": "2026-10-04T14:15:18+08:00",
+  "pid": 71680,
+  "current_target": null,
+  "current_arm": null,
+  "worker_finished": true,
+  "score_path": "score.json",
+  "score_passed": true,
+  "paired_targets_passed": 4,
+  "paired_targets_total": 4
+}

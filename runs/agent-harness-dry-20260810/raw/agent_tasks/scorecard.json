@@ -1,0 +1,55 @@
+{
+  "run_id": "agent-harness-dry-20260810",
+  "schema_version": 1,
+  "scored_at": "2026-08-10T00:51:56.696431+00:00",
+  "solved": 0,
+  "success_rate": 0.0,
+  "tasks": [
+    {
+      "agent_run": null,
+      "changed_files": [],
+      "solved": false,
+      "status": "scored",
+      "task_id": "failing_test_fix",
+      "test_returncode": 1,
+      "test_wall_seconds": 0.057828
+    },
+    {
+      "agent_run": null,
+      "changed_files": [],
+      "solved": false,
+      "status": "scored",
+      "task_id": "rest_endpoint",
+      "test_returncode": 1,
+      "test_wall_seconds": 0.052988
+    },
+    {
+      "agent_run": null,
+      "changed_files": [],
+      "solved": false,
+      "status": "scored",
+      "task_id": "cross_file_flow",
+      "test_returncode": 1,
+      "test_wall_seconds": 0.053033
+    },
+    {
+      "agent_run": null,
+      "changed_files": [],
+      "solved": false,
+      "status": "scored",
+      "task_id": "sql_injection",
+      "test_returncode": 1,
+      "test_wall_seconds": 0.047111
+    },
+    {
+      "agent_run": null,
+      "changed_files": [],
+      "solved": false,
+      "status": "scored",
+      "task_id": "large_repo_change",
+      "test_returncode": 1,
+      "test_wall_seconds": 0.056811
+    }
+  ],
+  "total": 5
+}

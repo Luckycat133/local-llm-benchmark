@@ -1,0 +1,65 @@
+{
+  "updated_at": "2026-09-12T01:05:57.021355+00:00",
+  "cases": {
+    "ocr_receipt": {
+      "parsed_json": {
+        "order": "Q38-MLX",
+        "total": "274.50",
+        "code": "BLUE-7319"
+      },
+      "checks": {
+        "order": true,
+        "total": true,
+        "code": true
+      },
+      "passed": true,
+      "score": 1.0
+    },
+    "spatial_shapes": {
+      "parsed_json": {
+        "red_circle_position": "upper-left",
+        "blue_square_position": "center",
+        "green_triangle_position": "lower-right",
+        "yellow_star_count": 2
+      },
+      "checks": {
+        "red": true,
+        "blue": true,
+        "green": true,
+        "stars": true
+      },
+      "passed": true,
+      "score": 1.0
+    },
+    "chart_reading": {
+      "parsed_json": {
+        "prefill_1k": 259.5,
+        "prefill_256k": 112.6,
+        "decode_256k": 8.9
+      },
+      "checks": {
+        "prefill_1k": true,
+        "prefill_256k": true,
+        "decode_256k": true
+      },
+      "passed": true,
+      "score": 1.0
+    },
+    "multi_image_compare": {
+      "parsed_json": {
+        "image_with_more_fruit": 2,
+        "fruit_count_difference": 2,
+        "image_1_label": "ALPHA",
+        "image_2_label": "BETA"
+      },
+      "checks": {
+        "more": true,
+        "difference": true,
+        "label_1": true,
+        "label_2": true
+      },
+      "passed": true,
+      "score": 1.0
+    }
+  }
+}

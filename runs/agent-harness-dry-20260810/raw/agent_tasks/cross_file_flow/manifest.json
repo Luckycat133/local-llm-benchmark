@@ -1,0 +1,24 @@
+{
+  "baseline_files": {
+    "TASK.md": "e901c1926ac93d05f02a381ea8cbea7bf258ed23a7757f8c18cb95e68b7535d3",
+    "app/__init__.py": "356c95b6d086c4f0816e53232a609e120c106d055032a085f383dc7120523887",
+    "app/config.py": "d4154db47309fe6963633c0a35718a9e73c6f9811065fc645ed8b80e614b1edf",
+    "app/models.py": "23247b5e648ec83afb818fcb67de2d453293ef4248e767dc512dfa644f0139ac",
+    "app/repository.py": "bc4d3103b5fd9d412c60a6f6b415a97b812bddaa0fa398b69742c0caf67f3535",
+    "app/service.py": "8fcfd8130476ccc251e814c5665ac7ab9de28304b060aecf0d5ac25c5c0be990",
+    "tests/test_service.py": "3d2baf23ee9abe0d5e04c0b87f479be0559afdfbbccfb3910ecd5ef133d63f70"
+  },
+  "prepared_at": "2026-08-10T00:51:56.298867+00:00",
+  "task_file": "/Users/jack/deepseek-v4-benchmark/runs/agent-harness-dry-20260810/raw/agent_tasks/cross_file_flow/workspace/TASK.md",
+  "task_id": "cross_file_flow",
+  "test_command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "workspace": "/Users/jack/deepseek-v4-benchmark/runs/agent-harness-dry-20260810/raw/agent_tasks/cross_file_flow/workspace"
+}

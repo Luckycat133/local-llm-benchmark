@@ -1,0 +1,121 @@
+{
+  "passed": true,
+  "targets": [
+    {
+      "target": 8192,
+      "passed": true,
+      "checks": {
+        "both_terminal": true,
+        "actual_prompt_in_range": true,
+        "cold_kv": true,
+        "token_parity": true,
+        "token_count_matches": true,
+        "output_integrity": true,
+        "draft_rounds_observed": true,
+        "accepted_drafts_observed": true
+      },
+      "metrics": {
+        "actual_prompt_tokens": 8192,
+        "actual_output_tokens": 1276,
+        "ar_prefill_tok_s": 249.14356455664057,
+        "dflash_prefill_tok_s": 252.13809857375858,
+        "ar_decode_tok_s": 18.63184847284635,
+        "dflash_decode_tok_s": 41.35612558849066,
+        "decode_speedup": 2.2196469474707343,
+        "ar_ttft_seconds": 32.907829665986355,
+        "dflash_ttft_seconds": 32.52405837501283,
+        "ar_peak_memory_gb": 32.074153044,
+        "dflash_peak_memory_gb": 33.597583418,
+        "acceptance_rate": 0.95489443378119,
+        "completion_tokens_per_round": 4.540925266903915
+      }
+    },
+    {
+      "target": 16384,
+      "passed": true,
+      "checks": {
+        "both_terminal": true,
+        "actual_prompt_in_range": true,
+        "cold_kv": true,
+        "token_parity": true,
+        "token_count_matches": true,
+        "output_integrity": true,
+        "draft_rounds_observed": true,
+        "accepted_drafts_observed": true
+      },
+      "metrics": {
+        "actual_prompt_tokens": 16384,
+        "actual_output_tokens": 1281,
+        "ar_prefill_tok_s": 243.47491035981665,
+        "dflash_prefill_tok_s": 244.16073149094802,
+        "ar_decode_tok_s": 17.88291573444417,
+        "dflash_decode_tok_s": 38.229633377876674,
+        "decode_speedup": 2.137774060202209,
+        "ar_ttft_seconds": 67.3435122090159,
+        "dflash_ttft_seconds": 67.1456935830065,
+        "ar_peak_memory_gb": 32.738457642,
+        "dflash_peak_memory_gb": 35.08277502,
+        "acceptance_rate": 0.9598470363288719,
+        "completion_tokens_per_round": 4.624548736462094
+      }
+    },
+    {
+      "target": 32768,
+      "passed": true,
+      "checks": {
+        "both_terminal": true,
+        "actual_prompt_in_range": true,
+        "cold_kv": true,
+        "token_parity": true,
+        "token_count_matches": true,
+        "output_integrity": true,
+        "draft_rounds_observed": true,
+        "accepted_drafts_observed": true
+      },
+      "metrics": {
+        "actual_prompt_tokens": 32768,
+        "actual_output_tokens": 1276,
+        "ar_prefill_tok_s": 226.2834622159786,
+        "dflash_prefill_tok_s": 217.82269874397946,
+        "ar_decode_tok_s": 17.178623028227936,
+        "dflash_decode_tok_s": 33.78158110836524,
+        "decode_speedup": 1.9664894591874622,
+        "ar_ttft_seconds": 144.87377866599127,
+        "dflash_ttft_seconds": 150.494767458993,
+        "ar_peak_memory_gb": 34.244802602,
+        "dflash_peak_memory_gb": 37.987682514,
+        "acceptance_rate": 0.9576923076923077,
+        "completion_tokens_per_round": 4.557142857142857
+      }
+    },
+    {
+      "target": 65536,
+      "passed": true,
+      "checks": {
+        "both_terminal": true,
+        "actual_prompt_in_range": true,
+        "cold_kv": true,
+        "token_parity": true,
+        "token_count_matches": true,
+        "output_integrity": true,
+        "draft_rounds_observed": true,
+        "accepted_drafts_observed": true
+      },
+      "metrics": {
+        "actual_prompt_tokens": 65536,
+        "actual_output_tokens": 1276,
+        "ar_prefill_tok_s": 181.80444670882125,
+        "dflash_prefill_tok_s": 186.85409486305517,
+        "ar_decode_tok_s": 15.6683684142697,
+        "dflash_decode_tok_s": 26.70317523668738,
+        "decode_speedup": 1.7042728719837807,
+        "ar_ttft_seconds": 360.57831970899133,
+        "dflash_ttft_seconds": 350.84152899999754,
+        "ar_peak_memory_gb": 37.26285009,
+        "dflash_peak_memory_gb": 43.857642246,
+        "acceptance_rate": 0.9558541266794626,
+        "completion_tokens_per_round": 4.557142857142857
+      }
+    }
+  ]
+}

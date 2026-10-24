@@ -1,0 +1,36 @@
+{
+  "source": "Independent recount of raw token JSONL and final response text",
+  "8192-mtp0": {
+    "classification": "verified_speed_baseline",
+    "actual_tokens_verified": 1290,
+    "rows": 128,
+    "unique_rows": 128,
+    "missing_rows": [],
+    "duplicate_rows": 0,
+    "natural_stop": true,
+    "valid_fixed_output": true
+  },
+  "8192-mtp1": {
+    "classification": "output_integrity_failure_not_runtime_crash",
+    "actual_tokens_verified": 2051,
+    "rows": 154,
+    "unique_rows": 128,
+    "missing_rows": [],
+    "duplicate_rows": 26,
+    "repeated_indices": {"8": 2, "25": 2, "68": 3, "75": 2, "77": 4, "96": 8, "97": 5, "104": 2, "106": 2, "107": 2, "117": 2, "118": 3, "125": 2},
+    "natural_stop": true,
+    "drafts_attempted": 1427,
+    "accepted_emitted_verified": 624,
+    "valid_fixed_output": false,
+    "speed_gain_conclusion": "NOT_VALID: the requested fixed output was not obeyed",
+    "root_cause": "not established: one stochastic sample does not distinguish model repetition from speculative-runtime distribution/state error"
+  },
+  "32768-mtp0": {
+    "classification": "not_started_admission",
+    "conservative_estimate_seconds": 1414.8469549059228,
+    "reason": "exceeds this short-run admission budget, not a generation timeout"
+  },
+  "process_exited": true,
+  "power_stderr_bytes": 0,
+  "agent_queue": "paused"
+}

@@ -1,0 +1,15 @@
+Let's break down the calculation step by step to ensure accuracy.
+
+**Step 1: Calculate the multiplication**
+The expression is `17 * 23 + 9`.
+First, we calculate `17 * 23`:
+$$17 \times 23 = 391$$
+
+**Step 2: Add the constant**
+Next, we add 9 to the result:
+$$391 + 9 = 399$$
+
+**Step 3: Final Result**
+The total value of the expression is 399.
+
+399

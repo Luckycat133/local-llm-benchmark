@@ -1,0 +1,18 @@
+{
+  "status": "healthy",
+  "loaded_model": "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+  "loaded_adapter": null,
+  "loaded_models": {
+    "text_generation": {
+      "model": "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+      "adapter": null,
+      "model_kind": "text_generation"
+    }
+  },
+  "loaded_context_size": 262144,
+  "configured_context_limit": null,
+  "effective_context_limit": 262144,
+  "loaded_tool_parser": "qwen3_coder",
+  "continuous_batching_enabled": true,
+  "apc_enabled": false
+}

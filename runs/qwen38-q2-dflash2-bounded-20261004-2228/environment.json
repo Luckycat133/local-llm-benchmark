@@ -1,0 +1,18 @@
+{
+  "model_label": "Q2",
+  "target_model": "/Volumes/Models/HuggingFace/hub/models--PocketAiHub--Qwen3.8-27B-MLX/snapshots/dcc3732f8c93ccf5580bf7a55e4ae639a40f194c/2bit",
+  "target_loader": "standard",
+  "drafter": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-DFlash2-4bit-g64-50307d4c",
+  "versions": {
+    "mlx": "0.32.3",
+    "mlx-vlm": "0.7.4",
+    "mlx-lm": null,
+    "transformers": "5.18.0"
+  },
+  "target_config_sha256": "6824b51b9ecf1c9aecc3a6b4c974964cc1387154d59b3c6ff3f3381c554ff808",
+  "target_tokenizer_sha256": "b6d27c11283798debbfbcb1bd3bbdbcebac6c9b20d0be0c5b79231c97de97501",
+  "target_load_seconds": 2.5797637079958804,
+  "drafter_load_seconds": 0.053645000007236376,
+  "draft_kind": "dflash",
+  "dflash_max_block_size": 5
+}

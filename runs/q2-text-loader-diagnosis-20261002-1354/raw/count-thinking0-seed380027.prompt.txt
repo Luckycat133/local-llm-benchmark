@@ -1,0 +1,7 @@
+<|im_start|>user
+Output the integers from 1 through 10, separated by commas. Output only that list.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+

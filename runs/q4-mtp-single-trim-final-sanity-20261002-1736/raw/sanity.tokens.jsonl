@@ -1,0 +1,25 @@
+{"token": 1596, "text": "We", "from_draft": false, "prompt_tokens": 56, "generation_index": 1, "prefill_time_s": 0.44136395800160244, "decode_tps": 21.864006712250266, "done": false}
+{"token": 1144, "text": " need", "from_draft": true, "prompt_tokens": 56, "generation_index": 2, "prefill_time_s": 0.44136395800160244, "decode_tps": 32.6528391004337, "done": false}
+{"token": 310, "text": " to", "from_draft": false, "prompt_tokens": 56, "generation_index": 3, "prefill_time_s": 0.44136395800160244, "decode_tps": 22.843572601880417, "done": false}
+{"token": 5707, "text": " respond", "from_draft": false, "prompt_tokens": 56, "generation_index": 4, "prefill_time_s": 0.44136395800160244, "decode_tps": 19.87731055934032, "done": false}
+{"token": 310, "text": " to", "from_draft": true, "prompt_tokens": 56, "generation_index": 5, "prefill_time_s": 0.44136395800160244, "decode_tps": 23.818258683737902, "done": false}
+{"token": 1156, "text": " user", "from_draft": false, "prompt_tokens": 56, "generation_index": 6, "prefill_time_s": 0.44136395800160244, "decode_tps": 20.983970827234163, "done": false}
+{"token": 25, "text": ":", "from_draft": true, "prompt_tokens": 56, "generation_index": 7, "prefill_time_s": 0.44136395800160244, "decode_tps": 23.935553473895602, "done": false}
+{"token": 328, "text": " \"", "from_draft": false, "prompt_tokens": 56, "generation_index": 8, "prefill_time_s": 0.44136395800160244, "decode_tps": 21.837637167580983, "done": false}
+{"token": 5423, "text": "Return", "from_draft": true, "prompt_tokens": 56, "generation_index": 9, "prefill_time_s": 0.44136395800160244, "decode_tps": 24.221620542482405, "done": false}
+{"token": 6681, "text": " exactly", "from_draft": false, "prompt_tokens": 56, "generation_index": 10, "prefill_time_s": 0.44136395800160244, "decode_tps": 22.409406774748835, "done": false}
+{"token": 82385, "text": " READY", "from_draft": false, "prompt_tokens": 56, "generation_index": 11, "prefill_time_s": 0.44136395800160244, "decode_tps": 21.179005814738268, "done": false}
+{"token": 1149, "text": ".\"", "from_draft": true, "prompt_tokens": 56, "generation_index": 12, "prefill_time_s": 0.44136395800160244, "decode_tps": 22.930281200890043, "done": false}
+{"token": 14235, "text": " Need", "from_draft": false, "prompt_tokens": 56, "generation_index": 13, "prefill_time_s": 0.44136395800160244, "decode_tps": 21.42433437333051, "done": false}
+{"token": 1534, "text": " final", "from_draft": false, "prompt_tokens": 56, "generation_index": 14, "prefill_time_s": 0.44136395800160244, "decode_tps": 20.550968027441222, "done": false}
+{"token": 6681, "text": " exactly", "from_draft": true, "prompt_tokens": 56, "generation_index": 15, "prefill_time_s": 0.44136395800160244, "decode_tps": 21.910889780984053, "done": false}
+{"token": 82385, "text": " READY", "from_draft": false, "prompt_tokens": 56, "generation_index": 16, "prefill_time_s": 0.44136395800160244, "decode_tps": 20.868671743660478, "done": false}
+{"token": 13, "text": ".", "from_draft": false, "prompt_tokens": 56, "generation_index": 17, "prefill_time_s": 0.44136395800160244, "decode_tps": 20.163417960477002, "done": false}
+{"token": 2233, "text": " No", "from_draft": true, "prompt_tokens": 56, "generation_index": 18, "prefill_time_s": 0.44136395800160244, "decode_tps": 21.27347102227379, "done": false}
+{"token": 4799, "text": " extra", "from_draft": false, "prompt_tokens": 56, "generation_index": 19, "prefill_time_s": 0.44136395800160244, "decode_tps": 20.41285595165842, "done": false}
+{"token": 13, "text": ".", "from_draft": false, "prompt_tokens": 56, "generation_index": 20, "prefill_time_s": 0.44136395800160244, "decode_tps": 19.86080490587104, "done": false}
+{"token": 198, "text": "\n", "from_draft": true, "prompt_tokens": 56, "generation_index": 21, "prefill_time_s": 0.44136395800160244, "decode_tps": 20.798706559377642, "done": false}
+{"token": 248069, "text": "</think>", "from_draft": false, "prompt_tokens": 56, "generation_index": 22, "prefill_time_s": 0.44136395800160244, "decode_tps": 20.14884447247115, "done": false}
+{"token": 271, "text": "\n\n", "from_draft": true, "prompt_tokens": 56, "generation_index": 23, "prefill_time_s": 0.44136395800160244, "decode_tps": 21.011377545394943, "done": false}
+{"token": 44061, "text": "READY", "from_draft": false, "prompt_tokens": 56, "generation_index": 24, "prefill_time_s": 0.44136395800160244, "decode_tps": 20.513263733973016, "done": false}
+{"token": 248046, "text": "", "from_draft": true, "prompt_tokens": 56, "generation_index": 25, "prefill_time_s": 0.44136395800160244, "decode_tps": 21.329246133506153, "done": true}

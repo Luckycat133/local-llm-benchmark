@@ -1,0 +1,42 @@
+{
+  "id": "chatcmpl-2ab0996a-7a38-4c2f-bca7-7d5f8ed202a9",
+  "object": "chat.completion",
+  "created": 1789204435,
+  "model": "qwen3.8-27b",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"order\": 794.00,\n  \"discount\": 95.28,\n  \"payable\": 724.72,\n  \"pickup_code\": \"雾杉-6418\"\n}\n```",
+        "reasoning_content": null,
+        "reasoning": null,
+        "tool_calls": null,
+        "tool_call_id": null,
+        "name": null
+      },
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1605,
+    "completion_tokens": 63,
+    "total_tokens": 1668,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "prompt_n": 1605,
+    "cache_n": 0,
+    "predicted_n": 63,
+    "prompt_ms": 6454.719707980985,
+    "prompt_per_token_ms": 4.021632216810582,
+    "prompt_per_second": 248.65525888219221,
+    "predicted_ms": 2914.506465391652,
+    "predicted_per_token_ms": 46.26200738716908,
+    "predicted_per_second": 21.616009690866836,
+    "peak_memory": 63.944994346
+  }
+}

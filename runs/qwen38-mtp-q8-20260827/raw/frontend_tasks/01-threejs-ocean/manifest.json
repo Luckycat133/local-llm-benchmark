@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-28T20:49:00+08:00",
+  "suite_run_id": "qwen38-mtp-q8-20260827",
+  "frontend_run_id": "01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524",
+  "task_id": "01-threejs-ocean",
+  "status": "completed",
+  "started_at": "2026-08-28T10:45:25Z",
+  "completed_at": "2026-08-28T12:31:13Z",
+  "model": {
+    "tag": "qwen3.8:27b-mtp-q8_0",
+    "digest": "8a15828773037bdbb79b103ca20344c67a05251521b918a534c135ca76f1f04d",
+    "local_only": true,
+    "download_performed": false,
+    "vision_capability": true
+  },
+  "execution": {
+    "agent_exit_code": 0,
+    "build_exit_code": 0,
+    "agent_validation_valid": true,
+    "assistant_messages": 194,
+    "turns": 83,
+    "tool_calls": 82,
+    "parse_errors": 0,
+    "wall_seconds": 6294.942,
+    "api_duration_seconds": 5567.608,
+    "changed_files": [
+      "README.md",
+      "index.html",
+      "src/main.js",
+      "src/style.css"
+    ]
+  },
+  "score": {
+    "functional_passed": 10,
+    "functional_total": 10,
+    "functional_percent": 100.0,
+    "independent_visual_score": 8.6
+  },
+  "usage": {
+    "claude_context_input_tokens": 4721399,
+    "claude_output_tokens": 104612,
+    "ollama_scored_request_count": 84,
+    "ollama_last_prompt_context_tokens": 104508,
+    "ollama_incremental_prefill_tokens": 48700,
+    "ollama_prefill_seconds": 281.85153,
+    "ollama_weighted_prefill_tokens_per_second": 172.786,
+    "ollama_decode_tokens": 104612,
+    "ollama_decode_seconds": 5222.86957,
+    "ollama_weighted_decode_tokens_per_second": 20.0296,
+    "ollama_request_count_truncated": 0
+  },
+  "vision": {
+    "requests_with_images": 14,
+    "image_chunks": 14,
+    "image_tokens": 11200,
+    "desktop_canvas": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile_canvas": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "resources": {
+    "resource_samples": 1242,
+    "mactop_samples": 4477,
+    "average_total_watts": 206.87547460182057,
+    "peak_total_watts": 297.2973937988281,
+    "average_gpu_watts": 65.20134017390194,
+    "average_gpu_utilization_percent": 90.90453621266933,
+    "maximum_memory_gib": 115.06382751464844,
+    "maximum_swap_gib": 0.218017578125,
+    "maximum_soc_celsius": 97.282196,
+    "energy_wh": 361.74142051137045,
+    "joules_per_output_token": 12.448563394648163
+  },
+  "paths": {
+    "artifact_dir": "frontend-comparison/runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524",
+    "workspace_dir": "frontend-comparison/workspaces/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524",
+    "agent_stream": "frontend-comparison/runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/claude.stream.jsonl",
+    "ollama_log": "frontend-comparison/runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/ollama-server-delta.log",
+    "ollama_metrics": "frontend-comparison/runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/ollama-request-metrics.json",
+    "desktop_screenshot": "frontend-comparison/runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/desktop-1440x900.png",
+    "mobile_screenshot": "frontend-comparison/runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/mobile-390x844.png",
+    "scorecard": "frontend-comparison/runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/scorecard.json",
+    "visual_review": "frontend-comparison/runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/visual-review.json",
+    "run_summary": "frontend-comparison/runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/run-summary.json",
+    "resource_samples": "frontend-comparison/runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/resources.jsonl",
+    "mactop_samples": "frontend-comparison/runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/mactop.json",
+    "screen_recording": "frontend-comparison/runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/full-run-screen.mov",
+    "post_close_external_state": "runs/qwen38-mtp-q8-20260827/raw/frontend_tasks/01-threejs-ocean/post-close-external-state.json"
+  },
+  "deferred": [
+    "02-product-landing",
+    "03-energy-dashboard",
+    "output-combined-reasoning-repo-stability",
+    "yarn-native-512k-1m"
+  ],
+  "benchmark_closeout_verification": {
+    "observed_at": "2026-08-28T20:42:57+08:00",
+    "ollama_api_ps_empty": true,
+    "second_frontend_task_started": false,
+    "local_frontend_runner_active": false,
+    "local_llama_server_active": false
+  },
+  "post_close_external_state": {
+    "observed_at": "2026-08-28T20:47:38+08:00",
+    "external_request_active": true,
+    "source": "10.211.55.3 via ollama-vm-relay PID 21265",
+    "ollama_model_name": "qwen3.8-27b:latest",
+    "ollama_model_digest": "8a15828773037bdbb79b103ca20344c67a05251521b918a534c135ca76f1f04d",
+    "llama_server_pid": 72567,
+    "llama_server_started_at": "2026-08-28T20:46:09+08:00",
+    "belongs_to_this_benchmark": false,
+    "action_taken": "read_only_observation"
+  }
+}

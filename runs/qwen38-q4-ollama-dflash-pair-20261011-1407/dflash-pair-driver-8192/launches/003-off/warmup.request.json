@@ -1,0 +1,10 @@
+{
+  "prompt": "<|im_start|>user\nReply exactly WARMUP_READY and nothing else.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "stream": true,
+  "temperature": 0,
+  "seed": 20261011,
+  "n_predict": 64,
+  "cache_prompt": false,
+  "return_tokens": true,
+  "timings_per_token": true
+}

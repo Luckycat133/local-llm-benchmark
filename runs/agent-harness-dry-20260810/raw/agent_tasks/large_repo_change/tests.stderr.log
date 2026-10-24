@@ -1,0 +1,24 @@
+test_default_tax_preserves_existing_total (test_invoice.InvoiceTests) ... ok
+test_negative_tax_is_rejected (test_invoice.InvoiceTests) ... ERROR
+test_tax_is_rounded_and_exposed (test_invoice.InvoiceTests) ... ERROR
+
+======================================================================
+ERROR: test_negative_tax_is_rejected (test_invoice.InvoiceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jack/deepseek-v4-benchmark/runs/agent-harness-dry-20260810/raw/agent_tasks/large_repo_change/workspace/tests/test_invoice.py", line 33, in test_negative_tax_is_rejected
+    Invoice("C", (), tax_basis_points=-1)
+TypeError: __init__() got an unexpected keyword argument 'tax_basis_points'
+
+======================================================================
+ERROR: test_tax_is_rounded_and_exposed (test_invoice.InvoiceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jack/deepseek-v4-benchmark/runs/agent-harness-dry-20260810/raw/agent_tasks/large_repo_change/workspace/tests/test_invoice.py", line 14, in test_tax_is_rounded_and_exposed
+    invoice = Invoice(
+TypeError: __init__() got an unexpected keyword argument 'tax_basis_points'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+FAILED (errors=2)

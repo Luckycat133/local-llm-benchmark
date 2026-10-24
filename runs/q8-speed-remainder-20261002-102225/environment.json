@@ -1,0 +1,12 @@
+{
+  "versions": {
+    "mlx-optiq": "0.5.19",
+    "mlx": "0.32.2",
+    "mlx-lm": "0.31.3",
+    "transformers": "5.12.1"
+  },
+  "load_seconds": 5.273433875001501,
+  "head_loaded": true,
+  "swap": "vm.swapusage: total = 23552.00M  used = 21838.56M  free = 1713.44M  (encrypted)\n",
+  "memory_pressure": "kern.memorystatus_vm_pressure_level: 1\n"
+}

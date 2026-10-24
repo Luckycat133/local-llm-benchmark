@@ -1,0 +1,34 @@
+{
+  "status": "complete",
+  "cases": [
+    {
+      "case": "short",
+      "wall_seconds": 31.242832125004497,
+      "usage": {
+        "prompt_tokens": 8066,
+        "completion_tokens": 43,
+        "total_tokens": 8109,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "answer": "READY",
+      "passed": true
+    },
+    {
+      "case": "agent-failure-depth",
+      "wall_seconds": 255.38597358300467,
+      "usage": {
+        "prompt_tokens": 50066,
+        "completion_tokens": 48,
+        "total_tokens": 50114,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "answer": "READY",
+      "passed": true
+    }
+  ],
+  "server_pid": 51797
+}

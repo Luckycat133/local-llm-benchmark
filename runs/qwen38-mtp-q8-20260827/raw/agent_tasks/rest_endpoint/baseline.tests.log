@@ -1,0 +1,38 @@
+test_create_note (test_router.RouterTests) ... FAIL
+test_existing_status_route (test_router.RouterTests) ... ok
+test_rejects_missing_title (test_router.RouterTests) ... FAIL
+
+======================================================================
+FAIL: test_create_note (test_router.RouterTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827/raw/agent_tasks/rest_endpoint/workspace/tests/test_router.py", line 11, in test_create_note
+    self.assertEqual(
+AssertionError: Tuples differ: (404, {'error': 'not_found'}) != (201, {'id': 1, 'title': 'launch'})
+
+First differing element 0:
+404
+201
+
+- (404, {'error': 'not_found'})
++ (201, {'id': 1, 'title': 'launch'})
+
+======================================================================
+FAIL: test_rejects_missing_title (test_router.RouterTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827/raw/agent_tasks/rest_endpoint/workspace/tests/test_router.py", line 17, in test_rejects_missing_title
+    self.assertEqual(
+AssertionError: Tuples differ: (404, {'error': 'not_found'}) != (400, {'error': 'title_required'})
+
+First differing element 0:
+404
+400
+
+- (404, {'error': 'not_found'})
++ (400, {'error': 'title_required'})
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=2)

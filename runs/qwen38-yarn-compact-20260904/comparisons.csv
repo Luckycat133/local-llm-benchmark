@@ -1,0 +1,2 @@
+﻿baseline,candidate,target_prompt_tokens,attention_loss_points,overall_quality_loss_points,prefill_speed_ratio,ttft_multiplier,decode_speed_ratio,peak_rss_delta_gib,average_power_delta_w,energy_ratio
+native,yarn2,245760,0.0,0.0,1.054337486384283,0.9484625774299461,1.0239571934469098,17.030471801757812,,

@@ -1,0 +1,7 @@
+<|im_start|>user
+What is 17 * 23 + 9? Output only the integer answer.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+

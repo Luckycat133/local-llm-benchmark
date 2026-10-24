@@ -1,0 +1,1359 @@
+2026-10-01 16:03:27,575 - WARNING - Long-KV vector attention workaround enabled: threshold=61440 query_step<=4; full context preserved
+2026-10-01 16:03:27,576 - WARNING - APC internal unmasked text embedding hash workaround enabled; media/external embeddings unchanged
+INFO:     Started server process [18594]
+INFO:     Waiting for application startup.
+2026-10-01 16:03:27,586 - INFO - Pre-loading language model: /Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local
+2026-10-01 16:03:27,588 - INFO - APC enabled (block_size=16, num_blocks=2048, hash=fast, disk=False)
+2026-10-01 16:03:27,589 - INFO - Loading model: /Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local
+2026-10-01 16:03:28,703 - INFO - Model and processor loaded successfully.
+2026-10-01 16:03:28,704 - INFO - APC self-check ok mode=exact schema=v1 layers=64 types=[ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache] caps=[checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable]
+2026-10-01 16:03:28,704 - INFO - APC_TRACE self_check ok=True mode=exact schema_version=1 layers=64 unsupported=0 kv_bits=None
+2026-10-01 16:03:28,704 - INFO - Language model ready, continuous batching enabled.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54939 - "GET /health HTTP/1.1" 200 OK
+2026-10-01 16:03:29,535 - INFO - Request started: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False in_flight=1
+2026-10-01 16:03:29,544 - INFO - Bonsai context envelope: prompt=8066 requested_output=64 allowed_output=64 thinking_budget=None
+2026-10-01 16:03:29,544 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=64, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=None, presence_context_size=20, frequency_penalty=None, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort=None, thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=True, logits_processors=None, tenant_id=None)
+2026-10-01 16:03:29,551 - INFO - Generation queued: request=71a8005670 prompt_tokens=8066 max_tokens=64 images=0 audio=0 videos=0
+2026-10-01 16:03:29,552 - INFO - Prefill started: request=71a8005670 backend=continuous_batching prompt_tokens=8066 images=0 audio=0 videos=0
+2026-10-01 16:03:29,554 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-01 16:03:30,556 - INFO - Prefill progress: request=71a8005670 tokens=256/8066 (3.2%)
+2026-10-01 16:03:31,418 - INFO - Prefill progress: request=71a8005670 tokens=512/8066 (6.3%)
+2026-10-01 16:03:32,281 - INFO - Prefill progress: request=71a8005670 tokens=768/8066 (9.5%)
+2026-10-01 16:03:33,137 - INFO - Prefill progress: request=71a8005670 tokens=1024/8066 (12.7%)
+2026-10-01 16:03:33,987 - INFO - Prefill progress: request=71a8005670 tokens=1280/8066 (15.9%)
+2026-10-01 16:03:34,845 - INFO - Prefill progress: request=71a8005670 tokens=1536/8066 (19.0%)
+2026-10-01 16:03:35,708 - INFO - Prefill progress: request=71a8005670 tokens=1792/8066 (22.2%)
+2026-10-01 16:03:36,575 - INFO - Prefill progress: request=71a8005670 tokens=2048/8066 (25.4%)
+2026-10-01 16:03:37,436 - INFO - Prefill progress: request=71a8005670 tokens=2304/8066 (28.6%)
+2026-10-01 16:03:38,339 - INFO - Prefill progress: request=71a8005670 tokens=2560/8066 (31.7%)
+2026-10-01 16:03:39,226 - INFO - Prefill progress: request=71a8005670 tokens=2816/8066 (34.9%)
+2026-10-01 16:03:40,121 - INFO - Prefill progress: request=71a8005670 tokens=3072/8066 (38.1%)
+2026-10-01 16:03:41,013 - INFO - Prefill progress: request=71a8005670 tokens=3328/8066 (41.3%)
+2026-10-01 16:03:41,905 - INFO - Prefill progress: request=71a8005670 tokens=3584/8066 (44.4%)
+2026-10-01 16:03:42,809 - INFO - Prefill progress: request=71a8005670 tokens=3840/8066 (47.6%)
+2026-10-01 16:03:43,710 - INFO - Prefill progress: request=71a8005670 tokens=4096/8066 (50.8%)
+2026-10-01 16:03:44,612 - INFO - Prefill progress: request=71a8005670 tokens=4352/8066 (54.0%)
+2026-10-01 16:03:45,518 - INFO - Prefill progress: request=71a8005670 tokens=4608/8066 (57.1%)
+2026-10-01 16:03:46,431 - INFO - Prefill progress: request=71a8005670 tokens=4864/8066 (60.3%)
+2026-10-01 16:03:47,356 - INFO - Prefill progress: request=71a8005670 tokens=5120/8066 (63.5%)
+2026-10-01 16:03:48,278 - INFO - Prefill progress: request=71a8005670 tokens=5376/8066 (66.7%)
+2026-10-01 16:03:49,199 - INFO - Prefill progress: request=71a8005670 tokens=5632/8066 (69.8%)
+2026-10-01 16:03:50,130 - INFO - Prefill progress: request=71a8005670 tokens=5888/8066 (73.0%)
+2026-10-01 16:03:51,062 - INFO - Prefill progress: request=71a8005670 tokens=6144/8066 (76.2%)
+2026-10-01 16:03:51,986 - INFO - Prefill progress: request=71a8005670 tokens=6400/8066 (79.3%)
+2026-10-01 16:03:52,918 - INFO - Prefill progress: request=71a8005670 tokens=6656/8066 (82.5%)
+2026-10-01 16:03:53,852 - INFO - Prefill progress: request=71a8005670 tokens=6912/8066 (85.7%)
+2026-10-01 16:03:54,800 - INFO - Prefill progress: request=71a8005670 tokens=7168/8066 (88.9%)
+2026-10-01 16:03:55,736 - INFO - Prefill progress: request=71a8005670 tokens=7424/8066 (92.0%)
+2026-10-01 16:03:56,690 - INFO - Prefill progress: request=71a8005670 tokens=7680/8066 (95.2%)
+2026-10-01 16:03:57,636 - INFO - Prefill progress: request=71a8005670 tokens=7936/8066 (98.4%)
+2026-10-01 16:03:58,242 - INFO - APC_TRACE store mode=exact ok=True token_len=8050 layers=64
+2026-10-01 16:03:58,249 - INFO - Prefill progress: request=71a8005670 tokens=8050/8066 (99.8%)
+2026-10-01 16:03:58,556 - INFO - APC_TRACE store mode=exact ok=True token_len=8066 layers=64
+2026-10-01 16:03:58,560 - INFO - Prefill completed: request=71a8005670 prompt_tokens=8066 cached_tokens=0 elapsed=28.995s rate=278.2 tok/s
+2026-10-01 16:03:58,683 - INFO - Decode started: request=71a8005670 time_to_first_token=29.138s
+2026-10-01 16:03:59,701 - INFO - Decode progress: request=71a8005670 generated_tokens=10 elapsed=1.018s rate=9.0 tok/s
+2026-10-01 16:04:00,817 - INFO - Decode progress: request=71a8005670 generated_tokens=20 elapsed=2.134s rate=8.8 tok/s
+2026-10-01 16:04:01,953 - INFO - Decode progress: request=71a8005670 generated_tokens=30 elapsed=3.270s rate=8.9 tok/s
+2026-10-01 16:04:03,093 - INFO - Decode progress: request=71a8005670 generated_tokens=40 elapsed=4.411s rate=8.6 tok/s
+2026-10-01 16:04:03,434 - INFO - Decode completed: request=71a8005670 generated_tokens=43 elapsed=4.752s rate=8.8 tok/s finish_reason=stop
+2026-10-01 16:04:03,470 - INFO - Request completed: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False backend=continuous_batching prompt_tokens=8066 generated_tokens=43 elapsed=33.967s prefill=278.2 tok/s decode=9.0 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:54940 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-01 16:04:03,474 - INFO - Request started: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False in_flight=1
+2026-10-01 16:04:03,482 - INFO - Bonsai context envelope: prompt=8085 requested_output=64 allowed_output=64 thinking_budget=None
+2026-10-01 16:04:03,482 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=64, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=None, presence_context_size=20, frequency_penalty=None, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort=None, thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=True, logits_processors=None, tenant_id=None)
+2026-10-01 16:04:03,490 - INFO - Generation queued: request=11b0702f0 prompt_tokens=8085 max_tokens=64 images=0 audio=0 videos=0
+2026-10-01 16:04:03,491 - INFO - Prefill started: request=11b0702f0 backend=continuous_batching prompt_tokens=8085 images=0 audio=0 videos=0
+2026-10-01 16:04:03,494 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-01 16:04:03,835 - INFO - APC_TRACE store mode=exact ok=True token_len=8069 layers=64
+2026-10-01 16:04:03,846 - INFO - Prefill progress: request=11b0702f0 tokens=8069/8085 (99.8%)
+2026-10-01 16:04:04,168 - INFO - APC_TRACE store mode=exact ok=True token_len=8085 layers=64
+2026-10-01 16:04:04,179 - INFO - Prefill completed: request=11b0702f0 prompt_tokens=8085 cached_tokens=8050 elapsed=0.654s rate=12371.3 tok/s
+2026-10-01 16:04:04,336 - INFO - Decode started: request=11b0702f0 time_to_first_token=0.853s
+2026-10-01 16:04:05,535 - INFO - Decode progress: request=11b0702f0 generated_tokens=10 elapsed=1.199s rate=8.4 tok/s
+2026-10-01 16:04:06,820 - INFO - Decode progress: request=11b0702f0 generated_tokens=20 elapsed=2.484s rate=8.0 tok/s
+2026-10-01 16:04:08,130 - INFO - Decode progress: request=11b0702f0 generated_tokens=30 elapsed=3.794s rate=7.8 tok/s
+2026-10-01 16:04:08,653 - INFO - Decode completed: request=11b0702f0 generated_tokens=34 elapsed=4.318s rate=7.6 tok/s finish_reason=stop
+2026-10-01 16:04:08,716 - INFO - Request completed: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False backend=continuous_batching prompt_tokens=8085 generated_tokens=34 elapsed=5.242s prefill=12371.3 tok/s decode=7.9 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:55076 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-01 16:04:08,720 - INFO - Request started: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False in_flight=1
+2026-10-01 16:04:08,796 - INFO - Bonsai context envelope: prompt=76066 requested_output=64 allowed_output=64 thinking_budget=None
+2026-10-01 16:04:08,797 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=64, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=None, presence_context_size=20, frequency_penalty=None, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort=None, thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=True, logits_processors=None, tenant_id=None)
+2026-10-01 16:04:08,871 - INFO - Generation queued: request=71a8004f80 prompt_tokens=76066 max_tokens=64 images=0 audio=0 videos=0
+2026-10-01 16:04:08,872 - INFO - Prefill started: request=71a8004f80 backend=continuous_batching prompt_tokens=76066 images=0 audio=0 videos=0
+2026-10-01 16:04:08,882 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-01 16:04:09,854 - INFO - Prefill progress: request=71a8004f80 tokens=256/76066 (0.3%)
+2026-10-01 16:04:10,730 - INFO - Prefill progress: request=71a8004f80 tokens=512/76066 (0.7%)
+2026-10-01 16:04:11,603 - INFO - Prefill progress: request=71a8004f80 tokens=768/76066 (1.0%)
+2026-10-01 16:04:12,484 - INFO - Prefill progress: request=71a8004f80 tokens=1024/76066 (1.3%)
+2026-10-01 16:04:13,360 - INFO - Prefill progress: request=71a8004f80 tokens=1280/76066 (1.7%)
+2026-10-01 16:04:14,251 - INFO - Prefill progress: request=71a8004f80 tokens=1536/76066 (2.0%)
+2026-10-01 16:04:15,111 - INFO - Prefill progress: request=71a8004f80 tokens=1792/76066 (2.4%)
+2026-10-01 16:04:15,976 - INFO - Prefill progress: request=71a8004f80 tokens=2048/76066 (2.7%)
+2026-10-01 16:04:16,841 - INFO - Prefill progress: request=71a8004f80 tokens=2304/76066 (3.0%)
+2026-10-01 16:04:17,735 - INFO - Prefill progress: request=71a8004f80 tokens=2560/76066 (3.4%)
+2026-10-01 16:04:18,619 - INFO - Prefill progress: request=71a8004f80 tokens=2816/76066 (3.7%)
+2026-10-01 16:04:19,492 - INFO - Prefill progress: request=71a8004f80 tokens=3072/76066 (4.0%)
+2026-10-01 16:04:20,371 - INFO - Prefill progress: request=71a8004f80 tokens=3328/76066 (4.4%)
+2026-10-01 16:04:21,254 - INFO - Prefill progress: request=71a8004f80 tokens=3584/76066 (4.7%)
+2026-10-01 16:04:22,141 - INFO - Prefill progress: request=71a8004f80 tokens=3840/76066 (5.0%)
+2026-10-01 16:04:23,029 - INFO - Prefill progress: request=71a8004f80 tokens=4096/76066 (5.4%)
+2026-10-01 16:04:23,907 - INFO - Prefill progress: request=71a8004f80 tokens=4352/76066 (5.7%)
+2026-10-01 16:04:24,795 - INFO - Prefill progress: request=71a8004f80 tokens=4608/76066 (6.1%)
+2026-10-01 16:04:25,697 - INFO - Prefill progress: request=71a8004f80 tokens=4864/76066 (6.4%)
+2026-10-01 16:04:26,618 - INFO - Prefill progress: request=71a8004f80 tokens=5120/76066 (6.7%)
+2026-10-01 16:04:27,538 - INFO - Prefill progress: request=71a8004f80 tokens=5376/76066 (7.1%)
+2026-10-01 16:04:28,456 - INFO - Prefill progress: request=71a8004f80 tokens=5632/76066 (7.4%)
+2026-10-01 16:04:30,028 - INFO - Prefill progress: request=71a8004f80 tokens=5888/76066 (7.7%)
+2026-10-01 16:04:31,856 - INFO - Prefill progress: request=71a8004f80 tokens=6144/76066 (8.1%)
+2026-10-01 16:04:33,694 - INFO - Prefill progress: request=71a8004f80 tokens=6400/76066 (8.4%)
+2026-10-01 16:04:35,542 - INFO - Prefill progress: request=71a8004f80 tokens=6656/76066 (8.8%)
+2026-10-01 16:04:37,438 - INFO - Prefill progress: request=71a8004f80 tokens=6912/76066 (9.1%)
+2026-10-01 16:04:39,480 - INFO - Prefill progress: request=71a8004f80 tokens=7168/76066 (9.4%)
+2026-10-01 16:04:41,488 - INFO - Prefill progress: request=71a8004f80 tokens=7424/76066 (9.8%)
+2026-10-01 16:04:43,450 - INFO - Prefill progress: request=71a8004f80 tokens=7680/76066 (10.1%)
+2026-10-01 16:04:45,410 - INFO - Prefill progress: request=71a8004f80 tokens=7936/76066 (10.4%)
+2026-10-01 16:04:47,554 - INFO - Prefill progress: request=71a8004f80 tokens=8192/76066 (10.8%)
+2026-10-01 16:04:49,595 - INFO - Prefill progress: request=71a8004f80 tokens=8448/76066 (11.1%)
+2026-10-01 16:04:51,654 - INFO - Prefill progress: request=71a8004f80 tokens=8704/76066 (11.4%)
+2026-10-01 16:04:53,876 - INFO - Prefill progress: request=71a8004f80 tokens=8960/76066 (11.8%)
+2026-10-01 16:04:56,054 - INFO - Prefill progress: request=71a8004f80 tokens=9216/76066 (12.1%)
+2026-10-01 16:04:58,086 - INFO - Prefill progress: request=71a8004f80 tokens=9472/76066 (12.5%)
+2026-10-01 16:04:59,037 - INFO - Prefill progress: request=71a8004f80 tokens=9728/76066 (12.8%)
+2026-10-01 16:04:59,996 - INFO - Prefill progress: request=71a8004f80 tokens=9984/76066 (13.1%)
+2026-10-01 16:05:01,738 - INFO - Prefill progress: request=71a8004f80 tokens=10240/76066 (13.5%)
+2026-10-01 16:05:03,571 - INFO - Prefill progress: request=71a8004f80 tokens=10496/76066 (13.8%)
+2026-10-01 16:05:05,477 - INFO - Prefill progress: request=71a8004f80 tokens=10752/76066 (14.1%)
+2026-10-01 16:05:07,429 - INFO - Prefill progress: request=71a8004f80 tokens=11008/76066 (14.5%)
+2026-10-01 16:05:09,448 - INFO - Prefill progress: request=71a8004f80 tokens=11264/76066 (14.8%)
+2026-10-01 16:05:11,472 - INFO - Prefill progress: request=71a8004f80 tokens=11520/76066 (15.1%)
+2026-10-01 16:05:13,609 - INFO - Prefill progress: request=71a8004f80 tokens=11776/76066 (15.5%)
+2026-10-01 16:05:15,696 - INFO - Prefill progress: request=71a8004f80 tokens=12032/76066 (15.8%)
+2026-10-01 16:05:17,943 - INFO - Prefill progress: request=71a8004f80 tokens=12288/76066 (16.2%)
+2026-10-01 16:05:20,142 - INFO - Prefill progress: request=71a8004f80 tokens=12544/76066 (16.5%)
+2026-10-01 16:05:22,408 - INFO - Prefill progress: request=71a8004f80 tokens=12800/76066 (16.8%)
+2026-10-01 16:05:24,650 - INFO - Prefill progress: request=71a8004f80 tokens=13056/76066 (17.2%)
+2026-10-01 16:05:27,016 - INFO - Prefill progress: request=71a8004f80 tokens=13312/76066 (17.5%)
+2026-10-01 16:05:29,309 - INFO - Prefill progress: request=71a8004f80 tokens=13568/76066 (17.8%)
+2026-10-01 16:05:30,332 - INFO - Prefill progress: request=71a8004f80 tokens=13824/76066 (18.2%)
+2026-10-01 16:05:31,355 - INFO - Prefill progress: request=71a8004f80 tokens=14080/76066 (18.5%)
+2026-10-01 16:05:32,371 - INFO - Prefill progress: request=71a8004f80 tokens=14336/76066 (18.8%)
+2026-10-01 16:05:33,397 - INFO - Prefill progress: request=71a8004f80 tokens=14592/76066 (19.2%)
+2026-10-01 16:05:34,424 - INFO - Prefill progress: request=71a8004f80 tokens=14848/76066 (19.5%)
+2026-10-01 16:05:35,458 - INFO - Prefill progress: request=71a8004f80 tokens=15104/76066 (19.9%)
+2026-10-01 16:05:36,501 - INFO - Prefill progress: request=71a8004f80 tokens=15360/76066 (20.2%)
+2026-10-01 16:05:37,575 - INFO - Prefill progress: request=71a8004f80 tokens=15616/76066 (20.5%)
+2026-10-01 16:05:38,645 - INFO - Prefill progress: request=71a8004f80 tokens=15872/76066 (20.9%)
+2026-10-01 16:05:40,682 - INFO - Prefill progress: request=71a8004f80 tokens=16128/76066 (21.2%)
+2026-10-01 16:05:43,055 - INFO - Prefill progress: request=71a8004f80 tokens=16384/76066 (21.5%)
+2026-10-01 16:05:44,312 - INFO - Prefill progress: request=71a8004f80 tokens=16640/76066 (21.9%)
+2026-10-01 16:05:45,556 - INFO - Prefill progress: request=71a8004f80 tokens=16896/76066 (22.2%)
+2026-10-01 16:05:46,791 - INFO - Prefill progress: request=71a8004f80 tokens=17152/76066 (22.5%)
+2026-10-01 16:05:48,034 - INFO - Prefill progress: request=71a8004f80 tokens=17408/76066 (22.9%)
+2026-10-01 16:05:49,258 - INFO - Prefill progress: request=71a8004f80 tokens=17664/76066 (23.2%)
+2026-10-01 16:05:50,522 - INFO - Prefill progress: request=71a8004f80 tokens=17920/76066 (23.6%)
+2026-10-01 16:05:51,777 - INFO - Prefill progress: request=71a8004f80 tokens=18176/76066 (23.9%)
+2026-10-01 16:05:53,048 - INFO - Prefill progress: request=71a8004f80 tokens=18432/76066 (24.2%)
+2026-10-01 16:05:54,346 - INFO - Prefill progress: request=71a8004f80 tokens=18688/76066 (24.6%)
+2026-10-01 16:05:55,666 - INFO - Prefill progress: request=71a8004f80 tokens=18944/76066 (24.9%)
+2026-10-01 16:05:57,004 - INFO - Prefill progress: request=71a8004f80 tokens=19200/76066 (25.2%)
+2026-10-01 16:05:58,363 - INFO - Prefill progress: request=71a8004f80 tokens=19456/76066 (25.6%)
+2026-10-01 16:05:59,694 - INFO - Prefill progress: request=71a8004f80 tokens=19712/76066 (25.9%)
+2026-10-01 16:06:01,045 - INFO - Prefill progress: request=71a8004f80 tokens=19968/76066 (26.3%)
+2026-10-01 16:06:02,426 - INFO - Prefill progress: request=71a8004f80 tokens=20224/76066 (26.6%)
+2026-10-01 16:06:03,804 - INFO - Prefill progress: request=71a8004f80 tokens=20480/76066 (26.9%)
+2026-10-01 16:06:05,195 - INFO - Prefill progress: request=71a8004f80 tokens=20736/76066 (27.3%)
+2026-10-01 16:06:06,575 - INFO - Prefill progress: request=71a8004f80 tokens=20992/76066 (27.6%)
+2026-10-01 16:06:07,944 - INFO - Prefill progress: request=71a8004f80 tokens=21248/76066 (27.9%)
+2026-10-01 16:06:09,324 - INFO - Prefill progress: request=71a8004f80 tokens=21504/76066 (28.3%)
+2026-10-01 16:06:10,703 - INFO - Prefill progress: request=71a8004f80 tokens=21760/76066 (28.6%)
+2026-10-01 16:06:12,093 - INFO - Prefill progress: request=71a8004f80 tokens=22016/76066 (28.9%)
+2026-10-01 16:06:13,488 - INFO - Prefill progress: request=71a8004f80 tokens=22272/76066 (29.3%)
+2026-10-01 16:06:14,917 - INFO - Prefill progress: request=71a8004f80 tokens=22528/76066 (29.6%)
+2026-10-01 16:06:16,343 - INFO - Prefill progress: request=71a8004f80 tokens=22784/76066 (30.0%)
+2026-10-01 16:06:17,810 - INFO - Prefill progress: request=71a8004f80 tokens=23040/76066 (30.3%)
+2026-10-01 16:06:19,097 - INFO - Prefill progress: request=71a8004f80 tokens=23296/76066 (30.6%)
+2026-10-01 16:06:20,364 - INFO - Prefill progress: request=71a8004f80 tokens=23552/76066 (31.0%)
+2026-10-01 16:06:21,631 - INFO - Prefill progress: request=71a8004f80 tokens=23808/76066 (31.3%)
+2026-10-01 16:06:22,906 - INFO - Prefill progress: request=71a8004f80 tokens=24064/76066 (31.6%)
+2026-10-01 16:06:24,173 - INFO - Prefill progress: request=71a8004f80 tokens=24320/76066 (32.0%)
+2026-10-01 16:06:25,459 - INFO - Prefill progress: request=71a8004f80 tokens=24576/76066 (32.3%)
+2026-10-01 16:06:27,280 - INFO - Prefill progress: request=71a8004f80 tokens=24832/76066 (32.6%)
+2026-10-01 16:06:29,614 - INFO - Prefill progress: request=71a8004f80 tokens=25088/76066 (33.0%)
+2026-10-01 16:06:31,956 - INFO - Prefill progress: request=71a8004f80 tokens=25344/76066 (33.3%)
+2026-10-01 16:06:34,419 - INFO - Prefill progress: request=71a8004f80 tokens=25600/76066 (33.7%)
+2026-10-01 16:06:36,920 - INFO - Prefill progress: request=71a8004f80 tokens=25856/76066 (34.0%)
+2026-10-01 16:06:39,394 - INFO - Prefill progress: request=71a8004f80 tokens=26112/76066 (34.3%)
+2026-10-01 16:06:41,950 - INFO - Prefill progress: request=71a8004f80 tokens=26368/76066 (34.7%)
+2026-10-01 16:06:44,538 - INFO - Prefill progress: request=71a8004f80 tokens=26624/76066 (35.0%)
+2026-10-01 16:06:47,149 - INFO - Prefill progress: request=71a8004f80 tokens=26880/76066 (35.3%)
+2026-10-01 16:06:49,909 - INFO - Prefill progress: request=71a8004f80 tokens=27136/76066 (35.7%)
+2026-10-01 16:06:52,626 - INFO - Prefill progress: request=71a8004f80 tokens=27392/76066 (36.0%)
+2026-10-01 16:06:54,015 - INFO - Prefill progress: request=71a8004f80 tokens=27648/76066 (36.3%)
+2026-10-01 16:06:55,390 - INFO - Prefill progress: request=71a8004f80 tokens=27904/76066 (36.7%)
+2026-10-01 16:06:56,782 - INFO - Prefill progress: request=71a8004f80 tokens=28160/76066 (37.0%)
+2026-10-01 16:06:58,195 - INFO - Prefill progress: request=71a8004f80 tokens=28416/76066 (37.4%)
+2026-10-01 16:06:59,876 - INFO - Prefill progress: request=71a8004f80 tokens=28672/76066 (37.7%)
+2026-10-01 16:07:02,510 - INFO - Prefill progress: request=71a8004f80 tokens=28928/76066 (38.0%)
+2026-10-01 16:07:05,103 - INFO - Prefill progress: request=71a8004f80 tokens=29184/76066 (38.4%)
+2026-10-01 16:07:07,653 - INFO - Prefill progress: request=71a8004f80 tokens=29440/76066 (38.7%)
+2026-10-01 16:07:10,292 - INFO - Prefill progress: request=71a8004f80 tokens=29696/76066 (39.0%)
+2026-10-01 16:07:12,944 - INFO - Prefill progress: request=71a8004f80 tokens=29952/76066 (39.4%)
+2026-10-01 16:07:15,658 - INFO - Prefill progress: request=71a8004f80 tokens=30208/76066 (39.7%)
+2026-10-01 16:07:18,402 - INFO - Prefill progress: request=71a8004f80 tokens=30464/76066 (40.0%)
+2026-10-01 16:07:21,273 - INFO - Prefill progress: request=71a8004f80 tokens=30720/76066 (40.4%)
+2026-10-01 16:07:24,108 - INFO - Prefill progress: request=71a8004f80 tokens=30976/76066 (40.7%)
+2026-10-01 16:07:27,134 - INFO - Prefill progress: request=71a8004f80 tokens=31232/76066 (41.1%)
+2026-10-01 16:07:30,301 - INFO - Prefill progress: request=71a8004f80 tokens=31488/76066 (41.4%)
+2026-10-01 16:07:33,572 - INFO - Prefill progress: request=71a8004f80 tokens=31744/76066 (41.7%)
+2026-10-01 16:07:35,172 - INFO - Prefill progress: request=71a8004f80 tokens=32000/76066 (42.1%)
+2026-10-01 16:07:37,077 - INFO - Prefill progress: request=71a8004f80 tokens=32256/76066 (42.4%)
+2026-10-01 16:07:38,680 - INFO - Prefill progress: request=71a8004f80 tokens=32512/76066 (42.7%)
+2026-10-01 16:07:40,286 - INFO - Prefill progress: request=71a8004f80 tokens=32768/76066 (43.1%)
+2026-10-01 16:07:41,935 - INFO - Prefill progress: request=71a8004f80 tokens=33024/76066 (43.4%)
+2026-10-01 16:07:43,594 - INFO - Prefill progress: request=71a8004f80 tokens=33280/76066 (43.8%)
+2026-10-01 16:07:45,219 - INFO - Prefill progress: request=71a8004f80 tokens=33536/76066 (44.1%)
+2026-10-01 16:07:46,805 - INFO - Prefill progress: request=71a8004f80 tokens=33792/76066 (44.4%)
+2026-10-01 16:07:48,380 - INFO - Prefill progress: request=71a8004f80 tokens=34048/76066 (44.8%)
+2026-10-01 16:07:49,946 - INFO - Prefill progress: request=71a8004f80 tokens=34304/76066 (45.1%)
+2026-10-01 16:07:51,524 - INFO - Prefill progress: request=71a8004f80 tokens=34560/76066 (45.4%)
+2026-10-01 16:07:53,134 - INFO - Prefill progress: request=71a8004f80 tokens=34816/76066 (45.8%)
+2026-10-01 16:07:54,770 - INFO - Prefill progress: request=71a8004f80 tokens=35072/76066 (46.1%)
+2026-10-01 16:07:56,379 - INFO - Prefill progress: request=71a8004f80 tokens=35328/76066 (46.4%)
+2026-10-01 16:07:58,005 - INFO - Prefill progress: request=71a8004f80 tokens=35584/76066 (46.8%)
+2026-10-01 16:07:59,620 - INFO - Prefill progress: request=71a8004f80 tokens=35840/76066 (47.1%)
+2026-10-01 16:08:01,227 - INFO - Prefill progress: request=71a8004f80 tokens=36096/76066 (47.5%)
+2026-10-01 16:08:02,838 - INFO - Prefill progress: request=71a8004f80 tokens=36352/76066 (47.8%)
+2026-10-01 16:08:04,459 - INFO - Prefill progress: request=71a8004f80 tokens=36608/76066 (48.1%)
+2026-10-01 16:08:06,133 - INFO - Prefill progress: request=71a8004f80 tokens=36864/76066 (48.5%)
+2026-10-01 16:08:07,780 - INFO - Prefill progress: request=71a8004f80 tokens=37120/76066 (48.8%)
+2026-10-01 16:08:09,436 - INFO - Prefill progress: request=71a8004f80 tokens=37376/76066 (49.1%)
+2026-10-01 16:08:11,090 - INFO - Prefill progress: request=71a8004f80 tokens=37632/76066 (49.5%)
+2026-10-01 16:08:12,736 - INFO - Prefill progress: request=71a8004f80 tokens=37888/76066 (49.8%)
+2026-10-01 16:08:14,391 - INFO - Prefill progress: request=71a8004f80 tokens=38144/76066 (50.1%)
+2026-10-01 16:08:16,050 - INFO - Prefill progress: request=71a8004f80 tokens=38400/76066 (50.5%)
+2026-10-01 16:08:17,720 - INFO - Prefill progress: request=71a8004f80 tokens=38656/76066 (50.8%)
+2026-10-01 16:08:19,399 - INFO - Prefill progress: request=71a8004f80 tokens=38912/76066 (51.2%)
+2026-10-01 16:08:21,310 - INFO - Prefill progress: request=71a8004f80 tokens=39168/76066 (51.5%)
+2026-10-01 16:08:23,464 - INFO - Prefill progress: request=71a8004f80 tokens=39424/76066 (51.8%)
+2026-10-01 16:08:25,712 - INFO - Prefill progress: request=71a8004f80 tokens=39680/76066 (52.2%)
+2026-10-01 16:08:27,658 - INFO - Prefill progress: request=71a8004f80 tokens=39936/76066 (52.5%)
+2026-10-01 16:08:29,477 - INFO - Prefill progress: request=71a8004f80 tokens=40192/76066 (52.8%)
+2026-10-01 16:08:31,321 - INFO - Prefill progress: request=71a8004f80 tokens=40448/76066 (53.2%)
+2026-10-01 16:08:33,172 - INFO - Prefill progress: request=71a8004f80 tokens=40704/76066 (53.5%)
+2026-10-01 16:08:35,024 - INFO - Prefill progress: request=71a8004f80 tokens=40960/76066 (53.8%)
+2026-10-01 16:08:36,877 - INFO - Prefill progress: request=71a8004f80 tokens=41216/76066 (54.2%)
+2026-10-01 16:08:38,759 - INFO - Prefill progress: request=71a8004f80 tokens=41472/76066 (54.5%)
+2026-10-01 16:08:40,652 - INFO - Prefill progress: request=71a8004f80 tokens=41728/76066 (54.9%)
+2026-10-01 16:08:42,530 - INFO - Prefill progress: request=71a8004f80 tokens=41984/76066 (55.2%)
+2026-10-01 16:08:44,404 - INFO - Prefill progress: request=71a8004f80 tokens=42240/76066 (55.5%)
+2026-10-01 16:08:46,277 - INFO - Prefill progress: request=71a8004f80 tokens=42496/76066 (55.9%)
+2026-10-01 16:08:48,162 - INFO - Prefill progress: request=71a8004f80 tokens=42752/76066 (56.2%)
+2026-10-01 16:08:50,085 - INFO - Prefill progress: request=71a8004f80 tokens=43008/76066 (56.5%)
+2026-10-01 16:08:51,989 - INFO - Prefill progress: request=71a8004f80 tokens=43264/76066 (56.9%)
+2026-10-01 16:08:53,885 - INFO - Prefill progress: request=71a8004f80 tokens=43520/76066 (57.2%)
+2026-10-01 16:08:55,799 - INFO - Prefill progress: request=71a8004f80 tokens=43776/76066 (57.6%)
+2026-10-01 16:08:57,706 - INFO - Prefill progress: request=71a8004f80 tokens=44032/76066 (57.9%)
+2026-10-01 16:08:59,652 - INFO - Prefill progress: request=71a8004f80 tokens=44288/76066 (58.2%)
+2026-10-01 16:09:01,576 - INFO - Prefill progress: request=71a8004f80 tokens=44544/76066 (58.6%)
+2026-10-01 16:09:03,580 - INFO - Prefill progress: request=71a8004f80 tokens=44800/76066 (58.9%)
+2026-10-01 16:09:05,511 - INFO - Prefill progress: request=71a8004f80 tokens=45056/76066 (59.2%)
+2026-10-01 16:09:07,437 - INFO - Prefill progress: request=71a8004f80 tokens=45312/76066 (59.6%)
+2026-10-01 16:09:09,364 - INFO - Prefill progress: request=71a8004f80 tokens=45568/76066 (59.9%)
+2026-10-01 16:09:11,244 - INFO - Prefill progress: request=71a8004f80 tokens=45824/76066 (60.2%)
+2026-10-01 16:09:13,102 - INFO - Prefill progress: request=71a8004f80 tokens=46080/76066 (60.6%)
+2026-10-01 16:09:15,671 - INFO - Prefill progress: request=71a8004f80 tokens=46336/76066 (60.9%)
+2026-10-01 16:09:17,625 - INFO - Prefill progress: request=71a8004f80 tokens=46592/76066 (61.3%)
+2026-10-01 16:09:19,606 - INFO - Prefill progress: request=71a8004f80 tokens=46848/76066 (61.6%)
+2026-10-01 16:09:21,604 - INFO - Prefill progress: request=71a8004f80 tokens=47104/76066 (61.9%)
+2026-10-01 16:09:23,588 - INFO - Prefill progress: request=71a8004f80 tokens=47360/76066 (62.3%)
+2026-10-01 16:09:25,611 - INFO - Prefill progress: request=71a8004f80 tokens=47616/76066 (62.6%)
+2026-10-01 16:09:27,606 - INFO - Prefill progress: request=71a8004f80 tokens=47872/76066 (62.9%)
+2026-10-01 16:09:29,619 - INFO - Prefill progress: request=71a8004f80 tokens=48128/76066 (63.3%)
+2026-10-01 16:09:31,626 - INFO - Prefill progress: request=71a8004f80 tokens=48384/76066 (63.6%)
+2026-10-01 16:09:33,646 - INFO - Prefill progress: request=71a8004f80 tokens=48640/76066 (63.9%)
+2026-10-01 16:09:35,689 - INFO - Prefill progress: request=71a8004f80 tokens=48896/76066 (64.3%)
+2026-10-01 16:09:37,703 - INFO - Prefill progress: request=71a8004f80 tokens=49152/76066 (64.6%)
+2026-10-01 16:09:39,801 - INFO - Prefill progress: request=71a8004f80 tokens=49408/76066 (65.0%)
+2026-10-01 16:09:41,874 - INFO - Prefill progress: request=71a8004f80 tokens=49664/76066 (65.3%)
+2026-10-01 16:09:43,930 - INFO - Prefill progress: request=71a8004f80 tokens=49920/76066 (65.6%)
+2026-10-01 16:09:45,982 - INFO - Prefill progress: request=71a8004f80 tokens=50176/76066 (66.0%)
+2026-10-01 16:09:48,042 - INFO - Prefill progress: request=71a8004f80 tokens=50432/76066 (66.3%)
+2026-10-01 16:09:50,167 - INFO - Prefill progress: request=71a8004f80 tokens=50688/76066 (66.6%)
+2026-10-01 16:09:52,121 - INFO - Prefill progress: request=71a8004f80 tokens=50944/76066 (67.0%)
+2026-10-01 16:09:54,096 - INFO - Prefill progress: request=71a8004f80 tokens=51200/76066 (67.3%)
+2026-10-01 16:09:56,037 - INFO - Prefill progress: request=71a8004f80 tokens=51456/76066 (67.6%)
+2026-10-01 16:09:58,002 - INFO - Prefill progress: request=71a8004f80 tokens=51712/76066 (68.0%)
+2026-10-01 16:10:00,015 - INFO - Prefill progress: request=71a8004f80 tokens=51968/76066 (68.3%)
+2026-10-01 16:10:02,004 - INFO - Prefill progress: request=71a8004f80 tokens=52224/76066 (68.7%)
+2026-10-01 16:10:04,004 - INFO - Prefill progress: request=71a8004f80 tokens=52480/76066 (69.0%)
+2026-10-01 16:10:05,987 - INFO - Prefill progress: request=71a8004f80 tokens=52736/76066 (69.3%)
+2026-10-01 16:10:07,988 - INFO - Prefill progress: request=71a8004f80 tokens=52992/76066 (69.7%)
+2026-10-01 16:10:09,989 - INFO - Prefill progress: request=71a8004f80 tokens=53248/76066 (70.0%)
+2026-10-01 16:10:11,976 - INFO - Prefill progress: request=71a8004f80 tokens=53504/76066 (70.3%)
+2026-10-01 16:10:13,993 - INFO - Prefill progress: request=71a8004f80 tokens=53760/76066 (70.7%)
+2026-10-01 16:10:16,047 - INFO - Prefill progress: request=71a8004f80 tokens=54016/76066 (71.0%)
+2026-10-01 16:10:18,078 - INFO - Prefill progress: request=71a8004f80 tokens=54272/76066 (71.3%)
+2026-10-01 16:10:20,150 - INFO - Prefill progress: request=71a8004f80 tokens=54528/76066 (71.7%)
+2026-10-01 16:10:22,180 - INFO - Prefill progress: request=71a8004f80 tokens=54784/76066 (72.0%)
+2026-10-01 16:10:24,222 - INFO - Prefill progress: request=71a8004f80 tokens=55040/76066 (72.4%)
+2026-10-01 16:10:26,268 - INFO - Prefill progress: request=71a8004f80 tokens=55296/76066 (72.7%)
+2026-10-01 16:10:28,308 - INFO - Prefill progress: request=71a8004f80 tokens=55552/76066 (73.0%)
+2026-10-01 16:10:30,380 - INFO - Prefill progress: request=71a8004f80 tokens=55808/76066 (73.4%)
+2026-10-01 16:10:32,486 - INFO - Prefill progress: request=71a8004f80 tokens=56064/76066 (73.7%)
+2026-10-01 16:10:34,557 - INFO - Prefill progress: request=71a8004f80 tokens=56320/76066 (74.0%)
+2026-10-01 16:10:36,638 - INFO - Prefill progress: request=71a8004f80 tokens=56576/76066 (74.4%)
+2026-10-01 16:10:38,725 - INFO - Prefill progress: request=71a8004f80 tokens=56832/76066 (74.7%)
+2026-10-01 16:10:40,812 - INFO - Prefill progress: request=71a8004f80 tokens=57088/76066 (75.1%)
+2026-10-01 16:10:42,921 - INFO - Prefill progress: request=71a8004f80 tokens=57344/76066 (75.4%)
+2026-10-01 16:10:45,019 - INFO - Prefill progress: request=71a8004f80 tokens=57600/76066 (75.7%)
+2026-10-01 16:10:47,125 - INFO - Prefill progress: request=71a8004f80 tokens=57856/76066 (76.1%)
+2026-10-01 16:10:49,279 - INFO - Prefill progress: request=71a8004f80 tokens=58112/76066 (76.4%)
+2026-10-01 16:10:51,380 - INFO - Prefill progress: request=71a8004f80 tokens=58368/76066 (76.7%)
+2026-10-01 16:10:53,517 - INFO - Prefill progress: request=71a8004f80 tokens=58624/76066 (77.1%)
+2026-10-01 16:10:55,672 - INFO - Prefill progress: request=71a8004f80 tokens=58880/76066 (77.4%)
+2026-10-01 16:10:57,798 - INFO - Prefill progress: request=71a8004f80 tokens=59136/76066 (77.7%)
+2026-10-01 16:11:00,120 - INFO - Prefill progress: request=71a8004f80 tokens=59392/76066 (78.1%)
+2026-10-01 16:11:02,446 - INFO - Prefill progress: request=71a8004f80 tokens=59648/76066 (78.4%)
+2026-10-01 16:11:04,659 - INFO - Prefill progress: request=71a8004f80 tokens=59904/76066 (78.8%)
+2026-10-01 16:11:06,841 - INFO - Prefill progress: request=71a8004f80 tokens=60160/76066 (79.1%)
+2026-10-01 16:11:09,477 - INFO - Prefill progress: request=71a8004f80 tokens=60416/76066 (79.4%)
+2026-10-01 16:11:11,739 - INFO - Prefill progress: request=71a8004f80 tokens=60672/76066 (79.8%)
+2026-10-01 16:11:13,939 - INFO - Prefill progress: request=71a8004f80 tokens=60928/76066 (80.1%)
+2026-10-01 16:11:16,144 - INFO - Prefill progress: request=71a8004f80 tokens=61184/76066 (80.4%)
+2026-10-01 16:11:16,145 - INFO - Long-KV vector attention: q=256 k=61440 query_step=4 causal=True
+2026-10-01 16:11:16,419 - INFO - Long-KV vector attention: q=256 k=61440 query_step=4 causal=True
+2026-10-01 16:11:16,670 - INFO - Long-KV vector attention: q=256 k=61440 query_step=4 causal=True
+2026-10-01 16:11:16,923 - INFO - Long-KV vector attention: q=256 k=61440 query_step=4 causal=True
+2026-10-01 16:11:17,175 - INFO - Long-KV vector attention: q=256 k=61440 query_step=4 causal=True
+2026-10-01 16:11:17,428 - INFO - Long-KV vector attention: q=256 k=61440 query_step=4 causal=True
+2026-10-01 16:11:17,694 - INFO - Long-KV vector attention: q=256 k=61440 query_step=4 causal=True
+2026-10-01 16:11:17,960 - INFO - Long-KV vector attention: q=256 k=61440 query_step=4 causal=True
+2026-10-01 16:11:18,231 - INFO - Long-KV vector attention: q=256 k=61440 query_step=4 causal=True
+2026-10-01 16:11:18,486 - INFO - Long-KV vector attention: q=256 k=61440 query_step=4 causal=True
+2026-10-01 16:11:18,739 - INFO - Long-KV vector attention: q=256 k=61440 query_step=4 causal=True
+2026-10-01 16:11:18,994 - INFO - Long-KV vector attention: q=256 k=61440 query_step=4 causal=True
+2026-10-01 16:11:19,247 - INFO - Long-KV vector attention: q=256 k=61440 query_step=4 causal=True
+2026-10-01 16:11:19,498 - INFO - Long-KV vector attention: q=256 k=61440 query_step=4 causal=True
+2026-10-01 16:11:19,755 - INFO - Long-KV vector attention: q=256 k=61440 query_step=4 causal=True
+2026-10-01 16:11:20,010 - INFO - Long-KV vector attention: q=256 k=61440 query_step=4 causal=True
+2026-10-01 16:11:20,271 - INFO - Prefill progress: request=71a8004f80 tokens=61440/76066 (80.8%)
+2026-10-01 16:11:20,272 - INFO - Long-KV vector attention: q=256 k=61696 query_step=4 causal=True
+2026-10-01 16:11:20,540 - INFO - Long-KV vector attention: q=256 k=61696 query_step=4 causal=True
+2026-10-01 16:11:20,792 - INFO - Long-KV vector attention: q=256 k=61696 query_step=4 causal=True
+2026-10-01 16:11:21,041 - INFO - Long-KV vector attention: q=256 k=61696 query_step=4 causal=True
+2026-10-01 16:11:21,292 - INFO - Long-KV vector attention: q=256 k=61696 query_step=4 causal=True
+2026-10-01 16:11:21,542 - INFO - Long-KV vector attention: q=256 k=61696 query_step=4 causal=True
+2026-10-01 16:11:21,796 - INFO - Long-KV vector attention: q=256 k=61696 query_step=4 causal=True
+2026-10-01 16:11:22,082 - INFO - Long-KV vector attention: q=256 k=61696 query_step=4 causal=True
+2026-10-01 16:11:22,358 - INFO - Long-KV vector attention: q=256 k=61696 query_step=4 causal=True
+2026-10-01 16:11:22,629 - INFO - Long-KV vector attention: q=256 k=61696 query_step=4 causal=True
+2026-10-01 16:11:22,896 - INFO - Long-KV vector attention: q=256 k=61696 query_step=4 causal=True
+2026-10-01 16:11:23,159 - INFO - Long-KV vector attention: q=256 k=61696 query_step=4 causal=True
+2026-10-01 16:11:23,420 - INFO - Long-KV vector attention: q=256 k=61696 query_step=4 causal=True
+2026-10-01 16:11:23,669 - INFO - Long-KV vector attention: q=256 k=61696 query_step=4 causal=True
+2026-10-01 16:11:23,925 - INFO - Long-KV vector attention: q=256 k=61696 query_step=4 causal=True
+2026-10-01 16:11:24,177 - INFO - Long-KV vector attention: q=256 k=61696 query_step=4 causal=True
+2026-10-01 16:11:24,440 - INFO - Prefill progress: request=71a8004f80 tokens=61696/76066 (81.1%)
+2026-10-01 16:11:24,441 - INFO - Long-KV vector attention: q=256 k=61952 query_step=4 causal=True
+2026-10-01 16:11:24,709 - INFO - Long-KV vector attention: q=256 k=61952 query_step=4 causal=True
+2026-10-01 16:11:24,960 - INFO - Long-KV vector attention: q=256 k=61952 query_step=4 causal=True
+2026-10-01 16:11:25,211 - INFO - Long-KV vector attention: q=256 k=61952 query_step=4 causal=True
+2026-10-01 16:11:25,471 - INFO - Long-KV vector attention: q=256 k=61952 query_step=4 causal=True
+2026-10-01 16:11:25,730 - INFO - Long-KV vector attention: q=256 k=61952 query_step=4 causal=True
+2026-10-01 16:11:25,985 - INFO - Long-KV vector attention: q=256 k=61952 query_step=4 causal=True
+2026-10-01 16:11:26,241 - INFO - Long-KV vector attention: q=256 k=61952 query_step=4 causal=True
+2026-10-01 16:11:26,491 - INFO - Long-KV vector attention: q=256 k=61952 query_step=4 causal=True
+2026-10-01 16:11:26,745 - INFO - Long-KV vector attention: q=256 k=61952 query_step=4 causal=True
+2026-10-01 16:11:27,000 - INFO - Long-KV vector attention: q=256 k=61952 query_step=4 causal=True
+2026-10-01 16:11:27,247 - INFO - Long-KV vector attention: q=256 k=61952 query_step=4 causal=True
+2026-10-01 16:11:27,495 - INFO - Long-KV vector attention: q=256 k=61952 query_step=4 causal=True
+2026-10-01 16:11:27,750 - INFO - Long-KV vector attention: q=256 k=61952 query_step=4 causal=True
+2026-10-01 16:11:28,003 - INFO - Long-KV vector attention: q=256 k=61952 query_step=4 causal=True
+2026-10-01 16:11:28,253 - INFO - Long-KV vector attention: q=256 k=61952 query_step=4 causal=True
+2026-10-01 16:11:28,520 - INFO - Prefill progress: request=71a8004f80 tokens=61952/76066 (81.4%)
+2026-10-01 16:11:28,521 - INFO - Long-KV vector attention: q=256 k=62208 query_step=4 causal=True
+2026-10-01 16:11:28,784 - INFO - Long-KV vector attention: q=256 k=62208 query_step=4 causal=True
+2026-10-01 16:11:29,034 - INFO - Long-KV vector attention: q=256 k=62208 query_step=4 causal=True
+2026-10-01 16:11:29,296 - INFO - Long-KV vector attention: q=256 k=62208 query_step=4 causal=True
+2026-10-01 16:11:29,551 - INFO - Long-KV vector attention: q=256 k=62208 query_step=4 causal=True
+2026-10-01 16:11:29,803 - INFO - Long-KV vector attention: q=256 k=62208 query_step=4 causal=True
+2026-10-01 16:11:30,076 - INFO - Long-KV vector attention: q=256 k=62208 query_step=4 causal=True
+2026-10-01 16:11:30,352 - INFO - Long-KV vector attention: q=256 k=62208 query_step=4 causal=True
+2026-10-01 16:11:30,614 - INFO - Long-KV vector attention: q=256 k=62208 query_step=4 causal=True
+2026-10-01 16:11:30,882 - INFO - Long-KV vector attention: q=256 k=62208 query_step=4 causal=True
+2026-10-01 16:11:31,156 - INFO - Long-KV vector attention: q=256 k=62208 query_step=4 causal=True
+2026-10-01 16:11:31,430 - INFO - Long-KV vector attention: q=256 k=62208 query_step=4 causal=True
+2026-10-01 16:11:31,692 - INFO - Long-KV vector attention: q=256 k=62208 query_step=4 causal=True
+2026-10-01 16:11:31,950 - INFO - Long-KV vector attention: q=256 k=62208 query_step=4 causal=True
+2026-10-01 16:11:32,206 - INFO - Long-KV vector attention: q=256 k=62208 query_step=4 causal=True
+2026-10-01 16:11:32,478 - INFO - Long-KV vector attention: q=256 k=62208 query_step=4 causal=True
+2026-10-01 16:11:32,776 - INFO - Prefill progress: request=71a8004f80 tokens=62208/76066 (81.8%)
+2026-10-01 16:11:32,777 - INFO - Long-KV vector attention: q=256 k=62464 query_step=4 causal=True
+2026-10-01 16:11:33,052 - INFO - Long-KV vector attention: q=256 k=62464 query_step=4 causal=True
+2026-10-01 16:11:33,313 - INFO - Long-KV vector attention: q=256 k=62464 query_step=4 causal=True
+2026-10-01 16:11:33,566 - INFO - Long-KV vector attention: q=256 k=62464 query_step=4 causal=True
+2026-10-01 16:11:33,826 - INFO - Long-KV vector attention: q=256 k=62464 query_step=4 causal=True
+2026-10-01 16:11:34,079 - INFO - Long-KV vector attention: q=256 k=62464 query_step=4 causal=True
+2026-10-01 16:11:34,334 - INFO - Long-KV vector attention: q=256 k=62464 query_step=4 causal=True
+2026-10-01 16:11:34,595 - INFO - Long-KV vector attention: q=256 k=62464 query_step=4 causal=True
+2026-10-01 16:11:34,854 - INFO - Long-KV vector attention: q=256 k=62464 query_step=4 causal=True
+2026-10-01 16:11:35,111 - INFO - Long-KV vector attention: q=256 k=62464 query_step=4 causal=True
+2026-10-01 16:11:35,366 - INFO - Long-KV vector attention: q=256 k=62464 query_step=4 causal=True
+2026-10-01 16:11:35,623 - INFO - Long-KV vector attention: q=256 k=62464 query_step=4 causal=True
+2026-10-01 16:11:35,880 - INFO - Long-KV vector attention: q=256 k=62464 query_step=4 causal=True
+2026-10-01 16:11:36,139 - INFO - Long-KV vector attention: q=256 k=62464 query_step=4 causal=True
+2026-10-01 16:11:36,391 - INFO - Long-KV vector attention: q=256 k=62464 query_step=4 causal=True
+2026-10-01 16:11:36,647 - INFO - Long-KV vector attention: q=256 k=62464 query_step=4 causal=True
+2026-10-01 16:11:36,912 - INFO - Prefill progress: request=71a8004f80 tokens=62464/76066 (82.1%)
+2026-10-01 16:11:36,913 - INFO - Long-KV vector attention: q=256 k=62720 query_step=4 causal=True
+2026-10-01 16:11:37,174 - INFO - Long-KV vector attention: q=256 k=62720 query_step=4 causal=True
+2026-10-01 16:11:37,427 - INFO - Long-KV vector attention: q=256 k=62720 query_step=4 causal=True
+2026-10-01 16:11:37,678 - INFO - Long-KV vector attention: q=256 k=62720 query_step=4 causal=True
+2026-10-01 16:11:37,936 - INFO - Long-KV vector attention: q=256 k=62720 query_step=4 causal=True
+2026-10-01 16:11:38,192 - INFO - Long-KV vector attention: q=256 k=62720 query_step=4 causal=True
+2026-10-01 16:11:38,450 - INFO - Long-KV vector attention: q=256 k=62720 query_step=4 causal=True
+2026-10-01 16:11:38,706 - INFO - Long-KV vector attention: q=256 k=62720 query_step=4 causal=True
+2026-10-01 16:11:38,960 - INFO - Long-KV vector attention: q=256 k=62720 query_step=4 causal=True
+2026-10-01 16:11:39,211 - INFO - Long-KV vector attention: q=256 k=62720 query_step=4 causal=True
+2026-10-01 16:11:39,474 - INFO - Long-KV vector attention: q=256 k=62720 query_step=4 causal=True
+2026-10-01 16:11:39,732 - INFO - Long-KV vector attention: q=256 k=62720 query_step=4 causal=True
+2026-10-01 16:11:39,987 - INFO - Long-KV vector attention: q=256 k=62720 query_step=4 causal=True
+2026-10-01 16:11:40,240 - INFO - Long-KV vector attention: q=256 k=62720 query_step=4 causal=True
+2026-10-01 16:11:40,501 - INFO - Long-KV vector attention: q=256 k=62720 query_step=4 causal=True
+2026-10-01 16:11:40,763 - INFO - Long-KV vector attention: q=256 k=62720 query_step=4 causal=True
+2026-10-01 16:11:41,034 - INFO - Prefill progress: request=71a8004f80 tokens=62720/76066 (82.5%)
+2026-10-01 16:11:41,035 - INFO - Long-KV vector attention: q=256 k=62976 query_step=4 causal=True
+2026-10-01 16:11:41,297 - INFO - Long-KV vector attention: q=256 k=62976 query_step=4 causal=True
+2026-10-01 16:11:41,553 - INFO - Long-KV vector attention: q=256 k=62976 query_step=4 causal=True
+2026-10-01 16:11:41,823 - INFO - Long-KV vector attention: q=256 k=62976 query_step=4 causal=True
+2026-10-01 16:11:42,082 - INFO - Long-KV vector attention: q=256 k=62976 query_step=4 causal=True
+2026-10-01 16:11:42,359 - INFO - Long-KV vector attention: q=256 k=62976 query_step=4 causal=True
+2026-10-01 16:11:42,629 - INFO - Long-KV vector attention: q=256 k=62976 query_step=4 causal=True
+2026-10-01 16:11:42,905 - INFO - Long-KV vector attention: q=256 k=62976 query_step=4 causal=True
+2026-10-01 16:11:43,188 - INFO - Long-KV vector attention: q=256 k=62976 query_step=4 causal=True
+2026-10-01 16:11:43,463 - INFO - Long-KV vector attention: q=256 k=62976 query_step=4 causal=True
+2026-10-01 16:11:43,732 - INFO - Long-KV vector attention: q=256 k=62976 query_step=4 causal=True
+2026-10-01 16:11:44,002 - INFO - Long-KV vector attention: q=256 k=62976 query_step=4 causal=True
+2026-10-01 16:11:44,276 - INFO - Long-KV vector attention: q=256 k=62976 query_step=4 causal=True
+2026-10-01 16:11:44,549 - INFO - Long-KV vector attention: q=256 k=62976 query_step=4 causal=True
+2026-10-01 16:11:44,825 - INFO - Long-KV vector attention: q=256 k=62976 query_step=4 causal=True
+2026-10-01 16:11:45,096 - INFO - Long-KV vector attention: q=256 k=62976 query_step=4 causal=True
+2026-10-01 16:11:45,391 - INFO - Prefill progress: request=71a8004f80 tokens=62976/76066 (82.8%)
+2026-10-01 16:11:45,391 - INFO - Long-KV vector attention: q=256 k=63232 query_step=4 causal=True
+2026-10-01 16:11:45,675 - INFO - Long-KV vector attention: q=256 k=63232 query_step=4 causal=True
+2026-10-01 16:11:45,936 - INFO - Long-KV vector attention: q=256 k=63232 query_step=4 causal=True
+2026-10-01 16:11:46,193 - INFO - Long-KV vector attention: q=256 k=63232 query_step=4 causal=True
+2026-10-01 16:11:46,454 - INFO - Long-KV vector attention: q=256 k=63232 query_step=4 causal=True
+2026-10-01 16:11:46,712 - INFO - Long-KV vector attention: q=256 k=63232 query_step=4 causal=True
+2026-10-01 16:11:46,971 - INFO - Long-KV vector attention: q=256 k=63232 query_step=4 causal=True
+2026-10-01 16:11:47,229 - INFO - Long-KV vector attention: q=256 k=63232 query_step=4 causal=True
+2026-10-01 16:11:47,484 - INFO - Long-KV vector attention: q=256 k=63232 query_step=4 causal=True
+2026-10-01 16:11:47,746 - INFO - Long-KV vector attention: q=256 k=63232 query_step=4 causal=True
+2026-10-01 16:11:48,007 - INFO - Long-KV vector attention: q=256 k=63232 query_step=4 causal=True
+2026-10-01 16:11:48,272 - INFO - Long-KV vector attention: q=256 k=63232 query_step=4 causal=True
+2026-10-01 16:11:48,532 - INFO - Long-KV vector attention: q=256 k=63232 query_step=4 causal=True
+2026-10-01 16:11:48,791 - INFO - Long-KV vector attention: q=256 k=63232 query_step=4 causal=True
+2026-10-01 16:11:49,044 - INFO - Long-KV vector attention: q=256 k=63232 query_step=4 causal=True
+2026-10-01 16:11:49,301 - INFO - Long-KV vector attention: q=256 k=63232 query_step=4 causal=True
+2026-10-01 16:11:49,573 - INFO - Prefill progress: request=71a8004f80 tokens=63232/76066 (83.1%)
+2026-10-01 16:11:49,574 - INFO - Long-KV vector attention: q=256 k=63488 query_step=4 causal=True
+2026-10-01 16:11:49,839 - INFO - Long-KV vector attention: q=256 k=63488 query_step=4 causal=True
+2026-10-01 16:11:50,101 - INFO - Long-KV vector attention: q=256 k=63488 query_step=4 causal=True
+2026-10-01 16:11:50,359 - INFO - Long-KV vector attention: q=256 k=63488 query_step=4 causal=True
+2026-10-01 16:11:50,621 - INFO - Long-KV vector attention: q=256 k=63488 query_step=4 causal=True
+2026-10-01 16:11:50,878 - INFO - Long-KV vector attention: q=256 k=63488 query_step=4 causal=True
+2026-10-01 16:11:51,141 - INFO - Long-KV vector attention: q=256 k=63488 query_step=4 causal=True
+2026-10-01 16:11:51,401 - INFO - Long-KV vector attention: q=256 k=63488 query_step=4 causal=True
+2026-10-01 16:11:51,658 - INFO - Long-KV vector attention: q=256 k=63488 query_step=4 causal=True
+2026-10-01 16:11:51,917 - INFO - Long-KV vector attention: q=256 k=63488 query_step=4 causal=True
+2026-10-01 16:11:52,178 - INFO - Long-KV vector attention: q=256 k=63488 query_step=4 causal=True
+2026-10-01 16:11:52,436 - INFO - Long-KV vector attention: q=256 k=63488 query_step=4 causal=True
+2026-10-01 16:11:52,695 - INFO - Long-KV vector attention: q=256 k=63488 query_step=4 causal=True
+2026-10-01 16:11:52,962 - INFO - Long-KV vector attention: q=256 k=63488 query_step=4 causal=True
+2026-10-01 16:11:53,221 - INFO - Long-KV vector attention: q=256 k=63488 query_step=4 causal=True
+2026-10-01 16:11:53,480 - INFO - Long-KV vector attention: q=256 k=63488 query_step=4 causal=True
+2026-10-01 16:11:53,756 - INFO - Prefill progress: request=71a8004f80 tokens=63488/76066 (83.5%)
+2026-10-01 16:11:53,756 - INFO - Long-KV vector attention: q=256 k=63744 query_step=4 causal=True
+2026-10-01 16:11:54,023 - INFO - Long-KV vector attention: q=256 k=63744 query_step=4 causal=True
+2026-10-01 16:11:54,284 - INFO - Long-KV vector attention: q=256 k=63744 query_step=4 causal=True
+2026-10-01 16:11:54,548 - INFO - Long-KV vector attention: q=256 k=63744 query_step=4 causal=True
+2026-10-01 16:11:54,814 - INFO - Long-KV vector attention: q=256 k=63744 query_step=4 causal=True
+2026-10-01 16:11:55,074 - INFO - Long-KV vector attention: q=256 k=63744 query_step=4 causal=True
+2026-10-01 16:11:55,331 - INFO - Long-KV vector attention: q=256 k=63744 query_step=4 causal=True
+2026-10-01 16:11:55,592 - INFO - Long-KV vector attention: q=256 k=63744 query_step=4 causal=True
+2026-10-01 16:11:55,860 - INFO - Long-KV vector attention: q=256 k=63744 query_step=4 causal=True
+2026-10-01 16:11:56,124 - INFO - Long-KV vector attention: q=256 k=63744 query_step=4 causal=True
+2026-10-01 16:11:56,387 - INFO - Long-KV vector attention: q=256 k=63744 query_step=4 causal=True
+2026-10-01 16:11:56,649 - INFO - Long-KV vector attention: q=256 k=63744 query_step=4 causal=True
+2026-10-01 16:11:56,911 - INFO - Long-KV vector attention: q=256 k=63744 query_step=4 causal=True
+2026-10-01 16:11:57,176 - INFO - Long-KV vector attention: q=256 k=63744 query_step=4 causal=True
+2026-10-01 16:11:57,444 - INFO - Long-KV vector attention: q=256 k=63744 query_step=4 causal=True
+2026-10-01 16:11:57,706 - INFO - Long-KV vector attention: q=256 k=63744 query_step=4 causal=True
+2026-10-01 16:11:57,982 - INFO - Prefill progress: request=71a8004f80 tokens=63744/76066 (83.8%)
+2026-10-01 16:11:57,983 - INFO - Long-KV vector attention: q=256 k=64000 query_step=4 causal=True
+2026-10-01 16:11:58,248 - INFO - Long-KV vector attention: q=256 k=64000 query_step=4 causal=True
+2026-10-01 16:11:58,511 - INFO - Long-KV vector attention: q=256 k=64000 query_step=4 causal=True
+2026-10-01 16:11:58,768 - INFO - Long-KV vector attention: q=256 k=64000 query_step=4 causal=True
+2026-10-01 16:11:59,034 - INFO - Long-KV vector attention: q=256 k=64000 query_step=4 causal=True
+2026-10-01 16:11:59,298 - INFO - Long-KV vector attention: q=256 k=64000 query_step=4 causal=True
+2026-10-01 16:11:59,557 - INFO - Long-KV vector attention: q=256 k=64000 query_step=4 causal=True
+2026-10-01 16:11:59,815 - INFO - Long-KV vector attention: q=256 k=64000 query_step=4 causal=True
+2026-10-01 16:12:00,075 - INFO - Long-KV vector attention: q=256 k=64000 query_step=4 causal=True
+2026-10-01 16:12:00,337 - INFO - Long-KV vector attention: q=256 k=64000 query_step=4 causal=True
+2026-10-01 16:12:00,601 - INFO - Long-KV vector attention: q=256 k=64000 query_step=4 causal=True
+2026-10-01 16:12:00,859 - INFO - Long-KV vector attention: q=256 k=64000 query_step=4 causal=True
+2026-10-01 16:12:01,117 - INFO - Long-KV vector attention: q=256 k=64000 query_step=4 causal=True
+2026-10-01 16:12:01,381 - INFO - Long-KV vector attention: q=256 k=64000 query_step=4 causal=True
+2026-10-01 16:12:01,644 - INFO - Long-KV vector attention: q=256 k=64000 query_step=4 causal=True
+2026-10-01 16:12:01,925 - INFO - Long-KV vector attention: q=256 k=64000 query_step=4 causal=True
+2026-10-01 16:12:02,207 - INFO - Prefill progress: request=71a8004f80 tokens=64000/76066 (84.1%)
+2026-10-01 16:12:02,208 - INFO - Long-KV vector attention: q=256 k=64256 query_step=4 causal=True
+2026-10-01 16:12:02,477 - INFO - Long-KV vector attention: q=256 k=64256 query_step=4 causal=True
+2026-10-01 16:12:02,747 - INFO - Long-KV vector attention: q=256 k=64256 query_step=4 causal=True
+2026-10-01 16:12:03,008 - INFO - Long-KV vector attention: q=256 k=64256 query_step=4 causal=True
+2026-10-01 16:12:03,271 - INFO - Long-KV vector attention: q=256 k=64256 query_step=4 causal=True
+2026-10-01 16:12:03,554 - INFO - Long-KV vector attention: q=256 k=64256 query_step=4 causal=True
+2026-10-01 16:12:03,814 - INFO - Long-KV vector attention: q=256 k=64256 query_step=4 causal=True
+2026-10-01 16:12:04,073 - INFO - Long-KV vector attention: q=256 k=64256 query_step=4 causal=True
+2026-10-01 16:12:04,330 - INFO - Long-KV vector attention: q=256 k=64256 query_step=4 causal=True
+2026-10-01 16:12:04,593 - INFO - Long-KV vector attention: q=256 k=64256 query_step=4 causal=True
+2026-10-01 16:12:04,854 - INFO - Long-KV vector attention: q=256 k=64256 query_step=4 causal=True
+2026-10-01 16:12:05,116 - INFO - Long-KV vector attention: q=256 k=64256 query_step=4 causal=True
+2026-10-01 16:12:05,378 - INFO - Long-KV vector attention: q=256 k=64256 query_step=4 causal=True
+2026-10-01 16:12:05,639 - INFO - Long-KV vector attention: q=256 k=64256 query_step=4 causal=True
+2026-10-01 16:12:05,900 - INFO - Long-KV vector attention: q=256 k=64256 query_step=4 causal=True
+2026-10-01 16:12:06,167 - INFO - Long-KV vector attention: q=256 k=64256 query_step=4 causal=True
+2026-10-01 16:12:06,441 - INFO - Prefill progress: request=71a8004f80 tokens=64256/76066 (84.5%)
+2026-10-01 16:12:06,441 - INFO - Long-KV vector attention: q=256 k=64512 query_step=4 causal=True
+2026-10-01 16:12:06,713 - INFO - Long-KV vector attention: q=256 k=64512 query_step=4 causal=True
+2026-10-01 16:12:06,979 - INFO - Long-KV vector attention: q=256 k=64512 query_step=4 causal=True
+2026-10-01 16:12:07,248 - INFO - Long-KV vector attention: q=256 k=64512 query_step=4 causal=True
+2026-10-01 16:12:07,514 - INFO - Long-KV vector attention: q=256 k=64512 query_step=4 causal=True
+2026-10-01 16:12:07,784 - INFO - Long-KV vector attention: q=256 k=64512 query_step=4 causal=True
+2026-10-01 16:12:08,050 - INFO - Long-KV vector attention: q=256 k=64512 query_step=4 causal=True
+2026-10-01 16:12:08,311 - INFO - Long-KV vector attention: q=256 k=64512 query_step=4 causal=True
+2026-10-01 16:12:08,579 - INFO - Long-KV vector attention: q=256 k=64512 query_step=4 causal=True
+2026-10-01 16:12:08,859 - INFO - Long-KV vector attention: q=256 k=64512 query_step=4 causal=True
+2026-10-01 16:12:09,143 - INFO - Long-KV vector attention: q=256 k=64512 query_step=4 causal=True
+2026-10-01 16:12:09,428 - INFO - Long-KV vector attention: q=256 k=64512 query_step=4 causal=True
+2026-10-01 16:12:09,707 - INFO - Long-KV vector attention: q=256 k=64512 query_step=4 causal=True
+2026-10-01 16:12:09,986 - INFO - Long-KV vector attention: q=256 k=64512 query_step=4 causal=True
+2026-10-01 16:12:10,248 - INFO - Long-KV vector attention: q=256 k=64512 query_step=4 causal=True
+2026-10-01 16:12:10,509 - INFO - Long-KV vector attention: q=256 k=64512 query_step=4 causal=True
+2026-10-01 16:12:10,787 - INFO - Prefill progress: request=71a8004f80 tokens=64512/76066 (84.8%)
+2026-10-01 16:12:10,787 - INFO - Long-KV vector attention: q=256 k=64768 query_step=4 causal=True
+2026-10-01 16:12:11,063 - INFO - Long-KV vector attention: q=256 k=64768 query_step=4 causal=True
+2026-10-01 16:12:11,330 - INFO - Long-KV vector attention: q=256 k=64768 query_step=4 causal=True
+2026-10-01 16:12:11,593 - INFO - Long-KV vector attention: q=256 k=64768 query_step=4 causal=True
+2026-10-01 16:12:11,859 - INFO - Long-KV vector attention: q=256 k=64768 query_step=4 causal=True
+2026-10-01 16:12:12,132 - INFO - Long-KV vector attention: q=256 k=64768 query_step=4 causal=True
+2026-10-01 16:12:12,412 - INFO - Long-KV vector attention: q=256 k=64768 query_step=4 causal=True
+2026-10-01 16:12:12,692 - INFO - Long-KV vector attention: q=256 k=64768 query_step=4 causal=True
+2026-10-01 16:12:12,982 - INFO - Long-KV vector attention: q=256 k=64768 query_step=4 causal=True
+2026-10-01 16:12:13,266 - INFO - Long-KV vector attention: q=256 k=64768 query_step=4 causal=True
+2026-10-01 16:12:13,553 - INFO - Long-KV vector attention: q=256 k=64768 query_step=4 causal=True
+2026-10-01 16:12:13,843 - INFO - Long-KV vector attention: q=256 k=64768 query_step=4 causal=True
+2026-10-01 16:12:14,126 - INFO - Long-KV vector attention: q=256 k=64768 query_step=4 causal=True
+2026-10-01 16:12:14,409 - INFO - Long-KV vector attention: q=256 k=64768 query_step=4 causal=True
+2026-10-01 16:12:14,686 - INFO - Long-KV vector attention: q=256 k=64768 query_step=4 causal=True
+2026-10-01 16:12:14,965 - INFO - Long-KV vector attention: q=256 k=64768 query_step=4 causal=True
+2026-10-01 16:12:15,268 - INFO - Prefill progress: request=71a8004f80 tokens=64768/76066 (85.1%)
+2026-10-01 16:12:15,269 - INFO - Long-KV vector attention: q=256 k=65024 query_step=4 causal=True
+2026-10-01 16:12:15,552 - INFO - Long-KV vector attention: q=256 k=65024 query_step=4 causal=True
+2026-10-01 16:12:15,834 - INFO - Long-KV vector attention: q=256 k=65024 query_step=4 causal=True
+2026-10-01 16:12:16,097 - INFO - Long-KV vector attention: q=256 k=65024 query_step=4 causal=True
+2026-10-01 16:12:16,358 - INFO - Long-KV vector attention: q=256 k=65024 query_step=4 causal=True
+2026-10-01 16:12:16,627 - INFO - Long-KV vector attention: q=256 k=65024 query_step=4 causal=True
+2026-10-01 16:12:16,889 - INFO - Long-KV vector attention: q=256 k=65024 query_step=4 causal=True
+2026-10-01 16:12:17,153 - INFO - Long-KV vector attention: q=256 k=65024 query_step=4 causal=True
+2026-10-01 16:12:17,425 - INFO - Long-KV vector attention: q=256 k=65024 query_step=4 causal=True
+2026-10-01 16:12:17,686 - INFO - Long-KV vector attention: q=256 k=65024 query_step=4 causal=True
+2026-10-01 16:12:17,956 - INFO - Long-KV vector attention: q=256 k=65024 query_step=4 causal=True
+2026-10-01 16:12:18,220 - INFO - Long-KV vector attention: q=256 k=65024 query_step=4 causal=True
+2026-10-01 16:12:18,482 - INFO - Long-KV vector attention: q=256 k=65024 query_step=4 causal=True
+2026-10-01 16:12:18,746 - INFO - Long-KV vector attention: q=256 k=65024 query_step=4 causal=True
+2026-10-01 16:12:19,031 - INFO - Long-KV vector attention: q=256 k=65024 query_step=4 causal=True
+2026-10-01 16:12:19,292 - INFO - Long-KV vector attention: q=256 k=65024 query_step=4 causal=True
+2026-10-01 16:12:19,568 - INFO - Prefill progress: request=71a8004f80 tokens=65024/76066 (85.5%)
+2026-10-01 16:12:19,568 - INFO - Long-KV vector attention: q=256 k=65280 query_step=4 causal=True
+2026-10-01 16:12:19,838 - INFO - Long-KV vector attention: q=256 k=65280 query_step=4 causal=True
+2026-10-01 16:12:20,104 - INFO - Long-KV vector attention: q=256 k=65280 query_step=4 causal=True
+2026-10-01 16:12:20,370 - INFO - Long-KV vector attention: q=256 k=65280 query_step=4 causal=True
+2026-10-01 16:12:20,637 - INFO - Long-KV vector attention: q=256 k=65280 query_step=4 causal=True
+2026-10-01 16:12:20,897 - INFO - Long-KV vector attention: q=256 k=65280 query_step=4 causal=True
+2026-10-01 16:12:21,162 - INFO - Long-KV vector attention: q=256 k=65280 query_step=4 causal=True
+2026-10-01 16:12:21,427 - INFO - Long-KV vector attention: q=256 k=65280 query_step=4 causal=True
+2026-10-01 16:12:21,691 - INFO - Long-KV vector attention: q=256 k=65280 query_step=4 causal=True
+2026-10-01 16:12:21,959 - INFO - Long-KV vector attention: q=256 k=65280 query_step=4 causal=True
+2026-10-01 16:12:22,221 - INFO - Long-KV vector attention: q=256 k=65280 query_step=4 causal=True
+2026-10-01 16:12:22,484 - INFO - Long-KV vector attention: q=256 k=65280 query_step=4 causal=True
+2026-10-01 16:12:22,745 - INFO - Long-KV vector attention: q=256 k=65280 query_step=4 causal=True
+2026-10-01 16:12:23,008 - INFO - Long-KV vector attention: q=256 k=65280 query_step=4 causal=True
+2026-10-01 16:12:23,267 - INFO - Long-KV vector attention: q=256 k=65280 query_step=4 causal=True
+2026-10-01 16:12:23,530 - INFO - Long-KV vector attention: q=256 k=65280 query_step=4 causal=True
+2026-10-01 16:12:23,819 - INFO - Prefill progress: request=71a8004f80 tokens=65280/76066 (85.8%)
+2026-10-01 16:12:23,820 - INFO - Long-KV vector attention: q=256 k=65536 query_step=4 causal=True
+2026-10-01 16:12:24,093 - INFO - Long-KV vector attention: q=256 k=65536 query_step=4 causal=True
+2026-10-01 16:12:24,360 - INFO - Long-KV vector attention: q=256 k=65536 query_step=4 causal=True
+2026-10-01 16:12:24,627 - INFO - Long-KV vector attention: q=256 k=65536 query_step=4 causal=True
+2026-10-01 16:12:24,894 - INFO - Long-KV vector attention: q=256 k=65536 query_step=4 causal=True
+2026-10-01 16:12:25,156 - INFO - Long-KV vector attention: q=256 k=65536 query_step=4 causal=True
+2026-10-01 16:12:25,421 - INFO - Long-KV vector attention: q=256 k=65536 query_step=4 causal=True
+2026-10-01 16:12:25,691 - INFO - Long-KV vector attention: q=256 k=65536 query_step=4 causal=True
+2026-10-01 16:12:25,958 - INFO - Long-KV vector attention: q=256 k=65536 query_step=4 causal=True
+2026-10-01 16:12:26,227 - INFO - Long-KV vector attention: q=256 k=65536 query_step=4 causal=True
+2026-10-01 16:12:26,491 - INFO - Long-KV vector attention: q=256 k=65536 query_step=4 causal=True
+2026-10-01 16:12:26,757 - INFO - Long-KV vector attention: q=256 k=65536 query_step=4 causal=True
+2026-10-01 16:12:27,024 - INFO - Long-KV vector attention: q=256 k=65536 query_step=4 causal=True
+2026-10-01 16:12:27,288 - INFO - Long-KV vector attention: q=256 k=65536 query_step=4 causal=True
+2026-10-01 16:12:27,560 - INFO - Long-KV vector attention: q=256 k=65536 query_step=4 causal=True
+2026-10-01 16:12:27,825 - INFO - Long-KV vector attention: q=256 k=65536 query_step=4 causal=True
+2026-10-01 16:12:28,108 - INFO - Prefill progress: request=71a8004f80 tokens=65536/76066 (86.2%)
+2026-10-01 16:12:28,109 - INFO - Long-KV vector attention: q=256 k=65792 query_step=4 causal=True
+2026-10-01 16:12:28,392 - INFO - Long-KV vector attention: q=256 k=65792 query_step=4 causal=True
+2026-10-01 16:12:28,661 - INFO - Long-KV vector attention: q=256 k=65792 query_step=4 causal=True
+2026-10-01 16:12:28,929 - INFO - Long-KV vector attention: q=256 k=65792 query_step=4 causal=True
+2026-10-01 16:12:29,203 - INFO - Long-KV vector attention: q=256 k=65792 query_step=4 causal=True
+2026-10-01 16:12:29,468 - INFO - Long-KV vector attention: q=256 k=65792 query_step=4 causal=True
+2026-10-01 16:12:29,737 - INFO - Long-KV vector attention: q=256 k=65792 query_step=4 causal=True
+2026-10-01 16:12:30,010 - INFO - Long-KV vector attention: q=256 k=65792 query_step=4 causal=True
+2026-10-01 16:12:30,281 - INFO - Long-KV vector attention: q=256 k=65792 query_step=4 causal=True
+2026-10-01 16:12:30,557 - INFO - Long-KV vector attention: q=256 k=65792 query_step=4 causal=True
+2026-10-01 16:12:30,830 - INFO - Long-KV vector attention: q=256 k=65792 query_step=4 causal=True
+2026-10-01 16:12:31,099 - INFO - Long-KV vector attention: q=256 k=65792 query_step=4 causal=True
+2026-10-01 16:12:31,361 - INFO - Long-KV vector attention: q=256 k=65792 query_step=4 causal=True
+2026-10-01 16:12:31,632 - INFO - Long-KV vector attention: q=256 k=65792 query_step=4 causal=True
+2026-10-01 16:12:31,909 - INFO - Long-KV vector attention: q=256 k=65792 query_step=4 causal=True
+2026-10-01 16:12:32,195 - INFO - Long-KV vector attention: q=256 k=65792 query_step=4 causal=True
+2026-10-01 16:12:32,507 - INFO - Prefill progress: request=71a8004f80 tokens=65792/76066 (86.5%)
+2026-10-01 16:12:32,507 - INFO - Long-KV vector attention: q=256 k=66048 query_step=4 causal=True
+2026-10-01 16:12:32,801 - INFO - Long-KV vector attention: q=256 k=66048 query_step=4 causal=True
+2026-10-01 16:12:33,071 - INFO - Long-KV vector attention: q=256 k=66048 query_step=4 causal=True
+2026-10-01 16:12:33,334 - INFO - Long-KV vector attention: q=256 k=66048 query_step=4 causal=True
+2026-10-01 16:12:33,608 - INFO - Long-KV vector attention: q=256 k=66048 query_step=4 causal=True
+2026-10-01 16:12:33,875 - INFO - Long-KV vector attention: q=256 k=66048 query_step=4 causal=True
+2026-10-01 16:12:34,146 - INFO - Long-KV vector attention: q=256 k=66048 query_step=4 causal=True
+2026-10-01 16:12:34,417 - INFO - Long-KV vector attention: q=256 k=66048 query_step=4 causal=True
+2026-10-01 16:12:34,691 - INFO - Long-KV vector attention: q=256 k=66048 query_step=4 causal=True
+2026-10-01 16:12:34,964 - INFO - Long-KV vector attention: q=256 k=66048 query_step=4 causal=True
+2026-10-01 16:12:35,234 - INFO - Long-KV vector attention: q=256 k=66048 query_step=4 causal=True
+2026-10-01 16:12:35,500 - INFO - Long-KV vector attention: q=256 k=66048 query_step=4 causal=True
+2026-10-01 16:12:35,770 - INFO - Long-KV vector attention: q=256 k=66048 query_step=4 causal=True
+2026-10-01 16:12:36,044 - INFO - Long-KV vector attention: q=256 k=66048 query_step=4 causal=True
+2026-10-01 16:12:36,317 - INFO - Long-KV vector attention: q=256 k=66048 query_step=4 causal=True
+2026-10-01 16:12:36,587 - INFO - Long-KV vector attention: q=256 k=66048 query_step=4 causal=True
+2026-10-01 16:12:36,871 - INFO - Prefill progress: request=71a8004f80 tokens=66048/76066 (86.8%)
+2026-10-01 16:12:36,872 - INFO - Long-KV vector attention: q=256 k=66304 query_step=4 causal=True
+2026-10-01 16:12:37,151 - INFO - Long-KV vector attention: q=256 k=66304 query_step=4 causal=True
+2026-10-01 16:12:37,420 - INFO - Long-KV vector attention: q=256 k=66304 query_step=4 causal=True
+2026-10-01 16:12:37,694 - INFO - Long-KV vector attention: q=256 k=66304 query_step=4 causal=True
+2026-10-01 16:12:37,966 - INFO - Long-KV vector attention: q=256 k=66304 query_step=4 causal=True
+2026-10-01 16:12:38,239 - INFO - Long-KV vector attention: q=256 k=66304 query_step=4 causal=True
+2026-10-01 16:12:38,510 - INFO - Long-KV vector attention: q=256 k=66304 query_step=4 causal=True
+2026-10-01 16:12:38,784 - INFO - Long-KV vector attention: q=256 k=66304 query_step=4 causal=True
+2026-10-01 16:12:39,057 - INFO - Long-KV vector attention: q=256 k=66304 query_step=4 causal=True
+2026-10-01 16:12:39,326 - INFO - Long-KV vector attention: q=256 k=66304 query_step=4 causal=True
+2026-10-01 16:12:39,597 - INFO - Long-KV vector attention: q=256 k=66304 query_step=4 causal=True
+2026-10-01 16:12:39,868 - INFO - Long-KV vector attention: q=256 k=66304 query_step=4 causal=True
+2026-10-01 16:12:40,143 - INFO - Long-KV vector attention: q=256 k=66304 query_step=4 causal=True
+2026-10-01 16:12:40,417 - INFO - Long-KV vector attention: q=256 k=66304 query_step=4 causal=True
+2026-10-01 16:12:40,686 - INFO - Long-KV vector attention: q=256 k=66304 query_step=4 causal=True
+2026-10-01 16:12:40,957 - INFO - Long-KV vector attention: q=256 k=66304 query_step=4 causal=True
+2026-10-01 16:12:41,241 - INFO - Prefill progress: request=71a8004f80 tokens=66304/76066 (87.2%)
+2026-10-01 16:12:41,242 - INFO - Long-KV vector attention: q=256 k=66560 query_step=4 causal=True
+2026-10-01 16:12:41,530 - INFO - Long-KV vector attention: q=256 k=66560 query_step=4 causal=True
+2026-10-01 16:12:41,800 - INFO - Long-KV vector attention: q=256 k=66560 query_step=4 causal=True
+2026-10-01 16:12:42,067 - INFO - Long-KV vector attention: q=256 k=66560 query_step=4 causal=True
+2026-10-01 16:12:42,341 - INFO - Long-KV vector attention: q=256 k=66560 query_step=4 causal=True
+2026-10-01 16:12:42,611 - INFO - Long-KV vector attention: q=256 k=66560 query_step=4 causal=True
+2026-10-01 16:12:42,884 - INFO - Long-KV vector attention: q=256 k=66560 query_step=4 causal=True
+2026-10-01 16:12:43,155 - INFO - Long-KV vector attention: q=256 k=66560 query_step=4 causal=True
+2026-10-01 16:12:43,429 - INFO - Long-KV vector attention: q=256 k=66560 query_step=4 causal=True
+2026-10-01 16:12:43,704 - INFO - Long-KV vector attention: q=256 k=66560 query_step=4 causal=True
+2026-10-01 16:12:43,976 - INFO - Long-KV vector attention: q=256 k=66560 query_step=4 causal=True
+2026-10-01 16:12:44,262 - INFO - Long-KV vector attention: q=256 k=66560 query_step=4 causal=True
+2026-10-01 16:12:44,554 - INFO - Long-KV vector attention: q=256 k=66560 query_step=4 causal=True
+2026-10-01 16:12:44,839 - INFO - Long-KV vector attention: q=256 k=66560 query_step=4 causal=True
+2026-10-01 16:12:45,122 - INFO - Long-KV vector attention: q=256 k=66560 query_step=4 causal=True
+2026-10-01 16:12:45,412 - INFO - Long-KV vector attention: q=256 k=66560 query_step=4 causal=True
+2026-10-01 16:12:45,721 - INFO - Prefill progress: request=71a8004f80 tokens=66560/76066 (87.5%)
+2026-10-01 16:12:45,722 - INFO - Long-KV vector attention: q=256 k=66816 query_step=4 causal=True
+2026-10-01 16:12:46,020 - INFO - Long-KV vector attention: q=256 k=66816 query_step=4 causal=True
+2026-10-01 16:12:46,293 - INFO - Long-KV vector attention: q=256 k=66816 query_step=4 causal=True
+2026-10-01 16:12:46,564 - INFO - Long-KV vector attention: q=256 k=66816 query_step=4 causal=True
+2026-10-01 16:12:46,834 - INFO - Long-KV vector attention: q=256 k=66816 query_step=4 causal=True
+2026-10-01 16:12:47,101 - INFO - Long-KV vector attention: q=256 k=66816 query_step=4 causal=True
+2026-10-01 16:12:47,377 - INFO - Long-KV vector attention: q=256 k=66816 query_step=4 causal=True
+2026-10-01 16:12:47,650 - INFO - Long-KV vector attention: q=256 k=66816 query_step=4 causal=True
+2026-10-01 16:12:47,920 - INFO - Long-KV vector attention: q=256 k=66816 query_step=4 causal=True
+2026-10-01 16:12:48,190 - INFO - Long-KV vector attention: q=256 k=66816 query_step=4 causal=True
+2026-10-01 16:12:48,460 - INFO - Long-KV vector attention: q=256 k=66816 query_step=4 causal=True
+2026-10-01 16:12:48,736 - INFO - Long-KV vector attention: q=256 k=66816 query_step=4 causal=True
+2026-10-01 16:12:49,010 - INFO - Long-KV vector attention: q=256 k=66816 query_step=4 causal=True
+2026-10-01 16:12:49,286 - INFO - Long-KV vector attention: q=256 k=66816 query_step=4 causal=True
+2026-10-01 16:12:49,572 - INFO - Long-KV vector attention: q=256 k=66816 query_step=4 causal=True
+2026-10-01 16:12:49,859 - INFO - Long-KV vector attention: q=256 k=66816 query_step=4 causal=True
+2026-10-01 16:12:50,171 - INFO - Prefill progress: request=71a8004f80 tokens=66816/76066 (87.8%)
+2026-10-01 16:12:50,172 - INFO - Long-KV vector attention: q=256 k=67072 query_step=4 causal=True
+2026-10-01 16:12:50,470 - INFO - Long-KV vector attention: q=256 k=67072 query_step=4 causal=True
+2026-10-01 16:12:50,750 - INFO - Long-KV vector attention: q=256 k=67072 query_step=4 causal=True
+2026-10-01 16:12:51,017 - INFO - Long-KV vector attention: q=256 k=67072 query_step=4 causal=True
+2026-10-01 16:12:51,287 - INFO - Long-KV vector attention: q=256 k=67072 query_step=4 causal=True
+2026-10-01 16:12:51,557 - INFO - Long-KV vector attention: q=256 k=67072 query_step=4 causal=True
+2026-10-01 16:12:51,827 - INFO - Long-KV vector attention: q=256 k=67072 query_step=4 causal=True
+2026-10-01 16:12:52,119 - INFO - Long-KV vector attention: q=256 k=67072 query_step=4 causal=True
+2026-10-01 16:12:52,404 - INFO - Long-KV vector attention: q=256 k=67072 query_step=4 causal=True
+2026-10-01 16:12:52,692 - INFO - Long-KV vector attention: q=256 k=67072 query_step=4 causal=True
+2026-10-01 16:12:52,979 - INFO - Long-KV vector attention: q=256 k=67072 query_step=4 causal=True
+2026-10-01 16:12:53,260 - INFO - Long-KV vector attention: q=256 k=67072 query_step=4 causal=True
+2026-10-01 16:12:53,527 - INFO - Long-KV vector attention: q=256 k=67072 query_step=4 causal=True
+2026-10-01 16:12:53,805 - INFO - Long-KV vector attention: q=256 k=67072 query_step=4 causal=True
+2026-10-01 16:12:54,088 - INFO - Long-KV vector attention: q=256 k=67072 query_step=4 causal=True
+2026-10-01 16:12:54,376 - INFO - Long-KV vector attention: q=256 k=67072 query_step=4 causal=True
+2026-10-01 16:12:54,684 - INFO - Prefill progress: request=71a8004f80 tokens=67072/76066 (88.2%)
+2026-10-01 16:12:54,685 - INFO - Long-KV vector attention: q=256 k=67328 query_step=4 causal=True
+2026-10-01 16:12:54,977 - INFO - Long-KV vector attention: q=256 k=67328 query_step=4 causal=True
+2026-10-01 16:12:55,253 - INFO - Long-KV vector attention: q=256 k=67328 query_step=4 causal=True
+2026-10-01 16:12:55,528 - INFO - Long-KV vector attention: q=256 k=67328 query_step=4 causal=True
+2026-10-01 16:12:55,799 - INFO - Long-KV vector attention: q=256 k=67328 query_step=4 causal=True
+2026-10-01 16:12:56,070 - INFO - Long-KV vector attention: q=256 k=67328 query_step=4 causal=True
+2026-10-01 16:12:56,349 - INFO - Long-KV vector attention: q=256 k=67328 query_step=4 causal=True
+2026-10-01 16:12:56,622 - INFO - Long-KV vector attention: q=256 k=67328 query_step=4 causal=True
+2026-10-01 16:12:56,896 - INFO - Long-KV vector attention: q=256 k=67328 query_step=4 causal=True
+2026-10-01 16:12:57,170 - INFO - Long-KV vector attention: q=256 k=67328 query_step=4 causal=True
+2026-10-01 16:12:57,442 - INFO - Long-KV vector attention: q=256 k=67328 query_step=4 causal=True
+2026-10-01 16:12:57,716 - INFO - Long-KV vector attention: q=256 k=67328 query_step=4 causal=True
+2026-10-01 16:12:57,987 - INFO - Long-KV vector attention: q=256 k=67328 query_step=4 causal=True
+2026-10-01 16:12:58,263 - INFO - Long-KV vector attention: q=256 k=67328 query_step=4 causal=True
+2026-10-01 16:12:58,537 - INFO - Long-KV vector attention: q=256 k=67328 query_step=4 causal=True
+2026-10-01 16:12:58,822 - INFO - Long-KV vector attention: q=256 k=67328 query_step=4 causal=True
+2026-10-01 16:12:59,138 - INFO - Prefill progress: request=71a8004f80 tokens=67328/76066 (88.5%)
+2026-10-01 16:12:59,138 - INFO - Long-KV vector attention: q=256 k=67584 query_step=4 causal=True
+2026-10-01 16:12:59,430 - INFO - Long-KV vector attention: q=256 k=67584 query_step=4 causal=True
+2026-10-01 16:12:59,704 - INFO - Long-KV vector attention: q=256 k=67584 query_step=4 causal=True
+2026-10-01 16:12:59,996 - INFO - Long-KV vector attention: q=256 k=67584 query_step=4 causal=True
+2026-10-01 16:13:00,278 - INFO - Long-KV vector attention: q=256 k=67584 query_step=4 causal=True
+2026-10-01 16:13:00,564 - INFO - Long-KV vector attention: q=256 k=67584 query_step=4 causal=True
+2026-10-01 16:13:00,852 - INFO - Long-KV vector attention: q=256 k=67584 query_step=4 causal=True
+2026-10-01 16:13:01,141 - INFO - Long-KV vector attention: q=256 k=67584 query_step=4 causal=True
+2026-10-01 16:13:01,431 - INFO - Long-KV vector attention: q=256 k=67584 query_step=4 causal=True
+2026-10-01 16:13:01,714 - INFO - Long-KV vector attention: q=256 k=67584 query_step=4 causal=True
+2026-10-01 16:13:01,991 - INFO - Long-KV vector attention: q=256 k=67584 query_step=4 causal=True
+2026-10-01 16:13:02,264 - INFO - Long-KV vector attention: q=256 k=67584 query_step=4 causal=True
+2026-10-01 16:13:02,536 - INFO - Long-KV vector attention: q=256 k=67584 query_step=4 causal=True
+2026-10-01 16:13:02,813 - INFO - Long-KV vector attention: q=256 k=67584 query_step=4 causal=True
+2026-10-01 16:13:03,089 - INFO - Long-KV vector attention: q=256 k=67584 query_step=4 causal=True
+2026-10-01 16:13:03,359 - INFO - Long-KV vector attention: q=256 k=67584 query_step=4 causal=True
+2026-10-01 16:13:03,642 - INFO - Prefill progress: request=71a8004f80 tokens=67584/76066 (88.8%)
+2026-10-01 16:13:03,642 - INFO - Long-KV vector attention: q=256 k=67840 query_step=4 causal=True
+2026-10-01 16:13:03,948 - INFO - Long-KV vector attention: q=256 k=67840 query_step=4 causal=True
+2026-10-01 16:13:04,232 - INFO - Long-KV vector attention: q=256 k=67840 query_step=4 causal=True
+2026-10-01 16:13:04,522 - INFO - Long-KV vector attention: q=256 k=67840 query_step=4 causal=True
+2026-10-01 16:13:04,805 - INFO - Long-KV vector attention: q=256 k=67840 query_step=4 causal=True
+2026-10-01 16:13:05,092 - INFO - Long-KV vector attention: q=256 k=67840 query_step=4 causal=True
+2026-10-01 16:13:05,381 - INFO - Long-KV vector attention: q=256 k=67840 query_step=4 causal=True
+2026-10-01 16:13:05,668 - INFO - Long-KV vector attention: q=256 k=67840 query_step=4 causal=True
+2026-10-01 16:13:05,955 - INFO - Long-KV vector attention: q=256 k=67840 query_step=4 causal=True
+2026-10-01 16:13:06,237 - INFO - Long-KV vector attention: q=256 k=67840 query_step=4 causal=True
+2026-10-01 16:13:06,511 - INFO - Long-KV vector attention: q=256 k=67840 query_step=4 causal=True
+2026-10-01 16:13:06,781 - INFO - Long-KV vector attention: q=256 k=67840 query_step=4 causal=True
+2026-10-01 16:13:07,051 - INFO - Long-KV vector attention: q=256 k=67840 query_step=4 causal=True
+2026-10-01 16:13:07,330 - INFO - Long-KV vector attention: q=256 k=67840 query_step=4 causal=True
+2026-10-01 16:13:07,601 - INFO - Long-KV vector attention: q=256 k=67840 query_step=4 causal=True
+2026-10-01 16:13:07,868 - INFO - Long-KV vector attention: q=256 k=67840 query_step=4 causal=True
+2026-10-01 16:13:08,152 - INFO - Prefill progress: request=71a8004f80 tokens=67840/76066 (89.2%)
+2026-10-01 16:13:08,152 - INFO - Long-KV vector attention: q=256 k=68096 query_step=4 causal=True
+2026-10-01 16:13:08,429 - INFO - Long-KV vector attention: q=256 k=68096 query_step=4 causal=True
+2026-10-01 16:13:08,700 - INFO - Long-KV vector attention: q=256 k=68096 query_step=4 causal=True
+2026-10-01 16:13:08,976 - INFO - Long-KV vector attention: q=256 k=68096 query_step=4 causal=True
+2026-10-01 16:13:09,243 - INFO - Long-KV vector attention: q=256 k=68096 query_step=4 causal=True
+2026-10-01 16:13:09,509 - INFO - Long-KV vector attention: q=256 k=68096 query_step=4 causal=True
+2026-10-01 16:13:09,780 - INFO - Long-KV vector attention: q=256 k=68096 query_step=4 causal=True
+2026-10-01 16:13:10,050 - INFO - Long-KV vector attention: q=256 k=68096 query_step=4 causal=True
+2026-10-01 16:13:10,326 - INFO - Long-KV vector attention: q=256 k=68096 query_step=4 causal=True
+2026-10-01 16:13:10,600 - INFO - Long-KV vector attention: q=256 k=68096 query_step=4 causal=True
+2026-10-01 16:13:10,864 - INFO - Long-KV vector attention: q=256 k=68096 query_step=4 causal=True
+2026-10-01 16:13:11,130 - INFO - Long-KV vector attention: q=256 k=68096 query_step=4 causal=True
+2026-10-01 16:13:11,396 - INFO - Long-KV vector attention: q=256 k=68096 query_step=4 causal=True
+2026-10-01 16:13:11,664 - INFO - Long-KV vector attention: q=256 k=68096 query_step=4 causal=True
+2026-10-01 16:13:11,936 - INFO - Long-KV vector attention: q=256 k=68096 query_step=4 causal=True
+2026-10-01 16:13:12,217 - INFO - Long-KV vector attention: q=256 k=68096 query_step=4 causal=True
+2026-10-01 16:13:12,502 - INFO - Prefill progress: request=71a8004f80 tokens=68096/76066 (89.5%)
+2026-10-01 16:13:12,502 - INFO - Long-KV vector attention: q=256 k=68352 query_step=4 causal=True
+2026-10-01 16:13:12,795 - INFO - Long-KV vector attention: q=256 k=68352 query_step=4 causal=True
+2026-10-01 16:13:13,069 - INFO - Long-KV vector attention: q=256 k=68352 query_step=4 causal=True
+2026-10-01 16:13:13,343 - INFO - Long-KV vector attention: q=256 k=68352 query_step=4 causal=True
+2026-10-01 16:13:13,613 - INFO - Long-KV vector attention: q=256 k=68352 query_step=4 causal=True
+2026-10-01 16:13:14,070 - INFO - Long-KV vector attention: q=256 k=68352 query_step=4 causal=True
+2026-10-01 16:13:14,625 - INFO - Long-KV vector attention: q=256 k=68352 query_step=4 causal=True
+2026-10-01 16:13:15,191 - INFO - Long-KV vector attention: q=256 k=68352 query_step=4 causal=True
+2026-10-01 16:13:15,533 - INFO - Long-KV vector attention: q=256 k=68352 query_step=4 causal=True
+2026-10-01 16:13:15,831 - INFO - Long-KV vector attention: q=256 k=68352 query_step=4 causal=True
+2026-10-01 16:13:16,121 - INFO - Long-KV vector attention: q=256 k=68352 query_step=4 causal=True
+2026-10-01 16:13:16,419 - INFO - Long-KV vector attention: q=256 k=68352 query_step=4 causal=True
+2026-10-01 16:13:16,712 - INFO - Long-KV vector attention: q=256 k=68352 query_step=4 causal=True
+2026-10-01 16:13:17,010 - INFO - Long-KV vector attention: q=256 k=68352 query_step=4 causal=True
+2026-10-01 16:13:17,336 - INFO - Long-KV vector attention: q=256 k=68352 query_step=4 causal=True
+2026-10-01 16:13:17,643 - INFO - Long-KV vector attention: q=256 k=68352 query_step=4 causal=True
+2026-10-01 16:13:17,962 - INFO - Prefill progress: request=71a8004f80 tokens=68352/76066 (89.9%)
+2026-10-01 16:13:17,963 - INFO - Long-KV vector attention: q=256 k=68608 query_step=4 causal=True
+2026-10-01 16:13:18,286 - INFO - Long-KV vector attention: q=256 k=68608 query_step=4 causal=True
+2026-10-01 16:13:18,584 - INFO - Long-KV vector attention: q=256 k=68608 query_step=4 causal=True
+2026-10-01 16:13:18,888 - INFO - Long-KV vector attention: q=256 k=68608 query_step=4 causal=True
+2026-10-01 16:13:19,192 - INFO - Long-KV vector attention: q=256 k=68608 query_step=4 causal=True
+2026-10-01 16:13:19,509 - INFO - Long-KV vector attention: q=256 k=68608 query_step=4 causal=True
+2026-10-01 16:13:19,827 - INFO - Long-KV vector attention: q=256 k=68608 query_step=4 causal=True
+2026-10-01 16:13:20,147 - INFO - Long-KV vector attention: q=256 k=68608 query_step=4 causal=True
+2026-10-01 16:13:20,463 - INFO - Long-KV vector attention: q=256 k=68608 query_step=4 causal=True
+2026-10-01 16:13:20,776 - INFO - Long-KV vector attention: q=256 k=68608 query_step=4 causal=True
+2026-10-01 16:13:21,079 - INFO - Long-KV vector attention: q=256 k=68608 query_step=4 causal=True
+2026-10-01 16:13:21,379 - INFO - Long-KV vector attention: q=256 k=68608 query_step=4 causal=True
+2026-10-01 16:13:21,703 - INFO - Long-KV vector attention: q=256 k=68608 query_step=4 causal=True
+2026-10-01 16:13:22,012 - INFO - Long-KV vector attention: q=256 k=68608 query_step=4 causal=True
+2026-10-01 16:13:22,313 - INFO - Long-KV vector attention: q=256 k=68608 query_step=4 causal=True
+2026-10-01 16:13:22,629 - INFO - Long-KV vector attention: q=256 k=68608 query_step=4 causal=True
+2026-10-01 16:13:22,961 - INFO - Prefill progress: request=71a8004f80 tokens=68608/76066 (90.2%)
+2026-10-01 16:13:22,962 - INFO - Long-KV vector attention: q=256 k=68864 query_step=4 causal=True
+2026-10-01 16:13:23,308 - INFO - Long-KV vector attention: q=256 k=68864 query_step=4 causal=True
+2026-10-01 16:13:23,617 - INFO - Long-KV vector attention: q=256 k=68864 query_step=4 causal=True
+2026-10-01 16:13:23,921 - INFO - Long-KV vector attention: q=256 k=68864 query_step=4 causal=True
+2026-10-01 16:13:24,219 - INFO - Long-KV vector attention: q=256 k=68864 query_step=4 causal=True
+2026-10-01 16:13:24,530 - INFO - Long-KV vector attention: q=256 k=68864 query_step=4 causal=True
+2026-10-01 16:13:24,838 - INFO - Long-KV vector attention: q=256 k=68864 query_step=4 causal=True
+2026-10-01 16:13:25,167 - INFO - Long-KV vector attention: q=256 k=68864 query_step=4 causal=True
+2026-10-01 16:13:25,483 - INFO - Long-KV vector attention: q=256 k=68864 query_step=4 causal=True
+2026-10-01 16:13:25,801 - INFO - Long-KV vector attention: q=256 k=68864 query_step=4 causal=True
+2026-10-01 16:13:26,110 - INFO - Long-KV vector attention: q=256 k=68864 query_step=4 causal=True
+2026-10-01 16:13:26,409 - INFO - Long-KV vector attention: q=256 k=68864 query_step=4 causal=True
+2026-10-01 16:13:26,721 - INFO - Long-KV vector attention: q=256 k=68864 query_step=4 causal=True
+2026-10-01 16:13:27,034 - INFO - Long-KV vector attention: q=256 k=68864 query_step=4 causal=True
+2026-10-01 16:13:27,343 - INFO - Long-KV vector attention: q=256 k=68864 query_step=4 causal=True
+2026-10-01 16:13:27,655 - INFO - Long-KV vector attention: q=256 k=68864 query_step=4 causal=True
+2026-10-01 16:13:27,981 - INFO - Prefill progress: request=71a8004f80 tokens=68864/76066 (90.5%)
+2026-10-01 16:13:27,982 - INFO - Long-KV vector attention: q=256 k=69120 query_step=4 causal=True
+2026-10-01 16:13:28,309 - INFO - Long-KV vector attention: q=256 k=69120 query_step=4 causal=True
+2026-10-01 16:13:28,616 - INFO - Long-KV vector attention: q=256 k=69120 query_step=4 causal=True
+2026-10-01 16:13:28,930 - INFO - Long-KV vector attention: q=256 k=69120 query_step=4 causal=True
+2026-10-01 16:13:29,249 - INFO - Long-KV vector attention: q=256 k=69120 query_step=4 causal=True
+2026-10-01 16:13:29,572 - INFO - Long-KV vector attention: q=256 k=69120 query_step=4 causal=True
+2026-10-01 16:13:29,889 - INFO - Long-KV vector attention: q=256 k=69120 query_step=4 causal=True
+2026-10-01 16:13:30,200 - INFO - Long-KV vector attention: q=256 k=69120 query_step=4 causal=True
+2026-10-01 16:13:30,532 - INFO - Long-KV vector attention: q=256 k=69120 query_step=4 causal=True
+2026-10-01 16:13:30,835 - INFO - Long-KV vector attention: q=256 k=69120 query_step=4 causal=True
+2026-10-01 16:13:31,137 - INFO - Long-KV vector attention: q=256 k=69120 query_step=4 causal=True
+2026-10-01 16:13:31,444 - INFO - Long-KV vector attention: q=256 k=69120 query_step=4 causal=True
+2026-10-01 16:13:31,762 - INFO - Long-KV vector attention: q=256 k=69120 query_step=4 causal=True
+2026-10-01 16:13:32,066 - INFO - Long-KV vector attention: q=256 k=69120 query_step=4 causal=True
+2026-10-01 16:13:32,376 - INFO - Long-KV vector attention: q=256 k=69120 query_step=4 causal=True
+2026-10-01 16:13:32,688 - INFO - Long-KV vector attention: q=256 k=69120 query_step=4 causal=True
+2026-10-01 16:13:33,045 - INFO - Prefill progress: request=71a8004f80 tokens=69120/76066 (90.9%)
+2026-10-01 16:13:33,046 - INFO - Long-KV vector attention: q=256 k=69376 query_step=4 causal=True
+2026-10-01 16:13:33,360 - INFO - Long-KV vector attention: q=256 k=69376 query_step=4 causal=True
+2026-10-01 16:13:33,667 - INFO - Long-KV vector attention: q=256 k=69376 query_step=4 causal=True
+2026-10-01 16:13:33,983 - INFO - Long-KV vector attention: q=256 k=69376 query_step=4 causal=True
+2026-10-01 16:13:34,305 - INFO - Long-KV vector attention: q=256 k=69376 query_step=4 causal=True
+2026-10-01 16:13:34,614 - INFO - Long-KV vector attention: q=256 k=69376 query_step=4 causal=True
+2026-10-01 16:13:34,925 - INFO - Long-KV vector attention: q=256 k=69376 query_step=4 causal=True
+2026-10-01 16:13:35,242 - INFO - Long-KV vector attention: q=256 k=69376 query_step=4 causal=True
+2026-10-01 16:13:35,570 - INFO - Long-KV vector attention: q=256 k=69376 query_step=4 causal=True
+2026-10-01 16:13:35,896 - INFO - Long-KV vector attention: q=256 k=69376 query_step=4 causal=True
+2026-10-01 16:13:36,220 - INFO - Long-KV vector attention: q=256 k=69376 query_step=4 causal=True
+2026-10-01 16:13:36,536 - INFO - Long-KV vector attention: q=256 k=69376 query_step=4 causal=True
+2026-10-01 16:13:36,843 - INFO - Long-KV vector attention: q=256 k=69376 query_step=4 causal=True
+2026-10-01 16:13:37,159 - INFO - Long-KV vector attention: q=256 k=69376 query_step=4 causal=True
+2026-10-01 16:13:37,481 - INFO - Long-KV vector attention: q=256 k=69376 query_step=4 causal=True
+2026-10-01 16:13:37,796 - INFO - Long-KV vector attention: q=256 k=69376 query_step=4 causal=True
+2026-10-01 16:13:38,140 - INFO - Prefill progress: request=71a8004f80 tokens=69376/76066 (91.2%)
+2026-10-01 16:13:38,141 - INFO - Long-KV vector attention: q=256 k=69632 query_step=4 causal=True
+2026-10-01 16:13:38,466 - INFO - Long-KV vector attention: q=256 k=69632 query_step=4 causal=True
+2026-10-01 16:13:38,772 - INFO - Long-KV vector attention: q=256 k=69632 query_step=4 causal=True
+2026-10-01 16:13:39,083 - INFO - Long-KV vector attention: q=256 k=69632 query_step=4 causal=True
+2026-10-01 16:13:39,402 - INFO - Long-KV vector attention: q=256 k=69632 query_step=4 causal=True
+2026-10-01 16:13:39,703 - INFO - Long-KV vector attention: q=256 k=69632 query_step=4 causal=True
+2026-10-01 16:13:40,001 - INFO - Long-KV vector attention: q=256 k=69632 query_step=4 causal=True
+2026-10-01 16:13:40,299 - INFO - Long-KV vector attention: q=256 k=69632 query_step=4 causal=True
+2026-10-01 16:13:40,598 - INFO - Long-KV vector attention: q=256 k=69632 query_step=4 causal=True
+2026-10-01 16:13:40,898 - INFO - Long-KV vector attention: q=256 k=69632 query_step=4 causal=True
+2026-10-01 16:13:41,193 - INFO - Long-KV vector attention: q=256 k=69632 query_step=4 causal=True
+2026-10-01 16:13:41,489 - INFO - Long-KV vector attention: q=256 k=69632 query_step=4 causal=True
+2026-10-01 16:13:41,785 - INFO - Long-KV vector attention: q=256 k=69632 query_step=4 causal=True
+2026-10-01 16:13:42,087 - INFO - Long-KV vector attention: q=256 k=69632 query_step=4 causal=True
+2026-10-01 16:13:42,380 - INFO - Long-KV vector attention: q=256 k=69632 query_step=4 causal=True
+2026-10-01 16:13:42,680 - INFO - Long-KV vector attention: q=256 k=69632 query_step=4 causal=True
+2026-10-01 16:13:42,986 - INFO - Prefill progress: request=71a8004f80 tokens=69632/76066 (91.5%)
+2026-10-01 16:13:42,987 - INFO - Long-KV vector attention: q=256 k=69888 query_step=4 causal=True
+2026-10-01 16:13:43,300 - INFO - Long-KV vector attention: q=256 k=69888 query_step=4 causal=True
+2026-10-01 16:13:43,596 - INFO - Long-KV vector attention: q=256 k=69888 query_step=4 causal=True
+2026-10-01 16:13:43,870 - INFO - Long-KV vector attention: q=256 k=69888 query_step=4 causal=True
+2026-10-01 16:13:44,142 - INFO - Long-KV vector attention: q=256 k=69888 query_step=4 causal=True
+2026-10-01 16:13:44,416 - INFO - Long-KV vector attention: q=256 k=69888 query_step=4 causal=True
+2026-10-01 16:13:44,693 - INFO - Long-KV vector attention: q=256 k=69888 query_step=4 causal=True
+2026-10-01 16:13:44,967 - INFO - Long-KV vector attention: q=256 k=69888 query_step=4 causal=True
+2026-10-01 16:13:45,240 - INFO - Long-KV vector attention: q=256 k=69888 query_step=4 causal=True
+2026-10-01 16:13:45,516 - INFO - Long-KV vector attention: q=256 k=69888 query_step=4 causal=True
+2026-10-01 16:13:45,791 - INFO - Long-KV vector attention: q=256 k=69888 query_step=4 causal=True
+2026-10-01 16:13:46,066 - INFO - Long-KV vector attention: q=256 k=69888 query_step=4 causal=True
+2026-10-01 16:13:46,336 - INFO - Long-KV vector attention: q=256 k=69888 query_step=4 causal=True
+2026-10-01 16:13:46,617 - INFO - Long-KV vector attention: q=256 k=69888 query_step=4 causal=True
+2026-10-01 16:13:46,893 - INFO - Long-KV vector attention: q=256 k=69888 query_step=4 causal=True
+2026-10-01 16:13:47,168 - INFO - Long-KV vector attention: q=256 k=69888 query_step=4 causal=True
+2026-10-01 16:13:47,687 - INFO - Prefill progress: request=71a8004f80 tokens=69888/76066 (91.9%)
+2026-10-01 16:13:47,688 - INFO - Long-KV vector attention: q=256 k=70144 query_step=4 causal=True
+2026-10-01 16:13:48,219 - INFO - Long-KV vector attention: q=256 k=70144 query_step=4 causal=True
+2026-10-01 16:13:48,553 - INFO - Long-KV vector attention: q=256 k=70144 query_step=4 causal=True
+2026-10-01 16:13:48,850 - INFO - Long-KV vector attention: q=256 k=70144 query_step=4 causal=True
+2026-10-01 16:13:49,149 - INFO - Long-KV vector attention: q=256 k=70144 query_step=4 causal=True
+2026-10-01 16:13:49,452 - INFO - Long-KV vector attention: q=256 k=70144 query_step=4 causal=True
+2026-10-01 16:13:49,752 - INFO - Long-KV vector attention: q=256 k=70144 query_step=4 causal=True
+2026-10-01 16:13:50,054 - INFO - Long-KV vector attention: q=256 k=70144 query_step=4 causal=True
+2026-10-01 16:13:50,358 - INFO - Long-KV vector attention: q=256 k=70144 query_step=4 causal=True
+2026-10-01 16:13:50,663 - INFO - Long-KV vector attention: q=256 k=70144 query_step=4 causal=True
+2026-10-01 16:13:51,002 - INFO - Long-KV vector attention: q=256 k=70144 query_step=4 causal=True
+2026-10-01 16:13:51,309 - INFO - Long-KV vector attention: q=256 k=70144 query_step=4 causal=True
+2026-10-01 16:13:51,620 - INFO - Long-KV vector attention: q=256 k=70144 query_step=4 causal=True
+2026-10-01 16:13:51,942 - INFO - Long-KV vector attention: q=256 k=70144 query_step=4 causal=True
+2026-10-01 16:13:52,245 - INFO - Long-KV vector attention: q=256 k=70144 query_step=4 causal=True
+2026-10-01 16:13:52,556 - INFO - Long-KV vector attention: q=256 k=70144 query_step=4 causal=True
+2026-10-01 16:13:52,892 - INFO - Prefill progress: request=71a8004f80 tokens=70144/76066 (92.2%)
+2026-10-01 16:13:52,893 - INFO - Long-KV vector attention: q=256 k=70400 query_step=4 causal=True
+2026-10-01 16:13:53,209 - INFO - Long-KV vector attention: q=256 k=70400 query_step=4 causal=True
+2026-10-01 16:13:53,519 - INFO - Long-KV vector attention: q=256 k=70400 query_step=4 causal=True
+2026-10-01 16:13:53,832 - INFO - Long-KV vector attention: q=256 k=70400 query_step=4 causal=True
+2026-10-01 16:13:54,139 - INFO - Long-KV vector attention: q=256 k=70400 query_step=4 causal=True
+2026-10-01 16:13:54,446 - INFO - Long-KV vector attention: q=256 k=70400 query_step=4 causal=True
+2026-10-01 16:13:54,751 - INFO - Long-KV vector attention: q=256 k=70400 query_step=4 causal=True
+2026-10-01 16:13:55,055 - INFO - Long-KV vector attention: q=256 k=70400 query_step=4 causal=True
+2026-10-01 16:13:55,365 - INFO - Long-KV vector attention: q=256 k=70400 query_step=4 causal=True
+2026-10-01 16:13:55,674 - INFO - Long-KV vector attention: q=256 k=70400 query_step=4 causal=True
+2026-10-01 16:13:55,988 - INFO - Long-KV vector attention: q=256 k=70400 query_step=4 causal=True
+2026-10-01 16:13:56,289 - INFO - Long-KV vector attention: q=256 k=70400 query_step=4 causal=True
+2026-10-01 16:13:56,600 - INFO - Long-KV vector attention: q=256 k=70400 query_step=4 causal=True
+2026-10-01 16:13:56,909 - INFO - Long-KV vector attention: q=256 k=70400 query_step=4 causal=True
+2026-10-01 16:13:57,218 - INFO - Long-KV vector attention: q=256 k=70400 query_step=4 causal=True
+2026-10-01 16:13:57,522 - INFO - Long-KV vector attention: q=256 k=70400 query_step=4 causal=True
+2026-10-01 16:13:57,854 - INFO - Prefill progress: request=71a8004f80 tokens=70400/76066 (92.6%)
+2026-10-01 16:13:57,855 - INFO - Long-KV vector attention: q=256 k=70656 query_step=4 causal=True
+2026-10-01 16:13:58,178 - INFO - Long-KV vector attention: q=256 k=70656 query_step=4 causal=True
+2026-10-01 16:13:58,484 - INFO - Long-KV vector attention: q=256 k=70656 query_step=4 causal=True
+2026-10-01 16:13:58,787 - INFO - Long-KV vector attention: q=256 k=70656 query_step=4 causal=True
+2026-10-01 16:13:59,096 - INFO - Long-KV vector attention: q=256 k=70656 query_step=4 causal=True
+2026-10-01 16:13:59,403 - INFO - Long-KV vector attention: q=256 k=70656 query_step=4 causal=True
+2026-10-01 16:13:59,702 - INFO - Long-KV vector attention: q=256 k=70656 query_step=4 causal=True
+2026-10-01 16:14:00,008 - INFO - Long-KV vector attention: q=256 k=70656 query_step=4 causal=True
+2026-10-01 16:14:00,318 - INFO - Long-KV vector attention: q=256 k=70656 query_step=4 causal=True
+2026-10-01 16:14:00,643 - INFO - Long-KV vector attention: q=256 k=70656 query_step=4 causal=True
+2026-10-01 16:14:00,953 - INFO - Long-KV vector attention: q=256 k=70656 query_step=4 causal=True
+2026-10-01 16:14:01,252 - INFO - Long-KV vector attention: q=256 k=70656 query_step=4 causal=True
+2026-10-01 16:14:01,570 - INFO - Long-KV vector attention: q=256 k=70656 query_step=4 causal=True
+2026-10-01 16:14:01,896 - INFO - Long-KV vector attention: q=256 k=70656 query_step=4 causal=True
+2026-10-01 16:14:02,209 - INFO - Long-KV vector attention: q=256 k=70656 query_step=4 causal=True
+2026-10-01 16:14:02,523 - INFO - Long-KV vector attention: q=256 k=70656 query_step=4 causal=True
+2026-10-01 16:14:02,867 - INFO - Prefill progress: request=71a8004f80 tokens=70656/76066 (92.9%)
+2026-10-01 16:14:02,868 - INFO - Long-KV vector attention: q=256 k=70912 query_step=4 causal=True
+2026-10-01 16:14:03,192 - INFO - Long-KV vector attention: q=256 k=70912 query_step=4 causal=True
+2026-10-01 16:14:03,502 - INFO - Long-KV vector attention: q=256 k=70912 query_step=4 causal=True
+2026-10-01 16:14:03,815 - INFO - Long-KV vector attention: q=256 k=70912 query_step=4 causal=True
+2026-10-01 16:14:04,125 - INFO - Long-KV vector attention: q=256 k=70912 query_step=4 causal=True
+2026-10-01 16:14:04,434 - INFO - Long-KV vector attention: q=256 k=70912 query_step=4 causal=True
+2026-10-01 16:14:04,739 - INFO - Long-KV vector attention: q=256 k=70912 query_step=4 causal=True
+2026-10-01 16:14:05,053 - INFO - Long-KV vector attention: q=256 k=70912 query_step=4 causal=True
+2026-10-01 16:14:05,379 - INFO - Long-KV vector attention: q=256 k=70912 query_step=4 causal=True
+2026-10-01 16:14:05,691 - INFO - Long-KV vector attention: q=256 k=70912 query_step=4 causal=True
+2026-10-01 16:14:06,027 - INFO - Long-KV vector attention: q=256 k=70912 query_step=4 causal=True
+2026-10-01 16:14:06,354 - INFO - Long-KV vector attention: q=256 k=70912 query_step=4 causal=True
+2026-10-01 16:14:06,689 - INFO - Long-KV vector attention: q=256 k=70912 query_step=4 causal=True
+2026-10-01 16:14:07,027 - INFO - Long-KV vector attention: q=256 k=70912 query_step=4 causal=True
+2026-10-01 16:14:07,354 - INFO - Long-KV vector attention: q=256 k=70912 query_step=4 causal=True
+2026-10-01 16:14:07,671 - INFO - Long-KV vector attention: q=256 k=70912 query_step=4 causal=True
+2026-10-01 16:14:08,032 - INFO - Prefill progress: request=71a8004f80 tokens=70912/76066 (93.2%)
+2026-10-01 16:14:08,032 - INFO - Long-KV vector attention: q=256 k=71168 query_step=4 causal=True
+2026-10-01 16:14:08,363 - INFO - Long-KV vector attention: q=256 k=71168 query_step=4 causal=True
+2026-10-01 16:14:08,672 - INFO - Long-KV vector attention: q=256 k=71168 query_step=4 causal=True
+2026-10-01 16:14:08,978 - INFO - Long-KV vector attention: q=256 k=71168 query_step=4 causal=True
+2026-10-01 16:14:09,284 - INFO - Long-KV vector attention: q=256 k=71168 query_step=4 causal=True
+2026-10-01 16:14:09,594 - INFO - Long-KV vector attention: q=256 k=71168 query_step=4 causal=True
+2026-10-01 16:14:09,884 - INFO - Long-KV vector attention: q=256 k=71168 query_step=4 causal=True
+2026-10-01 16:14:10,165 - INFO - Long-KV vector attention: q=256 k=71168 query_step=4 causal=True
+2026-10-01 16:14:10,450 - INFO - Long-KV vector attention: q=256 k=71168 query_step=4 causal=True
+2026-10-01 16:14:10,731 - INFO - Long-KV vector attention: q=256 k=71168 query_step=4 causal=True
+2026-10-01 16:14:11,013 - INFO - Long-KV vector attention: q=256 k=71168 query_step=4 causal=True
+2026-10-01 16:14:11,292 - INFO - Long-KV vector attention: q=256 k=71168 query_step=4 causal=True
+2026-10-01 16:14:11,574 - INFO - Long-KV vector attention: q=256 k=71168 query_step=4 causal=True
+2026-10-01 16:14:11,862 - INFO - Long-KV vector attention: q=256 k=71168 query_step=4 causal=True
+2026-10-01 16:14:12,154 - INFO - Long-KV vector attention: q=256 k=71168 query_step=4 causal=True
+2026-10-01 16:14:12,437 - INFO - Long-KV vector attention: q=256 k=71168 query_step=4 causal=True
+2026-10-01 16:14:12,736 - INFO - Prefill progress: request=71a8004f80 tokens=71168/76066 (93.6%)
+2026-10-01 16:14:12,737 - INFO - Long-KV vector attention: q=256 k=71424 query_step=4 causal=True
+2026-10-01 16:14:13,030 - INFO - Long-KV vector attention: q=256 k=71424 query_step=4 causal=True
+2026-10-01 16:14:13,313 - INFO - Long-KV vector attention: q=256 k=71424 query_step=4 causal=True
+2026-10-01 16:14:13,594 - INFO - Long-KV vector attention: q=256 k=71424 query_step=4 causal=True
+2026-10-01 16:14:13,877 - INFO - Long-KV vector attention: q=256 k=71424 query_step=4 causal=True
+2026-10-01 16:14:14,160 - INFO - Long-KV vector attention: q=256 k=71424 query_step=4 causal=True
+2026-10-01 16:14:14,440 - INFO - Long-KV vector attention: q=256 k=71424 query_step=4 causal=True
+2026-10-01 16:14:14,720 - INFO - Long-KV vector attention: q=256 k=71424 query_step=4 causal=True
+2026-10-01 16:14:15,000 - INFO - Long-KV vector attention: q=256 k=71424 query_step=4 causal=True
+2026-10-01 16:14:15,280 - INFO - Long-KV vector attention: q=256 k=71424 query_step=4 causal=True
+2026-10-01 16:14:15,564 - INFO - Long-KV vector attention: q=256 k=71424 query_step=4 causal=True
+2026-10-01 16:14:15,844 - INFO - Long-KV vector attention: q=256 k=71424 query_step=4 causal=True
+2026-10-01 16:14:16,127 - INFO - Long-KV vector attention: q=256 k=71424 query_step=4 causal=True
+2026-10-01 16:14:16,414 - INFO - Long-KV vector attention: q=256 k=71424 query_step=4 causal=True
+2026-10-01 16:14:16,700 - INFO - Long-KV vector attention: q=256 k=71424 query_step=4 causal=True
+2026-10-01 16:14:16,980 - INFO - Long-KV vector attention: q=256 k=71424 query_step=4 causal=True
+2026-10-01 16:14:17,280 - INFO - Prefill progress: request=71a8004f80 tokens=71424/76066 (93.9%)
+2026-10-01 16:14:17,281 - INFO - Long-KV vector attention: q=256 k=71680 query_step=4 causal=True
+2026-10-01 16:14:17,577 - INFO - Long-KV vector attention: q=256 k=71680 query_step=4 causal=True
+2026-10-01 16:14:17,859 - INFO - Long-KV vector attention: q=256 k=71680 query_step=4 causal=True
+2026-10-01 16:14:18,140 - INFO - Long-KV vector attention: q=256 k=71680 query_step=4 causal=True
+2026-10-01 16:14:18,424 - INFO - Long-KV vector attention: q=256 k=71680 query_step=4 causal=True
+2026-10-01 16:14:18,705 - INFO - Long-KV vector attention: q=256 k=71680 query_step=4 causal=True
+2026-10-01 16:14:18,990 - INFO - Long-KV vector attention: q=256 k=71680 query_step=4 causal=True
+2026-10-01 16:14:19,274 - INFO - Long-KV vector attention: q=256 k=71680 query_step=4 causal=True
+2026-10-01 16:14:19,554 - INFO - Long-KV vector attention: q=256 k=71680 query_step=4 causal=True
+2026-10-01 16:14:19,834 - INFO - Long-KV vector attention: q=256 k=71680 query_step=4 causal=True
+2026-10-01 16:14:20,117 - INFO - Long-KV vector attention: q=256 k=71680 query_step=4 causal=True
+2026-10-01 16:14:20,393 - INFO - Long-KV vector attention: q=256 k=71680 query_step=4 causal=True
+2026-10-01 16:14:20,667 - INFO - Long-KV vector attention: q=256 k=71680 query_step=4 causal=True
+2026-10-01 16:14:20,945 - INFO - Long-KV vector attention: q=256 k=71680 query_step=4 causal=True
+2026-10-01 16:14:21,222 - INFO - Long-KV vector attention: q=256 k=71680 query_step=4 causal=True
+2026-10-01 16:14:21,496 - INFO - Long-KV vector attention: q=256 k=71680 query_step=4 causal=True
+2026-10-01 16:14:21,938 - INFO - Prefill progress: request=71a8004f80 tokens=71680/76066 (94.2%)
+2026-10-01 16:14:21,938 - INFO - Long-KV vector attention: q=256 k=71936 query_step=4 causal=True
+2026-10-01 16:14:22,533 - INFO - Long-KV vector attention: q=256 k=71936 query_step=4 causal=True
+2026-10-01 16:14:23,103 - INFO - Long-KV vector attention: q=256 k=71936 query_step=4 causal=True
+2026-10-01 16:14:23,409 - INFO - Long-KV vector attention: q=256 k=71936 query_step=4 causal=True
+2026-10-01 16:14:23,712 - INFO - Long-KV vector attention: q=256 k=71936 query_step=4 causal=True
+2026-10-01 16:14:24,024 - INFO - Long-KV vector attention: q=256 k=71936 query_step=4 causal=True
+2026-10-01 16:14:24,326 - INFO - Long-KV vector attention: q=256 k=71936 query_step=4 causal=True
+2026-10-01 16:14:24,632 - INFO - Long-KV vector attention: q=256 k=71936 query_step=4 causal=True
+2026-10-01 16:14:24,941 - INFO - Long-KV vector attention: q=256 k=71936 query_step=4 causal=True
+2026-10-01 16:14:25,245 - INFO - Long-KV vector attention: q=256 k=71936 query_step=4 causal=True
+2026-10-01 16:14:25,552 - INFO - Long-KV vector attention: q=256 k=71936 query_step=4 causal=True
+2026-10-01 16:14:25,861 - INFO - Long-KV vector attention: q=256 k=71936 query_step=4 causal=True
+2026-10-01 16:14:26,167 - INFO - Long-KV vector attention: q=256 k=71936 query_step=4 causal=True
+2026-10-01 16:14:26,470 - INFO - Long-KV vector attention: q=256 k=71936 query_step=4 causal=True
+2026-10-01 16:14:26,773 - INFO - Long-KV vector attention: q=256 k=71936 query_step=4 causal=True
+2026-10-01 16:14:27,076 - INFO - Long-KV vector attention: q=256 k=71936 query_step=4 causal=True
+2026-10-01 16:14:27,399 - INFO - Prefill progress: request=71a8004f80 tokens=71936/76066 (94.6%)
+2026-10-01 16:14:27,400 - INFO - Long-KV vector attention: q=256 k=72192 query_step=4 causal=True
+2026-10-01 16:14:27,722 - INFO - Long-KV vector attention: q=256 k=72192 query_step=4 causal=True
+2026-10-01 16:14:28,025 - INFO - Long-KV vector attention: q=256 k=72192 query_step=4 causal=True
+2026-10-01 16:14:28,325 - INFO - Long-KV vector attention: q=256 k=72192 query_step=4 causal=True
+2026-10-01 16:14:28,631 - INFO - Long-KV vector attention: q=256 k=72192 query_step=4 causal=True
+2026-10-01 16:14:28,942 - INFO - Long-KV vector attention: q=256 k=72192 query_step=4 causal=True
+2026-10-01 16:14:29,247 - INFO - Long-KV vector attention: q=256 k=72192 query_step=4 causal=True
+2026-10-01 16:14:29,552 - INFO - Long-KV vector attention: q=256 k=72192 query_step=4 causal=True
+2026-10-01 16:14:29,854 - INFO - Long-KV vector attention: q=256 k=72192 query_step=4 causal=True
+2026-10-01 16:14:30,158 - INFO - Long-KV vector attention: q=256 k=72192 query_step=4 causal=True
+2026-10-01 16:14:30,462 - INFO - Long-KV vector attention: q=256 k=72192 query_step=4 causal=True
+2026-10-01 16:14:30,771 - INFO - Long-KV vector attention: q=256 k=72192 query_step=4 causal=True
+2026-10-01 16:14:31,108 - INFO - Long-KV vector attention: q=256 k=72192 query_step=4 causal=True
+2026-10-01 16:14:31,412 - INFO - Long-KV vector attention: q=256 k=72192 query_step=4 causal=True
+2026-10-01 16:14:31,732 - INFO - Long-KV vector attention: q=256 k=72192 query_step=4 causal=True
+2026-10-01 16:14:32,053 - INFO - Long-KV vector attention: q=256 k=72192 query_step=4 causal=True
+2026-10-01 16:14:32,406 - INFO - Prefill progress: request=71a8004f80 tokens=72192/76066 (94.9%)
+2026-10-01 16:14:32,406 - INFO - Long-KV vector attention: q=256 k=72448 query_step=4 causal=True
+2026-10-01 16:14:32,739 - INFO - Long-KV vector attention: q=256 k=72448 query_step=4 causal=True
+2026-10-01 16:14:33,067 - INFO - Long-KV vector attention: q=256 k=72448 query_step=4 causal=True
+2026-10-01 16:14:33,388 - INFO - Long-KV vector attention: q=256 k=72448 query_step=4 causal=True
+2026-10-01 16:14:33,726 - INFO - Long-KV vector attention: q=256 k=72448 query_step=4 causal=True
+2026-10-01 16:14:34,054 - INFO - Long-KV vector attention: q=256 k=72448 query_step=4 causal=True
+2026-10-01 16:14:34,380 - INFO - Long-KV vector attention: q=256 k=72448 query_step=4 causal=True
+2026-10-01 16:14:34,721 - INFO - Long-KV vector attention: q=256 k=72448 query_step=4 causal=True
+2026-10-01 16:14:35,055 - INFO - Long-KV vector attention: q=256 k=72448 query_step=4 causal=True
+2026-10-01 16:14:35,378 - INFO - Long-KV vector attention: q=256 k=72448 query_step=4 causal=True
+2026-10-01 16:14:35,699 - INFO - Long-KV vector attention: q=256 k=72448 query_step=4 causal=True
+2026-10-01 16:14:36,021 - INFO - Long-KV vector attention: q=256 k=72448 query_step=4 causal=True
+2026-10-01 16:14:36,338 - INFO - Long-KV vector attention: q=256 k=72448 query_step=4 causal=True
+2026-10-01 16:14:36,647 - INFO - Long-KV vector attention: q=256 k=72448 query_step=4 causal=True
+2026-10-01 16:14:36,955 - INFO - Long-KV vector attention: q=256 k=72448 query_step=4 causal=True
+2026-10-01 16:14:37,267 - INFO - Long-KV vector attention: q=256 k=72448 query_step=4 causal=True
+2026-10-01 16:14:37,600 - INFO - Prefill progress: request=71a8004f80 tokens=72448/76066 (95.2%)
+2026-10-01 16:14:37,601 - INFO - Long-KV vector attention: q=256 k=72704 query_step=4 causal=True
+2026-10-01 16:14:37,925 - INFO - Long-KV vector attention: q=256 k=72704 query_step=4 causal=True
+2026-10-01 16:14:38,236 - INFO - Long-KV vector attention: q=256 k=72704 query_step=4 causal=True
+2026-10-01 16:14:38,543 - INFO - Long-KV vector attention: q=256 k=72704 query_step=4 causal=True
+2026-10-01 16:14:38,852 - INFO - Long-KV vector attention: q=256 k=72704 query_step=4 causal=True
+2026-10-01 16:14:39,168 - INFO - Long-KV vector attention: q=256 k=72704 query_step=4 causal=True
+2026-10-01 16:14:39,482 - INFO - Long-KV vector attention: q=256 k=72704 query_step=4 causal=True
+2026-10-01 16:14:39,798 - INFO - Long-KV vector attention: q=256 k=72704 query_step=4 causal=True
+2026-10-01 16:14:40,121 - INFO - Long-KV vector attention: q=256 k=72704 query_step=4 causal=True
+2026-10-01 16:14:40,442 - INFO - Long-KV vector attention: q=256 k=72704 query_step=4 causal=True
+2026-10-01 16:14:40,752 - INFO - Long-KV vector attention: q=256 k=72704 query_step=4 causal=True
+2026-10-01 16:14:41,055 - INFO - Long-KV vector attention: q=256 k=72704 query_step=4 causal=True
+2026-10-01 16:14:41,361 - INFO - Long-KV vector attention: q=256 k=72704 query_step=4 causal=True
+2026-10-01 16:14:41,665 - INFO - Long-KV vector attention: q=256 k=72704 query_step=4 causal=True
+2026-10-01 16:14:41,973 - INFO - Long-KV vector attention: q=256 k=72704 query_step=4 causal=True
+2026-10-01 16:14:42,279 - INFO - Long-KV vector attention: q=256 k=72704 query_step=4 causal=True
+2026-10-01 16:14:42,606 - INFO - Prefill progress: request=71a8004f80 tokens=72704/76066 (95.6%)
+2026-10-01 16:14:42,607 - INFO - Long-KV vector attention: q=256 k=72960 query_step=4 causal=True
+2026-10-01 16:14:42,928 - INFO - Long-KV vector attention: q=256 k=72960 query_step=4 causal=True
+2026-10-01 16:14:43,236 - INFO - Long-KV vector attention: q=256 k=72960 query_step=4 causal=True
+2026-10-01 16:14:43,538 - INFO - Long-KV vector attention: q=256 k=72960 query_step=4 causal=True
+2026-10-01 16:14:43,843 - INFO - Long-KV vector attention: q=256 k=72960 query_step=4 causal=True
+2026-10-01 16:14:44,151 - INFO - Long-KV vector attention: q=256 k=72960 query_step=4 causal=True
+2026-10-01 16:14:44,453 - INFO - Long-KV vector attention: q=256 k=72960 query_step=4 causal=True
+2026-10-01 16:14:44,756 - INFO - Long-KV vector attention: q=256 k=72960 query_step=4 causal=True
+2026-10-01 16:14:45,059 - INFO - Long-KV vector attention: q=256 k=72960 query_step=4 causal=True
+2026-10-01 16:14:45,367 - INFO - Long-KV vector attention: q=256 k=72960 query_step=4 causal=True
+2026-10-01 16:14:45,675 - INFO - Long-KV vector attention: q=256 k=72960 query_step=4 causal=True
+2026-10-01 16:14:45,986 - INFO - Long-KV vector attention: q=256 k=72960 query_step=4 causal=True
+2026-10-01 16:14:46,291 - INFO - Long-KV vector attention: q=256 k=72960 query_step=4 causal=True
+2026-10-01 16:14:46,600 - INFO - Long-KV vector attention: q=256 k=72960 query_step=4 causal=True
+2026-10-01 16:14:46,908 - INFO - Long-KV vector attention: q=256 k=72960 query_step=4 causal=True
+2026-10-01 16:14:47,214 - INFO - Long-KV vector attention: q=256 k=72960 query_step=4 causal=True
+2026-10-01 16:14:47,529 - INFO - Prefill progress: request=71a8004f80 tokens=72960/76066 (95.9%)
+2026-10-01 16:14:47,530 - INFO - Long-KV vector attention: q=256 k=73216 query_step=4 causal=True
+2026-10-01 16:14:47,851 - INFO - Long-KV vector attention: q=256 k=73216 query_step=4 causal=True
+2026-10-01 16:14:48,160 - INFO - Long-KV vector attention: q=256 k=73216 query_step=4 causal=True
+2026-10-01 16:14:48,474 - INFO - Long-KV vector attention: q=256 k=73216 query_step=4 causal=True
+2026-10-01 16:14:48,779 - INFO - Long-KV vector attention: q=256 k=73216 query_step=4 causal=True
+2026-10-01 16:14:49,089 - INFO - Long-KV vector attention: q=256 k=73216 query_step=4 causal=True
+2026-10-01 16:14:49,403 - INFO - Long-KV vector attention: q=256 k=73216 query_step=4 causal=True
+2026-10-01 16:14:49,715 - INFO - Long-KV vector attention: q=256 k=73216 query_step=4 causal=True
+2026-10-01 16:14:50,021 - INFO - Long-KV vector attention: q=256 k=73216 query_step=4 causal=True
+2026-10-01 16:14:50,327 - INFO - Long-KV vector attention: q=256 k=73216 query_step=4 causal=True
+2026-10-01 16:14:50,631 - INFO - Long-KV vector attention: q=256 k=73216 query_step=4 causal=True
+2026-10-01 16:14:50,938 - INFO - Long-KV vector attention: q=256 k=73216 query_step=4 causal=True
+2026-10-01 16:14:51,248 - INFO - Long-KV vector attention: q=256 k=73216 query_step=4 causal=True
+2026-10-01 16:14:51,559 - INFO - Long-KV vector attention: q=256 k=73216 query_step=4 causal=True
+2026-10-01 16:14:51,897 - INFO - Long-KV vector attention: q=256 k=73216 query_step=4 causal=True
+2026-10-01 16:14:52,221 - INFO - Long-KV vector attention: q=256 k=73216 query_step=4 causal=True
+2026-10-01 16:14:52,544 - INFO - Prefill progress: request=71a8004f80 tokens=73216/76066 (96.3%)
+2026-10-01 16:14:52,545 - INFO - Long-KV vector attention: q=256 k=73472 query_step=4 causal=True
+2026-10-01 16:14:52,888 - INFO - Long-KV vector attention: q=256 k=73472 query_step=4 causal=True
+2026-10-01 16:14:53,205 - INFO - Long-KV vector attention: q=256 k=73472 query_step=4 causal=True
+2026-10-01 16:14:53,523 - INFO - Long-KV vector attention: q=256 k=73472 query_step=4 causal=True
+2026-10-01 16:14:53,848 - INFO - Long-KV vector attention: q=256 k=73472 query_step=4 causal=True
+2026-10-01 16:14:54,154 - INFO - Long-KV vector attention: q=256 k=73472 query_step=4 causal=True
+2026-10-01 16:14:54,441 - INFO - Long-KV vector attention: q=256 k=73472 query_step=4 causal=True
+2026-10-01 16:14:54,724 - INFO - Long-KV vector attention: q=256 k=73472 query_step=4 causal=True
+2026-10-01 16:14:55,007 - INFO - Long-KV vector attention: q=256 k=73472 query_step=4 causal=True
+2026-10-01 16:14:55,294 - INFO - Long-KV vector attention: q=256 k=73472 query_step=4 causal=True
+2026-10-01 16:14:55,577 - INFO - Long-KV vector attention: q=256 k=73472 query_step=4 causal=True
+2026-10-01 16:14:55,864 - INFO - Long-KV vector attention: q=256 k=73472 query_step=4 causal=True
+2026-10-01 16:14:56,150 - INFO - Long-KV vector attention: q=256 k=73472 query_step=4 causal=True
+2026-10-01 16:14:56,434 - INFO - Long-KV vector attention: q=256 k=73472 query_step=4 causal=True
+2026-10-01 16:14:56,724 - INFO - Long-KV vector attention: q=256 k=73472 query_step=4 causal=True
+2026-10-01 16:14:57,008 - INFO - Long-KV vector attention: q=256 k=73472 query_step=4 causal=True
+2026-10-01 16:14:57,311 - INFO - Prefill progress: request=71a8004f80 tokens=73472/76066 (96.6%)
+2026-10-01 16:14:57,311 - INFO - Long-KV vector attention: q=256 k=73728 query_step=4 causal=True
+2026-10-01 16:14:57,611 - INFO - Long-KV vector attention: q=256 k=73728 query_step=4 causal=True
+2026-10-01 16:14:57,897 - INFO - Long-KV vector attention: q=256 k=73728 query_step=4 causal=True
+2026-10-01 16:14:58,185 - INFO - Long-KV vector attention: q=256 k=73728 query_step=4 causal=True
+2026-10-01 16:14:58,471 - INFO - Long-KV vector attention: q=256 k=73728 query_step=4 causal=True
+2026-10-01 16:14:58,754 - INFO - Long-KV vector attention: q=256 k=73728 query_step=4 causal=True
+2026-10-01 16:14:59,041 - INFO - Long-KV vector attention: q=256 k=73728 query_step=4 causal=True
+2026-10-01 16:14:59,324 - INFO - Long-KV vector attention: q=256 k=73728 query_step=4 causal=True
+2026-10-01 16:14:59,610 - INFO - Long-KV vector attention: q=256 k=73728 query_step=4 causal=True
+2026-10-01 16:14:59,894 - INFO - Long-KV vector attention: q=256 k=73728 query_step=4 causal=True
+2026-10-01 16:15:00,177 - INFO - Long-KV vector attention: q=256 k=73728 query_step=4 causal=True
+2026-10-01 16:15:00,460 - INFO - Long-KV vector attention: q=256 k=73728 query_step=4 causal=True
+2026-10-01 16:15:00,745 - INFO - Long-KV vector attention: q=256 k=73728 query_step=4 causal=True
+2026-10-01 16:15:01,032 - INFO - Long-KV vector attention: q=256 k=73728 query_step=4 causal=True
+2026-10-01 16:15:01,345 - INFO - Long-KV vector attention: q=256 k=73728 query_step=4 causal=True
+2026-10-01 16:15:01,637 - INFO - Long-KV vector attention: q=256 k=73728 query_step=4 causal=True
+2026-10-01 16:15:01,950 - INFO - Prefill progress: request=71a8004f80 tokens=73728/76066 (96.9%)
+2026-10-01 16:15:01,951 - INFO - Long-KV vector attention: q=256 k=73984 query_step=4 causal=True
+2026-10-01 16:15:02,257 - INFO - Long-KV vector attention: q=256 k=73984 query_step=4 causal=True
+2026-10-01 16:15:02,541 - INFO - Long-KV vector attention: q=256 k=73984 query_step=4 causal=True
+2026-10-01 16:15:02,832 - INFO - Long-KV vector attention: q=256 k=73984 query_step=4 causal=True
+2026-10-01 16:15:03,131 - INFO - Long-KV vector attention: q=256 k=73984 query_step=4 causal=True
+2026-10-01 16:15:03,428 - INFO - Long-KV vector attention: q=256 k=73984 query_step=4 causal=True
+2026-10-01 16:15:03,714 - INFO - Long-KV vector attention: q=256 k=73984 query_step=4 causal=True
+2026-10-01 16:15:04,001 - INFO - Long-KV vector attention: q=256 k=73984 query_step=4 causal=True
+2026-10-01 16:15:04,287 - INFO - Long-KV vector attention: q=256 k=73984 query_step=4 causal=True
+2026-10-01 16:15:04,571 - INFO - Long-KV vector attention: q=256 k=73984 query_step=4 causal=True
+2026-10-01 16:15:04,854 - INFO - Long-KV vector attention: q=256 k=73984 query_step=4 causal=True
+2026-10-01 16:15:05,141 - INFO - Long-KV vector attention: q=256 k=73984 query_step=4 causal=True
+2026-10-01 16:15:05,427 - INFO - Long-KV vector attention: q=256 k=73984 query_step=4 causal=True
+2026-10-01 16:15:05,711 - INFO - Long-KV vector attention: q=256 k=73984 query_step=4 causal=True
+2026-10-01 16:15:05,997 - INFO - Long-KV vector attention: q=256 k=73984 query_step=4 causal=True
+2026-10-01 16:15:06,288 - INFO - Long-KV vector attention: q=256 k=73984 query_step=4 causal=True
+2026-10-01 16:15:06,805 - INFO - Prefill progress: request=71a8004f80 tokens=73984/76066 (97.3%)
+2026-10-01 16:15:06,806 - INFO - Long-KV vector attention: q=256 k=74240 query_step=4 causal=True
+2026-10-01 16:15:07,365 - INFO - Long-KV vector attention: q=256 k=74240 query_step=4 causal=True
+2026-10-01 16:15:07,826 - INFO - Long-KV vector attention: q=256 k=74240 query_step=4 causal=True
+2026-10-01 16:15:08,148 - INFO - Long-KV vector attention: q=256 k=74240 query_step=4 causal=True
+2026-10-01 16:15:08,475 - INFO - Long-KV vector attention: q=256 k=74240 query_step=4 causal=True
+2026-10-01 16:15:08,795 - INFO - Long-KV vector attention: q=256 k=74240 query_step=4 causal=True
+2026-10-01 16:15:09,111 - INFO - Long-KV vector attention: q=256 k=74240 query_step=4 causal=True
+2026-10-01 16:15:09,434 - INFO - Long-KV vector attention: q=256 k=74240 query_step=4 causal=True
+2026-10-01 16:15:09,755 - INFO - Long-KV vector attention: q=256 k=74240 query_step=4 causal=True
+2026-10-01 16:15:10,072 - INFO - Long-KV vector attention: q=256 k=74240 query_step=4 causal=True
+2026-10-01 16:15:10,400 - INFO - Long-KV vector attention: q=256 k=74240 query_step=4 causal=True
+2026-10-01 16:15:10,714 - INFO - Long-KV vector attention: q=256 k=74240 query_step=4 causal=True
+2026-10-01 16:15:11,035 - INFO - Long-KV vector attention: q=256 k=74240 query_step=4 causal=True
+2026-10-01 16:15:11,354 - INFO - Long-KV vector attention: q=256 k=74240 query_step=4 causal=True
+2026-10-01 16:15:11,675 - INFO - Long-KV vector attention: q=256 k=74240 query_step=4 causal=True
+2026-10-01 16:15:11,995 - INFO - Long-KV vector attention: q=256 k=74240 query_step=4 causal=True
+2026-10-01 16:15:12,324 - INFO - Prefill progress: request=71a8004f80 tokens=74240/76066 (97.6%)
+2026-10-01 16:15:12,325 - INFO - Long-KV vector attention: q=256 k=74496 query_step=4 causal=True
+2026-10-01 16:15:12,658 - INFO - Long-KV vector attention: q=256 k=74496 query_step=4 causal=True
+2026-10-01 16:15:12,978 - INFO - Long-KV vector attention: q=256 k=74496 query_step=4 causal=True
+2026-10-01 16:15:13,300 - INFO - Long-KV vector attention: q=256 k=74496 query_step=4 causal=True
+2026-10-01 16:15:13,614 - INFO - Long-KV vector attention: q=256 k=74496 query_step=4 causal=True
+2026-10-01 16:15:13,929 - INFO - Long-KV vector attention: q=256 k=74496 query_step=4 causal=True
+2026-10-01 16:15:14,245 - INFO - Long-KV vector attention: q=256 k=74496 query_step=4 causal=True
+2026-10-01 16:15:14,567 - INFO - Long-KV vector attention: q=256 k=74496 query_step=4 causal=True
+2026-10-01 16:15:14,886 - INFO - Long-KV vector attention: q=256 k=74496 query_step=4 causal=True
+2026-10-01 16:15:15,202 - INFO - Long-KV vector attention: q=256 k=74496 query_step=4 causal=True
+2026-10-01 16:15:15,522 - INFO - Long-KV vector attention: q=256 k=74496 query_step=4 causal=True
+2026-10-01 16:15:15,842 - INFO - Long-KV vector attention: q=256 k=74496 query_step=4 causal=True
+2026-10-01 16:15:16,159 - INFO - Long-KV vector attention: q=256 k=74496 query_step=4 causal=True
+2026-10-01 16:15:16,475 - INFO - Long-KV vector attention: q=256 k=74496 query_step=4 causal=True
+2026-10-01 16:15:16,792 - INFO - Long-KV vector attention: q=256 k=74496 query_step=4 causal=True
+2026-10-01 16:15:17,112 - INFO - Long-KV vector attention: q=256 k=74496 query_step=4 causal=True
+2026-10-01 16:15:17,455 - INFO - Prefill progress: request=71a8004f80 tokens=74496/76066 (97.9%)
+2026-10-01 16:15:17,456 - INFO - Long-KV vector attention: q=256 k=74752 query_step=4 causal=True
+2026-10-01 16:15:17,788 - INFO - Long-KV vector attention: q=256 k=74752 query_step=4 causal=True
+2026-10-01 16:15:18,104 - INFO - Long-KV vector attention: q=256 k=74752 query_step=4 causal=True
+2026-10-01 16:15:18,424 - INFO - Long-KV vector attention: q=256 k=74752 query_step=4 causal=True
+2026-10-01 16:15:18,741 - INFO - Long-KV vector attention: q=256 k=74752 query_step=4 causal=True
+2026-10-01 16:15:19,055 - INFO - Long-KV vector attention: q=256 k=74752 query_step=4 causal=True
+2026-10-01 16:15:19,372 - INFO - Long-KV vector attention: q=256 k=74752 query_step=4 causal=True
+2026-10-01 16:15:19,692 - INFO - Long-KV vector attention: q=256 k=74752 query_step=4 causal=True
+2026-10-01 16:15:20,004 - INFO - Long-KV vector attention: q=256 k=74752 query_step=4 causal=True
+2026-10-01 16:15:20,318 - INFO - Long-KV vector attention: q=256 k=74752 query_step=4 causal=True
+2026-10-01 16:15:20,641 - INFO - Long-KV vector attention: q=256 k=74752 query_step=4 causal=True
+2026-10-01 16:15:20,960 - INFO - Long-KV vector attention: q=256 k=74752 query_step=4 causal=True
+2026-10-01 16:15:21,274 - INFO - Long-KV vector attention: q=256 k=74752 query_step=4 causal=True
+2026-10-01 16:15:21,586 - INFO - Long-KV vector attention: q=256 k=74752 query_step=4 causal=True
+2026-10-01 16:15:21,905 - INFO - Long-KV vector attention: q=256 k=74752 query_step=4 causal=True
+2026-10-01 16:15:22,225 - INFO - Long-KV vector attention: q=256 k=74752 query_step=4 causal=True
+2026-10-01 16:15:22,558 - INFO - Prefill progress: request=71a8004f80 tokens=74752/76066 (98.3%)
+2026-10-01 16:15:22,559 - INFO - Long-KV vector attention: q=256 k=75008 query_step=4 causal=True
+2026-10-01 16:15:22,884 - INFO - Long-KV vector attention: q=256 k=75008 query_step=4 causal=True
+2026-10-01 16:15:23,199 - INFO - Long-KV vector attention: q=256 k=75008 query_step=4 causal=True
+2026-10-01 16:15:23,515 - INFO - Long-KV vector attention: q=256 k=75008 query_step=4 causal=True
+2026-10-01 16:15:23,826 - INFO - Long-KV vector attention: q=256 k=75008 query_step=4 causal=True
+2026-10-01 16:15:24,137 - INFO - Long-KV vector attention: q=256 k=75008 query_step=4 causal=True
+2026-10-01 16:15:24,446 - INFO - Long-KV vector attention: q=256 k=75008 query_step=4 causal=True
+2026-10-01 16:15:24,762 - INFO - Long-KV vector attention: q=256 k=75008 query_step=4 causal=True
+2026-10-01 16:15:25,072 - INFO - Long-KV vector attention: q=256 k=75008 query_step=4 causal=True
+2026-10-01 16:15:25,387 - INFO - Long-KV vector attention: q=256 k=75008 query_step=4 causal=True
+2026-10-01 16:15:25,700 - INFO - Long-KV vector attention: q=256 k=75008 query_step=4 causal=True
+2026-10-01 16:15:26,012 - INFO - Long-KV vector attention: q=256 k=75008 query_step=4 causal=True
+2026-10-01 16:15:26,326 - INFO - Long-KV vector attention: q=256 k=75008 query_step=4 causal=True
+2026-10-01 16:15:26,635 - INFO - Long-KV vector attention: q=256 k=75008 query_step=4 causal=True
+2026-10-01 16:15:26,952 - INFO - Long-KV vector attention: q=256 k=75008 query_step=4 causal=True
+2026-10-01 16:15:27,262 - INFO - Long-KV vector attention: q=256 k=75008 query_step=4 causal=True
+2026-10-01 16:15:27,592 - INFO - Prefill progress: request=71a8004f80 tokens=75008/76066 (98.6%)
+2026-10-01 16:15:27,592 - INFO - Long-KV vector attention: q=256 k=75264 query_step=4 causal=True
+2026-10-01 16:15:27,921 - INFO - Long-KV vector attention: q=256 k=75264 query_step=4 causal=True
+2026-10-01 16:15:28,240 - INFO - Long-KV vector attention: q=256 k=75264 query_step=4 causal=True
+2026-10-01 16:15:28,553 - INFO - Long-KV vector attention: q=256 k=75264 query_step=4 causal=True
+2026-10-01 16:15:28,867 - INFO - Long-KV vector attention: q=256 k=75264 query_step=4 causal=True
+2026-10-01 16:15:29,185 - INFO - Long-KV vector attention: q=256 k=75264 query_step=4 causal=True
+2026-10-01 16:15:29,500 - INFO - Long-KV vector attention: q=256 k=75264 query_step=4 causal=True
+2026-10-01 16:15:29,811 - INFO - Long-KV vector attention: q=256 k=75264 query_step=4 causal=True
+2026-10-01 16:15:30,130 - INFO - Long-KV vector attention: q=256 k=75264 query_step=4 causal=True
+2026-10-01 16:15:30,448 - INFO - Long-KV vector attention: q=256 k=75264 query_step=4 causal=True
+2026-10-01 16:15:30,759 - INFO - Long-KV vector attention: q=256 k=75264 query_step=4 causal=True
+2026-10-01 16:15:31,069 - INFO - Long-KV vector attention: q=256 k=75264 query_step=4 causal=True
+2026-10-01 16:15:31,377 - INFO - Long-KV vector attention: q=256 k=75264 query_step=4 causal=True
+2026-10-01 16:15:31,718 - INFO - Long-KV vector attention: q=256 k=75264 query_step=4 causal=True
+2026-10-01 16:15:32,045 - INFO - Long-KV vector attention: q=256 k=75264 query_step=4 causal=True
+2026-10-01 16:15:32,363 - INFO - Long-KV vector attention: q=256 k=75264 query_step=4 causal=True
+2026-10-01 16:15:32,716 - INFO - Prefill progress: request=71a8004f80 tokens=75264/76066 (98.9%)
+2026-10-01 16:15:32,717 - INFO - Long-KV vector attention: q=256 k=75520 query_step=4 causal=True
+2026-10-01 16:15:33,040 - INFO - Long-KV vector attention: q=256 k=75520 query_step=4 causal=True
+2026-10-01 16:15:33,368 - INFO - Long-KV vector attention: q=256 k=75520 query_step=4 causal=True
+2026-10-01 16:15:33,712 - INFO - Long-KV vector attention: q=256 k=75520 query_step=4 causal=True
+2026-10-01 16:15:34,044 - INFO - Long-KV vector attention: q=256 k=75520 query_step=4 causal=True
+2026-10-01 16:15:34,389 - INFO - Long-KV vector attention: q=256 k=75520 query_step=4 causal=True
+2026-10-01 16:15:34,730 - INFO - Long-KV vector attention: q=256 k=75520 query_step=4 causal=True
+2026-10-01 16:15:35,073 - INFO - Long-KV vector attention: q=256 k=75520 query_step=4 causal=True
+2026-10-01 16:15:35,413 - INFO - Long-KV vector attention: q=256 k=75520 query_step=4 causal=True
+2026-10-01 16:15:35,755 - INFO - Long-KV vector attention: q=256 k=75520 query_step=4 causal=True
+2026-10-01 16:15:36,093 - INFO - Long-KV vector attention: q=256 k=75520 query_step=4 causal=True
+2026-10-01 16:15:36,439 - INFO - Long-KV vector attention: q=256 k=75520 query_step=4 causal=True
+2026-10-01 16:15:36,793 - INFO - Long-KV vector attention: q=256 k=75520 query_step=4 causal=True
+2026-10-01 16:15:37,144 - INFO - Long-KV vector attention: q=256 k=75520 query_step=4 causal=True
+2026-10-01 16:15:37,473 - INFO - Long-KV vector attention: q=256 k=75520 query_step=4 causal=True
+2026-10-01 16:15:37,773 - INFO - Long-KV vector attention: q=256 k=75520 query_step=4 causal=True
+2026-10-01 16:15:38,078 - INFO - Prefill progress: request=71a8004f80 tokens=75520/76066 (99.3%)
+2026-10-01 16:15:38,079 - INFO - Long-KV vector attention: q=256 k=75776 query_step=4 causal=True
+2026-10-01 16:15:38,384 - INFO - Long-KV vector attention: q=256 k=75776 query_step=4 causal=True
+2026-10-01 16:15:38,694 - INFO - Long-KV vector attention: q=256 k=75776 query_step=4 causal=True
+2026-10-01 16:15:38,981 - INFO - Long-KV vector attention: q=256 k=75776 query_step=4 causal=True
+2026-10-01 16:15:39,275 - INFO - Long-KV vector attention: q=256 k=75776 query_step=4 causal=True
+2026-10-01 16:15:39,564 - INFO - Long-KV vector attention: q=256 k=75776 query_step=4 causal=True
+2026-10-01 16:15:39,850 - INFO - Long-KV vector attention: q=256 k=75776 query_step=4 causal=True
+2026-10-01 16:15:40,143 - INFO - Long-KV vector attention: q=256 k=75776 query_step=4 causal=True
+2026-10-01 16:15:40,434 - INFO - Long-KV vector attention: q=256 k=75776 query_step=4 causal=True
+2026-10-01 16:15:40,724 - INFO - Long-KV vector attention: q=256 k=75776 query_step=4 causal=True
+2026-10-01 16:15:41,015 - INFO - Long-KV vector attention: q=256 k=75776 query_step=4 causal=True
+2026-10-01 16:15:41,304 - INFO - Long-KV vector attention: q=256 k=75776 query_step=4 causal=True
+2026-10-01 16:15:41,597 - INFO - Long-KV vector attention: q=256 k=75776 query_step=4 causal=True
+2026-10-01 16:15:41,887 - INFO - Long-KV vector attention: q=256 k=75776 query_step=4 causal=True
+2026-10-01 16:15:42,174 - INFO - Long-KV vector attention: q=256 k=75776 query_step=4 causal=True
+2026-10-01 16:15:42,461 - INFO - Long-KV vector attention: q=256 k=75776 query_step=4 causal=True
+2026-10-01 16:15:42,769 - INFO - Prefill progress: request=71a8004f80 tokens=75776/76066 (99.6%)
+2026-10-01 16:15:42,770 - INFO - Long-KV vector attention: q=256 k=76032 query_step=4 causal=True
+2026-10-01 16:15:43,074 - INFO - Long-KV vector attention: q=256 k=76032 query_step=4 causal=True
+2026-10-01 16:15:43,365 - INFO - Long-KV vector attention: q=256 k=76032 query_step=4 causal=True
+2026-10-01 16:15:43,652 - INFO - Long-KV vector attention: q=256 k=76032 query_step=4 causal=True
+2026-10-01 16:15:43,938 - INFO - Long-KV vector attention: q=256 k=76032 query_step=4 causal=True
+2026-10-01 16:15:44,227 - INFO - Long-KV vector attention: q=256 k=76032 query_step=4 causal=True
+2026-10-01 16:15:44,513 - INFO - Long-KV vector attention: q=256 k=76032 query_step=4 causal=True
+2026-10-01 16:15:44,799 - INFO - Long-KV vector attention: q=256 k=76032 query_step=4 causal=True
+2026-10-01 16:15:45,084 - INFO - Long-KV vector attention: q=256 k=76032 query_step=4 causal=True
+2026-10-01 16:15:45,371 - INFO - Long-KV vector attention: q=256 k=76032 query_step=4 causal=True
+2026-10-01 16:15:45,654 - INFO - Long-KV vector attention: q=256 k=76032 query_step=4 causal=True
+2026-10-01 16:15:45,937 - INFO - Long-KV vector attention: q=256 k=76032 query_step=4 causal=True
+2026-10-01 16:15:46,220 - INFO - Long-KV vector attention: q=256 k=76032 query_step=4 causal=True
+2026-10-01 16:15:46,507 - INFO - Long-KV vector attention: q=256 k=76032 query_step=4 causal=True
+2026-10-01 16:15:46,800 - INFO - Long-KV vector attention: q=256 k=76032 query_step=4 causal=True
+2026-10-01 16:15:47,085 - INFO - Long-KV vector attention: q=256 k=76032 query_step=4 causal=True
+2026-10-01 16:15:47,389 - INFO - Prefill progress: request=71a8004f80 tokens=76032/76066 (100.0%)
+2026-10-01 16:15:47,389 - INFO - Long-KV vector attention: q=18 k=76050 query_step=4 causal=True
+2026-10-01 16:15:47,457 - INFO - Long-KV vector attention: q=18 k=76050 query_step=4 causal=True
+2026-10-01 16:15:47,503 - INFO - Long-KV vector attention: q=18 k=76050 query_step=4 causal=True
+2026-10-01 16:15:47,550 - INFO - Long-KV vector attention: q=18 k=76050 query_step=4 causal=True
+2026-10-01 16:15:47,596 - INFO - Long-KV vector attention: q=18 k=76050 query_step=4 causal=True
+2026-10-01 16:15:47,639 - INFO - Long-KV vector attention: q=18 k=76050 query_step=4 causal=True
+2026-10-01 16:15:47,686 - INFO - Long-KV vector attention: q=18 k=76050 query_step=4 causal=True
+2026-10-01 16:15:47,733 - INFO - Long-KV vector attention: q=18 k=76050 query_step=4 causal=True
+2026-10-01 16:15:47,790 - INFO - Long-KV vector attention: q=18 k=76050 query_step=4 causal=True
+2026-10-01 16:15:47,838 - INFO - Long-KV vector attention: q=18 k=76050 query_step=4 causal=True
+2026-10-01 16:15:47,884 - INFO - Long-KV vector attention: q=18 k=76050 query_step=4 causal=True
+2026-10-01 16:15:47,932 - INFO - Long-KV vector attention: q=18 k=76050 query_step=4 causal=True
+2026-10-01 16:15:47,977 - INFO - Long-KV vector attention: q=18 k=76050 query_step=4 causal=True
+2026-10-01 16:15:48,022 - INFO - Long-KV vector attention: q=18 k=76050 query_step=4 causal=True
+2026-10-01 16:15:48,071 - INFO - Long-KV vector attention: q=18 k=76050 query_step=4 causal=True
+2026-10-01 16:15:48,116 - INFO - Long-KV vector attention: q=18 k=76050 query_step=4 causal=True
+2026-10-01 16:15:48,812 - INFO - APC_TRACE store mode=exact ok=True token_len=76050 layers=64
+2026-10-01 16:15:48,848 - INFO - Prefill progress: request=71a8004f80 tokens=76050/76066 (100.0%)
+2026-10-01 16:15:48,849 - INFO - Long-KV vector attention: q=16 k=76066 query_step=4 causal=True
+2026-10-01 16:15:48,909 - INFO - Long-KV vector attention: q=16 k=76066 query_step=4 causal=True
+2026-10-01 16:15:48,937 - INFO - Long-KV vector attention: q=16 k=76066 query_step=4 causal=True
+2026-10-01 16:15:48,964 - INFO - Long-KV vector attention: q=16 k=76066 query_step=4 causal=True
+2026-10-01 16:15:48,988 - INFO - Long-KV vector attention: q=16 k=76066 query_step=4 causal=True
+2026-10-01 16:15:49,013 - INFO - Long-KV vector attention: q=16 k=76066 query_step=4 causal=True
+2026-10-01 16:15:49,040 - INFO - Long-KV vector attention: q=16 k=76066 query_step=4 causal=True
+2026-10-01 16:15:49,066 - INFO - Long-KV vector attention: q=16 k=76066 query_step=4 causal=True
+2026-10-01 16:15:49,091 - INFO - Long-KV vector attention: q=16 k=76066 query_step=4 causal=True
+2026-10-01 16:15:49,117 - INFO - Long-KV vector attention: q=16 k=76066 query_step=4 causal=True
+2026-10-01 16:15:49,143 - INFO - Long-KV vector attention: q=16 k=76066 query_step=4 causal=True
+2026-10-01 16:15:49,169 - INFO - Long-KV vector attention: q=16 k=76066 query_step=4 causal=True
+2026-10-01 16:15:49,194 - INFO - Long-KV vector attention: q=16 k=76066 query_step=4 causal=True
+2026-10-01 16:15:49,220 - INFO - Long-KV vector attention: q=16 k=76066 query_step=4 causal=True
+2026-10-01 16:15:49,246 - INFO - Long-KV vector attention: q=16 k=76066 query_step=4 causal=True
+2026-10-01 16:15:49,271 - INFO - Long-KV vector attention: q=16 k=76066 query_step=4 causal=True
+2026-10-01 16:15:49,885 - INFO - APC_TRACE store mode=exact ok=True token_len=76066 layers=64
+2026-10-01 16:15:49,904 - INFO - Prefill completed: request=71a8004f80 prompt_tokens=76066 cached_tokens=0 elapsed=700.930s rate=108.5 tok/s
+2026-10-01 16:15:50,040 - INFO - Decode started: request=71a8004f80 time_to_first_token=701.245s
+2026-10-01 16:15:51,159 - INFO - Decode progress: request=71a8004f80 generated_tokens=10 elapsed=1.120s rate=7.5 tok/s
+2026-10-01 16:15:52,518 - INFO - Decode progress: request=71a8004f80 generated_tokens=20 elapsed=2.478s rate=7.2 tok/s
+2026-10-01 16:15:53,889 - INFO - Decode progress: request=71a8004f80 generated_tokens=30 elapsed=3.849s rate=7.2 tok/s
+2026-10-01 16:15:55,328 - INFO - Decode progress: request=71a8004f80 generated_tokens=40 elapsed=5.288s rate=7.2 tok/s
+2026-10-01 16:15:55,619 - INFO - Decode completed: request=71a8004f80 generated_tokens=42 elapsed=5.580s rate=7.3 tok/s finish_reason=stop
+2026-10-01 16:15:55,651 - INFO - Request completed: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False backend=continuous_batching prompt_tokens=76066 generated_tokens=42 elapsed=706.933s prefill=108.5 tok/s decode=7.5 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:55116 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [18594]

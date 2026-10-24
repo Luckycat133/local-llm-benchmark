@@ -1,0 +1,23 @@
+{
+  "model": "qwen3.8-27b",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "video_url",
+          "video_url": {
+            "url": "file:///Users/Shared/projects/local-llm-benchmark/runs/qwen38-multimodal-assets-hard-v2-20260912/media/hard-video-03-event-sequence.mp4"
+          }
+        },
+        {
+          "type": "text",
+          "text": "按时间顺序列出视频中的全部事件，并指出持续时间最短的事件。不要把同一扇门的开启和关闭合并。只返回 JSON，键为 events、shortest；events 必须是按发生顺序排列的字符串数组。"
+        }
+      ]
+    }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 256,
+  "stream": false
+}

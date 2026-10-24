@@ -1,0 +1,26 @@
+{
+  "status": "needs_diagnosis",
+  "source_run": "bonsai-agent-web-metal-submit-20261001-161556",
+  "source_agent_run": "01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643",
+  "task": "01-threejs-ocean",
+  "prefill_step_size": 256,
+  "metal_max_ops": 1,
+  "metal_max_mb": 1,
+  "events": [
+    {
+      "time": "2026-10-01T09:08:10Z",
+      "status": "diagnostic_running"
+    },
+    {
+      "time": "2026-10-01T09:08:23Z",
+      "status": "needs_diagnosis"
+    }
+  ],
+  "long_kv_vector_attention": true,
+  "diagnosis": "Separate command buffers before considering a single long SDPA kernel failure",
+  "automatic_continuation_requires": "76K terminal response, READY, actual tokens, APC hit, server stopped",
+  "updated_at": "2026-10-01T09:08:23Z",
+  "diagnostic_pid": 38663,
+  "diagnostic_exit_code": 1,
+  "next_action": "Inspect diagnostic Metal failure; do not blindly repeat 256 or advance another task"
+}

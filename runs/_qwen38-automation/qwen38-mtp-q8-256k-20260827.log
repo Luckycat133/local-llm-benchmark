@@ -1,0 +1,12 @@
+2026-08-27T08:17:05Z waiting for main suite pid=74533 run=qwen38-mtp-q8-20260827
+Local Ollama engineering benchmark doctor
+
+PASS  Ollama API: 0.33.0
+PASS  Model: qwen3.8:27b-mtp-q8_0 | 27.3B | Q8_0
+PASS  Model context metadata: 262144
+PASS  Free disk: 1313.9 GiB; floor 372.4 GiB
+PASS  Memory pressure: level=1, free=73.0%
+PASS  Screenshot tool: /usr/sbin/screencapture
+
+Ready. Large configured cases may cause heavy memory pressure.
+2026-08-27T09:50:11Z starting fixed 256K-context follow-up

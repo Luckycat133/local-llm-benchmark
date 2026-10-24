@@ -1,0 +1,63 @@
+{
+  "status": "needs_diagnosis",
+  "pid": 96673,
+  "completed": [
+    {
+      "model": "bonsai",
+      "run": "bonsai-speed-remainder-20261002-120339",
+      "exit_code": 0,
+      "state": {
+        "status": "complete",
+        "pid": 96674,
+        "completed": [
+          65536
+        ],
+        "current_target": null,
+        "worker_finished": true
+      }
+    }
+  ],
+  "failures": [
+    {
+      "model": "q2",
+      "run": "q2-speed-remainder-20261002-120339",
+      "exit_code": 0,
+      "state": {
+        "status": "complete_with_invalid_output",
+        "pid": 97488,
+        "completed": [],
+        "current_target": null,
+        "invalid_output": [
+          65536
+        ],
+        "worker_finished": true
+      }
+    },
+    {
+      "model": "q4",
+      "run": "q4-speed-remainder-20261002-120339",
+      "exit_code": 1,
+      "state": {
+        "status": "loading",
+        "pid": 97974,
+        "completed": [],
+        "agent_queue": "paused"
+      }
+    }
+  ],
+  "models": [
+    "bonsai",
+    "q2",
+    "q4",
+    "q8"
+  ],
+  "targets": [
+    65536
+  ],
+  "after_queue": null,
+  "scope": "remaining fixed speed only; Agent and multimodal paused",
+  "current_model": "q4",
+  "current_run": "q4-speed-remainder-20261002-120339",
+  "child_pid": null,
+  "error": "runtime child failure; do not advance another model"
+}

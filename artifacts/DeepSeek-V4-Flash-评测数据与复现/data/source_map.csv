@@ -1,0 +1,7 @@
+public_file,metric_group,local_source,status
+context_preview_q8.csv,上下文性能,artifacts/deepseek-v4-evaluation-20260821/data/context-performance.csv,terminal_success
+input_boundary_preview_q8.csv,输入边界,runs/input-memory-boundary-20260819/results.jsonl,mixed
+coding_agent_ab.csv,Coding Agent A B,runs/coding-agent-0731-ab-20260822/AB_COMPARISON_CN.md,independently_scored
+frontend_three_way.csv,三个前端项目,artifacts/interactive-dashboard/data.js,mixed
+cost_energy.csv,成本与用电,artifacts/interactive-dashboard/data.js,mixed
+dspark_0731_q8.csv,DSpark ON OFF,artifacts/dspark-benchmark-20260825/REPORT_CN.md,mixed

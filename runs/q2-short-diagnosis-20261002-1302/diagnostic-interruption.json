@@ -1,0 +1,14 @@
+{
+  "classification": "operator_diagnostic_interruption",
+  "case": "arithmetic-thinking1",
+  "pid": 9065,
+  "signal": "SIGTERM",
+  "reason": "Short arithmetic generated more than 7000 tokens of repetitive operation/binding-operation reasoning with no answer; preserve evidence and move to no-thinking/control diagnostics.",
+  "terminal": false,
+  "not_model_natural_failure": true,
+  "not_formal_speed_score": true,
+  "process_exit_code": -15,
+  "exact_processes_verified_gone": [9055, 9065],
+  "stale_child_running_state_preserved": true,
+  "continuation": "q2-short-diagnosis-followup-20261002-1310"
+}

@@ -1,0 +1,26 @@
+{
+  "status": "needs_attention",
+  "tasks": [
+    "01-threejs-ocean",
+    "02-product-landing",
+    "03-energy-dashboard",
+    "04-one-take-worlds",
+    "05-mechanical-life-museum",
+    "06-digital-life-lab",
+    "07-droplet-city",
+    "08-dreaming-planet"
+  ],
+  "completed": [
+    {
+      "task": "01-threejs-ocean",
+      "exit_code": 75,
+      "run_paths": [],
+      "wall_seconds": 0.0182273750033346
+    }
+  ],
+  "current_task": "01-threejs-ocean",
+  "updated_at": "2026-10-01T09:22:15Z",
+  "server_pid": 42874,
+  "server_stopped": true,
+  "agent_harness_pid": 42907
+}

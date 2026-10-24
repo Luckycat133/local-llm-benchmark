@@ -1,0 +1,78 @@
+: crouter-ollama-heartbeat
+
+: crouter-ollama-heartbeat
+
+: crouter-ollama-heartbeat
+
+: crouter-ollama-heartbeat
+
+: crouter-ollama-heartbeat
+
+: crouter-ollama-heartbeat
+
+: crouter-ollama-heartbeat
+
+: crouter-ollama-heartbeat
+
+: crouter-ollama-heartbeat
+
+: crouter-ollama-heartbeat
+
+: crouter-ollama-heartbeat
+
+: crouter-ollama-heartbeat
+
+event: message_start
+data: {"type":"message_start","message":{"id":"msg_05139d52b57ca36a592aecb7","type":"message","role":"assistant","model":"qwen3.8-27b-heretic:q4-cachefix","content":[],"usage":{"input_tokens":119698,"output_tokens":0}}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"ROOT"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"_A"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"_"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"7"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"f"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"3"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"1"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"c"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"9"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"|"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"STEP"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"_"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"1"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"end_turn"},"usage":{"input_tokens":131108,"cache_read_input_tokens":0,"output_tokens":14}}
+
+event: message_stop
+data: {"type":"message_stop"}
+

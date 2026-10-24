@@ -1,0 +1,7 @@
+task,task_description,preview_status,v0731_status,preview_seconds,v0731_seconds,preview_turns,v0731_turns,preview_input_tokens,v0731_input_tokens,preview_output_tokens,v0731_output_tokens
+failing_test_fix,修复失败的边界测试,independently_scored,independently_scored,148.061,130.508,11,10,21046,19717,1878,1567
+rest_endpoint,新增 POST notes 接口并保持旧接口兼容,independently_scored,independently_scored,210.670,136.147,14,11,25900,21205,3172,1821
+cross_file_flow,修复配置模型服务三层布尔值流,independently_scored,independently_scored,124.098,244.194,13,15,17032,31477,1751,4184
+sql_injection,使用参数化查询修复 SQL 注入,independently_scored,independently_scored,104.827,130.643,10,13,17090,25049,1448,1779
+large_repo_change,在带干扰文件的大仓库新增发票税费,independently_scored,independently_scored,897.619,393.472,20,24,80677,81262,18540,6815
+TOTAL,五题合计,5/5,5/5,1485.275,1034.964,68,73,161745,178710,26789,16166

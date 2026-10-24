@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-10-02T03:02:14Z",
+  "status": "diagnosed_candidate_repair_pending_model_verification",
+  "q2": "Both requests stopped naturally but failed fixed ROW128 output integrity; no runtime crash. Speed observations retained separately.",
+  "q4": {"run": "q4-speed-remainder-20261002-102225", "exit_code": -9, "actual_terminal": false, "last_swap_gib": 50.638427734375, "pressure_peak": 4},
+  "q8": {"run": "q8-speed-remainder-20261002-102225", "exit_code": -9, "completed": ["8192-mtp0"], "actual_32k_terminal": false, "last_swap_gib": 54.8533984375},
+  "classification": "SIGKILL during prefill with severe memory/swap growth; sender unconfirmed, no proof of Metal OOM",
+  "repair": "OptiQ prefill now explicitly materializes hidden/logits and all KV/GDN states per 256 chunk and clears temporary allocator cache, matching installed mlx-lm generation practice. Original weights and KV precision unchanged.",
+  "queue_guard": "New queue stops at runtime failure instead of immediately advancing another model under unresolved memory pressure.",
+  "tests": "12 no-model regression tests passed; real 32K verification pending; new run IDs required",
+  "original_state_policy": "Old state/logs/results preserved; stale running fields do not describe live processes."
+}

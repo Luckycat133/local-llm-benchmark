@@ -1,0 +1,69 @@
+### Page
+- Page URL: http://127.0.0.1:4178/
+- Page Title: 数字生命实验室 · Digital Life Lab
+- Console: 1 errors, 0 warnings
+### Snapshot
+```yaml
+- generic [active] [ref=e1]:
+  - banner:
+    - generic:
+      - generic:
+        - heading "数字生命实验室" [level=1]
+        - emphasis: DIGITAL LIFE LAB
+    - generic:
+      - generic: 个体2
+      - generic: 成体0
+      - generic: 细胞0
+      - generic: 世代0
+      - generic: 平均学习3%
+  - complementary [ref=e3]:
+    - heading "环境参数" [level=2] [ref=e4]
+    - paragraph [ref=e5]: 五项参数将写入基因 · 孵化独一无二的生命
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - generic [ref=e8]: ☀ 光照
+        - generic [ref=e9]: 明亮
+      - slider [ref=e10] [cursor=pointer]: "62"
+    - generic [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e13]: ♨ 温度
+        - generic [ref=e14]: 温和
+      - slider [ref=e15] [cursor=pointer]: "48"
+    - generic [ref=e16]:
+      - generic [ref=e17]:
+        - generic [ref=e18]: ◍ 重力
+        - generic [ref=e19]: 微重力
+      - slider [ref=e20] [cursor=pointer]: "30"
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - generic [ref=e23]: ♪ 声场
+        - generic [ref=e24]: 律动
+      - slider [ref=e25] [cursor=pointer]: "42"
+    - generic [ref=e26]:
+      - generic [ref=e27]:
+        - generic [ref=e28]: ◷ 时间
+        - generic [ref=e29]: 常速
+      - slider [ref=e30] [cursor=pointer]: "50"
+    - heading "舱体预设" [level=2] [ref=e31]
+    - generic [ref=e32]:
+      - button "星云" [ref=e33] [cursor=pointer]
+      - button "深海" [ref=e34] [cursor=pointer]
+      - button "熔岩" [ref=e35] [cursor=pointer]
+      - button "极光" [ref=e36] [cursor=pointer]
+    - heading "操作" [level=2] [ref=e37]
+    - generic [ref=e38]:
+      - button "✦ 孵化新细胞" [ref=e39] [cursor=pointer]
+      - generic [ref=e40]:
+        - button "清空舱体" [ref=e41] [cursor=pointer]
+        - button "暂停" [ref=e42] [cursor=pointer]
+      - button "声纹:关" [ref=e43] [cursor=pointer]
+  - generic:
+    - generic: 生命日志
+    - list:
+      - listitem: 苍澜·2号 破壳孵化,正在学习游动
+      - listitem: 苍澜·1号 破壳孵化,正在学习游动
+      - listitem: 舱体环境已建立,等待生命信号……
+      - listitem: 一枚细胞在 苍澜 光域中凝聚 · 苍澜·2号
+      - listitem: 一枚细胞在 苍澜 光域中凝聚 · 苍澜·1号
+  - generic: 点击舱体发射声脉冲 · 生命捕食光尘、彼此成群、分裂繁衍 · 慢时间留下更长的轨迹
+```

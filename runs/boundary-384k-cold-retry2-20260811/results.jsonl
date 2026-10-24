@@ -1,0 +1,1 @@
+{"event":"case_start","timestamp":"2026-08-11T03:54:13.105681+00:00","phase":"input_memory_boundary","case_id":"input-memory-393216","parameters":{"target_prompt_tokens":393216,"num_ctx":1048576,"num_predict":-1,"cold":true}}
