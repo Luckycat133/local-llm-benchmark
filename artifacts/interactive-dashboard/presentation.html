@@ -179,7 +179,7 @@ hf download unsloth/DeepSeek-V4-Flash-0731-GGUF \
         <div class="router-solution">
           <div class="solution-flow"><span>Claude Code</span><b>→</b><strong>crouter</strong><b>→</b><span>Ollama / DeepSeek</span></div>
           <ul><li><b>长生成不再假死：</b>定期发送 SSE 心跳，避免客户端误判请求取消。</li><li><b>配置集中：</b>模型名、上下文上限、thinking 与 provider 都在一处管理。</li><li><b>工具兼容：</b>纯文本 GGUF 收到图片字段时回退为文字提示，避免 mmproj 500。</li></ul>
-          <article class="command-card"><header><span>安装后直接进入本地 Claude Code</span><button class="copy-command" type="button" data-copy="git clone https://github.com/Luckycat133/crouter.git&#10;cd crouter && ./install.sh&#10;crouter doctor ollama&#10;crouter ollama">复制</button></header><pre><code>git clone https://github.com/Luckycat133/crouter.git
+          <article class="command-card"><header><span>安装后直接进入本地 Claude Code</span><button class="copy-command" type="button" data-copy="git clone https://github.com/local-llm/crouter.git&#10;cd crouter && ./install.sh&#10;crouter doctor ollama&#10;crouter ollama">复制</button></header><pre><code>git clone https://github.com/local-llm/crouter.git
 cd crouter && ./install.sh
 crouter doctor ollama
 crouter ollama</code></pre></article>

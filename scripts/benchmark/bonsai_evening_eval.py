@@ -18,7 +18,7 @@ import yarn_context_eval as quality
 from mlx_four_point_eval import ResourceSampler, MactopRecorder, system_sample
 
 ROOT = Path(__file__).resolve().parents[2]
-PACK = Path('/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local')
+PACK = Path.home() / '.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local')
 RUN = ROOT / 'runs/bonsai-2-27b-evening-20260930'
 TZ = ZoneInfo('Asia/Shanghai')
 CUTOFF = dt.datetime(2026, 9, 30, 21, 0, tzinfo=TZ)

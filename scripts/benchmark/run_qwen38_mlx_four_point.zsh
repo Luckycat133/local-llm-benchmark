@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="${0:A:h:h:h}"
-PYTHON="/Users/jack/.local/share/uv/tools/mlx-lm/bin/python"
+PYTHON="${HOME}/.local/share/uv/tools/mlx-lm/bin/python"
 RUN_ID="${QWEN38_MLX_RUN_ID:-qwen38-mlx-8bit-four-point-20260906}"
 CONTROL_DIR="$ROOT/runs/_qwen38-mlx-four-point"
 LOG_PATH="$CONTROL_DIR/$RUN_ID.log"

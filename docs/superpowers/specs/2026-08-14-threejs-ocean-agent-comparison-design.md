@@ -6,7 +6,7 @@
 
 ## 工作目录与隔离
 
-- 统一项目根目录：`/Users/jack/deepseek-v4-benchmark`
+- 统一项目根目录：`~/deepseek-v4-benchmark`
 - 前端评测目录：`frontend-comparison`
 - 本地模型任务：`01-threejs-ocean/deepseek-local`
 - 原始模板：`01-threejs-ocean/starter`

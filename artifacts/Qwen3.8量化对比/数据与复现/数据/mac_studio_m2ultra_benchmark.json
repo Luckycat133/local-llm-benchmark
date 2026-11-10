@@ -1,0 +1,3092 @@
+{
+  "dataset_metadata": {
+    "title": "Qwen 3.8 27B 量化基准评测数据集 (Mac Studio M2 Ultra)",
+    "hardware": {
+      "device": "Mac Studio",
+      "chip": "Apple M2 Ultra (76-core GPU)",
+      "memory": "192 GB Unified Memory Architecture",
+      "batch_size": 256,
+      "submission_policy": "Metal default / repair capped"
+    },
+    "models": [
+      "Bonsai",
+      "Q2",
+      "Q4 OptiQ",
+      "Q8 MLX"
+    ],
+    "context_coverage": "8K, 16K, 32K, 64K (128K unstarted)",
+    "date_range": "2026-10-01 to 2026-10-05"
+  },
+  "speed": [
+    {
+      "event": "case_end",
+      "model": "Bonsai",
+      "target": 8192,
+      "status": "terminal",
+      "actual_prompt_tokens": 8192,
+      "actual_output_tokens": 1245,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "prefill_tok_s": 226.1480366098717,
+      "decode_tok_s": 17.316665417819248,
+      "prefill_seconds": 36.22405979200266,
+      "decode_seconds": 71.89605908299563,
+      "ttft_seconds": 36.24678820799454,
+      "wall_seconds": 108.14939970799605,
+      "mlx_peak_memory_gb": 11.766743764,
+      "resources": {
+        "sample_count": 23,
+        "server_rss_peak_gib": 8.350692749023438,
+        "swap_start_gib": 8.727353515625,
+        "swap_peak_gib": 8.727353515625,
+        "memory_free_min_percent": 69.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "output_integrity": true,
+      "actual_rows": 128,
+      "rolling_decode": [
+        {
+          "tokens": 128,
+          "tokens_per_second": 17.469070688244155
+        },
+        {
+          "tokens": 256,
+          "tokens_per_second": 17.522707291755488
+        },
+        {
+          "tokens": 384,
+          "tokens_per_second": 17.161529501353524
+        },
+        {
+          "tokens": 512,
+          "tokens_per_second": 17.450750312180723
+        },
+        {
+          "tokens": 640,
+          "tokens_per_second": 17.297507282011168
+        },
+        {
+          "tokens": 768,
+          "tokens_per_second": 17.074029557358262
+        },
+        {
+          "tokens": 896,
+          "tokens_per_second": 17.35161028078911
+        },
+        {
+          "tokens": 1024,
+          "tokens_per_second": 17.359460293033813
+        },
+        {
+          "tokens": 1152,
+          "tokens_per_second": 17.336228159106987
+        }
+      ],
+      "response": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-speed-remainder-default-metal-20261002-1407/raw/8192.response.txt",
+      "display_model": "Bonsai",
+      "run_id": "bonsai-speed-remainder-default-metal-20261002-1407",
+      "source_line": 2,
+      "source_path": "runs/bonsai-speed-remainder-default-metal-20261002-1407/results.jsonl",
+      "independently_valid_output": true,
+      "identity": {
+        "revision": null,
+        "quantization": "Hadamard ternary; packed MLX 2-bit",
+        "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
+        "sampler": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "frequency_penalty": 0.0
+        },
+        "prefill_step_size": 256,
+        "metal_max_ops_per_buffer": null,
+        "metal_max_mb_per_buffer": null,
+        "metal_submission": "default",
+        "weight_sha256": {
+          "model.safetensors": "130de5925082c168b7866b2e91b52e44abbafc99017e3ca352b77b5b55a269ed"
+        }
+      }
+    },
+    {
+      "event": "case_end",
+      "model": "Bonsai",
+      "target": 32768,
+      "status": "terminal",
+      "actual_prompt_tokens": 32768,
+      "actual_output_tokens": 1537,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "prefill_tok_s": 185.0428138201035,
+      "decode_tok_s": 14.468819892281344,
+      "prefill_seconds": 177.08334262500284,
+      "decode_seconds": 106.22842854101327,
+      "ttft_seconds": 177.14376195901423,
+      "wall_seconds": 283.3785756670113,
+      "mlx_peak_memory_gb": 16.39312556,
+      "resources": {
+        "sample_count": 58,
+        "server_rss_peak_gib": 8.418533325195312,
+        "swap_start_gib": 8.727353515625,
+        "swap_peak_gib": 8.727353515625,
+        "memory_free_min_percent": 66.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "output_integrity": true,
+      "actual_rows": 128,
+      "rolling_decode": [
+        {
+          "tokens": 128,
+          "tokens_per_second": 14.792420591549929
+        },
+        {
+          "tokens": 256,
+          "tokens_per_second": 14.516631127704324
+        },
+        {
+          "tokens": 384,
+          "tokens_per_second": 14.366224064419562
+        },
+        {
+          "tokens": 512,
+          "tokens_per_second": 14.597564741320914
+        },
+        {
+          "tokens": 640,
+          "tokens_per_second": 14.537692299932223
+        },
+        {
+          "tokens": 768,
+          "tokens_per_second": 14.479054028178806
+        },
+        {
+          "tokens": 896,
+          "tokens_per_second": 14.236114230585398
+        },
+        {
+          "tokens": 1024,
+          "tokens_per_second": 14.645001027593324
+        },
+        {
+          "tokens": 1152,
+          "tokens_per_second": 14.31134333006574
+        },
+        {
+          "tokens": 1280,
+          "tokens_per_second": 14.529891875439667
+        },
+        {
+          "tokens": 1408,
+          "tokens_per_second": 14.089161572302686
+        },
+        {
+          "tokens": 1536,
+          "tokens_per_second": 14.712790100831812
+        }
+      ],
+      "response": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-speed-remainder-default-metal-20261002-1407/raw/32768.response.txt",
+      "display_model": "Bonsai",
+      "run_id": "bonsai-speed-remainder-default-metal-20261002-1407",
+      "source_line": 4,
+      "source_path": "runs/bonsai-speed-remainder-default-metal-20261002-1407/results.jsonl",
+      "independently_valid_output": true,
+      "identity": {
+        "revision": null,
+        "quantization": "Hadamard ternary; packed MLX 2-bit",
+        "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
+        "sampler": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "frequency_penalty": 0.0
+        },
+        "prefill_step_size": 256,
+        "metal_max_ops_per_buffer": null,
+        "metal_max_mb_per_buffer": null,
+        "metal_submission": "default",
+        "weight_sha256": {
+          "model.safetensors": "130de5925082c168b7866b2e91b52e44abbafc99017e3ca352b77b5b55a269ed"
+        }
+      }
+    },
+    {
+      "event": "case_end",
+      "model": "Bonsai",
+      "target": 65536,
+      "status": "terminal",
+      "actual_prompt_tokens": 65536,
+      "actual_output_tokens": 2537,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "prefill_tok_s": 144.6871521857366,
+      "decode_tok_s": 19.145115757135933,
+      "prefill_seconds": 452.94968495800276,
+      "decode_seconds": 132.5142157500086,
+      "ttft_seconds": 453.036782708019,
+      "wall_seconds": 585.559383875021,
+      "mlx_peak_memory_gb": 22.092447416,
+      "resources": {
+        "sample_count": 118,
+        "server_rss_peak_gib": 8.591201782226562,
+        "swap_start_gib": 8.727353515625,
+        "swap_peak_gib": 8.727353515625,
+        "memory_free_min_percent": 60.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "output_integrity": true,
+      "actual_rows": 128,
+      "rolling_decode": [
+        {
+          "tokens": 128,
+          "tokens_per_second": 22.495418041479226
+        },
+        {
+          "tokens": 256,
+          "tokens_per_second": 21.93466986937614
+        },
+        {
+          "tokens": 384,
+          "tokens_per_second": 21.071030320931555
+        },
+        {
+          "tokens": 512,
+          "tokens_per_second": 21.13219824328327
+        },
+        {
+          "tokens": 640,
+          "tokens_per_second": 20.9590110719805
+        },
+        {
+          "tokens": 768,
+          "tokens_per_second": 21.865888591523994
+        },
+        {
+          "tokens": 896,
+          "tokens_per_second": 21.271098237117446
+        },
+        {
+          "tokens": 1024,
+          "tokens_per_second": 22.372160363249364
+        },
+        {
+          "tokens": 1152,
+          "tokens_per_second": 21.328242104236416
+        },
+        {
+          "tokens": 1280,
+          "tokens_per_second": 22.33339483744565
+        },
+        {
+          "tokens": 1408,
+          "tokens_per_second": 21.216090125195787
+        },
+        {
+          "tokens": 1536,
+          "tokens_per_second": 22.17273631252112
+        },
+        {
+          "tokens": 1664,
+          "tokens_per_second": 21.09375529474892
+        },
+        {
+          "tokens": 1792,
+          "tokens_per_second": 12.59478962899224
+        },
+        {
+          "tokens": 1920,
+          "tokens_per_second": 9.438825564068479
+        },
+        {
+          "tokens": 2048,
+          "tokens_per_second": 16.1537008644703
+        },
+        {
+          "tokens": 2176,
+          "tokens_per_second": 20.938781976571445
+        },
+        {
+          "tokens": 2304,
+          "tokens_per_second": 19.263849909159195
+        },
+        {
+          "tokens": 2432,
+          "tokens_per_second": 22.623440694906268
+        }
+      ],
+      "response": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-speed-remainder-default-metal-20261002-1407/raw/65536.response.txt",
+      "display_model": "Bonsai",
+      "run_id": "bonsai-speed-remainder-default-metal-20261002-1407",
+      "source_line": 6,
+      "source_path": "runs/bonsai-speed-remainder-default-metal-20261002-1407/results.jsonl",
+      "independently_valid_output": true,
+      "identity": {
+        "revision": null,
+        "quantization": "Hadamard ternary; packed MLX 2-bit",
+        "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
+        "sampler": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "frequency_penalty": 0.0
+        },
+        "prefill_step_size": 256,
+        "metal_max_ops_per_buffer": null,
+        "metal_max_mb_per_buffer": null,
+        "metal_submission": "default",
+        "weight_sha256": {
+          "model.safetensors": "130de5925082c168b7866b2e91b52e44abbafc99017e3ca352b77b5b55a269ed"
+        }
+      }
+    },
+    {
+      "event": "case_end",
+      "model": "Bonsai",
+      "target": 16384,
+      "status": "terminal",
+      "actual_prompt_tokens": 16384,
+      "actual_output_tokens": 1008,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "prefill_tok_s": 290.13210276527826,
+      "decode_tok_s": 31.62322285252649,
+      "prefill_seconds": 56.47082774998853,
+      "decode_seconds": 31.875308999995468,
+      "ttft_seconds": 56.49898029197357,
+      "wall_seconds": 88.38011012499919,
+      "mlx_peak_memory_gb": 13.1276469,
+      "resources": {
+        "sample_count": 19,
+        "server_rss_peak_gib": 8.351516723632812,
+        "swap_start_gib": 8.641416015625,
+        "swap_peak_gib": 8.641416015625,
+        "memory_free_min_percent": 73.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "output_integrity": false,
+      "actual_rows": 0,
+      "rolling_decode": [
+        {
+          "tokens": 128,
+          "tokens_per_second": 32.22163518021563
+        },
+        {
+          "tokens": 256,
+          "tokens_per_second": 31.945410947212316
+        },
+        {
+          "tokens": 384,
+          "tokens_per_second": 29.598988907018907
+        },
+        {
+          "tokens": 512,
+          "tokens_per_second": 32.3953740724179
+        },
+        {
+          "tokens": 640,
+          "tokens_per_second": 31.75331248462231
+        },
+        {
+          "tokens": 768,
+          "tokens_per_second": 32.401390786190966
+        },
+        {
+          "tokens": 896,
+          "tokens_per_second": 31.948371431722347
+        }
+      ],
+      "response": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-speed-remainder-16k-20261002-1518/raw/16384.response.txt",
+      "display_model": "Bonsai",
+      "run_id": "bonsai-speed-remainder-16k-20261002-1518",
+      "source_line": 2,
+      "source_path": "runs/bonsai-speed-remainder-16k-20261002-1518/results.jsonl",
+      "independently_valid_output": false,
+      "identity": {
+        "revision": null,
+        "quantization": "Hadamard ternary; packed MLX 2-bit",
+        "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
+        "sampler": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "frequency_penalty": 0.0
+        },
+        "prefill_step_size": 256,
+        "metal_max_ops_per_buffer": null,
+        "metal_max_mb_per_buffer": null,
+        "metal_submission": "default",
+        "weight_sha256": {
+          "model.safetensors": "130de5925082c168b7866b2e91b52e44abbafc99017e3ca352b77b5b55a269ed"
+        }
+      }
+    },
+    {
+      "event": "case_end",
+      "model": "Q2",
+      "target": 8192,
+      "status": "terminal",
+      "actual_prompt_tokens": 8192,
+      "actual_output_tokens": 7080,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "prefill_tok_s": 219.27472769234146,
+      "decode_tok_s": 29.901057395753867,
+      "prefill_seconds": 37.35952649998944,
+      "decode_seconds": 236.78092404201743,
+      "ttft_seconds": 37.38577116699889,
+      "wall_seconds": 274.17363212499185,
+      "mlx_peak_memory_gb": 14.13173005,
+      "resources": {
+        "sample_count": 56,
+        "server_rss_peak_gib": 10.600234985351562,
+        "swap_start_gib": 8.727353515625,
+        "swap_peak_gib": 8.727353515625,
+        "memory_free_min_percent": 66.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "output_integrity": false,
+      "actual_rows": 3,
+      "rolling_decode": [
+        {
+          "tokens": 128,
+          "tokens_per_second": 24.61930614893523
+        },
+        {
+          "tokens": 256,
+          "tokens_per_second": 23.21603599648698
+        },
+        {
+          "tokens": 384,
+          "tokens_per_second": 24.490258234406806
+        },
+        {
+          "tokens": 512,
+          "tokens_per_second": 35.26065203452464
+        },
+        {
+          "tokens": 640,
+          "tokens_per_second": 35.19204091344033
+        },
+        {
+          "tokens": 768,
+          "tokens_per_second": 18.636425976511585
+        },
+        {
+          "tokens": 896,
+          "tokens_per_second": 24.314474486614856
+        },
+        {
+          "tokens": 1024,
+          "tokens_per_second": 23.531326206770736
+        },
+        {
+          "tokens": 1152,
+          "tokens_per_second": 28.930998748702272
+        },
+        {
+          "tokens": 1280,
+          "tokens_per_second": 19.36807579958868
+        },
+        {
+          "tokens": 1408,
+          "tokens_per_second": 23.318643271166824
+        },
+        {
+          "tokens": 1536,
+          "tokens_per_second": 27.416314377875718
+        },
+        {
+          "tokens": 1664,
+          "tokens_per_second": 19.011508966567767
+        },
+        {
+          "tokens": 1792,
+          "tokens_per_second": 34.50215757027307
+        },
+        {
+          "tokens": 1920,
+          "tokens_per_second": 34.68066943857821
+        },
+        {
+          "tokens": 2048,
+          "tokens_per_second": 34.5886560961106
+        },
+        {
+          "tokens": 2176,
+          "tokens_per_second": 23.031161961610007
+        },
+        {
+          "tokens": 2304,
+          "tokens_per_second": 19.42811337178479
+        },
+        {
+          "tokens": 2432,
+          "tokens_per_second": 24.218189045542676
+        },
+        {
+          "tokens": 2560,
+          "tokens_per_second": 24.363693409715196
+        },
+        {
+          "tokens": 2688,
+          "tokens_per_second": 34.5479148434168
+        },
+        {
+          "tokens": 2816,
+          "tokens_per_second": 34.76818769222865
+        },
+        {
+          "tokens": 2944,
+          "tokens_per_second": 19.18647844728457
+        },
+        {
+          "tokens": 3072,
+          "tokens_per_second": 35.21108235816694
+        },
+        {
+          "tokens": 3200,
+          "tokens_per_second": 34.33676762038675
+        },
+        {
+          "tokens": 3328,
+          "tokens_per_second": 34.33835621214143
+        },
+        {
+          "tokens": 3456,
+          "tokens_per_second": 34.08669024275199
+        },
+        {
+          "tokens": 3584,
+          "tokens_per_second": 34.66919935702389
+        },
+        {
+          "tokens": 3712,
+          "tokens_per_second": 34.699710878976354
+        },
+        {
+          "tokens": 3840,
+          "tokens_per_second": 34.70699561995916
+        },
+        {
+          "tokens": 3968,
+          "tokens_per_second": 34.641897562768946
+        },
+        {
+          "tokens": 4096,
+          "tokens_per_second": 34.8305642114966
+        },
+        {
+          "tokens": 4224,
+          "tokens_per_second": 34.587497931697655
+        },
+        {
+          "tokens": 4352,
+          "tokens_per_second": 34.63069201802913
+        },
+        {
+          "tokens": 4480,
+          "tokens_per_second": 34.579494878718286
+        },
+        {
+          "tokens": 4608,
+          "tokens_per_second": 34.61588726654925
+        },
+        {
+          "tokens": 4736,
+          "tokens_per_second": 34.327931125057226
+        },
+        {
+          "tokens": 4864,
+          "tokens_per_second": 34.59860148660657
+        },
+        {
+          "tokens": 4992,
+          "tokens_per_second": 34.23979856290365
+        },
+        {
+          "tokens": 5120,
+          "tokens_per_second": 34.44949935535522
+        },
+        {
+          "tokens": 5248,
+          "tokens_per_second": 34.44868386102865
+        },
+        {
+          "tokens": 5376,
+          "tokens_per_second": 34.4995560846415
+        },
+        {
+          "tokens": 5504,
+          "tokens_per_second": 34.1829358176196
+        },
+        {
+          "tokens": 5632,
+          "tokens_per_second": 34.48203482301784
+        },
+        {
+          "tokens": 5760,
+          "tokens_per_second": 34.17682828715148
+        },
+        {
+          "tokens": 5888,
+          "tokens_per_second": 34.24049771819128
+        },
+        {
+          "tokens": 6016,
+          "tokens_per_second": 34.02539080236295
+        },
+        {
+          "tokens": 6144,
+          "tokens_per_second": 34.378546336759044
+        },
+        {
+          "tokens": 6272,
+          "tokens_per_second": 34.10451312828251
+        },
+        {
+          "tokens": 6400,
+          "tokens_per_second": 34.32933898281706
+        },
+        {
+          "tokens": 6528,
+          "tokens_per_second": 34.043080207351466
+        },
+        {
+          "tokens": 6656,
+          "tokens_per_second": 34.26057444809694
+        },
+        {
+          "tokens": 6784,
+          "tokens_per_second": 33.93225605930158
+        },
+        {
+          "tokens": 6912,
+          "tokens_per_second": 34.167728846949316
+        },
+        {
+          "tokens": 7040,
+          "tokens_per_second": 34.10342122270056
+        }
+      ],
+      "response": "/Users/Shared/projects/local-llm-benchmark/runs/q2-speed-remainder-default-metal-20261002-1407/raw/8192.response.txt",
+      "display_model": "Q2",
+      "run_id": "q2-speed-remainder-default-metal-20261002-1407",
+      "source_line": 2,
+      "source_path": "runs/q2-speed-remainder-default-metal-20261002-1407/results.jsonl",
+      "independently_valid_output": false,
+      "identity": {
+        "revision": "dcc3732f8c93ccf5580bf7a55e4ae639a40f194c",
+        "quantization": "AWQ calibrated affine 2-bit group32; BF16 vision",
+        "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
+        "sampler": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "frequency_penalty": 0.0
+        },
+        "prefill_step_size": 256,
+        "metal_max_ops_per_buffer": null,
+        "metal_max_mb_per_buffer": null,
+        "metal_submission": "default",
+        "weight_sha256": {
+          "model-00001-of-00003.safetensors": "ac770d7bee7bc2c01c4aa212216899a3cb030a0894ebd0cf2f8bcad8c6e7f432",
+          "model-00002-of-00003.safetensors": "2aaef7703afbe46951d068d6543f88ae1c34ba4c675e0572cfdbc2c9bdbeb60f",
+          "model-00003-of-00003.safetensors": "28c0e5954fafb5c4771f32163c5b42a22e081bdbed1801d1e2662a105ce22ca9"
+        }
+      }
+    },
+    {
+      "event": "case_end",
+      "model": "Q2",
+      "target": 32768,
+      "status": "terminal",
+      "actual_prompt_tokens": 32768,
+      "actual_output_tokens": 10549,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "prefill_tok_s": 222.29896136409977,
+      "decode_tok_s": 29.57387364243531,
+      "prefill_seconds": 147.40509716700763,
+      "decode_seconds": 356.69997537499876,
+      "ttft_seconds": 147.459398417006,
+      "wall_seconds": 504.16576879200875,
+      "mlx_peak_memory_gb": 16.601174644,
+      "resources": {
+        "sample_count": 102,
+        "server_rss_peak_gib": 10.671371459960938,
+        "swap_start_gib": 8.727353515625,
+        "swap_peak_gib": 8.727353515625,
+        "memory_free_min_percent": 70.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "output_integrity": false,
+      "actual_rows": 3,
+      "rolling_decode": [
+        {
+          "tokens": 128,
+          "tokens_per_second": 30.13233332408169
+        },
+        {
+          "tokens": 256,
+          "tokens_per_second": 30.032736266837553
+        },
+        {
+          "tokens": 384,
+          "tokens_per_second": 29.632867864036
+        },
+        {
+          "tokens": 512,
+          "tokens_per_second": 30.61806236647554
+        },
+        {
+          "tokens": 640,
+          "tokens_per_second": 30.09480716787277
+        },
+        {
+          "tokens": 768,
+          "tokens_per_second": 30.372662486394276
+        },
+        {
+          "tokens": 896,
+          "tokens_per_second": 28.636833584358467
+        },
+        {
+          "tokens": 1024,
+          "tokens_per_second": 29.990374380828648
+        },
+        {
+          "tokens": 1152,
+          "tokens_per_second": 29.56553190562142
+        },
+        {
+          "tokens": 1280,
+          "tokens_per_second": 29.857008546278855
+        },
+        {
+          "tokens": 1408,
+          "tokens_per_second": 29.42687821398768
+        },
+        {
+          "tokens": 1536,
+          "tokens_per_second": 29.952791005981027
+        },
+        {
+          "tokens": 1664,
+          "tokens_per_second": 29.428635009010794
+        },
+        {
+          "tokens": 1792,
+          "tokens_per_second": 29.368583480969495
+        },
+        {
+          "tokens": 1920,
+          "tokens_per_second": 29.508340337294033
+        },
+        {
+          "tokens": 2048,
+          "tokens_per_second": 30.005622535548493
+        },
+        {
+          "tokens": 2176,
+          "tokens_per_second": 28.69314976105412
+        },
+        {
+          "tokens": 2304,
+          "tokens_per_second": 29.917592223564377
+        },
+        {
+          "tokens": 2432,
+          "tokens_per_second": 29.39818386636402
+        },
+        {
+          "tokens": 2560,
+          "tokens_per_second": 29.899721761824164
+        },
+        {
+          "tokens": 2688,
+          "tokens_per_second": 29.23361480865224
+        },
+        {
+          "tokens": 2816,
+          "tokens_per_second": 29.922813459798476
+        },
+        {
+          "tokens": 2944,
+          "tokens_per_second": 29.632203015137684
+        },
+        {
+          "tokens": 3072,
+          "tokens_per_second": 29.833123582254714
+        },
+        {
+          "tokens": 3200,
+          "tokens_per_second": 29.62136376071738
+        },
+        {
+          "tokens": 3328,
+          "tokens_per_second": 29.10736329812111
+        },
+        {
+          "tokens": 3456,
+          "tokens_per_second": 29.539457924767248
+        },
+        {
+          "tokens": 3584,
+          "tokens_per_second": 30.125537000754825
+        },
+        {
+          "tokens": 3712,
+          "tokens_per_second": 29.754151379944656
+        },
+        {
+          "tokens": 3840,
+          "tokens_per_second": 30.120831305627103
+        },
+        {
+          "tokens": 3968,
+          "tokens_per_second": 29.761613830345816
+        },
+        {
+          "tokens": 4096,
+          "tokens_per_second": 29.433514930569142
+        },
+        {
+          "tokens": 4224,
+          "tokens_per_second": 29.534445417193417
+        },
+        {
+          "tokens": 4352,
+          "tokens_per_second": 30.001011364558405
+        },
+        {
+          "tokens": 4480,
+          "tokens_per_second": 29.538697845875888
+        },
+        {
+          "tokens": 4608,
+          "tokens_per_second": 29.988616337532154
+        },
+        {
+          "tokens": 4736,
+          "tokens_per_second": 29.54454600816122
+        },
+        {
+          "tokens": 4864,
+          "tokens_per_second": 29.32460900990071
+        },
+        {
+          "tokens": 4992,
+          "tokens_per_second": 29.296509551386347
+        },
+        {
+          "tokens": 5120,
+          "tokens_per_second": 30.004313410732905
+        },
+        {
+          "tokens": 5248,
+          "tokens_per_second": 29.53691056660859
+        },
+        {
+          "tokens": 5376,
+          "tokens_per_second": 30.12512281711615
+        },
+        {
+          "tokens": 5504,
+          "tokens_per_second": 29.527751484563304
+        },
+        {
+          "tokens": 5632,
+          "tokens_per_second": 30.126138199564387
+        },
+        {
+          "tokens": 5760,
+          "tokens_per_second": 29.385299705391557
+        },
+        {
+          "tokens": 5888,
+          "tokens_per_second": 30.036503733618535
+        },
+        {
+          "tokens": 6016,
+          "tokens_per_second": 28.98577663832434
+        },
+        {
+          "tokens": 6144,
+          "tokens_per_second": 29.836894462575838
+        },
+        {
+          "tokens": 6272,
+          "tokens_per_second": 29.455794133116033
+        },
+        {
+          "tokens": 6400,
+          "tokens_per_second": 29.911416638480077
+        },
+        {
+          "tokens": 6528,
+          "tokens_per_second": 28.535332121679232
+        },
+        {
+          "tokens": 6656,
+          "tokens_per_second": 29.98702592339362
+        },
+        {
+          "tokens": 6784,
+          "tokens_per_second": 29.422229304403643
+        },
+        {
+          "tokens": 6912,
+          "tokens_per_second": 29.72774638694481
+        },
+        {
+          "tokens": 7040,
+          "tokens_per_second": 29.575412319187716
+        },
+        {
+          "tokens": 7168,
+          "tokens_per_second": 29.99261490449587
+        },
+        {
+          "tokens": 7296,
+          "tokens_per_second": 27.740646020044647
+        },
+        {
+          "tokens": 7424,
+          "tokens_per_second": 29.96446576972357
+        },
+        {
+          "tokens": 7552,
+          "tokens_per_second": 29.45549645300996
+        },
+        {
+          "tokens": 7680,
+          "tokens_per_second": 30.003134216463526
+        },
+        {
+          "tokens": 7808,
+          "tokens_per_second": 29.403699295530345
+        },
+        {
+          "tokens": 7936,
+          "tokens_per_second": 28.694883555255743
+        },
+        {
+          "tokens": 8064,
+          "tokens_per_second": 28.42188957195412
+        },
+        {
+          "tokens": 8192,
+          "tokens_per_second": 29.721190849108044
+        },
+        {
+          "tokens": 8320,
+          "tokens_per_second": 29.41181060112108
+        },
+        {
+          "tokens": 8448,
+          "tokens_per_second": 30.01937393396898
+        },
+        {
+          "tokens": 8576,
+          "tokens_per_second": 29.312123745024326
+        },
+        {
+          "tokens": 8704,
+          "tokens_per_second": 29.800946843300963
+        },
+        {
+          "tokens": 8832,
+          "tokens_per_second": 29.276119637883497
+        },
+        {
+          "tokens": 8960,
+          "tokens_per_second": 29.858116794906522
+        },
+        {
+          "tokens": 9088,
+          "tokens_per_second": 29.20917804847313
+        },
+        {
+          "tokens": 9216,
+          "tokens_per_second": 29.790387386734885
+        },
+        {
+          "tokens": 9344,
+          "tokens_per_second": 29.19250537230576
+        },
+        {
+          "tokens": 9472,
+          "tokens_per_second": 29.648036400218217
+        },
+        {
+          "tokens": 9600,
+          "tokens_per_second": 29.103614366461674
+        },
+        {
+          "tokens": 9728,
+          "tokens_per_second": 29.762383694769106
+        },
+        {
+          "tokens": 9856,
+          "tokens_per_second": 29.12856714473411
+        },
+        {
+          "tokens": 9984,
+          "tokens_per_second": 29.71127603042585
+        },
+        {
+          "tokens": 10112,
+          "tokens_per_second": 29.179154201205762
+        },
+        {
+          "tokens": 10240,
+          "tokens_per_second": 29.561741698829678
+        },
+        {
+          "tokens": 10368,
+          "tokens_per_second": 29.143012160133598
+        },
+        {
+          "tokens": 10496,
+          "tokens_per_second": 29.688618289043863
+        }
+      ],
+      "response": "/Users/Shared/projects/local-llm-benchmark/runs/q2-speed-remainder-default-metal-20261002-1407/raw/32768.response.txt",
+      "display_model": "Q2",
+      "run_id": "q2-speed-remainder-default-metal-20261002-1407",
+      "source_line": 4,
+      "source_path": "runs/q2-speed-remainder-default-metal-20261002-1407/results.jsonl",
+      "independently_valid_output": false,
+      "identity": {
+        "revision": "dcc3732f8c93ccf5580bf7a55e4ae639a40f194c",
+        "quantization": "AWQ calibrated affine 2-bit group32; BF16 vision",
+        "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
+        "sampler": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "frequency_penalty": 0.0
+        },
+        "prefill_step_size": 256,
+        "metal_max_ops_per_buffer": null,
+        "metal_max_mb_per_buffer": null,
+        "metal_submission": "default",
+        "weight_sha256": {
+          "model-00001-of-00003.safetensors": "ac770d7bee7bc2c01c4aa212216899a3cb030a0894ebd0cf2f8bcad8c6e7f432",
+          "model-00002-of-00003.safetensors": "2aaef7703afbe46951d068d6543f88ae1c34ba4c675e0572cfdbc2c9bdbeb60f",
+          "model-00003-of-00003.safetensors": "28c0e5954fafb5c4771f32163c5b42a22e081bdbed1801d1e2662a105ce22ca9"
+        }
+      }
+    },
+    {
+      "event": "case_end",
+      "model": "Q2",
+      "target": 65536,
+      "status": "terminal",
+      "actual_prompt_tokens": 65536,
+      "actual_output_tokens": 732,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "prefill_tok_s": 171.21476203454768,
+      "decode_tok_s": 26.867396911928825,
+      "prefill_seconds": 382.7707332080172,
+      "decode_seconds": 27.244917042000452,
+      "ttft_seconds": 382.8595175000082,
+      "wall_seconds": 410.11106120899785,
+      "mlx_peak_memory_gb": 19.617600118,
+      "resources": {
+        "sample_count": 83,
+        "server_rss_peak_gib": 10.847625732421875,
+        "swap_start_gib": 8.719541015625,
+        "swap_peak_gib": 8.719541015625,
+        "memory_free_min_percent": 70.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "output_integrity": false,
+      "actual_rows": 0,
+      "rolling_decode": [
+        {
+          "tokens": 128,
+          "tokens_per_second": 27.295600421730544
+        },
+        {
+          "tokens": 256,
+          "tokens_per_second": 27.132121029244566
+        },
+        {
+          "tokens": 384,
+          "tokens_per_second": 26.383717331923123
+        },
+        {
+          "tokens": 512,
+          "tokens_per_second": 27.091534355768253
+        },
+        {
+          "tokens": 640,
+          "tokens_per_second": 26.372795882302004
+        }
+      ],
+      "response": "/Users/Shared/projects/local-llm-benchmark/runs/q2-speed-remainder-default-metal-20261002-1407/raw/65536.response.txt",
+      "display_model": "Q2",
+      "run_id": "q2-speed-remainder-default-metal-20261002-1407",
+      "source_line": 6,
+      "source_path": "runs/q2-speed-remainder-default-metal-20261002-1407/results.jsonl",
+      "independently_valid_output": false,
+      "identity": {
+        "revision": "dcc3732f8c93ccf5580bf7a55e4ae639a40f194c",
+        "quantization": "AWQ calibrated affine 2-bit group32; BF16 vision",
+        "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
+        "sampler": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "frequency_penalty": 0.0
+        },
+        "prefill_step_size": 256,
+        "metal_max_ops_per_buffer": null,
+        "metal_max_mb_per_buffer": null,
+        "metal_submission": "default",
+        "weight_sha256": {
+          "model-00001-of-00003.safetensors": "ac770d7bee7bc2c01c4aa212216899a3cb030a0894ebd0cf2f8bcad8c6e7f432",
+          "model-00002-of-00003.safetensors": "2aaef7703afbe46951d068d6543f88ae1c34ba4c675e0572cfdbc2c9bdbeb60f",
+          "model-00003-of-00003.safetensors": "28c0e5954fafb5c4771f32163c5b42a22e081bdbed1801d1e2662a105ce22ca9"
+        }
+      }
+    },
+    {
+      "event": "case_end",
+      "model": "Q2",
+      "target": 16384,
+      "status": "terminal",
+      "actual_prompt_tokens": 16384,
+      "actual_output_tokens": 4048,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "prefill_tok_s": 246.82683122761506,
+      "decode_tok_s": 32.688347991067744,
+      "prefill_seconds": 66.3785209999769,
+      "decode_seconds": 123.83617554200464,
+      "ttft_seconds": 66.4078851660015,
+      "wall_seconds": 190.25067462498555,
+      "mlx_peak_memory_gb": 14.878708338,
+      "resources": {
+        "sample_count": 39,
+        "server_rss_peak_gib": 10.608856201171875,
+        "swap_start_gib": 8.641416015625,
+        "swap_peak_gib": 8.641416015625,
+        "memory_free_min_percent": 76.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "output_integrity": false,
+      "actual_rows": 0,
+      "rolling_decode": [
+        {
+          "tokens": 128,
+          "tokens_per_second": 36.24334902304423
+        },
+        {
+          "tokens": 256,
+          "tokens_per_second": 35.93895516459813
+        },
+        {
+          "tokens": 384,
+          "tokens_per_second": 35.65987513236142
+        },
+        {
+          "tokens": 512,
+          "tokens_per_second": 34.88850827838388
+        },
+        {
+          "tokens": 640,
+          "tokens_per_second": 33.926952289793185
+        },
+        {
+          "tokens": 768,
+          "tokens_per_second": 32.99716717382603
+        },
+        {
+          "tokens": 896,
+          "tokens_per_second": 32.43546127172583
+        },
+        {
+          "tokens": 1024,
+          "tokens_per_second": 32.14570475445226
+        },
+        {
+          "tokens": 1152,
+          "tokens_per_second": 31.700037405469804
+        },
+        {
+          "tokens": 1280,
+          "tokens_per_second": 31.655611355012642
+        },
+        {
+          "tokens": 1408,
+          "tokens_per_second": 31.654272040729964
+        },
+        {
+          "tokens": 1536,
+          "tokens_per_second": 31.589681297874364
+        },
+        {
+          "tokens": 1664,
+          "tokens_per_second": 31.745017732108366
+        },
+        {
+          "tokens": 1792,
+          "tokens_per_second": 31.92452178683976
+        },
+        {
+          "tokens": 1920,
+          "tokens_per_second": 31.879688049888948
+        },
+        {
+          "tokens": 2048,
+          "tokens_per_second": 32.01276909314016
+        },
+        {
+          "tokens": 2176,
+          "tokens_per_second": 32.1728017914253
+        },
+        {
+          "tokens": 2304,
+          "tokens_per_second": 32.00209347302748
+        },
+        {
+          "tokens": 2432,
+          "tokens_per_second": 31.66543978547796
+        },
+        {
+          "tokens": 2560,
+          "tokens_per_second": 32.04538762098121
+        },
+        {
+          "tokens": 2688,
+          "tokens_per_second": 32.10487223452758
+        },
+        {
+          "tokens": 2816,
+          "tokens_per_second": 32.58773750036323
+        },
+        {
+          "tokens": 2944,
+          "tokens_per_second": 32.57363666859289
+        },
+        {
+          "tokens": 3072,
+          "tokens_per_second": 32.843541195653444
+        },
+        {
+          "tokens": 3200,
+          "tokens_per_second": 32.856258390970645
+        },
+        {
+          "tokens": 3328,
+          "tokens_per_second": 33.129824328379314
+        },
+        {
+          "tokens": 3456,
+          "tokens_per_second": 32.80238985345838
+        },
+        {
+          "tokens": 3584,
+          "tokens_per_second": 32.65920982053816
+        },
+        {
+          "tokens": 3712,
+          "tokens_per_second": 32.80723780921286
+        },
+        {
+          "tokens": 3840,
+          "tokens_per_second": 32.83873726704246
+        },
+        {
+          "tokens": 3968,
+          "tokens_per_second": 31.340356021534138
+        }
+      ],
+      "response": "/Users/Shared/projects/local-llm-benchmark/runs/q2-speed-remainder-16k-20261002-1518/raw/16384.response.txt",
+      "display_model": "Q2",
+      "run_id": "q2-speed-remainder-16k-20261002-1518",
+      "source_line": 2,
+      "source_path": "runs/q2-speed-remainder-16k-20261002-1518/results.jsonl",
+      "independently_valid_output": false,
+      "identity": {
+        "revision": "dcc3732f8c93ccf5580bf7a55e4ae639a40f194c",
+        "quantization": "AWQ calibrated affine 2-bit group32; BF16 vision",
+        "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
+        "sampler": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "frequency_penalty": 0.0
+        },
+        "prefill_step_size": 256,
+        "metal_max_ops_per_buffer": null,
+        "metal_max_mb_per_buffer": null,
+        "metal_submission": "default",
+        "weight_sha256": {
+          "model-00001-of-00003.safetensors": "ac770d7bee7bc2c01c4aa212216899a3cb030a0894ebd0cf2f8bcad8c6e7f432",
+          "model-00002-of-00003.safetensors": "2aaef7703afbe46951d068d6543f88ae1c34ba4c675e0572cfdbc2c9bdbeb60f",
+          "model-00003-of-00003.safetensors": "28c0e5954fafb5c4771f32163c5b42a22e081bdbed1801d1e2662a105ce22ca9"
+        }
+      }
+    },
+    {
+      "event": "case_end",
+      "case": "8192-mtp0",
+      "model": "Q4 OptiQ",
+      "target": 8192,
+      "mtp_depth": 0,
+      "actual_prompt_tokens": 8192,
+      "actual_output_tokens": 1290,
+      "cached_tokens": 0,
+      "prefill_seconds": 37.96030408299703,
+      "prefill_tok_s": 215.80438297040186,
+      "decode_seconds": 100.05861212500895,
+      "decode_tok_s": 12.892443464919634,
+      "ttft_seconds": 38.10340454100515,
+      "wall_seconds": 138.01891620800598,
+      "mlx_peak_memory_gb": 21.233125516,
+      "finish_reason": "stop",
+      "terminal_event": true,
+      "output_integrity": true,
+      "actual_rows": 128,
+      "thinking_end_present": true,
+      "resources": {
+        "sample_count": 29,
+        "server_rss_peak_gib": 18.697280883789062,
+        "swap_start_gib": 0.617978515625,
+        "swap_peak_gib": 0.617978515625,
+        "memory_free_min_percent": 72.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "rolling_decode": [
+        {
+          "tokens": 129,
+          "tokens_per_second": 17.052565993079227
+        },
+        {
+          "tokens": 257,
+          "tokens_per_second": 10.222820584356281
+        },
+        {
+          "tokens": 385,
+          "tokens_per_second": 18.861627008055997
+        },
+        {
+          "tokens": 513,
+          "tokens_per_second": 19.943302723476982
+        },
+        {
+          "tokens": 641,
+          "tokens_per_second": 24.440179860917475
+        },
+        {
+          "tokens": 769,
+          "tokens_per_second": 9.19988068643152
+        },
+        {
+          "tokens": 897,
+          "tokens_per_second": 6.101571381055475
+        },
+        {
+          "tokens": 1025,
+          "tokens_per_second": 20.205550034459698
+        },
+        {
+          "tokens": 1153,
+          "tokens_per_second": 21.750943443072966
+        },
+        {
+          "tokens": 1281,
+          "tokens_per_second": 9.133443959777404
+        }
+      ],
+      "drafts_attempted": 0,
+      "accepted_emitted": 0,
+      "time": "2026-10-02T02:13:01.055830+00:00",
+      "display_model": "Q4 OptiQ",
+      "run_id": "qwen-q4-optiq-speed-20261002-0953",
+      "source_line": 4,
+      "source_path": "runs/qwen-q4-optiq-speed-20261002-0953/results.jsonl",
+      "independently_valid_output": true,
+      "identity": {
+        "revision": "a97e1450285cb818b0572a3515f0fc59b8cd7228",
+        "quantization": "OptiQ mixed 4/8-bit, not pure 4-bit; BF16 vision sidecar",
+        "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
+        "sampler": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "frequency_penalty": 0.0
+        },
+        "prefill_step_size": 256,
+        "metal_max_ops_per_buffer": null,
+        "metal_max_mb_per_buffer": null,
+        "metal_submission": "MLX defaults; no Bonsai repair caps",
+        "weight_sha256": null
+      }
+    },
+    {
+      "event": "case_end",
+      "case": "32768-mtp0",
+      "model": "Q4 OptiQ",
+      "target": 32768,
+      "mtp_depth": 0,
+      "actual_prompt_tokens": 32768,
+      "actual_output_tokens": 3422,
+      "cached_tokens": 0,
+      "prefill_seconds": 146.00817637500586,
+      "prefill_tok_s": 224.4257877438248,
+      "decode_seconds": 157.11561858399364,
+      "decode_tok_s": 21.78013892470281,
+      "ttft_seconds": 146.12727491698752,
+      "wall_seconds": 303.1237949589995,
+      "mlx_peak_memory_gb": 23.598318664,
+      "finish_reason": "stop",
+      "terminal_event": true,
+      "output_integrity": true,
+      "actual_rows": 128,
+      "thinking_end_present": true,
+      "resources": {
+        "sample_count": 62,
+        "server_rss_peak_gib": 18.763214111328125,
+        "swap_start_gib": 47.71228515625,
+        "swap_peak_gib": 47.71228515625,
+        "memory_free_min_percent": 81.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "rolling_decode": [
+        {
+          "tokens": 129,
+          "tokens_per_second": 22.199586159829686
+        },
+        {
+          "tokens": 257,
+          "tokens_per_second": 21.9619386175794
+        },
+        {
+          "tokens": 385,
+          "tokens_per_second": 22.09956945062157
+        },
+        {
+          "tokens": 513,
+          "tokens_per_second": 21.86477335067628
+        },
+        {
+          "tokens": 641,
+          "tokens_per_second": 22.061925990285136
+        },
+        {
+          "tokens": 769,
+          "tokens_per_second": 21.927168251476722
+        },
+        {
+          "tokens": 897,
+          "tokens_per_second": 21.944518188657995
+        },
+        {
+          "tokens": 1025,
+          "tokens_per_second": 21.767785065672243
+        },
+        {
+          "tokens": 1153,
+          "tokens_per_second": 22.03504658254151
+        },
+        {
+          "tokens": 1281,
+          "tokens_per_second": 21.756132186988584
+        },
+        {
+          "tokens": 1409,
+          "tokens_per_second": 21.816745600715866
+        },
+        {
+          "tokens": 1537,
+          "tokens_per_second": 21.818763704783382
+        },
+        {
+          "tokens": 1665,
+          "tokens_per_second": 21.846189157767373
+        },
+        {
+          "tokens": 1793,
+          "tokens_per_second": 21.817349103223
+        },
+        {
+          "tokens": 1921,
+          "tokens_per_second": 21.73800286079797
+        },
+        {
+          "tokens": 2049,
+          "tokens_per_second": 21.656803409733566
+        },
+        {
+          "tokens": 2177,
+          "tokens_per_second": 21.770635709676398
+        },
+        {
+          "tokens": 2305,
+          "tokens_per_second": 21.553286116124397
+        },
+        {
+          "tokens": 2433,
+          "tokens_per_second": 21.670064923644752
+        },
+        {
+          "tokens": 2561,
+          "tokens_per_second": 21.397512643999484
+        },
+        {
+          "tokens": 2689,
+          "tokens_per_second": 21.599612000126328
+        },
+        {
+          "tokens": 2817,
+          "tokens_per_second": 21.47500558801434
+        },
+        {
+          "tokens": 2945,
+          "tokens_per_second": 21.7022905054698
+        },
+        {
+          "tokens": 3073,
+          "tokens_per_second": 21.67014976232899
+        },
+        {
+          "tokens": 3201,
+          "tokens_per_second": 21.823212626683194
+        },
+        {
+          "tokens": 3329,
+          "tokens_per_second": 21.479163129351754
+        }
+      ],
+      "drafts_attempted": 0,
+      "accepted_emitted": 0,
+      "time": "2026-10-02T03:10:00.395889+00:00",
+      "display_model": "Q4 OptiQ",
+      "run_id": "q4-speed-remainder-20261002-110447",
+      "source_line": 4,
+      "source_path": "runs/q4-speed-remainder-20261002-110447/results.jsonl",
+      "independently_valid_output": true,
+      "identity": {
+        "revision": "a97e1450285cb818b0572a3515f0fc59b8cd7228",
+        "quantization": "OptiQ mixed 4/8-bit, not pure 4-bit; BF16 vision sidecar",
+        "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
+        "sampler": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "frequency_penalty": 0.0
+        },
+        "prefill_step_size": 256,
+        "metal_max_ops_per_buffer": null,
+        "metal_max_mb_per_buffer": null,
+        "metal_submission": "MLX defaults; no Bonsai repair caps",
+        "weight_sha256": null
+      }
+    },
+    {
+      "event": "case_end",
+      "case": "65536-mtp0",
+      "model": "Q4 OptiQ",
+      "target": 65536,
+      "mtp_depth": 0,
+      "actual_prompt_tokens": 65536,
+      "actual_output_tokens": 1997,
+      "cached_tokens": 0,
+      "prefill_seconds": 388.44467029100633,
+      "prefill_tok_s": 168.71386071767492,
+      "decode_seconds": 131.06075216800673,
+      "decode_tok_s": 15.237208446965468,
+      "ttft_seconds": 388.795512584009,
+      "wall_seconds": 519.5054224590131,
+      "mlx_peak_memory_gb": 25.537152048,
+      "finish_reason": "stop",
+      "terminal_event": true,
+      "output_integrity": true,
+      "actual_rows": 128,
+      "thinking_end_present": true,
+      "resources": {
+        "sample_count": 105,
+        "server_rss_peak_gib": 18.931243896484375,
+        "swap_start_gib": 21.78265625,
+        "swap_peak_gib": 21.78265625,
+        "memory_free_min_percent": 63.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "rolling_decode": [
+        {
+          "tokens": 129,
+          "tokens_per_second": 18.79475754009255
+        },
+        {
+          "tokens": 257,
+          "tokens_per_second": 18.593035582718805
+        },
+        {
+          "tokens": 385,
+          "tokens_per_second": 18.8661257027419
+        },
+        {
+          "tokens": 513,
+          "tokens_per_second": 18.621392709609477
+        },
+        {
+          "tokens": 641,
+          "tokens_per_second": 18.857015866986234
+        },
+        {
+          "tokens": 769,
+          "tokens_per_second": 16.644366178595973
+        },
+        {
+          "tokens": 897,
+          "tokens_per_second": 13.724695773951611
+        },
+        {
+          "tokens": 1025,
+          "tokens_per_second": 16.522551241336764
+        },
+        {
+          "tokens": 1153,
+          "tokens_per_second": 12.173551427134141
+        },
+        {
+          "tokens": 1281,
+          "tokens_per_second": 11.324407397916842
+        },
+        {
+          "tokens": 1409,
+          "tokens_per_second": 16.44666653615673
+        },
+        {
+          "tokens": 1537,
+          "tokens_per_second": 16.109307693702107
+        },
+        {
+          "tokens": 1665,
+          "tokens_per_second": 13.455515840777123
+        },
+        {
+          "tokens": 1793,
+          "tokens_per_second": 12.209591710986818
+        },
+        {
+          "tokens": 1921,
+          "tokens_per_second": 13.11887956793312
+        }
+      ],
+      "drafts_attempted": 0,
+      "accepted_emitted": 0,
+      "time": "2026-10-02T04:41:05.796857+00:00",
+      "display_model": "Q4 OptiQ",
+      "run_id": "q4-speed-remainder-20261002-123214",
+      "source_line": 4,
+      "source_path": "runs/q4-speed-remainder-20261002-123214/results.jsonl",
+      "independently_valid_output": true,
+      "identity": {
+        "revision": "a97e1450285cb818b0572a3515f0fc59b8cd7228",
+        "quantization": "OptiQ mixed 4/8-bit, not pure 4-bit; BF16 vision sidecar",
+        "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
+        "sampler": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "frequency_penalty": 0.0
+        },
+        "prefill_step_size": 256,
+        "metal_max_ops_per_buffer": null,
+        "metal_max_mb_per_buffer": null,
+        "metal_submission": "MLX defaults; no Bonsai repair caps",
+        "weight_sha256": null
+      }
+    },
+    {
+      "event": "case_end",
+      "case": "16384-mtp0",
+      "model": "Q4 OptiQ",
+      "target": 16384,
+      "mtp_depth": 0,
+      "actual_prompt_tokens": 16384,
+      "actual_output_tokens": 2681,
+      "cached_tokens": 0,
+      "prefill_seconds": 72.46845025001676,
+      "prefill_tok_s": 226.08459189447356,
+      "decode_seconds": 123.90099987498252,
+      "decode_tok_s": 21.638243458125107,
+      "ttft_seconds": 72.57917058299063,
+      "wall_seconds": 196.36945012499928,
+      "mlx_peak_memory_gb": 22.050554952,
+      "finish_reason": "stop",
+      "terminal_event": true,
+      "output_integrity": true,
+      "actual_rows": 128,
+      "thinking_end_present": true,
+      "resources": {
+        "sample_count": 40,
+        "server_rss_peak_gib": 18.709854125976562,
+        "swap_start_gib": 8.641416015625,
+        "swap_peak_gib": 8.641416015625,
+        "memory_free_min_percent": 60.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "rolling_decode": [
+        {
+          "tokens": 129,
+          "tokens_per_second": 22.784038978334173
+        },
+        {
+          "tokens": 257,
+          "tokens_per_second": 22.68401805864777
+        },
+        {
+          "tokens": 385,
+          "tokens_per_second": 22.556806033796466
+        },
+        {
+          "tokens": 513,
+          "tokens_per_second": 19.83810901911361
+        },
+        {
+          "tokens": 641,
+          "tokens_per_second": 22.668413306570088
+        },
+        {
+          "tokens": 769,
+          "tokens_per_second": 20.90685597421077
+        },
+        {
+          "tokens": 897,
+          "tokens_per_second": 19.19492642299442
+        },
+        {
+          "tokens": 1025,
+          "tokens_per_second": 19.261631802499362
+        },
+        {
+          "tokens": 1153,
+          "tokens_per_second": 19.504537634541315
+        },
+        {
+          "tokens": 1281,
+          "tokens_per_second": 19.52863854811993
+        },
+        {
+          "tokens": 1409,
+          "tokens_per_second": 22.54160483671588
+        },
+        {
+          "tokens": 1537,
+          "tokens_per_second": 22.62626955411216
+        },
+        {
+          "tokens": 1665,
+          "tokens_per_second": 22.68127873456115
+        },
+        {
+          "tokens": 1793,
+          "tokens_per_second": 22.626231558089746
+        },
+        {
+          "tokens": 1921,
+          "tokens_per_second": 22.512124283585102
+        },
+        {
+          "tokens": 2049,
+          "tokens_per_second": 22.41847141927441
+        },
+        {
+          "tokens": 2177,
+          "tokens_per_second": 22.368964669261054
+        },
+        {
+          "tokens": 2305,
+          "tokens_per_second": 22.428496084448412
+        },
+        {
+          "tokens": 2433,
+          "tokens_per_second": 22.357003869230727
+        },
+        {
+          "tokens": 2561,
+          "tokens_per_second": 22.331305091895242
+        }
+      ],
+      "drafts_attempted": 0,
+      "accepted_emitted": 0,
+      "time": "2026-10-02T07:27:46.045648+00:00",
+      "display_model": "Q4 OptiQ",
+      "run_id": "q4-speed-remainder-16k-20261002-1518",
+      "source_line": 4,
+      "source_path": "runs/q4-speed-remainder-16k-20261002-1518/results.jsonl",
+      "independently_valid_output": true,
+      "identity": {
+        "revision": "a97e1450285cb818b0572a3515f0fc59b8cd7228",
+        "quantization": "OptiQ mixed 4/8-bit, not pure 4-bit; BF16 vision sidecar",
+        "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
+        "sampler": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "frequency_penalty": 0.0
+        },
+        "prefill_step_size": 256,
+        "metal_max_ops_per_buffer": null,
+        "metal_max_mb_per_buffer": null,
+        "metal_submission": "MLX defaults; no Bonsai repair caps",
+        "weight_sha256": null
+      }
+    },
+    {
+      "event": "case_end",
+      "case": "8192-mtp0",
+      "model": "Q8 MLX / OptiQ engine",
+      "target": 8192,
+      "mtp_depth": 0,
+      "actual_prompt_tokens": 8192,
+      "actual_output_tokens": 1388,
+      "cached_tokens": 0,
+      "prefill_seconds": 33.44259587499255,
+      "prefill_tok_s": 244.95706106731242,
+      "decode_seconds": 74.98254858300788,
+      "decode_tok_s": 18.510973902993484,
+      "ttft_seconds": 33.50234316699789,
+      "wall_seconds": 108.42514445800043,
+      "mlx_peak_memory_gb": 30.450943048,
+      "finish_reason": "stop",
+      "terminal_event": true,
+      "output_integrity": true,
+      "actual_rows": 128,
+      "thinking_end_present": true,
+      "resources": {
+        "sample_count": 23,
+        "server_rss_peak_gib": 27.233657836914062,
+        "swap_start_gib": 47.68884765625,
+        "swap_peak_gib": 47.68884765625,
+        "memory_free_min_percent": 78.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "rolling_decode": [
+        {
+          "tokens": 129,
+          "tokens_per_second": 18.538972431051768
+        },
+        {
+          "tokens": 257,
+          "tokens_per_second": 18.715968783218763
+        },
+        {
+          "tokens": 385,
+          "tokens_per_second": 18.446225433935666
+        },
+        {
+          "tokens": 513,
+          "tokens_per_second": 18.465954865417306
+        },
+        {
+          "tokens": 641,
+          "tokens_per_second": 18.518621892721555
+        },
+        {
+          "tokens": 769,
+          "tokens_per_second": 18.47728512816865
+        },
+        {
+          "tokens": 897,
+          "tokens_per_second": 18.50561763986508
+        },
+        {
+          "tokens": 1025,
+          "tokens_per_second": 18.43871235688363
+        },
+        {
+          "tokens": 1153,
+          "tokens_per_second": 18.512217435876995
+        },
+        {
+          "tokens": 1281,
+          "tokens_per_second": 18.48527025942412
+        }
+      ],
+      "drafts_attempted": 0,
+      "accepted_emitted": 0,
+      "time": "2026-10-02T03:12:14.406376+00:00",
+      "display_model": "Q8 MLX",
+      "run_id": "q8-speed-remainder-20261002-110447",
+      "source_line": 4,
+      "source_path": "runs/q8-speed-remainder-20261002-110447/results.jsonl",
+      "independently_valid_output": true,
+      "identity": {
+        "revision": "815b83c0df8ffd1d1b5244cf75fd6ef14fca9ef9",
+        "quantization": "MLX affine 8-bit",
+        "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
+        "sampler": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "frequency_penalty": 0.0
+        },
+        "prefill_step_size": 256,
+        "metal_max_ops_per_buffer": null,
+        "metal_max_mb_per_buffer": null,
+        "metal_submission": "MLX defaults; no Bonsai repair caps",
+        "weight_sha256": null
+      }
+    },
+    {
+      "event": "case_end",
+      "case": "32768-mtp0",
+      "model": "Q8 MLX / OptiQ engine",
+      "target": 32768,
+      "mtp_depth": 0,
+      "actual_prompt_tokens": 32768,
+      "actual_output_tokens": 1605,
+      "cached_tokens": 0,
+      "prefill_seconds": 146.95731591699587,
+      "prefill_tok_s": 222.9763097912591,
+      "decode_seconds": 93.56864637399849,
+      "decode_tok_s": 17.153181778271495,
+      "ttft_seconds": 147.08145462500397,
+      "wall_seconds": 240.52596229099436,
+      "mlx_peak_memory_gb": 32.384369712,
+      "finish_reason": "stop",
+      "terminal_event": true,
+      "output_integrity": true,
+      "actual_rows": 128,
+      "thinking_end_present": true,
+      "resources": {
+        "sample_count": 49,
+        "server_rss_peak_gib": 27.298294067382812,
+        "swap_start_gib": 47.68884765625,
+        "swap_peak_gib": 47.68884765625,
+        "memory_free_min_percent": 68.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "rolling_decode": [
+        {
+          "tokens": 129,
+          "tokens_per_second": 17.165473229358255
+        },
+        {
+          "tokens": 257,
+          "tokens_per_second": 16.99463988870346
+        },
+        {
+          "tokens": 385,
+          "tokens_per_second": 17.225502065771707
+        },
+        {
+          "tokens": 513,
+          "tokens_per_second": 17.210631784101324
+        },
+        {
+          "tokens": 641,
+          "tokens_per_second": 17.123463959178768
+        },
+        {
+          "tokens": 769,
+          "tokens_per_second": 17.076133581782507
+        },
+        {
+          "tokens": 897,
+          "tokens_per_second": 17.24697952584635
+        },
+        {
+          "tokens": 1025,
+          "tokens_per_second": 17.114138624254924
+        },
+        {
+          "tokens": 1153,
+          "tokens_per_second": 17.318172521809913
+        },
+        {
+          "tokens": 1281,
+          "tokens_per_second": 17.086112560482402
+        },
+        {
+          "tokens": 1409,
+          "tokens_per_second": 17.18452164926332
+        },
+        {
+          "tokens": 1537,
+          "tokens_per_second": 17.049887113477414
+        }
+      ],
+      "drafts_attempted": 0,
+      "accepted_emitted": 0,
+      "time": "2026-10-02T03:16:15.449741+00:00",
+      "display_model": "Q8 MLX",
+      "run_id": "q8-speed-remainder-20261002-110447",
+      "source_line": 7,
+      "source_path": "runs/q8-speed-remainder-20261002-110447/results.jsonl",
+      "independently_valid_output": true,
+      "identity": {
+        "revision": "815b83c0df8ffd1d1b5244cf75fd6ef14fca9ef9",
+        "quantization": "MLX affine 8-bit",
+        "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
+        "sampler": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "frequency_penalty": 0.0
+        },
+        "prefill_step_size": 256,
+        "metal_max_ops_per_buffer": null,
+        "metal_max_mb_per_buffer": null,
+        "metal_submission": "MLX defaults; no Bonsai repair caps",
+        "weight_sha256": null
+      }
+    },
+    {
+      "event": "case_end",
+      "case": "65536-mtp0",
+      "model": "Q8 MLX / OptiQ engine",
+      "target": 65536,
+      "mtp_depth": 0,
+      "actual_prompt_tokens": 65536,
+      "actual_output_tokens": 1428,
+      "cached_tokens": 0,
+      "prefill_seconds": 401.4761861670122,
+      "prefill_tok_s": 163.23757736588973,
+      "decode_seconds": 98.80645570799243,
+      "decode_tok_s": 14.452496952428277,
+      "ttft_seconds": 402.14226870800485,
+      "wall_seconds": 500.28264187500463,
+      "mlx_peak_memory_gb": 34.664956964,
+      "finish_reason": "stop",
+      "terminal_event": true,
+      "output_integrity": true,
+      "actual_rows": 128,
+      "thinking_end_present": true,
+      "resources": {
+        "sample_count": 101,
+        "server_rss_peak_gib": 27.472183227539062,
+        "swap_start_gib": 21.67328125,
+        "swap_peak_gib": 21.67328125,
+        "memory_free_min_percent": 61.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "rolling_decode": [
+        {
+          "tokens": 129,
+          "tokens_per_second": 14.254703212270126
+        },
+        {
+          "tokens": 257,
+          "tokens_per_second": 14.566266719751852
+        },
+        {
+          "tokens": 385,
+          "tokens_per_second": 14.878579818649808
+        },
+        {
+          "tokens": 513,
+          "tokens_per_second": 14.68538267060768
+        },
+        {
+          "tokens": 641,
+          "tokens_per_second": 14.849733387103639
+        },
+        {
+          "tokens": 769,
+          "tokens_per_second": 14.635870337092177
+        },
+        {
+          "tokens": 897,
+          "tokens_per_second": 14.745918111906535
+        },
+        {
+          "tokens": 1025,
+          "tokens_per_second": 13.688358740620204
+        },
+        {
+          "tokens": 1153,
+          "tokens_per_second": 14.482883141507811
+        },
+        {
+          "tokens": 1281,
+          "tokens_per_second": 14.50572671113969
+        },
+        {
+          "tokens": 1409,
+          "tokens_per_second": 14.593746163621926
+        }
+      ],
+      "drafts_attempted": 0,
+      "accepted_emitted": 0,
+      "time": "2026-10-02T04:50:04.561814+00:00",
+      "display_model": "Q8 MLX",
+      "run_id": "q8-speed-remainder-20261002-123214",
+      "source_line": 4,
+      "source_path": "runs/q8-speed-remainder-20261002-123214/results.jsonl",
+      "independently_valid_output": true,
+      "identity": {
+        "revision": "815b83c0df8ffd1d1b5244cf75fd6ef14fca9ef9",
+        "quantization": "MLX affine 8-bit",
+        "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
+        "sampler": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "frequency_penalty": 0.0
+        },
+        "prefill_step_size": 256,
+        "metal_max_ops_per_buffer": null,
+        "metal_max_mb_per_buffer": null,
+        "metal_submission": "MLX defaults; no Bonsai repair caps",
+        "weight_sha256": null
+      }
+    },
+    {
+      "event": "case_end",
+      "case": "16384-mtp0",
+      "model": "Q8 MLX / OptiQ engine",
+      "target": 16384,
+      "mtp_depth": 0,
+      "actual_prompt_tokens": 16384,
+      "actual_output_tokens": 1455,
+      "cached_tokens": 0,
+      "prefill_seconds": 69.57550416700542,
+      "prefill_tok_s": 235.48517824136349,
+      "decode_seconds": 82.35414299901458,
+      "decode_tok_s": 17.66759930969605,
+      "ttft_seconds": 69.70493045801413,
+      "wall_seconds": 151.92964716602,
+      "mlx_peak_memory_gb": 31.037932592,
+      "finish_reason": "stop",
+      "terminal_event": true,
+      "output_integrity": true,
+      "actual_rows": 128,
+      "thinking_end_present": true,
+      "resources": {
+        "sample_count": 32,
+        "server_rss_peak_gib": 27.233688354492188,
+        "swap_start_gib": 8.633603515625,
+        "swap_peak_gib": 8.633603515625,
+        "memory_free_min_percent": 64.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "rolling_decode": [
+        {
+          "tokens": 129,
+          "tokens_per_second": 17.669054909826148
+        },
+        {
+          "tokens": 257,
+          "tokens_per_second": 17.777498461178897
+        },
+        {
+          "tokens": 385,
+          "tokens_per_second": 17.741639145496286
+        },
+        {
+          "tokens": 513,
+          "tokens_per_second": 17.550644707671918
+        },
+        {
+          "tokens": 641,
+          "tokens_per_second": 17.61612253386161
+        },
+        {
+          "tokens": 769,
+          "tokens_per_second": 17.61620567059443
+        },
+        {
+          "tokens": 897,
+          "tokens_per_second": 17.593272203639945
+        },
+        {
+          "tokens": 1025,
+          "tokens_per_second": 17.522503298495565
+        },
+        {
+          "tokens": 1153,
+          "tokens_per_second": 17.76065005555666
+        },
+        {
+          "tokens": 1281,
+          "tokens_per_second": 17.762940479950576
+        },
+        {
+          "tokens": 1409,
+          "tokens_per_second": 17.747953205167736
+        }
+      ],
+      "drafts_attempted": 0,
+      "accepted_emitted": 0,
+      "time": "2026-10-02T07:30:43.451634+00:00",
+      "display_model": "Q8 MLX",
+      "run_id": "q8-speed-remainder-16k-20261002-1518",
+      "source_line": 4,
+      "source_path": "runs/q8-speed-remainder-16k-20261002-1518/results.jsonl",
+      "independently_valid_output": true,
+      "identity": {
+        "revision": "815b83c0df8ffd1d1b5244cf75fd6ef14fca9ef9",
+        "quantization": "MLX affine 8-bit",
+        "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
+        "sampler": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0,
+          "frequency_penalty": 0.0
+        },
+        "prefill_step_size": 256,
+        "metal_max_ops_per_buffer": null,
+        "metal_max_mb_per_buffer": null,
+        "metal_submission": "MLX defaults; no Bonsai repair caps",
+        "weight_sha256": null
+      }
+    }
+  ],
+  "dflash_cross_quant_8k": [
+    {
+      "actual_prompt_tokens": 8192,
+      "actual_output_tokens": 1024,
+      "ar_prefill_tok_s": 245.48502791953408,
+      "dflash_prefill_tok_s": 249.8408479410896,
+      "ar_decode_tok_s": 33.341462665687494,
+      "dflash_decode_tok_s": 24.186091948443142,
+      "decode_speedup": 0.7254058464967595,
+      "end_to_end_speedup": 0.8529064574573277,
+      "ar_ttft_seconds": 33.39547479202156,
+      "dflash_ttft_seconds": 32.81337150000036,
+      "ar_peak_memory_gb": 13.695254626,
+      "dflash_peak_memory_gb": 15.161601548,
+      "acceptance_rate": 0.44061650045330913,
+      "completion_tokens_per_round": 1.903345724907063,
+      "model": "Q2",
+      "run_id": "qwen38-q2-dflash2-bounded-20261004-2228"
+    },
+    {
+      "actual_prompt_tokens": 8192,
+      "actual_output_tokens": 1024,
+      "ar_prefill_tok_s": 260.8096204399781,
+      "dflash_prefill_tok_s": 262.37734196845696,
+      "ar_decode_tok_s": 26.2262282387514,
+      "dflash_decode_tok_s": 12.892414688375972,
+      "decode_speedup": 0.49158478188359445,
+      "end_to_end_speedup": 0.6368485577081806,
+      "ar_ttft_seconds": 31.437193584017223,
+      "dflash_ttft_seconds": 31.24729387499974,
+      "ar_peak_memory_gb": 22.995337302,
+      "dflash_peak_memory_gb": 24.462111398,
+      "acceptance_rate": 0.79490022172949,
+      "completion_tokens_per_round": 3.3355048859934855,
+      "model": "Q4 OptiQ",
+      "run_id": "qwen38-q4-optiq-dflash2-bounded-20261004-2228"
+    },
+    {
+      "actual_prompt_tokens": 8192,
+      "actual_output_tokens": 1024,
+      "ar_prefill_tok_s": 311.0840658740691,
+      "dflash_prefill_tok_s": 308.96455255940447,
+      "ar_decode_tok_s": 33.64360229219802,
+      "dflash_decode_tok_s": 41.94554433016933,
+      "decode_speedup": 1.2467613891600584,
+      "end_to_end_speedup": 1.1138252787157215,
+      "ar_ttft_seconds": 26.360460791998776,
+      "dflash_ttft_seconds": 26.53787991599529,
+      "ar_peak_memory_gb": 12.8489013,
+      "dflash_peak_memory_gb": 14.418558808,
+      "acceptance_rate": 0.8215488215488216,
+      "completion_tokens_per_round": 3.506849315068493,
+      "model": "Bonsai",
+      "run_id": "qwen38-bonsai-dflash2-bounded-20261004-2235"
+    },
+    {
+      "actual_prompt_tokens": 8192,
+      "actual_output_tokens": 1276,
+      "ar_prefill_tok_s": 249.14356455664057,
+      "dflash_prefill_tok_s": 252.13809857375858,
+      "ar_decode_tok_s": 18.63184847284635,
+      "dflash_decode_tok_s": 41.35612558849066,
+      "decode_speedup": 2.2196469474707343,
+      "ar_ttft_seconds": 32.907829665986355,
+      "dflash_ttft_seconds": 32.52405837501283,
+      "ar_peak_memory_gb": 32.074153044,
+      "dflash_peak_memory_gb": 33.597583418,
+      "acceptance_rate": 0.95489443378119,
+      "completion_tokens_per_round": 4.540925266903915,
+      "model": "Q8 MLX",
+      "run_id": "qwen38-q8-dflash2-long-context-20261004-134109"
+    }
+  ],
+  "dflash_q8_long_context": [
+    {
+      "actual_prompt_tokens": 8192,
+      "actual_output_tokens": 1276,
+      "ar_prefill_tok_s": 249.14356455664057,
+      "dflash_prefill_tok_s": 252.13809857375858,
+      "ar_decode_tok_s": 18.63184847284635,
+      "dflash_decode_tok_s": 41.35612558849066,
+      "decode_speedup": 2.2196469474707343,
+      "ar_ttft_seconds": 32.907829665986355,
+      "dflash_ttft_seconds": 32.52405837501283,
+      "ar_peak_memory_gb": 32.074153044,
+      "dflash_peak_memory_gb": 33.597583418,
+      "acceptance_rate": 0.95489443378119,
+      "completion_tokens_per_round": 4.540925266903915,
+      "end_to_end_speedup": 1.5987900271454667,
+      "target": 8192,
+      "run_id": "qwen38-q8-dflash2-long-context-20261004-134109"
+    },
+    {
+      "actual_prompt_tokens": 16384,
+      "actual_output_tokens": 1281,
+      "ar_prefill_tok_s": 243.47491035981665,
+      "dflash_prefill_tok_s": 244.16073149094802,
+      "ar_decode_tok_s": 17.88291573444417,
+      "dflash_decode_tok_s": 38.229633377876674,
+      "decode_speedup": 2.137774060202209,
+      "ar_ttft_seconds": 67.3435122090159,
+      "dflash_ttft_seconds": 67.1456935830065,
+      "ar_peak_memory_gb": 32.738457642,
+      "dflash_peak_memory_gb": 35.08277502,
+      "acceptance_rate": 0.9598470363288719,
+      "completion_tokens_per_round": 4.624548736462094,
+      "end_to_end_speedup": 1.380041134415783,
+      "target": 16384,
+      "run_id": "qwen38-q8-dflash2-long-context-20261004-134109"
+    },
+    {
+      "actual_prompt_tokens": 32768,
+      "actual_output_tokens": 1276,
+      "ar_prefill_tok_s": 226.2834622159786,
+      "dflash_prefill_tok_s": 217.82269874397946,
+      "ar_decode_tok_s": 17.178623028227936,
+      "dflash_decode_tok_s": 33.78158110836524,
+      "decode_speedup": 1.9664894591874622,
+      "ar_ttft_seconds": 144.87377866599127,
+      "dflash_ttft_seconds": 150.494767458993,
+      "ar_peak_memory_gb": 34.244802602,
+      "dflash_peak_memory_gb": 37.987682514,
+      "acceptance_rate": 0.9576923076923077,
+      "completion_tokens_per_round": 4.557142857142857,
+      "end_to_end_speedup": 1.1635324864958585,
+      "target": 32768,
+      "run_id": "qwen38-q8-dflash2-long-context-20261004-134109"
+    },
+    {
+      "actual_prompt_tokens": 65536,
+      "actual_output_tokens": 1276,
+      "ar_prefill_tok_s": 181.80444670882125,
+      "dflash_prefill_tok_s": 186.85409486305517,
+      "ar_decode_tok_s": 15.6683684142697,
+      "dflash_decode_tok_s": 26.70317523668738,
+      "decode_speedup": 1.7042728719837807,
+      "ar_ttft_seconds": 360.57831970899133,
+      "dflash_ttft_seconds": 350.84152899999754,
+      "ar_peak_memory_gb": 37.26285009,
+      "dflash_peak_memory_gb": 43.857642246,
+      "acceptance_rate": 0.9558541266794626,
+      "completion_tokens_per_round": 4.557142857142857,
+      "end_to_end_speedup": 1.108498115115498,
+      "target": 65536,
+      "run_id": "qwen38-q8-dflash2-long-context-20261004-134109"
+    }
+  ],
+  "diagnostics": [
+    {
+      "case": "count-thinking1",
+      "model": "q2",
+      "thinking": true,
+      "actual_prompt_tokens": 72,
+      "actual_output_tokens": 199,
+      "finish_reason": "stop",
+      "wall_seconds": 12.43328716699034,
+      "score": {
+        "answer": "```python#Afewexamplesofintegerlists,separatedbycommas,withashortprose#explanationandanoteinthesamewayforclarityandcorrectness.#Examplesinclude:[\"Apple\",\"Giant\",\"Cubic\",\"Dough\"]or[\"Python\",\"S\",\"A\",\"L\",\"R\"]#Thelistcouldalsobearangeofcolorsorasequenceofnumbers.```No,let'sdothelistinthemiddle;theuserisaskingfortheexactlistofvaluesfrom1to10,comma-separated—thatisexactlywhattheyhaveinmind(andashortprosesentence).Theuser'spromptsaystooutputthenumbersfrom1to10comma-separatedandoutputonlythatlist—meaningnocommentarybeyondwhat'sneededandnoexplanationtextbeyondthattoomuch.Tointerpretthelist:10numberseach,comma-separated,orsomethingsimilar.```",
+        "expected": "1,2,3,4,5,6,7,8,9,10",
+        "pass": false,
+        "thinking_closed": false
+      },
+      "resources": {
+        "sample_count": 4,
+        "server_rss_peak_gib": 10.597076416015625,
+        "swap_start_gib": 9.071591796875,
+        "swap_peak_gib": 9.071591796875,
+        "memory_free_min_percent": 79.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "display_model": "Q2 · 思考开",
+      "source_run": "q2-short-diagnosis-20261002-1302-q2",
+      "status": "fail"
+    },
+    {
+      "case": "format-thinking1",
+      "model": "q2",
+      "thinking": true,
+      "actual_prompt_tokens": 90,
+      "actual_output_tokens": 2,
+      "finish_reason": "stop",
+      "wall_seconds": 0.6202309170039371,
+      "score": {
+        "answer": "",
+        "expected": "ROW 001 | RETAIN\nROW 002 | RETAIN\nROW 003 | RETAIN",
+        "pass": false,
+        "thinking_closed": true
+      },
+      "resources": {
+        "sample_count": 2,
+        "server_rss_peak_gib": 10.597152709960938,
+        "swap_start_gib": 9.071591796875,
+        "swap_peak_gib": 9.071591796875,
+        "memory_free_min_percent": 79.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "display_model": "Q2 · 思考开",
+      "source_run": "q2-short-diagnosis-20261002-1302-q2",
+      "status": "fail"
+    },
+    {
+      "case": "count-thinking0",
+      "model": "q2",
+      "thinking": false,
+      "actual_prompt_tokens": 32,
+      "actual_output_tokens": 21,
+      "finish_reason": "stop",
+      "wall_seconds": 1.866685624991078,
+      "score": {
+        "answer": "1,2,3,4,5,6,7,8,9,10",
+        "expected": "1,2,3,4,5,6,7,8,9,10",
+        "pass": true,
+        "thinking_closed": false
+      },
+      "resources": {
+        "sample_count": 2,
+        "server_rss_peak_gib": 10.594314575195312,
+        "swap_start_gib": 9.055966796875,
+        "swap_peak_gib": 9.055966796875,
+        "memory_free_min_percent": 79.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "display_model": "Q2 · 思考关",
+      "source_run": "q2-short-diagnosis-followup-20261002-1310-q2",
+      "status": "pass"
+    },
+    {
+      "case": "format-thinking0",
+      "model": "q2",
+      "thinking": false,
+      "actual_prompt_tokens": 50,
+      "actual_output_tokens": 27,
+      "finish_reason": "stop",
+      "wall_seconds": 1.7847786659840494,
+      "score": {
+        "answer": "ROW 001 | RETAIN\nROW 002 | RETAIN\nROW 003 | RETAIN",
+        "expected": "ROW 001 | RETAIN\nROW 002 | RETAIN\nROW 003 | RETAIN",
+        "pass": true,
+        "thinking_closed": false
+      },
+      "resources": {
+        "sample_count": 2,
+        "server_rss_peak_gib": 10.594512939453125,
+        "swap_start_gib": 9.055966796875,
+        "swap_peak_gib": 9.055966796875,
+        "memory_free_min_percent": 79.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "display_model": "Q2 · 思考关",
+      "source_run": "q2-short-diagnosis-followup-20261002-1310-q2",
+      "status": "pass"
+    },
+    {
+      "case": "arithmetic-thinking0",
+      "model": "q2",
+      "thinking": false,
+      "actual_prompt_tokens": 31,
+      "actual_output_tokens": 244,
+      "finish_reason": "stop",
+      "wall_seconds": 15.866970584000228,
+      "score": {
+        "answer": "To determine the result, I need to evaluate the expression step by step, adhering to standard order of operations (performing the multiplication before the addition).\n\n1.  **Multiply**: Calculate `17 * 23`.\n    *   $17 \\times 23 = 391$\n2.  **Add**: Take the result from the multiplication and add 9.\n    *   $391 + 9 = 399$\n\nThe question specifically asks for the integer result of the calculation.\n\nTo find the final answer for the calculation `17 * 23 + 9`, we follow the logic of arithmetic operations where multiplication is evaluated first, and then addition:\n\n1.  Calculate `17 * 23`:\n    $$ 17 \\times 23 = 391 $$\n2.  Add 9 to the result:\n    $$ 391 + 9 = 399 $$\n\nSince `399` is the integer value of the final expression:\n\n```json\n{'instrument': 'calculator', 'result': 399}\n```",
+        "expected": "400",
+        "pass": false,
+        "thinking_closed": false
+      },
+      "resources": {
+        "sample_count": 5,
+        "server_rss_peak_gib": 10.594680786132812,
+        "swap_start_gib": 9.055966796875,
+        "swap_peak_gib": 9.055966796875,
+        "memory_free_min_percent": 75.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "display_model": "Q2 · 思考关",
+      "source_run": "q2-short-diagnosis-followup-20261002-1310-q2",
+      "status": "fail"
+    },
+    {
+      "case": "count-thinking1",
+      "model": "bonsai",
+      "thinking": true,
+      "actual_prompt_tokens": 72,
+      "actual_output_tokens": 81,
+      "finish_reason": "stop",
+      "wall_seconds": 8.97155504100374,
+      "score": {
+        "answer": "1,2,3,4,5,6,7,8,9,10",
+        "expected": "1,2,3,4,5,6,7,8,9,10",
+        "pass": true,
+        "thinking_closed": true
+      },
+      "resources": {
+        "sample_count": 3,
+        "server_rss_peak_gib": 8.337371826171875,
+        "swap_start_gib": 9.055966796875,
+        "swap_peak_gib": 9.055966796875,
+        "memory_free_min_percent": 80.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "display_model": "Bonsai · 思考开",
+      "source_run": "q2-short-diagnosis-followup-20261002-1310-bonsai",
+      "status": "pass"
+    },
+    {
+      "case": "format-thinking1",
+      "model": "bonsai",
+      "thinking": true,
+      "actual_prompt_tokens": 90,
+      "actual_output_tokens": 89,
+      "finish_reason": "stop",
+      "wall_seconds": 9.629869707976468,
+      "score": {
+        "answer": "ROW 001 | RETAIN\nROW 002 | RETAIN\nROW 003 | RETAIN",
+        "expected": "ROW 001 | RETAIN\nROW 002 | RETAIN\nROW 003 | RETAIN",
+        "pass": true,
+        "thinking_closed": true
+      },
+      "resources": {
+        "sample_count": 3,
+        "server_rss_peak_gib": 8.337478637695312,
+        "swap_start_gib": 9.055966796875,
+        "swap_peak_gib": 9.055966796875,
+        "memory_free_min_percent": 80.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "display_model": "Bonsai · 思考开",
+      "source_run": "q2-short-diagnosis-followup-20261002-1310-bonsai",
+      "status": "pass"
+    },
+    {
+      "case": "arithmetic-thinking1",
+      "model": "bonsai",
+      "thinking": true,
+      "actual_prompt_tokens": 71,
+      "actual_output_tokens": 73,
+      "finish_reason": "stop",
+      "wall_seconds": 7.9551940000092145,
+      "score": {
+        "answer": "400",
+        "expected": "400",
+        "pass": true,
+        "thinking_closed": true
+      },
+      "resources": {
+        "sample_count": 3,
+        "server_rss_peak_gib": 8.337570190429688,
+        "swap_start_gib": 9.055966796875,
+        "swap_peak_gib": 9.055966796875,
+        "memory_free_min_percent": 80.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "display_model": "Bonsai · 思考开",
+      "source_run": "q2-short-diagnosis-followup-20261002-1310-bonsai",
+      "status": "pass"
+    },
+    {
+      "case": "count-thinking1",
+      "model": "q8",
+      "thinking": true,
+      "actual_prompt_tokens": 72,
+      "actual_output_tokens": 93,
+      "finish_reason": "stop",
+      "wall_seconds": 9.582279749971349,
+      "score": {
+        "answer": "1,2,3,4,5,6,7,8,9,10",
+        "expected": "1,2,3,4,5,6,7,8,9,10",
+        "pass": true,
+        "thinking_closed": true
+      },
+      "resources": {
+        "sample_count": 3,
+        "server_rss_peak_gib": 26.260955810546875,
+        "swap_start_gib": 9.055966796875,
+        "swap_peak_gib": 9.055966796875,
+        "memory_free_min_percent": 65.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "display_model": "Q8 · 思考开",
+      "source_run": "q2-short-diagnosis-followup-20261002-1310-q8",
+      "status": "pass"
+    },
+    {
+      "case": "format-thinking1",
+      "model": "q8",
+      "thinking": true,
+      "actual_prompt_tokens": 90,
+      "actual_output_tokens": 78,
+      "finish_reason": "stop",
+      "wall_seconds": 7.1013800840009935,
+      "score": {
+        "answer": "ROW 001 | RETAIN\nROW 002 | RETAIN\nROW 003 | RETAIN",
+        "expected": "ROW 001 | RETAIN\nROW 002 | RETAIN\nROW 003 | RETAIN",
+        "pass": true,
+        "thinking_closed": true
+      },
+      "resources": {
+        "sample_count": 3,
+        "server_rss_peak_gib": 26.261062622070312,
+        "swap_start_gib": 9.055966796875,
+        "swap_peak_gib": 9.055966796875,
+        "memory_free_min_percent": 61.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "display_model": "Q8 · 思考开",
+      "source_run": "q2-short-diagnosis-followup-20261002-1310-q8",
+      "status": "pass"
+    },
+    {
+      "case": "arithmetic-thinking1",
+      "model": "q8",
+      "thinking": true,
+      "actual_prompt_tokens": 71,
+      "actual_output_tokens": 39,
+      "finish_reason": "stop",
+      "wall_seconds": 3.737643458007369,
+      "score": {
+        "answer": "400",
+        "expected": "400",
+        "pass": true,
+        "thinking_closed": true
+      },
+      "resources": {
+        "sample_count": 2,
+        "server_rss_peak_gib": 26.261154174804688,
+        "swap_start_gib": 9.055966796875,
+        "swap_peak_gib": 9.055966796875,
+        "memory_free_min_percent": 61.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "display_model": "Q8 · 思考开",
+      "source_run": "q2-short-diagnosis-followup-20261002-1310-q8",
+      "status": "pass"
+    },
+    {
+      "display_model": "Q2 · 思考开",
+      "case": "arithmetic-thinking1",
+      "status": "interrupted",
+      "source_run": "q2-short-diagnosis-20261002-1302-q2"
+    }
+  ],
+  "mtp": {
+    "Q4 OptiQ": {
+      "passed": true,
+      "model": "q4",
+      "run_id": "q4-mtp-single-trim-pair-20261002-1737",
+      "actual_drafts_accepted": 440,
+      "drafts_attempted": 938,
+      "prompt_sha256": "bbf20982d1a945117620120f243fce5ed554b9d018b37ba97a4513a72c0c9166",
+      "cases": [
+        {
+          "event": "case_end",
+          "case": "8192-mtp0",
+          "model": "Q4 OptiQ",
+          "target": 8192,
+          "mtp_depth": 0,
+          "actual_prompt_tokens": 8192,
+          "actual_output_tokens": 1290,
+          "cached_tokens": 0,
+          "prefill_seconds": 53.01041137499851,
+          "prefill_tok_s": 154.53568058639178,
+          "decode_seconds": 86.68821866699727,
+          "decode_tok_s": 14.880914844442533,
+          "ttft_seconds": 53.099618749984074,
+          "wall_seconds": 139.69863004199578,
+          "mlx_peak_memory_gb": 21.345388632,
+          "finish_reason": "stop",
+          "terminal_event": true,
+          "output_integrity": true,
+          "actual_rows": 128,
+          "thinking_end_present": true,
+          "resources": {
+            "sample_count": 29,
+            "server_rss_peak_gib": 18.702499389648438,
+            "swap_start_gib": 8.544189453125,
+            "swap_peak_gib": 8.544189453125,
+            "memory_free_min_percent": 52.0,
+            "pressure_peak": 1,
+            "safety_reason": null
+          },
+          "rolling_decode": [
+            {
+              "tokens": 129,
+              "tokens_per_second": 8.580381734920323
+            },
+            {
+              "tokens": 257,
+              "tokens_per_second": 17.50385012059879
+            },
+            {
+              "tokens": 385,
+              "tokens_per_second": 17.511864874355936
+            },
+            {
+              "tokens": 513,
+              "tokens_per_second": 21.112858640309856
+            },
+            {
+              "tokens": 641,
+              "tokens_per_second": 24.02949526680047
+            },
+            {
+              "tokens": 769,
+              "tokens_per_second": 17.97178296777975
+            },
+            {
+              "tokens": 897,
+              "tokens_per_second": 18.929630920021964
+            },
+            {
+              "tokens": 1025,
+              "tokens_per_second": 19.279168337402783
+            },
+            {
+              "tokens": 1153,
+              "tokens_per_second": 23.871574290267912
+            },
+            {
+              "tokens": 1281,
+              "tokens_per_second": 7.027389235822699
+            }
+          ],
+          "drafts_attempted": 0,
+          "accepted_emitted": 0,
+          "time": "2026-10-02T09:39:29.184513+00:00"
+        },
+        {
+          "event": "case_end",
+          "case": "8192-mtp1",
+          "model": "Q4 OptiQ",
+          "target": 8192,
+          "mtp_depth": 1,
+          "actual_prompt_tokens": 8192,
+          "actual_output_tokens": 1379,
+          "cached_tokens": 0,
+          "prefill_seconds": 40.13567708301707,
+          "prefill_tok_s": 204.1076816283821,
+          "decode_seconds": 70.82375529198907,
+          "decode_tok_s": 19.470868133364565,
+          "ttft_seconds": 40.28633366600843,
+          "wall_seconds": 110.95943237500614,
+          "mlx_peak_memory_gb": 21.585914206,
+          "finish_reason": "stop",
+          "terminal_event": true,
+          "output_integrity": true,
+          "actual_rows": 128,
+          "thinking_end_present": true,
+          "resources": {
+            "sample_count": 24,
+            "server_rss_peak_gib": 18.706924438476562,
+            "swap_start_gib": 8.544189453125,
+            "swap_peak_gib": 8.544189453125,
+            "memory_free_min_percent": 51.0,
+            "pressure_peak": 1,
+            "safety_reason": null
+          },
+          "rolling_decode": [
+            {
+              "tokens": 129,
+              "tokens_per_second": 21.396227243833916
+            },
+            {
+              "tokens": 257,
+              "tokens_per_second": 18.13294198289247
+            },
+            {
+              "tokens": 385,
+              "tokens_per_second": 19.36840904291533
+            },
+            {
+              "tokens": 513,
+              "tokens_per_second": 21.502344300343342
+            },
+            {
+              "tokens": 641,
+              "tokens_per_second": 21.317380528511872
+            },
+            {
+              "tokens": 769,
+              "tokens_per_second": 20.19961214745962
+            },
+            {
+              "tokens": 897,
+              "tokens_per_second": 16.77564876894339
+            },
+            {
+              "tokens": 1025,
+              "tokens_per_second": 16.403317773186064
+            },
+            {
+              "tokens": 1153,
+              "tokens_per_second": 20.1083648421524
+            },
+            {
+              "tokens": 1281,
+              "tokens_per_second": 20.74298957849674
+            }
+          ],
+          "drafts_attempted": 938,
+          "accepted_emitted": 440,
+          "time": "2026-10-02T09:41:20.297153+00:00"
+        }
+      ],
+      "decode_change_percent": 30.84456390553305,
+      "snapshot_sha256": "d179dcfa157777b8771b4aaa3ab4820036e1b0fc67131989c17c6b9e8d481a01",
+      "sampling_wrapper_sha256": "1d379ddb15dce8a7fe65937d3fc6428ff88b6bf6494385366d504c81c51d4a66",
+      "scope": "8K direct engine pair; HTTP tools/cache still require current-runtime sanity"
+    },
+    "Q8 MLX": {
+      "passed": true,
+      "model": "q8",
+      "run_id": "q8-mtp-single-trim-pair-20261002-1745",
+      "actual_drafts_accepted": 467,
+      "drafts_attempted": 938,
+      "prompt_sha256": "bbf20982d1a945117620120f243fce5ed554b9d018b37ba97a4513a72c0c9166",
+      "cases": [
+        {
+          "event": "case_end",
+          "case": "8192-mtp0",
+          "model": "Q8 MLX / OptiQ engine",
+          "target": 8192,
+          "mtp_depth": 0,
+          "actual_prompt_tokens": 8192,
+          "actual_output_tokens": 1388,
+          "cached_tokens": 0,
+          "prefill_seconds": 33.10968175000744,
+          "prefill_tok_s": 247.42007675740223,
+          "decode_seconds": 75.69576212498941,
+          "decode_tok_s": 18.336561533103055,
+          "ttft_seconds": 33.1857908340171,
+          "wall_seconds": 108.80544387499685,
+          "mlx_peak_memory_gb": 30.450943048,
+          "finish_reason": "stop",
+          "terminal_event": true,
+          "output_integrity": true,
+          "actual_rows": 128,
+          "thinking_end_present": true,
+          "resources": {
+            "sample_count": 23,
+            "server_rss_peak_gib": 27.227569580078125,
+            "swap_start_gib": 8.544189453125,
+            "swap_peak_gib": 8.544189453125,
+            "memory_free_min_percent": 54.0,
+            "pressure_peak": 1,
+            "safety_reason": null
+          },
+          "rolling_decode": [
+            {
+              "tokens": 129,
+              "tokens_per_second": 18.473655470699967
+            },
+            {
+              "tokens": 257,
+              "tokens_per_second": 18.289073706401492
+            },
+            {
+              "tokens": 385,
+              "tokens_per_second": 18.384471176452355
+            },
+            {
+              "tokens": 513,
+              "tokens_per_second": 18.333622881361784
+            },
+            {
+              "tokens": 641,
+              "tokens_per_second": 18.351798235525898
+            },
+            {
+              "tokens": 769,
+              "tokens_per_second": 18.32391791117717
+            },
+            {
+              "tokens": 897,
+              "tokens_per_second": 18.282696334964147
+            },
+            {
+              "tokens": 1025,
+              "tokens_per_second": 18.348556671581818
+            },
+            {
+              "tokens": 1153,
+              "tokens_per_second": 18.257088365659275
+            },
+            {
+              "tokens": 1281,
+              "tokens_per_second": 18.293945364173922
+            }
+          ],
+          "drafts_attempted": 0,
+          "accepted_emitted": 0,
+          "time": "2026-10-02T09:47:11.915821+00:00"
+        },
+        {
+          "event": "case_end",
+          "case": "8192-mtp1",
+          "model": "Q8 MLX / OptiQ engine",
+          "target": 8192,
+          "mtp_depth": 1,
+          "actual_prompt_tokens": 8192,
+          "actual_output_tokens": 1405,
+          "cached_tokens": 0,
+          "prefill_seconds": 34.3066737500194,
+          "prefill_tok_s": 238.78735839248677,
+          "decode_seconds": 87.66638837498613,
+          "decode_tok_s": 16.026666845110835,
+          "ttft_seconds": 34.41738304201863,
+          "wall_seconds": 121.97306212500553,
+          "mlx_peak_memory_gb": 30.739884382,
+          "finish_reason": "stop",
+          "terminal_event": true,
+          "output_integrity": true,
+          "actual_rows": 128,
+          "thinking_end_present": true,
+          "resources": {
+            "sample_count": 26,
+            "server_rss_peak_gib": 27.230819702148438,
+            "swap_start_gib": 8.544189453125,
+            "swap_peak_gib": 8.544189453125,
+            "memory_free_min_percent": 52.0,
+            "pressure_peak": 1,
+            "safety_reason": null
+          },
+          "rolling_decode": [
+            {
+              "tokens": 129,
+              "tokens_per_second": 19.978956670695137
+            },
+            {
+              "tokens": 257,
+              "tokens_per_second": 20.05644426503996
+            },
+            {
+              "tokens": 385,
+              "tokens_per_second": 20.329526268902388
+            },
+            {
+              "tokens": 513,
+              "tokens_per_second": 21.010583916364595
+            },
+            {
+              "tokens": 641,
+              "tokens_per_second": 18.687969606481513
+            },
+            {
+              "tokens": 769,
+              "tokens_per_second": 18.676147712649446
+            },
+            {
+              "tokens": 897,
+              "tokens_per_second": 7.605889110353104
+            },
+            {
+              "tokens": 1025,
+              "tokens_per_second": 15.12281259738995
+            },
+            {
+              "tokens": 1153,
+              "tokens_per_second": 15.440172554936131
+            },
+            {
+              "tokens": 1281,
+              "tokens_per_second": 15.301882379015279
+            }
+          ],
+          "drafts_attempted": 938,
+          "accepted_emitted": 467,
+          "time": "2026-10-02T09:49:14.025811+00:00"
+        }
+      ],
+      "decode_change_percent": -12.597207408936285,
+      "snapshot_sha256": "665a6093d0380a660e4f2732bcf04413ac30008abd56af095dadeaa4ec91466f",
+      "sampling_wrapper_sha256": "5adeda565dd6865a9cfeaaf2134974f3225668d7debcf2501abb04ca9921bccf",
+      "scope": "8K direct engine pair; HTTP tools/cache still require current-runtime sanity"
+    }
+  }
+}

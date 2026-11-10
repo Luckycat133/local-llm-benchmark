@@ -125,41 +125,61 @@ def bars(data, key, title, unit, name):
     ax = fig.add_axes([.08, .23, .86, .55])
     maximum = max(r[key] for r in data)
     minimum = min(r[key] for r in data)
-    span = maximum-minimum
+    span = maximum - minimum
     if key in ('prefill_tok_s', 'decode_tok_s'):
-        step = 10 if key=='prefill_tok_s' else 5
-        lower = max(0, math.floor((minimum-span*.06)/step)*step)
-        upper = math.ceil((maximum+span*.13)/step)*step
+        step = 10 if key == 'prefill_tok_s' else 5
+        lower = max(0, math.floor((minimum - span * .08) / step) * step)
+        upper = math.ceil((maximum + span * .18) / step) * step
     else:
-        lower, upper = 0, maximum*1.2
-    label_span = upper-lower
+        lower, upper = 0, maximum * 1.25
+    label_span = upper - lower
     for i, model in enumerate(MODELS):
-        records = sorted((r for r in data if r['display_model'] == model), key=lambda r:r['actual_prompt_tokens'])
+        records = sorted((r for r in data if r['display_model'] == model), key=lambda r: r['actual_prompt_tokens'])
         lookup = {r['actual_prompt_tokens']: r for r in records}
-        xs = [8192,16384,32768,65536]
+        xs = [8192, 16384, 32768, 65536]
         vals = [lookup[x][key] if x in lookup else float('nan') for x in xs]
         ax.plot(xs, vals, color=COLORS[i], linewidth=3.3,
-                linestyle='--' if model=='Q2' else '-', label=model)
+                linestyle='--' if model == 'Q2' else '-', label=model)
         for record in records:
             ax.scatter(record['actual_prompt_tokens'], record[key], s=95,
                        facecolors=COLORS[i] if record['independently_valid_output'] else 'white',
                        edgecolors=COLORS[i], linewidths=1.8, zorder=4)
-    # Separate close labels without moving the measured points.
-    for x in [8192,16384,32768,65536]:
-        points = sorted((r[key], MODELS.index(r['display_model'])) for r in data if r['actual_prompt_tokens']==x)
-        last_label = -float('inf')
-        for value, i in points:
-            label_y = max(value + label_span*.025, last_label + label_span*.055)
-            ax.annotate(f'{value:.1f}', (x,value), xytext=(x,label_y),
-                        ha='center', fontsize=17, fontweight='bold', color=COLORS[i],
-                        bbox={'boxstyle':'round,pad=.12', 'fc':'white', 'ec':'none', 'alpha':.92},
-                        arrowprops={'arrowstyle':'-', 'color':COLORS[i], 'linewidth':.8})
-            last_label = label_y
+    min_gap = label_span * 0.075
+
+    for x in [8192, 16384, 32768, 65536]:
+        pts = sorted([(r[key], MODELS.index(r['display_model'])) for r in data if r['actual_prompt_tokens'] == x], key=lambda t: t[0])
+        
+        target_ys = [v for v, _ in pts]
+        assigned_ys = list(target_ys)
+        
+        for j in range(1, len(assigned_ys)):
+            if assigned_ys[j] < assigned_ys[j-1] + min_gap:
+                assigned_ys[j] = assigned_ys[j-1] + min_gap
+        
+        if assigned_ys[-1] > upper - label_span * 0.03:
+            shift = assigned_ys[-1] - (upper - label_span * 0.03)
+            assigned_ys = [y - shift for y in assigned_ys]
+            for j in range(len(assigned_ys)-2, -1, -1):
+                if assigned_ys[j] > assigned_ys[j+1] - min_gap:
+                    assigned_ys[j] = assigned_ys[j+1] - min_gap
+
+        is_left_side = (x == 65536)
+        x_text = x * (2 ** -0.09) if is_left_side else x * (2 ** 0.09)
+        ha_align = 'right' if is_left_side else 'left'
+
+        for (val, i), y_pos in zip(pts, assigned_ys):
+            ax.annotate(f'{val:.1f}', (x, val), xytext=(x_text, y_pos),
+                        ha=ha_align, va='center', fontsize=13.5, fontweight='bold', color=COLORS[i],
+                        bbox={'boxstyle': 'round,pad=.18', 'fc': 'white', 'ec': COLORS[i], 'lw': 0.85, 'alpha': 0.95},
+                        arrowprops={'arrowstyle': '->', 'color': COLORS[i], 'linewidth': 0.85, 'alpha': 0.6,
+                                    'connectionstyle': 'arc3,rad=0.05' if not is_left_side else 'arc3,rad=-0.05'})
+
     ax.set_ylim(lower, upper)
     ax.set_xscale('log', base=2)
-    ax.set_xticks([8192,16384,32768,65536], ['8K', '16K', '32K', '64K'])
-    ax.set_ylabel(unit, labelpad=14)
-    ax.tick_params(axis='both', labelsize=20)
+    ax.set_xlim(7000, 78000)
+    ax.set_xticks([8192, 16384, 32768, 65536], ['8K', '16K', '32K', '64K'])
+    ax.set_ylabel(unit, labelpad=14, fontsize=16)
+    ax.tick_params(axis='both', labelsize=17)
     ax.grid(axis='y', color='#e9e4ef', linewidth=.8)
     ax.set_axisbelow(True)
     ax.spines[['top', 'right']].set_visible(False)

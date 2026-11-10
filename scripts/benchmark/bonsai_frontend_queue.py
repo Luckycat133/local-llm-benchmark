@@ -22,7 +22,7 @@ except ModuleNotFoundError:  # Module import by tests, rather than script execut
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTROL = ROOT / 'runs/bonsai-agent-web-20261001'
-PACK = Path('/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local')
+PACK = Path.home() / '.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local')
 TASKS = ['01-threejs-ocean', '02-product-landing', '03-energy-dashboard',
          '04-one-take-worlds', '05-mechanical-life-museum', '06-digital-life-lab',
          '07-droplet-city', '08-dreaming-planet']

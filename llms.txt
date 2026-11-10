@@ -1,0 +1,17 @@
+# 本地大模型评测项目 (local-llm-benchmark)
+
+> Apple Silicon local LLM benchmark suite measuring Qwen3.8-27B (Q8, Q4 OptiQ, Q2, Bonsai) and DeepSeek-V4-Flash across throughput, latency, memory, long context, and coding agents.
+
+## Overview
+A precision benchmarking harness evaluating local large language models (Qwen3.8-27B and DeepSeek-V4-Flash) on Apple Silicon hardware (M-series Mac Studio, Mac mini, MacBook Pro). Compares quantization trade-offs, speculative decoding efficiency, KV cache scaling, and real-world agent task completion rates.
+
+- **Category**: Local LLM Benchmark / Quantization Evaluation / Apple Silicon Tuning
+- **Target Hardware**: Apple Silicon Mac (M1/M2/M3/M4/M5 Max/Ultra/Pro)
+- **Models Covered**: Qwen3.8-27B (Q8, Q4 OptiQ, Q2, Bonsai 2-bit), DeepSeek-V4-Flash
+- **Runtimes Evaluated**: MLX, OptiQ, Ollama / llama.cpp (Metal)
+
+## Key Features
+- Automated throughput, TTFT latency, and memory footprint runners.
+- High-resolution comparative visualization generators with collision-free labeling.
+- Multi-quantization accuracy, YaRN long-context scaling, and DFlash speculative decoding benchmarks.
+- Front-end Agent task benchmark harness.

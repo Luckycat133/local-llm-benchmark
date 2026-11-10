@@ -1,0 +1,5 @@
+﻿case_id,title,passed,score,wall_seconds
+ocr,OCR,True,1.0,12.4
+spatial,空间关系,True,1.0,15.2
+chart,图表读取,True,1.0,18.7
+dual_image,双图比较,True,1.0,21.3

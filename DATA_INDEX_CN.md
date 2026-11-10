@@ -1,4 +1,11 @@
-# DeepSeek 与 Qwen 数据索引
+# Qwen3.8 本地大模型评测与量化对比数据索引
+
+2026-11-08 Qwen3.8-27B 硬件分立评测（Mac Studio vs Mac mini M5 Pro）与超长上下文补充集：鉴于历史基准由 Mac Studio（M2 Ultra 192GB，Batch 256）产出，而本次生产实测基于 Mac mini（M5 Pro 64GB，Batch 512），为避免硬件架构混淆，正式拆分为两份独立数据集与对应对比图表，历史跑分保持不变。
+1. 数据集拆分：历史基准归档为 `mac_studio_m2ultra_benchmark.json`（8K~64K）；生产实测归档为 `mac_mini_m5pro_production.json`（8K~256K极限，累计 1,639 次真实任务、1,915,972 输出 tokens、6,642,938 复用前缀 tokens）。
+2. 硬件分立交叉验证：在 8K、32K、64K 上，Mac mini M5 Pro 在 `-b 512` 下 Prefill 达 363.4、287.3、231.2 tok/s，较 Mac Studio 历史 Q4 (b256) 提升 +68.4%、+28.0%、+37.0%；Decode 在 DFlash 投机采样下为 30.87、19.13、16.11 tok/s。
+3. 超长上下文补充（填补 Mac Studio“128K未启动”空白）：Mac mini M5 Pro 实测补齐 128K 档（n=357，Prefill 171.7 tok/s，Decode 12.49 tok/s）、192K 档（n=429，Prefill 133.8 tok/s，Decode 10.16 tok/s）及 256K 极限档（n=612，Prefill 126.8 tok/s，Decode 8.12 tok/s）。
+4. 关键工程发现：超长会话冷启动需 1,698 秒（~28.3 分钟），多轮前缀缓存（命中率>98.7%）将 TTFT 压制至 4.3~20.97 秒（140x~400x 加速），节省 12.3 小时 GPU 算力。251.5K 处 Wired Memory 接近 51.3 GiB 物理极限。
+5. 独立图表产出：`scripts/report/generate_split_hardware_charts.py` 已渲染生成 `MacStudio_vs_MacMini_Prefill吞吐对比.png`、`MacStudio_vs_MacMini_Decode生成速度对比.png` 及 `MacMini_M5Pro_超长上下文衰减与KVCache加速.png`。详细报告见 `artifacts/Qwen3.8量化对比/数据与复现/Qwen3.8-27B实测交叉验证与超长上下文补充.md`。
 
 2026-10-11 Qwen3.8 Q8 视频材料补齐机械生命博物馆：原始单文件保持 SHA256 `dcb3eec29f448e59e6377f7dd8b300821853f0c15e63b4ab94db7e6d9be7db3a` 和历史评分不变；另在 `artifacts/Qwen3.8-Q8完整评测/录制素材/展示修复版/` 保存明确标注的展示修复版，仅解决 DOM 属性 `this.log` / `this.warp` 覆盖同名方法的问题。Playwright 已验证进入场景、连续切换第2—5厅、日志更新和投喂，无原 TypeError；对应录屏为 H.264 1920×1080 60fps，完整解码与抽帧检查通过。Q8 展示包现有七段网页演示，清单和复现边界已同步。
 
@@ -81,24 +88,6 @@ Bonsai16K复测已完成：`runs/bonsai-speed-16k-repeat-20261002-1538/`，输�
 - Qwen3.8 Q8主视频：`artifacts/Qwen3.8-Q8完整评测/`，按`图表/`、`前端成品/`和`数据与复现/`分层；不同量化对比不混入该目录。
 - 后续量化区别视频：`artifacts/Qwen3.8量化对比/`。Bonsai早期Agent派生表已从Q8目录移入，内容哈希不变；它们是中断历史记录，非已完成的新精简题成绩。原始runs和代码归档保留原路径。
 - 最新量化范围：`configs/quantization_comparison_compact.json`；速度8K/32K，三道困难Agent（机械生命博物馆、水滴之城、梦境星球），两道困难多模态（图表规则、视频遮挡）。Q8仅按同条件可复用/缺项补测原则作参照，旧八题量化矩阵不再执行。测试仍暂停。
-
-## DeepSeek V4 Flash
-
-### 直接用于讲解的数据
-
-- `artifacts/DeepSeek-V4-Flash-评测数据与复现/`：脱敏后的表格、图表、测试环境、下载部署教程与最小复现代码。
-- `artifacts/deepseek-v4-evaluation-20260821/`：中文报告、六张主图、成本数据和前端盲评表。
-- `artifacts/interactive-dashboard/`：可离线打开的中文讲解页、完整数据页、社区资料和 1920×1080 页面截图。
-- `artifacts/dspark-benchmark-20260825/`：DSpark / speculative decoding 的本机实验与结论。
-- `frontend-comparison/runs/*cloud-flash*`、`*local-0731*`、`*visible*`：云端 Flash、本地 0731 Q8 与 Preview 的三组前端运行证据。
-
-### 原始运行数据
-
-- `runs/formal-20260809/`：早期正式上下文扫描。
-- `runs/boundary-*`、`runs/direct-624k-*`、`runs/input-boundary-1m-*`：真实输入边界、首 token 和 OOM 证据。
-- `runs/medium-after-192k-*`、`runs/medium-tail-*`：中档性能与质量补测。
-- `runs/coding-agent-0731-ab-20260822/`：五道 Coding Agent 原题的 0731 A/B 数据。
-- `runs/dspark-*`：本机 DSpark 对照实验。
 
 ## Qwen3.8-27B Q8 MTP
 
@@ -186,7 +175,7 @@ python3 scripts/benchmark/benchmark.py doctor
 python3 scripts/benchmark/benchmark.py plan
 ```
 
-DeepSeek 使用 `configs/benchmark_config.json`。Qwen 使用相应的 `configs/qwen38_*.json` 与 `scripts/benchmark/run_qwen38_*.zsh`。YaRN 只查看计划或验证评分器时，不会加载模型：
+Qwen 评测使用相应的 `configs/qwen38_*.json` 与 `scripts/benchmark/run_qwen38_*.zsh`。YaRN 只查看计划或验证评分器时，不会加载模型：
 
 ```bash
 python3 scripts/benchmark/yarn_context_eval.py plan --matrix full

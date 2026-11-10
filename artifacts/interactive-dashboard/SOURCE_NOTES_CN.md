@@ -21,7 +21,7 @@
 - Preview 与云端时间、tokens、视觉复核：`../../frontend-comparison/docs/FRONTEND_RESULTS_CN.md`
 - 0731 产品页恢复验收：`../frontend-results/0731-product-salvage/RECOVERY_REPORT_CN.md`
 - 0731 仪表盘正式结果：`../frontend-results/0731-dashboard/REPORT_CN.md`
-- 页面截图：本机旧归档 `/Users/jack/deepseek-v4-benchmark/artifacts/video-materials/stills/`（未复制进本项目）
+- 页面截图：本机旧归档 `<workspace>/deepseek-v4-benchmark/artifacts/video-materials/stills/`（未复制进本项目）
 
 三项任务都保留最终网页并完成视觉评分。0731 海洋的完整墙钟、Token 与能耗没有保存；已有首段记录为 45m39s、50,953 输出 token 和约 93.6Wh。
 
@@ -51,7 +51,7 @@
 
 - Hugging Face 0731 Q8 五分片原网页：`research/assets/hf-q8-files.png`，来源为 `https://huggingface.co/unsloth/DeepSeek-V4-Flash-0731-GGUF/tree/main/UD-Q8_K_XL`。页面显示 5 个 GGUF 分片，合计约 162GB。
 - DSpark 社区原帖：`research/assets/hf-dspark-community.png`；原始信息图：`research/assets/hf-dspark-original-infographic.png`，来源为 Hugging Face Discussion #36。
-- crouter GitHub 原网页：`research/assets/crouter-github.png`，来源为 `https://github.com/Luckycat133/crouter`。
+- crouter GitHub 原网页：`research/assets/crouter-github.png`，来源为 `https://github.com/local-llm/crouter`。
 - DeepSeek 官方定价原网页：`research/assets/deepseek-pricing.png`，来源为 `https://api-docs.deepseek.com/quick_start/pricing/`。
 - Apple 中国大陆官方翻新页：`research/assets/apple-refurb.png`，页面在 2026-08-25 显示 M2 Ultra 192GB / 1TB 为 ¥58,199。
 - 九个前端 Demo 同时保留 Vite 原始 `index.html` 与可直接通过 `file://` 双击打开的 `standalone.html`。后者由 `scripts/report/build_standalone_demos.mjs` 内联本地 CSS/JS 生成，不改变成品代码逻辑。

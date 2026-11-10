@@ -58,7 +58,7 @@
   "models": {
     "bonsai": {
       "repo": "prism-ml/Ternary-Bonsai-2-27B-mlx-2bit",
-      "model_path": "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+      "model_path": "~/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
       "runtime": "mlx_vlm_hadamard_loader",
       "runtime_installed": true,
       "quantization": "Hadamard ternary; packed MLX 2-bit",

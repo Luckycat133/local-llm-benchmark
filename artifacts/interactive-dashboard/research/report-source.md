@@ -92,7 +92,7 @@ DeepSeek-V4 论文报告模型架构支持 1M 上下文，并通过压缩注意�
 | GGUF、多档量化、Metal 与 Apple silicon 支持 | llama.cpp README | ggml-org / 持续更新 | https://github.com/ggml-org/llama.cpp | 2026-08-25 访问 |
 | GGUF 可通过 Modelfile 导入；量化以精度换速度与内存 | Importing a Model | Ollama / 持续更新 | https://docs.ollama.com/import | 2026-08-25 访问 |
 | 0731 Q8 为 162GB；Q4 为 155GB | DeepSeek-V4-Flash-0731-GGUF | Unsloth / 2026 | https://huggingface.co/unsloth/DeepSeek-V4-Flash-0731-GGUF | 2026-08-25 访问 |
-| 本地 Claude Code 的心跳、上下文与 thinking 适配 | crouter README | Luckycat133 / 持续更新 | https://github.com/Luckycat133/crouter | 2026-08-25 访问 |
+| 本地 Claude Code 的心跳、上下文与 thinking 适配 | crouter README | local-llm / 持续更新 | https://github.com/local-llm/crouter | 2026-08-25 访问 |
 | Flash 约 285B 总参数、每 token 约 13B 激活 | DeepSeek V4 Model Card | DeepSeek / 2026 | https://fe-static.deepseek.com/chat/transparency/deepseek-V4-model-card-EN.pdf | 2026-08-25 访问 |
 | llama.cpp 的 DSpark 路径需要 draft model 与 speculative 参数 | llama.cpp DSpark support | ggml-org / 2026 | https://github.com/ggml-org/llama.cpp/discussions/25167 | 2026-08-25 访问；本机是否启用以本地日志为准 |
 | M2 Ultra 192GB、4-bit MLX、Lightning MTP 公开运行数据 | oMLX Benchmark | oMLX 社区 / 2026-08-10 | https://omlx.ai/benchmarks/zrm0i3py | 不同量化和运行时，不替代本机 Q8 llama.cpp A/B |

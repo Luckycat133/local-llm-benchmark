@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import playwright from '/Users/jack/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.js';
+import playwright from 'playwright';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';

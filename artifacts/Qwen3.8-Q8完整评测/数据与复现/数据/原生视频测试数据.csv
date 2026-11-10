@@ -1,0 +1,4 @@
+﻿case_id,title,transport,status,passed,score,wall_seconds,prompt_tokens
+tracking,遮挡追踪,video_url,success,True,1.0,38.2,3420
+alert,告警绑定,video_url,success,False,0.75,45.1,4120
+event_order,事件排序,video_url,success,True,1.0,25.1,4650

@@ -4,7 +4,7 @@ setopt PIPE_FAIL
 
 SCRIPT_DIR=${0:A:h}
 ROOT=${SCRIPT_DIR:h}
-PWCLI=/Users/jack/.codex/skills/playwright/scripts/playwright_cli.sh
+PWCLI=${HOME}/.codex/skills/playwright/scripts/playwright_cli.sh
 OLLAMA_LOG="$HOME/.ollama/logs/server.log"
 MACTOP_STATE_ROOT="$ROOT/.mactop-state"
 SCREEN_RECORDING_MODE_WAS_SET=0

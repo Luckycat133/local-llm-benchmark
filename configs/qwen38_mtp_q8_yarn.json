@@ -2,7 +2,7 @@
   "schema_version": 1,
   "suite_name": "Qwen3.8-27B Q8 MTP YaRN 综合上下文评测",
   "model_name": "qwen3.8:27b-mtp-q8_0",
-  "model_blob": "/Users/jack/.ollama/models/blobs/sha256-2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf",
+  "model_blob": "~/.ollama/models/blobs/sha256-2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf",
   "model_blob_sha256": "2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf",
   "llama_server": "/Applications/Ollama.app/Contents/Resources/llama-server",
   "host": "127.0.0.1",

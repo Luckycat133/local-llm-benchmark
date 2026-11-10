@@ -21,7 +21,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "configs" / "qwen38_mlx_multimodal_hard4.json"
-SERVER_LOG = Path("/Users/jack/.local/state/mlx-qwen38/server.err.log")
+SERVER_LOG = Path.home() / ".local/state/mlx-qwen38/server.err.log")
 
 
 def now() -> str:

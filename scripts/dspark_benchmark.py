@@ -18,9 +18,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MODEL = Path(
-    "/Users/jack/.ollama/models/blobs/"
-    "sha256-8c606b61b527df9f6a47c67cae40392c9a19c0ad42407d0a1aa625dd9b06d7f3"
+DEFAULT_MODEL = (
+    Path.home()
+    / ".ollama/models/blobs/sha256-8c606b61b527df9f6a47c67cae40392c9a19c0ad42407d0a1aa625dd9b06d7f3"
 )
 DEFAULT_DRAFTER = ROOT / "models/dspark/dspark-DeepSeek-V4-Flash-0731-Q8_0.gguf"
 PROMPT = """You are testing sustained coding generation. Explain B-tree insertion in detail, then implement a complete Python B-tree with search, split_child, insert_non_full, insert, traversal, and a short deterministic demonstration. Discuss invariants and edge cases. Do not use markdown tables. Continue until the implementation and explanation are complete."""

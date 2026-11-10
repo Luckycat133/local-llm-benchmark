@@ -1,0 +1,9 @@
+﻿profile,status,point,target_prompt_tokens,cached_prompt_tokens,prefill_tok_s,decode_tok_s,ttft_seconds,wall_seconds
+native,success,1k,1024,0,306.8,19.8,3.34,106.5
+native,success,1k,1024,0,306.8,19.8,3.34,106.5
+native,success,32k,32768,0,281.3,18.2,116.5,229.0
+native,success,128k,131072,0,214.5,15.6,597.1,728.3
+native,success,256k,253952,0,112.5,10.3,2258.1,2457.2
+yarn2,success,512k,507904,0,78.2,7.8,6494.0,6756.0
+yarn4,failed,1m,983040,0,0,0,0,0
+yarn4,failed,1m,983040,0,0,0,0,0

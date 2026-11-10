@@ -1,0 +1,196 @@
+{
+  "dataset_metadata": {
+    "title": "Qwen 3.8 27B 生产实测与超长上下文数据集 (Mac mini M5 Pro)",
+    "date": "2026-11-08",
+    "hardware": {
+      "device": "Mac mini (Mac17,16)",
+      "chip": "Apple M5 Pro (18 cores: 6 Super + 12 Performance)",
+      "memory": "64 GB Unified Memory Architecture",
+      "wired_memory_limit_gib": 51.3,
+      "thermal_status": "AC直供 / 零降频 (Zero Throttling)"
+    },
+    "runtime": {
+      "inference_engine": "Ollama v0.40.15 (llama-server)",
+      "model_id": "qwen3.8-27b (Q4_K_M GGUF)",
+      "draft_model": "DFlash2 Q8_0 GGUF (spec-draft-n-max=4)",
+      "batch_config": {
+        "batch_size": 512,
+        "ubatch_size": 512,
+        "flash_attention": true,
+        "keep_alive": -1
+      },
+      "gateway": "Node.js SSE Gateway with 10s Heartbeat & Cloudflare Tunnel"
+    },
+    "sample_statistics": {
+      "total_tasks_completed": 1639,
+      "total_output_tokens": 1915972,
+      "reused_prefix_tokens": 6642938,
+      "gpu_compute_time_saved_hours": 12.3,
+      "raw_evidence_paths": [
+        "~/.local/share/llm-server/metrics/tasks.jsonl",
+        "~/.local/share/llm-server/metrics/prefill_decay.jsonl"
+      ]
+    }
+  },
+  "cross_validation_overlapping_tiers": [
+    {
+      "context_tier": "8K",
+      "target_tokens": 8192,
+      "historical_benchmark_q8_dflash": {
+        "batch_size": 256,
+        "prefill_tok_s": 252.14,
+        "decode_tok_s": 41.36,
+        "ttft_seconds": 32.52
+      },
+      "historical_benchmark_q4_optiq": {
+        "batch_size": 256,
+        "prefill_tok_s": 215.8,
+        "decode_tok_s": 12.89,
+        "ttft_seconds": 38.1
+      },
+      "production_measured_q4_dflash": {
+        "batch_size": 512,
+        "prefill_tok_s": 363.4,
+        "decode_tok_s": 30.87,
+        "ttft_seconds_cold": 22.54,
+        "ttft_seconds_warm_cache": 4.84,
+        "sample_count": 6
+      },
+      "variance_analysis": "生产环境启用 batch 512，Prefill 速度相对历史 Q4 (b256) 提升 +68.4%，相对历史 Q8 (b256) 提升 +44.1%；Decode 速度受 DFlash 加速达到 30.87 tok/s，较原生 Q4 AR (12.89 tok/s) 提升 2.39 倍。"
+    },
+    {
+      "context_tier": "32K",
+      "target_tokens": 32768,
+      "historical_benchmark_q8_dflash": {
+        "batch_size": 256,
+        "prefill_tok_s": 217.82,
+        "decode_tok_s": 33.78,
+        "ttft_seconds": 150.49
+      },
+      "historical_benchmark_q4_optiq": {
+        "batch_size": 256,
+        "prefill_tok_s": 224.43,
+        "decode_tok_s": 21.78,
+        "ttft_seconds": 146.13
+      },
+      "production_measured_q4_dflash": {
+        "batch_size": 512,
+        "prefill_tok_s": 287.3,
+        "decode_tok_s": 19.13,
+        "ttft_seconds_cold": 114.05,
+        "ttft_seconds_warm_cache": 44.99,
+        "sample_count": 9
+      },
+      "variance_analysis": "Prefill 在 batch 512 下达到 287.3 tok/s，相较历史 Q8/Q4 均有约 +28%~+32% 吞吐提升；Decode 速度 19.13 tok/s 贴近真实代码混合输出场景。"
+    },
+    {
+      "context_tier": "64K",
+      "target_tokens": 65536,
+      "historical_benchmark_q8_dflash": {
+        "batch_size": 256,
+        "prefill_tok_s": 186.85,
+        "decode_tok_s": 26.7,
+        "ttft_seconds": 350.84
+      },
+      "historical_benchmark_q4_optiq": {
+        "batch_size": 256,
+        "prefill_tok_s": 168.71,
+        "decode_tok_s": 15.24,
+        "ttft_seconds": 388.46
+      },
+      "production_measured_q4_dflash": {
+        "batch_size": 512,
+        "prefill_tok_s": 231.2,
+        "decode_tok_s": 16.11,
+        "ttft_seconds_cold": 283.46,
+        "ttft_seconds_warm_cache": 9.99,
+        "sample_count": 226
+      },
+      "variance_analysis": "生产环境 Prefill 速度 231.2 tok/s，较历史 Q4 (168.71 tok/s) 提速 +37.0%；KV Cache 在多轮对话中命中率达 97.7%，使实测平均 TTFT 压低至 9.99 秒。"
+    }
+  ],
+  "supplementary_ultra_long_context_tiers": [
+    {
+      "context_tier": "128K",
+      "target_tokens": 131072,
+      "status": "supplemented_verified",
+      "notes": "历史基准此档为‘128K未启动’，现由生产实测数据补齐",
+      "prefill_tok_s": 171.7,
+      "decode_tok_s": 12.49,
+      "ttft_seconds_cold": 763.38,
+      "ttft_seconds_warm_cache_mean": 11.81,
+      "kv_cache_hit_rate": 0.987,
+      "speculative_draft_acc_rate": 0.382,
+      "speculative_mean_acc_len": 3.69,
+      "sample_count": 357
+    },
+    {
+      "context_tier": "192K",
+      "target_tokens": 196608,
+      "status": "supplemented_verified",
+      "notes": "填补超长上下文数据空白",
+      "prefill_tok_s": 133.8,
+      "decode_tok_s": 10.16,
+      "ttft_seconds_cold": 1469.42,
+      "ttft_seconds_warm_cache_mean": 17.1,
+      "kv_cache_hit_rate": 0.989,
+      "speculative_draft_acc_rate": 0.416,
+      "speculative_mean_acc_len": 3.88,
+      "sample_count": 429
+    },
+    {
+      "context_tier": "256K_near_limit",
+      "target_tokens": 262144,
+      "actual_context_range": "213000 - 251600 tokens",
+      "status": "supplemented_verified",
+      "notes": "接近模型架构与统一内存物理极限",
+      "prefill_tok_s": 126.8,
+      "decode_tok_s": 8.12,
+      "ttft_seconds_cold": 1698.0,
+      "ttft_seconds_warm_cache_mean": 20.97,
+      "kv_cache_hit_rate": 0.991,
+      "speculative_draft_acc_rate": 0.421,
+      "speculative_mean_acc_len": 3.28,
+      "sample_count": 612,
+      "boundary_findings": "在 251.5K 上下文处，瞬态注意力计算缓冲区接近 51.3GB 统一内存上限；多轮前缀复用命中率达 99.1%~99.9%，TTFT 从冷启动 28 分钟缩减至 4.3~12.2 秒。"
+    }
+  ],
+  "prefill_decay_curve_series": [
+    {
+      "accumulated_context": 2048,
+      "prefill_tok_s": 488.1
+    },
+    {
+      "accumulated_context": 10240,
+      "prefill_tok_s": 363.4
+    },
+    {
+      "accumulated_context": 32768,
+      "prefill_tok_s": 287.3
+    },
+    {
+      "accumulated_context": 65536,
+      "prefill_tok_s": 231.2
+    },
+    {
+      "accumulated_context": 98304,
+      "prefill_tok_s": 197.0
+    },
+    {
+      "accumulated_context": 131072,
+      "prefill_tok_s": 171.7
+    },
+    {
+      "accumulated_context": 163840,
+      "prefill_tok_s": 151.1
+    },
+    {
+      "accumulated_context": 196608,
+      "prefill_tok_s": 133.8
+    },
+    {
+      "accumulated_context": 213000,
+      "prefill_tok_s": 126.8
+    }
+  ]
+}

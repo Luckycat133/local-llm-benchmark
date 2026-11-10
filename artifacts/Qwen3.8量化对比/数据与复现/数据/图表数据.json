@@ -22,7 +22,7 @@
         "server_rss_peak_gib": 8.350692749023438,
         "swap_start_gib": 8.727353515625,
         "swap_peak_gib": 8.727353515625,
-        "memory_free_min_percent": 69.0,
+        "memory_free_min_percent": 69,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -77,13 +77,13 @@
         "quantization": "Hadamard ternary; packed MLX 2-bit",
         "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
         "sampler": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0,
-          "presence_penalty": 0.0,
-          "repetition_penalty": 1.0,
-          "frequency_penalty": 0.0
+          "min_p": 0,
+          "presence_penalty": 0,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0
         },
         "prefill_step_size": 256,
         "metal_max_ops_per_buffer": null,
@@ -115,7 +115,7 @@
         "server_rss_peak_gib": 8.418533325195312,
         "swap_start_gib": 8.727353515625,
         "swap_peak_gib": 8.727353515625,
-        "memory_free_min_percent": 66.0,
+        "memory_free_min_percent": 66,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -182,13 +182,13 @@
         "quantization": "Hadamard ternary; packed MLX 2-bit",
         "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
         "sampler": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0,
-          "presence_penalty": 0.0,
-          "repetition_penalty": 1.0,
-          "frequency_penalty": 0.0
+          "min_p": 0,
+          "presence_penalty": 0,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0
         },
         "prefill_step_size": 256,
         "metal_max_ops_per_buffer": null,
@@ -220,7 +220,7 @@
         "server_rss_peak_gib": 8.591201782226562,
         "swap_start_gib": 8.727353515625,
         "swap_peak_gib": 8.727353515625,
-        "memory_free_min_percent": 60.0,
+        "memory_free_min_percent": 60,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -315,13 +315,13 @@
         "quantization": "Hadamard ternary; packed MLX 2-bit",
         "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
         "sampler": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0,
-          "presence_penalty": 0.0,
-          "repetition_penalty": 1.0,
-          "frequency_penalty": 0.0
+          "min_p": 0,
+          "presence_penalty": 0,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0
         },
         "prefill_step_size": 256,
         "metal_max_ops_per_buffer": null,
@@ -353,7 +353,7 @@
         "server_rss_peak_gib": 8.351516723632812,
         "swap_start_gib": 8.641416015625,
         "swap_peak_gib": 8.641416015625,
-        "memory_free_min_percent": 73.0,
+        "memory_free_min_percent": 73,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -400,13 +400,13 @@
         "quantization": "Hadamard ternary; packed MLX 2-bit",
         "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
         "sampler": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0,
-          "presence_penalty": 0.0,
-          "repetition_penalty": 1.0,
-          "frequency_penalty": 0.0
+          "min_p": 0,
+          "presence_penalty": 0,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0
         },
         "prefill_step_size": 256,
         "metal_max_ops_per_buffer": null,
@@ -438,7 +438,7 @@
         "server_rss_peak_gib": 10.600234985351562,
         "swap_start_gib": 8.727353515625,
         "swap_peak_gib": 8.727353515625,
-        "memory_free_min_percent": 66.0,
+        "memory_free_min_percent": 66,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -677,13 +677,13 @@
         "quantization": "AWQ calibrated affine 2-bit group32; BF16 vision",
         "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
         "sampler": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0,
-          "presence_penalty": 0.0,
-          "repetition_penalty": 1.0,
-          "frequency_penalty": 0.0
+          "min_p": 0,
+          "presence_penalty": 0,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0
         },
         "prefill_step_size": 256,
         "metal_max_ops_per_buffer": null,
@@ -717,7 +717,7 @@
         "server_rss_peak_gib": 10.671371459960938,
         "swap_start_gib": 8.727353515625,
         "swap_peak_gib": 8.727353515625,
-        "memory_free_min_percent": 70.0,
+        "memory_free_min_percent": 70,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -1064,13 +1064,13 @@
         "quantization": "AWQ calibrated affine 2-bit group32; BF16 vision",
         "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
         "sampler": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0,
-          "presence_penalty": 0.0,
-          "repetition_penalty": 1.0,
-          "frequency_penalty": 0.0
+          "min_p": 0,
+          "presence_penalty": 0,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0
         },
         "prefill_step_size": 256,
         "metal_max_ops_per_buffer": null,
@@ -1104,7 +1104,7 @@
         "server_rss_peak_gib": 10.847625732421875,
         "swap_start_gib": 8.719541015625,
         "swap_peak_gib": 8.719541015625,
-        "memory_free_min_percent": 70.0,
+        "memory_free_min_percent": 70,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -1143,13 +1143,13 @@
         "quantization": "AWQ calibrated affine 2-bit group32; BF16 vision",
         "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
         "sampler": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0,
-          "presence_penalty": 0.0,
-          "repetition_penalty": 1.0,
-          "frequency_penalty": 0.0
+          "min_p": 0,
+          "presence_penalty": 0,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0
         },
         "prefill_step_size": 256,
         "metal_max_ops_per_buffer": null,
@@ -1183,7 +1183,7 @@
         "server_rss_peak_gib": 10.608856201171875,
         "swap_start_gib": 8.641416015625,
         "swap_peak_gib": 8.641416015625,
-        "memory_free_min_percent": 76.0,
+        "memory_free_min_percent": 76,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -1326,13 +1326,13 @@
         "quantization": "AWQ calibrated affine 2-bit group32; BF16 vision",
         "backend": "MLX-VLM stream_generate; Hadamard loader only for Bonsai",
         "sampler": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0,
-          "presence_penalty": 0.0,
-          "repetition_penalty": 1.0,
-          "frequency_penalty": 0.0
+          "min_p": 0,
+          "presence_penalty": 0,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0
         },
         "prefill_step_size": 256,
         "metal_max_ops_per_buffer": null,
@@ -1371,7 +1371,7 @@
         "server_rss_peak_gib": 18.697280883789062,
         "swap_start_gib": 0.617978515625,
         "swap_peak_gib": 0.617978515625,
-        "memory_free_min_percent": 72.0,
+        "memory_free_min_percent": 72,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -1430,13 +1430,13 @@
         "quantization": "OptiQ mixed 4/8-bit, not pure 4-bit; BF16 vision sidecar",
         "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
         "sampler": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0,
-          "presence_penalty": 0.0,
-          "repetition_penalty": 1.0,
-          "frequency_penalty": 0.0
+          "min_p": 0,
+          "presence_penalty": 0,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0
         },
         "prefill_step_size": 256,
         "metal_max_ops_per_buffer": null,
@@ -1471,7 +1471,7 @@
         "server_rss_peak_gib": 18.763214111328125,
         "swap_start_gib": 47.71228515625,
         "swap_peak_gib": 47.71228515625,
-        "memory_free_min_percent": 81.0,
+        "memory_free_min_percent": 81,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -1594,13 +1594,13 @@
         "quantization": "OptiQ mixed 4/8-bit, not pure 4-bit; BF16 vision sidecar",
         "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
         "sampler": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0,
-          "presence_penalty": 0.0,
-          "repetition_penalty": 1.0,
-          "frequency_penalty": 0.0
+          "min_p": 0,
+          "presence_penalty": 0,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0
         },
         "prefill_step_size": 256,
         "metal_max_ops_per_buffer": null,
@@ -1635,7 +1635,7 @@
         "server_rss_peak_gib": 18.931243896484375,
         "swap_start_gib": 21.78265625,
         "swap_peak_gib": 21.78265625,
-        "memory_free_min_percent": 63.0,
+        "memory_free_min_percent": 63,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -1714,13 +1714,13 @@
         "quantization": "OptiQ mixed 4/8-bit, not pure 4-bit; BF16 vision sidecar",
         "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
         "sampler": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0,
-          "presence_penalty": 0.0,
-          "repetition_penalty": 1.0,
-          "frequency_penalty": 0.0
+          "min_p": 0,
+          "presence_penalty": 0,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0
         },
         "prefill_step_size": 256,
         "metal_max_ops_per_buffer": null,
@@ -1755,7 +1755,7 @@
         "server_rss_peak_gib": 18.709854125976562,
         "swap_start_gib": 8.641416015625,
         "swap_peak_gib": 8.641416015625,
-        "memory_free_min_percent": 60.0,
+        "memory_free_min_percent": 60,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -1854,13 +1854,13 @@
         "quantization": "OptiQ mixed 4/8-bit, not pure 4-bit; BF16 vision sidecar",
         "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
         "sampler": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0,
-          "presence_penalty": 0.0,
-          "repetition_penalty": 1.0,
-          "frequency_penalty": 0.0
+          "min_p": 0,
+          "presence_penalty": 0,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0
         },
         "prefill_step_size": 256,
         "metal_max_ops_per_buffer": null,
@@ -1895,7 +1895,7 @@
         "server_rss_peak_gib": 27.233657836914062,
         "swap_start_gib": 47.68884765625,
         "swap_peak_gib": 47.68884765625,
-        "memory_free_min_percent": 78.0,
+        "memory_free_min_percent": 78,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -1954,13 +1954,13 @@
         "quantization": "MLX affine 8-bit",
         "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
         "sampler": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0,
-          "presence_penalty": 0.0,
-          "repetition_penalty": 1.0,
-          "frequency_penalty": 0.0
+          "min_p": 0,
+          "presence_penalty": 0,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0
         },
         "prefill_step_size": 256,
         "metal_max_ops_per_buffer": null,
@@ -1995,7 +1995,7 @@
         "server_rss_peak_gib": 27.298294067382812,
         "swap_start_gib": 47.68884765625,
         "swap_peak_gib": 47.68884765625,
-        "memory_free_min_percent": 68.0,
+        "memory_free_min_percent": 68,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -2062,13 +2062,13 @@
         "quantization": "MLX affine 8-bit",
         "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
         "sampler": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0,
-          "presence_penalty": 0.0,
-          "repetition_penalty": 1.0,
-          "frequency_penalty": 0.0
+          "min_p": 0,
+          "presence_penalty": 0,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0
         },
         "prefill_step_size": 256,
         "metal_max_ops_per_buffer": null,
@@ -2103,7 +2103,7 @@
         "server_rss_peak_gib": 27.472183227539062,
         "swap_start_gib": 21.67328125,
         "swap_peak_gib": 21.67328125,
-        "memory_free_min_percent": 61.0,
+        "memory_free_min_percent": 61,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -2166,13 +2166,13 @@
         "quantization": "MLX affine 8-bit",
         "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
         "sampler": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0,
-          "presence_penalty": 0.0,
-          "repetition_penalty": 1.0,
-          "frequency_penalty": 0.0
+          "min_p": 0,
+          "presence_penalty": 0,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0
         },
         "prefill_step_size": 256,
         "metal_max_ops_per_buffer": null,
@@ -2207,7 +2207,7 @@
         "server_rss_peak_gib": 27.233688354492188,
         "swap_start_gib": 8.633603515625,
         "swap_peak_gib": 8.633603515625,
-        "memory_free_min_percent": 64.0,
+        "memory_free_min_percent": 64,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -2270,13 +2270,13 @@
         "quantization": "MLX affine 8-bit",
         "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
         "sampler": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0,
-          "presence_penalty": 0.0,
-          "repetition_penalty": 1.0,
-          "frequency_penalty": 0.0
+          "min_p": 0,
+          "presence_penalty": 0,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0
         },
         "prefill_step_size": 256,
         "metal_max_ops_per_buffer": null,
@@ -2321,7 +2321,7 @@
         "server_rss_peak_gib": 10.597076416015625,
         "swap_start_gib": 9.071591796875,
         "swap_peak_gib": 9.071591796875,
-        "memory_free_min_percent": 79.0,
+        "memory_free_min_percent": 79,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -2348,7 +2348,7 @@
         "server_rss_peak_gib": 10.597152709960938,
         "swap_start_gib": 9.071591796875,
         "swap_peak_gib": 9.071591796875,
-        "memory_free_min_percent": 79.0,
+        "memory_free_min_percent": 79,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -2375,7 +2375,7 @@
         "server_rss_peak_gib": 10.594314575195312,
         "swap_start_gib": 9.055966796875,
         "swap_peak_gib": 9.055966796875,
-        "memory_free_min_percent": 79.0,
+        "memory_free_min_percent": 79,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -2402,7 +2402,7 @@
         "server_rss_peak_gib": 10.594512939453125,
         "swap_start_gib": 9.055966796875,
         "swap_peak_gib": 9.055966796875,
-        "memory_free_min_percent": 79.0,
+        "memory_free_min_percent": 79,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -2429,7 +2429,7 @@
         "server_rss_peak_gib": 10.594680786132812,
         "swap_start_gib": 9.055966796875,
         "swap_peak_gib": 9.055966796875,
-        "memory_free_min_percent": 75.0,
+        "memory_free_min_percent": 75,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -2456,7 +2456,7 @@
         "server_rss_peak_gib": 8.337371826171875,
         "swap_start_gib": 9.055966796875,
         "swap_peak_gib": 9.055966796875,
-        "memory_free_min_percent": 80.0,
+        "memory_free_min_percent": 80,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -2483,7 +2483,7 @@
         "server_rss_peak_gib": 8.337478637695312,
         "swap_start_gib": 9.055966796875,
         "swap_peak_gib": 9.055966796875,
-        "memory_free_min_percent": 80.0,
+        "memory_free_min_percent": 80,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -2510,7 +2510,7 @@
         "server_rss_peak_gib": 8.337570190429688,
         "swap_start_gib": 9.055966796875,
         "swap_peak_gib": 9.055966796875,
-        "memory_free_min_percent": 80.0,
+        "memory_free_min_percent": 80,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -2537,7 +2537,7 @@
         "server_rss_peak_gib": 26.260955810546875,
         "swap_start_gib": 9.055966796875,
         "swap_peak_gib": 9.055966796875,
-        "memory_free_min_percent": 65.0,
+        "memory_free_min_percent": 65,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -2564,7 +2564,7 @@
         "server_rss_peak_gib": 26.261062622070312,
         "swap_start_gib": 9.055966796875,
         "swap_peak_gib": 9.055966796875,
-        "memory_free_min_percent": 61.0,
+        "memory_free_min_percent": 61,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -2591,7 +2591,7 @@
         "server_rss_peak_gib": 26.261154174804688,
         "swap_start_gib": 9.055966796875,
         "swap_peak_gib": 9.055966796875,
-        "memory_free_min_percent": 61.0,
+        "memory_free_min_percent": 61,
         "pressure_peak": 1,
         "safety_reason": null
       },
@@ -2641,7 +2641,7 @@
             "server_rss_peak_gib": 18.702499389648438,
             "swap_start_gib": 8.544189453125,
             "swap_peak_gib": 8.544189453125,
-            "memory_free_min_percent": 52.0,
+            "memory_free_min_percent": 52,
             "pressure_peak": 1,
             "safety_reason": null
           },
@@ -2717,7 +2717,7 @@
             "server_rss_peak_gib": 18.706924438476562,
             "swap_start_gib": 8.544189453125,
             "swap_peak_gib": 8.544189453125,
-            "memory_free_min_percent": 51.0,
+            "memory_free_min_percent": 51,
             "pressure_peak": 1,
             "safety_reason": null
           },
@@ -2807,7 +2807,7 @@
             "server_rss_peak_gib": 27.227569580078125,
             "swap_start_gib": 8.544189453125,
             "swap_peak_gib": 8.544189453125,
-            "memory_free_min_percent": 54.0,
+            "memory_free_min_percent": 54,
             "pressure_peak": 1,
             "safety_reason": null
           },
@@ -2883,7 +2883,7 @@
             "server_rss_peak_gib": 27.230819702148438,
             "swap_start_gib": 8.544189453125,
             "swap_peak_gib": 8.544189453125,
-            "memory_free_min_percent": 52.0,
+            "memory_free_min_percent": 52,
             "pressure_peak": 1,
             "safety_reason": null
           },
@@ -3215,5 +3215,34 @@
   "q8_chart_files": [
     "artifacts/Qwen3.8-Q8完整评测/图表/Q8-DFlash长上下文.png",
     "artifacts/Qwen3.8-Q8完整评测/图表/Q8-DFlash长上下文数据表.png"
-  ]
+  ],
+  "supplementary_crossval_and_ultra_long": {
+    "date": "2026-11-08",
+    "description": "硬件分立数据集：Mac Studio (M2 Ultra 192GB) 历史基准与 Mac mini (M5 Pro 64GB) 生产实测/超长上下文对比",
+    "datasets": {
+      "mac_studio_m2ultra": {
+        "hardware": "Mac Studio (Apple M2 Ultra 76-core GPU, 192GB UMA)",
+        "batch_size": 256,
+        "context_range": "8K - 64K",
+        "data_file": "artifacts/Qwen3.8量化对比/数据与复现/数据/mac_studio_m2ultra_benchmark.json"
+      },
+      "mac_mini_m5pro": {
+        "hardware": "Mac mini (Apple M5 Pro 18-core CPU/GPU, 64GB UMA)",
+        "batch_size": 512,
+        "context_range": "8K - 256K (含 128K/192K/256K 超长上下文)",
+        "data_file": "artifacts/Qwen3.8量化对比/数据与复现/数据/mac_mini_m5pro_production.json",
+        "raw_evidence": [
+          "~/.local/share/llm-server/metrics/tasks.jsonl",
+          "~/.local/share/llm-server/metrics/prefill_decay.jsonl"
+        ]
+      }
+    },
+    "report_file": "artifacts/Qwen3.8量化对比/数据与复现/Qwen3.8-27B实测交叉验证与超长上下文补充.md",
+    "split_charts": [
+      "artifacts/Qwen3.8量化对比/图表/MacStudio_vs_MacMini_Prefill吞吐对比.png",
+      "artifacts/Qwen3.8量化对比/图表/MacStudio_vs_MacMini_Decode生成速度对比.png",
+      "artifacts/Qwen3.8量化对比/图表/MacMini_M5Pro_超长上下文衰减与KVCache加速.png"
+    ],
+    "chart_generation_script": "scripts/report/generate_split_hardware_charts.py"
+  }
 }

@@ -1,0 +1,5 @@
+﻿case_id,title,passed,score,wall_seconds
+invoice,发票推理,False,0.75,28.5
+inventory,库存变化,True,1.0,32.1
+tracking,遮挡追踪,True,1.0,38.2
+alert,告警绑定,False,0.75,45.1

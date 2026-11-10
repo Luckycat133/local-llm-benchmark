@@ -1,6 +1,6 @@
 # 项目 AI 配置恢复
 
-仓库：https://github.com/Luckycat133/local-llm-benchmark （私有，需要当前账号的访问权限）。默认分支 main。
+仓库：<private-repo-url>/local-llm-benchmark （私有，需要当前账号的访问权限）。默认分支 main。
 
 本次保存项目入口 AGENTS.md / CLAUDE.md / GEMINI.md、.agents 路由与规则、skills 真源、.agents/.codex/.claude 的相对发现链接以及 .codex/hooks.json 和 .codex/hooks/ 源码。客户端全局配置另从全局迁移包恢复；不要把这些项目 Skill 正文再塞回全局包。
 

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="${0:A:h:h:h}"
-PYTHON="/Users/jack/.local/share/uv/tools/mlx-lm/bin/python"
+PYTHON="${HOME}/.local/share/uv/tools/mlx-lm/bin/python"
 CONTROL="$ROOT/runs/_qwen38-mlx-yarn"
 PID_PATH="$CONTROL/queue.pid"
 LOG_PATH="$CONTROL/queue.log"

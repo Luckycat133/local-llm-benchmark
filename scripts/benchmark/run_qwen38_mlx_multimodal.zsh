@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT=/Users/Shared/projects/local-llm-benchmark
 RUN_ID=qwen38-mlx-8bit-multimodal-20260911
-PLIST=/Users/jack/Library/LaunchAgents/local.mlx-qwen38.plist
+PLIST=${HOME}/Library/LaunchAgents/local.mlx-qwen38.plist
 DOMAIN="gui/$(id -u)"
 
 cd "$ROOT"

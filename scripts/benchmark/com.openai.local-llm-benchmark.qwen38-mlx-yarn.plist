@@ -6,7 +6,7 @@
 	<string>com.openai.local-llm-benchmark.qwen38-mlx-yarn</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>/Users/jack/.local/share/uv/tools/mlx-lm/bin/python</string>
+		<string>~/.local/share/uv/tools/mlx-lm/bin/python</string>
 		<string>/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/mlx_yarn_queue.py</string>
 		<string>run</string>
 	</array>

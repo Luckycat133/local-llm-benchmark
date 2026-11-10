@@ -21,8 +21,8 @@ ARTIFACTS="$ROOT/runs/$RUN_ID"
 TOOLS="$SCRIPT_DIR/tools"
 MODEL_NAME=deepseek-v4-flash:q8
 CONTEXT_TOKENS=373760
-PWCLI=/Users/jack/.codex/skills/playwright/scripts/playwright_cli.sh
-OLLAMA_LOG=/Users/jack/.ollama/logs/server.log
+PWCLI=${HOME}/.codex/skills/playwright/scripts/playwright_cli.sh
+OLLAMA_LOG=${HOME}/.ollama/logs/server.log
 STATE_ROOT="$ROOT/.mactop-state"
 LOCK_DIR="$ROOT/.locks/ollama-exclusive"
 
