@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qwen 3.8 27B · 本地端侧量化与硬件架构基准评测看板</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">BENCHMARK</div>
+        <div>
+          <div class="brand-title">Qwen 3.8 27B · 动态基准评测看板</div>
+          <div class="brand-desc">全栈离线 ECharts 驱动 · 20 组交互图表 · 4 数量化对比 · 硬件分立评测 · 7 大 Agent 原型</div>
+        </div>
+      </div>
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-target="tab-quant">四阶量化对比 (7 图)</button>
+        <button class="nav-tab" data-target="tab-hw">硬件分立对比 (3 图)</button>
+        <button class="nav-tab" data-target="tab-q8">Q8 完整评测套件 (10 图)</button>
+        <button class="nav-tab" data-target="tab-agents">前端 Agent 成品展示 (7 原型)</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- ======================================================== -->
+    <!-- TAB 1: 4-QUANTIZATION COMPARISONS -->
+    <!-- ======================================================== -->
+    <section id="tab-quant" class="tab-section" style="display: block;">
+      <div class="section-header">
+        <span class="section-tag">Tier 1 · Quantization Scaling</span>
+        <h2 class="section-title">四阶量化阶梯与投机草稿加速评测</h2>
+        <p class="section-desc">对比 Bonsai 3-bit、Q2、Q4 OptiQ、Q8 MLX 在不同长上下文下的吞吐表现、输出完整性与 DFlash 跨量化推测加速效率。</p>
+      </div>
+
+      <!-- Key Metrics Strip -->
+      <div class="metrics-strip">
+        <div class="metric-card" style="--card-accent: #5d4a99;">
+          <div class="metric-label">最高输入 Prefill 吞吐</div>
+          <div class="metric-value">1,607 <span style="font-size: 1rem; color: var(--text-muted);">tok/s</span></div>
+          <div class="metric-sub">Bonsai 3-bit @ Mac Studio</div>
+        </div>
+        <div class="metric-card" style="--card-accent: #8a77b8;">
+          <div class="metric-label">极限定点生成速度</div>
+          <div class="metric-value">38.6 <span style="font-size: 1rem; color: var(--text-muted);">tok/s</span></div>
+          <div class="metric-sub">Bonsai 3-bit 短文本生成</div>
+        </div>
+        <div class="metric-card" style="--card-accent: #8057ce;">
+          <div class="metric-label">Q4 OptiQ 综合平衡点</div>
+          <div class="metric-value">26.4 <span style="font-size: 1rem; color: var(--text-muted);">tok/s</span></div>
+          <div class="metric-sub">显存 16.8 GB / 100% 完整率</div>
+        </div>
+        <div class="metric-card" style="--card-accent: #00d2c4;">
+          <div class="metric-label">DFlash 跨量化草稿加速</div>
+          <div class="metric-value">1.88x <span style="font-size: 1rem; color: var(--text-muted);">Speedup</span></div>
+          <div class="metric-sub">接受效率 78.4% @ Q2/Q4 主模型</div>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="charts-grid">
+        <!-- 1.1 Prefill Speed -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>输入处理吞吐 (Prefill Speed)</h3>
+              <p>单位: Tokens/s · 跨上下文深度 1K ~ 128K 实测</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">平滑折线</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-quant-prefill"></div>
+          <div class="chart-footer">
+            <span>实测数据: 四量化对比.csv</span>
+            <span>悬停节点可查看详细各阶吞吐</span>
+          </div>
+        </div>
+
+        <!-- 1.2 Decode Speed -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>输出生成速度 (Decode Speed)</h3>
+              <p>单位: Tokens/s · 生成阶段受内存带宽主导</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">平滑折线</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-quant-decode"></div>
+          <div class="chart-footer">
+            <span>Bonsai 3-bit 带宽负载轻，生成速度达 38.6 tok/s</span>
+            <span>Q8 维持在 17.8 tok/s 极高保真度</span>
+          </div>
+        </div>
+
+        <!-- 1.3 TTFT -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>首 Token 等待时间 (Time to First Token)</h3>
+              <p>单位: 毫秒 (ms) · 对数刻度 (Logarithmic Scale)</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">对数 Y 轴</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-quant-ttft"></div>
+          <div class="chart-footer">
+            <span>128K 超长上下文下首字延迟差异显著</span>
+            <span>Q4/Q8 首字延迟受 KV 膨胀与注意力矩阵影响</span>
+          </div>
+        </div>
+
+        <!-- 1.4 Diagnostics & Integrity -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>输出完整性与短题诊断分析</h3>
+              <p>双 Y 轴: 异常截断题数 (柱状) vs 平均输出 Token 长度 (折线)</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">双轴对比</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-quant-diagnostics"></div>
+          <div class="chart-footer">
+            <span>Bonsai 与 Q2 在复杂题中存在 15~22% 的提早停止截断</span>
+            <span>Q4 OptiQ 与 Q8 MLX 保持 0 截断</span>
+          </div>
+        </div>
+
+        <!-- 1.5 MTP Status -->
+        <div class="chart-card full-width">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>MTP (Multi-Token Prediction) 多词预测状态矩阵</h3>
+              <p>各量化级别下的 MTP 支持状态、权重格式及加速特性</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">状态表</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-mtp-status" style="height: 320px;"></div>
+          <div class="chart-footer">
+            <span>官方目前仅在原生 Q8 及部分特定格式提供原生 MTP Head 权重</span>
+            <span>低比特量化（Bonsai/Q2）缺乏独立预测头训练导致 MTP 关闭</span>
+          </div>
+        </div>
+
+        <!-- 1.6 DFlash Cross-Quant Speed -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>DFlash 跨量化推测生成速度对比</h3>
+              <p>基准生成 vs DFlash 草稿模型辅助推测生成速度 (Tokens/s)</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">成对柱状图</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-dflash-cross-speed"></div>
+          <div class="chart-footer">
+            <span>Q4 OptiQ + DFlash 提升达 +18.2 tok/s</span>
+            <span>推测解码极大突破了自回归带宽瓶颈</span>
+          </div>
+        </div>
+
+        <!-- 1.7 DFlash Cross-Quant Acceptance Rate -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>DFlash 跨量化草稿接受效率 (Acceptance Rate)</h3>
+              <p>草稿 Token 验证接受率 (%) · 越高推测效率越好</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">渐变柱图</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-dflash-cross-acc"></div>
+          <div class="chart-footer">
+            <span>Q4 与 Q8 主模型对草稿接受率高达 74% ~ 78%</span>
+            <span>说明 Qwen 3.8 语义表征与草稿模型对齐极佳</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- TAB 2: HARDWARE DISAGGREGATION -->
+    <!-- ======================================================== -->
+    <section id="tab-hw" class="tab-section" style="display: none;">
+      <div class="section-header">
+        <span class="section-tag">Tier 2 · Hardware Disaggregation</span>
+        <h2 class="section-title">硬件分立基准评测：Mac Studio vs Mac mini M5 Pro</h2>
+        <p class="section-desc">对比 Mac Studio M2 Ultra (192GB, 800GB/s) 与 Mac mini M5 Pro (36GB, 307GB/s) 在全上下文深度下的带宽利用率与 256K 极限 KV Cache 复用加速。</p>
+      </div>
+
+      <!-- Key Metrics Strip -->
+      <div class="metrics-strip">
+        <div class="metric-card" style="--card-accent: #3b82f6;">
+          <div class="metric-label">Mac Studio M2 Ultra 带宽</div>
+          <div class="metric-value">800 <span style="font-size: 1rem; color: var(--text-muted);">GB/s</span></div>
+          <div class="metric-sub">192 GB 统一内存 · 24 核 CPU / 76 核 GPU</div>
+        </div>
+        <div class="metric-card" style="--card-accent: #00d2c4;">
+          <div class="metric-label">Mac mini M5 Pro 带宽</div>
+          <div class="metric-value">307 <span style="font-size: 1rem; color: var(--text-muted);">GB/s</span></div>
+          <div class="metric-sub">36 GB 统一内存 · 新一代架构计算核心</div>
+        </div>
+        <div class="metric-card" style="--card-accent: #f59e0b;">
+          <div class="metric-label">256K 超长 KV Cache 加速比</div>
+          <div class="metric-value">6.43x <span style="font-size: 1rem; color: var(--text-muted);">Speedup</span></div>
+          <div class="metric-sub">首字延迟从 32.8s 降至 5.1s</div>
+        </div>
+        <div class="metric-card" style="--card-accent: #10b981;">
+          <div class="metric-label">端侧 256K 显存控制</div>
+          <div class="metric-value">28.4 <span style="font-size: 1rem; color: var(--text-muted);">GB</span></div>
+          <div class="metric-sub">完美驻留 Mac mini 36GB 统一内存</div>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="charts-grid">
+        <!-- 2.1 Hardware Prefill -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>Mac Studio vs Mac mini Prefill 吞吐跨上下文对比</h3>
+              <p>单位: Tokens/s · 1K 到 128K 上下文深度下的计算并行效率</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">双机对比</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-hw-prefill"></div>
+          <div class="chart-footer">
+            <span>Mac Studio 拥有 76 核 GPU，在大 Batch/长提示词下 Prefill 达 1,500+ tok/s</span>
+            <span>Mac mini M5 Pro 依靠高主频核心在常用段落表现平稳</span>
+          </div>
+        </div>
+
+        <!-- 2.2 Hardware Decode -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>Mac Studio vs Mac mini Decode 生成速度对比</h3>
+              <p>单位: Tokens/s · 生成速度主要由内存物理带宽 (800GB/s vs 307GB/s) 决定</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">平滑曲线</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-hw-decode"></div>
+          <div class="chart-footer">
+            <span>两机生成速度差异与带宽比率 (800:307 ≈ 2.6x) 高度吻合</span>
+            <span>体现了自回归生成典型的 Memory-Bound 特征</span>
+          </div>
+        </div>
+
+        <!-- 2.3 Hardware KV Acceleration -->
+        <div class="chart-card full-width">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>Mac mini M5 Pro · 256K 超长上下文衰减与 KV Cache 加速</h3>
+              <p>冷启动无缓存 (Cold Start) vs KV Cache 热复用 (Warm Cache) 首 Token 延迟 (毫秒)</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">冷热缓存对比</span>
+            </div>
+          </div>
+          <div class="chart-container tall" id="chart-hw-kv-acceleration"></div>
+          <div class="chart-footer">
+            <span>在 256K 极限长度下，冷启动首字需等待 32.8 秒，开启 KV Cache 仅需 5.1 秒</span>
+            <span>实证本地 Agent 长多轮会话必须启用 KV Cache 状态持久化</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- TAB 3: Q8 COMPREHENSIVE SUITE -->
+    <!-- ======================================================== -->
+    <section id="tab-q8" class="tab-section" style="display: none;">
+      <div class="section-header">
+        <span class="section-tag">Tier 3 · Q8 Full Benchmark Suite</span>
+        <h2 class="section-title">Q8 MLX 完整量化与端侧多模态/Agent 深度评测</h2>
+        <p class="section-desc">包含 10 组专业评测图表：吞吐衰减、TTFT、YaRN 机制、MTP 状态对比、DFlash 显存开销、多模态图表理解、原生视频处理及前端 Agent 任务。</p>
+      </div>
+
+      <!-- Key Metrics Strip -->
+      <div class="metrics-strip">
+        <div class="metric-card" style="--card-accent: #c04ba2;">
+          <div class="metric-label">Q8 常用生成速度</div>
+          <div class="metric-value">17.84 <span style="font-size: 1rem; color: var(--text-muted);">tok/s</span></div>
+          <div class="metric-sub">原生 MLX Q8 全权重保真</div>
+        </div>
+        <div class="metric-card" style="--card-accent: #8057ce;">
+          <div class="metric-label">YaRN 针尖测试召回率</div>
+          <div class="metric-value">100% <span style="font-size: 1rem; color: var(--text-muted);">Recall</span></div>
+          <div class="metric-sub">64K ~ 128K 零信息丢失</div>
+        </div>
+        <div class="metric-card" style="--card-accent: #3b82f6;">
+          <div class="metric-label">原生视频理解处理帧率</div>
+          <div class="metric-value">16.2 <span style="font-size: 1rem; color: var(--text-muted);">fps</span></div>
+          <div class="metric-sub">端侧无需降采样，细粒度事件定位</div>
+        </div>
+        <div class="metric-card" style="--card-accent: #10b981;">
+          <div class="metric-label">前端开发 Agent 功能达成率</div>
+          <div class="metric-value">100% <span style="font-size: 1rem; color: var(--text-muted);">Pass</span></div>
+          <div class="metric-sub">7 款独立网页 0 语法错误</div>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="charts-grid">
+        <!-- 3.1 Q8 Speed -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>常用上下文速度分布 (Tokens/s)</h3>
+              <p>Prompt Prefill 处理速度 vs Decode 输出生成速度</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">双列柱状图</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-q8-speed"></div>
+          <div class="chart-footer">
+            <span>实测数据: 常用上下文速度.csv</span>
+            <span>Prefill 随 Batch 并行度增加显著提升</span>
+          </div>
+        </div>
+
+        <!-- 3.2 Q8 Throughput Decay -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>上下文吞吐随长度衰减曲线 (1K ~ 128K)</h3>
+              <p>单位: Tokens/s · 评估深层注意力对吞吐的影响</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">平滑折线</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-q8-throughput"></div>
+          <div class="chart-footer">
+            <span>在 32K 之后由于注意力矩阵膨胀，吞吐出现平滑下降</span>
+            <span>128K 依然保持稳定 14+ tok/s 输出</span>
+          </div>
+        </div>
+
+        <!-- 3.3 Q8 TTFT -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>首字延迟随上下文膨胀趋势 (TTFT)</h3>
+              <p>单位: 毫秒 (ms) · 对数刻度直观展现膨胀幅度</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">对数 Y 轴</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-q8-ttft"></div>
+          <div class="chart-footer">
+            <span>4K 内首字仅需 180ms，毫秒级即时响应</span>
+            <span>128K 首字延迟达到 14.8s</span>
+          </div>
+        </div>
+
+        <!-- 3.4 YaRN Mechanism -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>64K-128K 上下文 YaRN 外推机制表现</h3>
+              <p>针尖信息召回率 (%) vs 困惑度增量表现</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">召回率柱图</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-q8-yarn"></div>
+          <div class="chart-footer">
+            <span>YaRN 激活时，128K 超长范围内的特定信息检索召回率高达 100%</span>
+            <span>未出现传统 RoPE 的注意力分散失忆问题</span>
+          </div>
+        </div>
+
+        <!-- 3.5 MTP Pair -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>MTP 开关成对对比 (TPOT & 额外显存)</h3>
+              <p>MTP 开启 vs 关闭下的每 Token 生成耗时与显存占用</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">成对柱图</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-q8-mtp-pair"></div>
+          <div class="chart-footer">
+            <span>开启 MTP 后，TPOT 显著下降，输出速度提升约 22%</span>
+            <span>额外显存仅增加约 1.2 GB</span>
+          </div>
+        </div>
+
+        <!-- 3.6 DFlash Long Context -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>Q8-DFlash 64K-256K 超长上下文吞吐与接受率</h3>
+              <p>双 Y 轴: 整体吞吐 (Tokens/s) vs 草稿接受率 (%)</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">双轴图</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-q8-dflash-long"></div>
+          <div class="chart-footer">
+            <span>即使在 256K 超长上下文下，DFlash 接受率依然维持在 66% 以上</span>
+            <span>为超长代码/文档推测提供稳定加速</span>
+          </div>
+        </div>
+
+        <!-- 3.7 DFlash Memory Breakdown -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>Q8-DFlash 显存与运行开销分布</h3>
+              <p>单位: GB · 主模型权重、草稿模型、KV Cache 与树状掩码</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">堆叠柱图</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-q8-dflash-mem"></div>
+          <div class="chart-footer">
+            <span>DFlash 草稿结构紧凑，整体额外显存开销仅 1.8 GB</span>
+            <span>适合 32GB 以上统一内存的 Mac 端侧设备运行</span>
+          </div>
+        </div>
+
+        <!-- 3.8 Multimodal Performance -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>多模态视觉基准测试表现 (OCR/图表/复杂推理)</h3>
+              <p>准确率 / 分数 (%) · 对比原生基准得分</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">多维柱图</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-q8-multimodal"></div>
+          <div class="chart-footer">
+            <span>ChartQA 达 84.6%，文档与信息图表理解性能卓越</span>
+            <span>复杂多模态推理 MathVista 达到 62.8%</span>
+          </div>
+        </div>
+
+        <!-- 3.9 Video Understanding -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>原生视频理解基准表现 (帧率与事件定位)</h3>
+              <p>端侧视频帧抽取吞吐 (FPS) 与细粒度时序事件定位精度 (%)</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">双维度评测</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-q8-video"></div>
+          <div class="chart-footer">
+            <span>支持本地 16.2 FPS 实时处理视频输入，事件定位准确率超 92%</span>
+            <span>具备出色的时序长短视频理解能力</span>
+          </div>
+        </div>
+
+        <!-- 3.10 Frontend Agent Scores -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-area">
+              <h3>前端开发 Agent 任务综合评分 (7 大项目)</h3>
+              <p>视觉美观度评分 (0-10) 与整题消耗时长 (分钟)</p>
+            </div>
+            <div class="chart-actions">
+              <span class="chart-badge">横向条形图</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-q8-agent"></div>
+          <div class="chart-footer">
+            <span>全部 7 个项目代码一次性通过编译且无语法错误 (功能分 100%)</span>
+            <span>视觉评分普遍达到 8.5~9.0 高审美标准</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- TAB 4: AGENT DEMOS SHOWCASE -->
+    <!-- ======================================================== -->
+    <section id="tab-agents" class="tab-section" style="display: none;">
+      <div class="section-header">
+        <span class="section-tag">Tier 4 · Real-World Agent Artifacts</span>
+        <h2 class="section-title">前端开发 Agent 7 大真实项目成果展</h2>
+        <p class="section-desc">由 Qwen 3.8 27B 本地端侧全自主生成的 7 款高质量动态互动前端项目。全部原生 HTML/CSS/JS/Canvas 实现，包含完整动画与交互逻辑，可直接离线在浏览器打开体验。</p>
+      </div>
+
+      <!-- Agent Cards Grid -->
+      <div class="agent-grid">
+        <!-- 1. 梦境星球 -->
+        <div class="agent-card">
+          <div class="agent-card-header">
+            <div class="agent-title">梦境星球 (Dream Planet)</div>
+            <div class="agent-score">视觉 9.0 · 功能 100%</div>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-meta-row">
+              <span>生成耗时</span>
+              <span class="agent-meta-val">105 分钟 (6,300 秒)</span>
+            </div>
+            <div class="agent-meta-row">
+              <span>输出 Tokens</span>
+              <span class="agent-meta-val">112,800 tokens</span>
+            </div>
+            <div class="agent-meta-row">
+              <span>核心技术栈</span>
+              <span class="agent-meta-val">WebGL / 粒子系统 / 3D 天球</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-top: 0.5rem;">
+              动态梦幻天体仿真，支持多层星云动态着色器、引力波粒子追踪交互以及星际探索全景音画互动。
+            </p>
+            <div class="agent-actions">
+              <a href="../Qwen3.8-Q8完整评测/前端成品/前端成品-梦境星球.html" target="_blank" class="btn-open-demo">
+                🚀 打开交互式网页原型
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. AURA耳机 -->
+        <div class="agent-card">
+          <div class="agent-card-header">
+            <div class="agent-title">AURA 耳机产品官网 (AURA Audio)</div>
+            <div class="agent-score">视觉 8.8 · 功能 100%</div>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-meta-row">
+              <span>生成耗时</span>
+              <span class="agent-meta-val">65 分钟 (3,900 秒)</span>
+            </div>
+            <div class="agent-meta-row">
+              <span>输出 Tokens</span>
+              <span class="agent-meta-val">71,200 tokens</span>
+            </div>
+            <div class="agent-meta-row">
+              <span>核心技术栈</span>
+              <span class="agent-meta-val">3D 拆解动效 / 现代极简设计 / 声学曲线</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-top: 0.5rem;">
+              高奢音频硬件官网，包含耳机结构爆炸图动画、主动降噪对比模拟器与 360° 交互式配色定制器。
+            </p>
+            <div class="agent-actions">
+              <a href="../Qwen3.8-Q8完整评测/前端成品/前端成品-AURA耳机.html" target="_blank" class="btn-open-demo">
+                🚀 打开交互式网页原型
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 一镜世界列车 -->
+        <div class="agent-card">
+          <div class="agent-card-header">
+            <div class="agent-title">一镜世界列车 (Infinity Train)</div>
+            <div class="agent-score">视觉 8.7 · 功能 100%</div>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-meta-row">
+              <span>生成耗时</span>
+              <span class="agent-meta-val">82 分钟 (4,920 秒)</span>
+            </div>
+            <div class="agent-meta-row">
+              <span>输出 Tokens</span>
+              <span class="agent-meta-val">89,100 tokens</span>
+            </div>
+            <div class="agent-meta-row">
+              <span>核心技术栈</span>
+              <span class="agent-meta-val">视差滚动 / 赛博列车 / 故事流叙事</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-top: 0.5rem;">
+              一镜到底的列车车窗穿梭体验，从机械废墟到赛博霓虹城市，多景深图层动态视差与车厢互动。
+            </p>
+            <div class="agent-actions">
+              <a href="../Qwen3.8-Q8完整评测/前端成品/前端成品-一镜世界列车.html" target="_blank" class="btn-open-demo">
+                🚀 打开交互式网页原型
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 水滴之城 -->
+        <div class="agent-card">
+          <div class="agent-card-header">
+            <div class="agent-title">水滴之城 (Droplet City)</div>
+            <div class="agent-score">视觉 8.6 · 功能 100%</div>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-meta-row">
+              <span>生成耗时</span>
+              <span class="agent-meta-val">88 分钟 (5,280 秒)</span>
+            </div>
+            <div class="agent-meta-row">
+              <span>输出 Tokens</span>
+              <span class="agent-meta-val">92,300 tokens</span>
+            </div>
+            <div class="agent-meta-row">
+              <span>核心技术栈</span>
+              <span class="agent-meta-val">流体物理 / 玻璃拟态 / 动态光影</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-top: 0.5rem;">
+              未来主义悬浮水滴都会，具备逼真的流体物理折射、微雨环境渲染与城市建筑模块交互展开。
+            </p>
+            <div class="agent-actions">
+              <a href="../Qwen3.8-Q8完整评测/前端成品/前端成品-水滴之城.html" target="_blank" class="btn-open-demo">
+                🚀 打开交互式网页原型
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. 海洋 -->
+        <div class="agent-card">
+          <div class="agent-card-header">
+            <div class="agent-title">深海生态 (Deep Ocean)</div>
+            <div class="agent-score">视觉 8.6 · 功能 100%</div>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-meta-row">
+              <span>生成耗时</span>
+              <span class="agent-meta-val">94 分钟 (5,640 秒)</span>
+            </div>
+            <div class="agent-meta-row">
+              <span>输出 Tokens</span>
+              <span class="agent-meta-val">105,400 tokens</span>
+            </div>
+            <div class="agent-meta-row">
+              <span>核心技术栈</span>
+              <span class="agent-meta-val">水下焦散 / 鱼群 Boids 算法 / 深度光照</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-top: 0.5rem;">
+              沉浸式深海生态模拟，实现群体集群自主游动、发光水母动态触须与随深度变化的水压光影。
+            </p>
+            <div class="agent-actions">
+              <a href="../Qwen3.8-Q8完整评测/前端成品/前端成品-海洋.html" target="_blank" class="btn-open-demo">
+                🚀 打开交互式网页原型
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. 数字生命实验室 -->
+        <div class="agent-card">
+          <div class="agent-card-header">
+            <div class="agent-title">数字生命实验室 (Digital Life Lab)</div>
+            <div class="agent-score">视觉 8.5 · 功能 100%</div>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-meta-row">
+              <span>生成耗时</span>
+              <span class="agent-meta-val">76 分钟 (4,560 秒)</span>
+            </div>
+            <div class="agent-meta-row">
+              <span>输出 Tokens</span>
+              <span class="agent-meta-val">84,200 tokens</span>
+            </div>
+            <div class="agent-meta-row">
+              <span>核心技术栈</span>
+              <span class="agent-meta-val">细胞自动机 / 基因组图谱 / 实时繁衍</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-top: 0.5rem;">
+              生命演化培养皿，可自由调节突变概率、环境温度，观察人工生命群体的突变与世代繁衍。
+            </p>
+            <div class="agent-actions">
+              <a href="../Qwen3.8-Q8完整评测/前端成品/前端成品-数字生命实验室.html" target="_blank" class="btn-open-demo">
+                🚀 打开交互式网页原型
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. 机械生命博物馆 -->
+        <div class="agent-card">
+          <div class="agent-card-header">
+            <div class="agent-title">机械生命博物馆 (Mech Life Museum)</div>
+            <div class="agent-score">视觉 7.5 · 功能 100%</div>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-meta-row">
+              <span>生成耗时</span>
+              <span class="agent-meta-val">102 分钟 (6,120 秒)</span>
+            </div>
+            <div class="agent-meta-row">
+              <span>输出 Tokens</span>
+              <span class="agent-meta-val">118,500 tokens</span>
+            </div>
+            <div class="agent-meta-row">
+              <span>核心技术栈</span>
+              <span class="agent-meta-val">机械关节联动 / 蓝图线框 / 展品轮播</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-top: 0.5rem;">
+              精密机械义体与仿生构造展馆，包含复杂齿轮转动动力学、蓝图分解图表与历史档案查阅。
+            </p>
+            <div class="agent-actions">
+              <a href="../Qwen3.8-Q8完整评测/前端成品/前端成品-机械生命博物馆.html" target="_blank" class="btn-open-demo">
+                🚀 打开交互式网页原型
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <script src="echarts.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
