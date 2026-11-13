@@ -412,9 +412,10 @@ document.addEventListener('DOMContentLoaded', () => {
         type: 'bar',
         barWidth: '45%',
         data: dflashCross.map(r => {
-          const acc = parseFloat(r.acceptance_rate.replace('%', ''));
+          const raw = parseFloat(r.acceptance_rate);
+          const acc = raw <= 1 ? raw * 100 : raw;
           return {
-            value: acc,
+            value: parseFloat(acc.toFixed(1)),
             itemStyle: { color: acc > 70 ? '#10b981' : (acc > 50 ? '#f59e0b' : '#f43f5e') }
           };
         }),
@@ -441,11 +442,17 @@ document.addEventListener('DOMContentLoaded', () => {
       textStyle: { color: '#f0f3fc' }
     },
     legend: {
-      data: ['Mac mini (M5 Pro 64GB) - Batch 512', 'Mac Studio (M2 Ultra 192GB) - Q4 (Batch 256)', 'Mac Studio (M2 Ultra 192GB) - Q8 (Batch 256)'],
+      data: ['Mac mini M5 Pro (B512)', 'Mac Studio M2 Ultra (Q4, B256)', 'Mac Studio M2 Ultra (Q8, B256)'],
       textStyle: { color: '#95a0c6' },
       top: 10
     },
-    grid: commonGrid,
+    grid: {
+      top: 75,
+      right: 35,
+      bottom: 50,
+      left: 65,
+      containLabel: true
+    },
     xAxis: {
       type: 'category',
       data: ['8K', '32K', '64K', '128K', '192K', '256K (极限)'],
@@ -460,7 +467,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     series: [
       {
-        name: 'Mac mini (M5 Pro 64GB) - Batch 512',
+        name: 'Mac mini M5 Pro (B512)',
         type: 'line',
         data: [363.4, 287.3, 231.2, 171.7, 133.8, 126.8],
         smooth: true,
@@ -474,7 +481,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       },
       {
-        name: 'Mac Studio (M2 Ultra 192GB) - Q4 (Batch 256)',
+        name: 'Mac Studio M2 Ultra (Q4, B256)',
         type: 'line',
         data: [215.8, 224.4, 168.7, null, null, null],
         smooth: true,
@@ -483,7 +490,7 @@ document.addEventListener('DOMContentLoaded', () => {
         itemStyle: { color: '#8057ce' }
       },
       {
-        name: 'Mac Studio (M2 Ultra 192GB) - Q8 (Batch 256)',
+        name: 'Mac Studio M2 Ultra (Q8, B256)',
         type: 'line',
         data: [252.1, 217.8, 186.9, null, null, null],
         smooth: true,
@@ -503,11 +510,17 @@ document.addEventListener('DOMContentLoaded', () => {
       textStyle: { color: '#f0f3fc' }
     },
     legend: {
-      data: ['Mac mini (M5 Pro 64GB) - Q4 DFlash', 'Mac Studio (M2 Ultra 192GB) - Q4 原生', 'Mac Studio (M2 Ultra 192GB) - Q8 DFlash'],
+      data: ['Mac mini M5 Pro (Q4 DFlash)', 'Mac Studio M2 Ultra (Q4 原生)', 'Mac Studio M2 Ultra (Q8 DFlash)'],
       textStyle: { color: '#95a0c6' },
       top: 10
     },
-    grid: commonGrid,
+    grid: {
+      top: 75,
+      right: 35,
+      bottom: 50,
+      left: 65,
+      containLabel: true
+    },
     xAxis: {
       type: 'category',
       data: ['8K', '32K', '64K', '128K', '192K', '256K (极限)'],
@@ -522,7 +535,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     series: [
       {
-        name: 'Mac mini (M5 Pro 64GB) - Q4 DFlash',
+        name: 'Mac mini M5 Pro (Q4 DFlash)',
         type: 'line',
         data: [30.87, 19.13, 16.11, 12.49, 10.16, 8.12],
         smooth: true,
@@ -531,7 +544,7 @@ document.addEventListener('DOMContentLoaded', () => {
         itemStyle: { color: '#00d2c4' }
       },
       {
-        name: 'Mac Studio (M2 Ultra 192GB) - Q4 原生',
+        name: 'Mac Studio M2 Ultra (Q4 原生)',
         type: 'line',
         data: [12.89, 21.78, 15.24, null, null, null],
         smooth: true,
@@ -540,7 +553,7 @@ document.addEventListener('DOMContentLoaded', () => {
         itemStyle: { color: '#8057ce' }
       },
       {
-        name: 'Mac Studio (M2 Ultra 192GB) - Q8 DFlash',
+        name: 'Mac Studio M2 Ultra (Q8 DFlash)',
         type: 'line',
         data: [41.36, 33.78, 26.70, null, null, null],
         smooth: true,
@@ -631,7 +644,13 @@ document.addEventListener('DOMContentLoaded', () => {
       textStyle: { color: '#95a0c6' },
       top: 10
     },
-    grid: commonGrid,
+    grid: {
+      top: 75,
+      right: 60,
+      bottom: 50,
+      left: 65,
+      containLabel: true
+    },
     xAxis: {
       type: 'category',
       data: ['8K', '16K', '32K', '64K'],
@@ -782,12 +801,18 @@ document.addEventListener('DOMContentLoaded', () => {
       textStyle: { color: '#95a0c6' },
       top: 10
     },
-    grid: commonGrid,
+    grid: {
+      top: 75,
+      right: 35,
+      bottom: 50,
+      left: 65,
+      containLabel: true
+    },
     xAxis: {
       type: 'category',
-      data: yarnRows.map(r => r.length),
+      data: yarnRows.map(r => r.length + ' (' + (r.profile === 'yarn2' ? 'YaRN-2' : 'Native') + ')'),
       axisLine: { lineStyle: { color: '#2e3553' } },
-      axisLabel: { color: '#95a0c6', fontSize: 13 }
+      axisLabel: { color: '#95a0c6', fontSize: 12 }
     },
     yAxis: {
       type: 'value',
@@ -881,7 +906,13 @@ document.addEventListener('DOMContentLoaded', () => {
       textStyle: { color: '#95a0c6' },
       top: 10
     },
-    grid: commonGrid,
+    grid: {
+      top: 75,
+      right: 60,
+      bottom: 50,
+      left: 65,
+      containLabel: true
+    },
     xAxis: {
       type: 'category',
       data: q8Dflash.map(r => r.target),
@@ -920,7 +951,10 @@ document.addEventListener('DOMContentLoaded', () => {
         name: '草稿接受率 (%)',
         type: 'line',
         yAxisIndex: 1,
-        data: q8Dflash.map(r => parseFloat(r.acceptance_rate.replace('%', ''))),
+        data: q8Dflash.map(r => {
+          const raw = parseFloat(r.acceptance_rate);
+          return parseFloat((raw <= 1 ? raw * 100 : raw).toFixed(1));
+        }),
         lineStyle: { width: 3.5, color: '#f59e0b' },
         itemStyle: { color: '#f59e0b' }
       }
@@ -993,12 +1027,18 @@ document.addEventListener('DOMContentLoaded', () => {
       textStyle: { color: '#95a0c6' },
       top: 10
     },
-    grid: commonGrid,
+    grid: {
+      top: 75,
+      right: 35,
+      bottom: 50,
+      left: 65,
+      containLabel: true
+    },
     xAxis: {
       type: 'category',
-      data: ['案例 1', '案例 2', '案例 3', '案例 4'],
+      data: mmRows.map((r, i) => `${r.title} / ${hardMmRows[i] ? hardMmRows[i].title : ''}`),
       axisLine: { lineStyle: { color: '#2e3553' } },
-      axisLabel: { color: '#95a0c6', fontSize: 13 }
+      axisLabel: { color: '#95a0c6', fontSize: 12 }
     },
     yAxis: {
       type: 'value',
@@ -1011,14 +1051,22 @@ document.addEventListener('DOMContentLoaded', () => {
       {
         name: '基础多模态得分',
         type: 'bar',
-        data: mmRows.map(r => parseFloat(r.score)),
-        itemStyle: { color: '#10b981' }
+        data: mmRows.map(r => {
+          const raw = parseFloat(r.score);
+          return parseFloat((raw <= 1 ? raw * 100 : raw).toFixed(0));
+        }),
+        itemStyle: { color: '#10b981' },
+        label: { show: true, position: 'top', color: '#fff', formatter: '{c}分' }
       },
       {
         name: '高难时序/遮挡得分',
         type: 'bar',
-        data: hardMmRows.map(r => parseFloat(r.score)),
-        itemStyle: { color: '#f59e0b' }
+        data: hardMmRows.map(r => {
+          const raw = parseFloat(r.score);
+          return parseFloat((raw <= 1 ? raw * 100 : raw).toFixed(0));
+        }),
+        itemStyle: { color: '#f59e0b' },
+        label: { show: true, position: 'top', color: '#fff', formatter: '{c}分' }
       }
     ]
   });
@@ -1032,12 +1080,18 @@ document.addEventListener('DOMContentLoaded', () => {
       borderColor: '#2e3553',
       textStyle: { color: '#f0f3fc' }
     },
-    grid: commonGrid,
+    grid: {
+      top: 60,
+      right: 35,
+      bottom: 50,
+      left: 65,
+      containLabel: true
+    },
     xAxis: {
       type: 'category',
       data: videoRows.map(r => r.title),
       axisLine: { lineStyle: { color: '#2e3553' } },
-      axisLabel: { color: '#95a0c6', fontSize: 12, interval: 0, rotate: 15 }
+      axisLabel: { color: '#95a0c6', fontSize: 13 }
     },
     yAxis: {
       type: 'value',
@@ -1050,10 +1104,15 @@ document.addEventListener('DOMContentLoaded', () => {
       {
         type: 'bar',
         barWidth: '40%',
-        data: videoRows.map(r => ({
-          value: parseFloat(r.score),
-          itemStyle: { color: r.passed === 'true' ? '#10b981' : '#f59e0b' }
-        })),
+        data: videoRows.map(r => {
+          const raw = parseFloat(r.score);
+          const val = parseFloat((raw <= 1 ? raw * 100 : raw).toFixed(0));
+          const isPassed = r.passed && r.passed.toString().toLowerCase() === 'true';
+          return {
+            value: val,
+            itemStyle: { color: isPassed ? '#10b981' : '#f59e0b' }
+          };
+        }),
         label: {
           show: true,
           position: 'top',

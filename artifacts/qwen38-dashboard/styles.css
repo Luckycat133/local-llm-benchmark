@@ -377,14 +377,23 @@ main {
 .agent-meta-row {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
   font-size: 0.85rem;
   color: var(--text-muted);
+}
+
+.agent-meta-row > span:first-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 80px;
 }
 
 .agent-meta-val {
   color: var(--text-main);
   font-family: var(--font-mono);
   font-weight: 600;
+  text-align: right;
 }
 
 .agent-actions {
