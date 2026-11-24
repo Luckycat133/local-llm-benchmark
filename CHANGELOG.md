@@ -1,0 +1,50 @@
+# Changelog
+
+All notable changes to `local-llm-benchmark` are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y`).
+
+## [Unreleased]
+
+## [0.4.1] - 2026-11-13
+
+### Fixed
+
+- Corrected acceptance rate axis scaling, legend collisions, and card layouts in `artifacts/qwen38-dashboard/` (`app.js`, `index.html`, `styles.css`).
+
+### Docs
+
+- Rewrote and aligned the Qwen3.8 video plan, verbatim script (`artifacts/Qwen3.8完整视频策划与讲解逐字稿.md`), and teleprompter cues (`artifacts/Qwen3.8-Q8完整评测/录制素材/录制提词.md`) with verified benchmark evidence and target presentation style.
+
+## [0.4.0] - 2026-11-11
+
+### Added
+
+- Interactive offline ECharts web dashboard at `artifacts/qwen38-dashboard/` (`index.html`, `app.js`, `data.js`, `styles.css`, `echarts.min.js`) presenting 20 Qwen3.8 benchmark charts across quantization scaling, hardware comparisons, the Q8 full evaluation suite, and 7 frontend Agent prototypes.
+
+## [0.3.0] - 2026-11-10
+
+### Added
+
+- Curation and presentation guardrails rule (`.agents/rules/curation-and-presentation-guardrails.md`) and top-level `llms.txt` index.
+- Comprehensive Qwen3.8 video planning document and verbatim script (`artifacts/Qwen3.8完整视频策划与讲解逐字稿.md`) with updated teleprompter cues (`artifacts/Qwen3.8-Q8完整评测/录制素材/录制提词.md`).
+- Hardware-separated Mac mini M5 Pro production profile and rebuilt Qwen3.8 Q8 / multi-quantization charts, normalized CSVs, and `SHA256SUMS.txt` manifests.
+
+### Changed
+
+- Unified the benchmark suite structure across `README.md`, `PROJECT_MAP_CN.md`, `DATA_INDEX_CN.md`, `TASKS.md`, `configs/`, `scripts/`, and `artifacts/`, and de-identified local file paths.
+
+## [0.2.0] - 2026-10-23
+
+### Added
+
+- Benchmark execution, boundary testing, YaRN context evaluation, multimodal evaluation, quantization queue, power probing, and report/chart generation scripts under `scripts/`.
+- Model and quantization benchmark configurations (`configs/`), coding-agent test fixtures (`fixtures/`), offline unit tests (`tests/`), design documentation (`docs/`), `requirements.txt`, and `legacy/` exploration archives.
+- Curated DeepSeek-V4-Flash and Qwen3.8 benchmark artifacts (`artifacts/`) and the 8-task frontend Agent comparison suite (`frontend-comparison/`), along with `DATA_INDEX_CN.md`, `PROJECT_MAP_CN.md`, and `TASKS.md`.
+
+## [0.1.0] - 2026-10-17
+
+### Added
+
+- Initial repository baseline preserving project-level AI agent configuration (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `AI-CONFIG-RESTORE.md`), `.agents/` / `.claude/` / `.codex/` skill routing and SessionStart hook, and project-owned benchmark skills under `skills/`.

@@ -6,29 +6,35 @@
 
 - 查看项目地图：[`PROJECT_MAP_CN.md`](PROJECT_MAP_CN.md)
 - 查看数据总入口：[`DATA_INDEX_CN.md`](DATA_INDEX_CN.md)
+- 查看版本变更记录：[`CHANGELOG.md`](CHANGELOG.md)
+- 查看 Qwen3.8 互动数据看板（20 组 ECharts 图表 + 7 个前端原型）：[`artifacts/qwen38-dashboard/index.html`](artifacts/qwen38-dashboard/index.html)
+- 查看 Qwen3.8 视频策划与讲解逐字稿：[`artifacts/Qwen3.8完整视频策划与讲解逐字稿.md`](artifacts/Qwen3.8完整视频策划与讲解逐字稿.md)
 - 查看 DeepSeek-V4-Flash 评测复现：[`artifacts/DeepSeek-V4-Flash-评测数据与复现/`](artifacts/DeepSeek-V4-Flash-评测数据与复现/)
 - 查看 Qwen3.8 Q8 完整评测：[`artifacts/Qwen3.8-Q8完整评测/`](artifacts/Qwen3.8-Q8完整评测/)
 - 查看 Qwen3.8 不同量化对比：[`artifacts/Qwen3.8量化对比/`](artifacts/Qwen3.8量化对比/)
 - 查看前端 Agent 对比：[`frontend-comparison/docs/FRONTEND_RESULTS_CN.md`](frontend-comparison/docs/FRONTEND_RESULTS_CN.md)
 - 查看评测脚本说明：[`scripts/README_CN.md`](scripts/README_CN.md)
-- 查看项目级 skills：[`skills/README_CN.md`](skills/README_CN.md)
+- 查看项目级 skills 与路由：[`skills/README_CN.md`](skills/README_CN.md) · [`.agents/SKILLS.md`](.agents/SKILLS.md)
 
 ## 目录约定
 
 ```text
 local-llm-benchmark/
-├── configs/                  # 模型评测与多量化配置
-├── scripts/                  # 评测、报告与图表构建代码
+├── configs/                  # 模型评测、YaRN、多模态与多量化配置
+├── scripts/                  # 评测执行（scripts/benchmark/）、报告与图表构建（scripts/report/）
 ├── fixtures/                 # Coding Agent 与代码库测试夹具
-├── runs/                     # 每次运行的状态、JSONL、原始回答、功耗与报告
-├── artifacts/                # 独立成果包（DeepSeek、Qwen Q8、Qwen量化对比）
+├── runs/                     # 每次运行的状态、JSONL、原始回答、功耗与报告（未入库）
+├── artifacts/                # 独立成果包、互动看板与视频文稿
 │   ├── DeepSeek-V4-Flash-评测数据与复现/
-│   ├── Qwen3.8-Q8完整评测/    # Q8 单模型全维度数据与 7 个前端单文件成品
-│   └── Qwen3.8量化对比/      # 8K-64K 速度曲线、MTP配对、DFlash加速与硬件分立数据集
+│   ├── Qwen3.8-Q8完整评测/    # Q8 单模型全维度数据、图表、提词与 7 个前端单文件成品
+│   ├── Qwen3.8量化对比/      # 8K-64K 速度曲线、MTP配对、DFlash加速与硬件分立数据集
+│   ├── qwen38-dashboard/     # 离线 ECharts 互动基准评测看板（20 组图表）
+│   └── Qwen3.8完整视频策划与讲解逐字稿.md
 ├── frontend-comparison/      # 8 道前端题、模型产物、评分与运行证据
-├── skills/                   # 可复用的项目级评测 skills
-├── docs/                     # 设计说明与架构说明
+├── skills/                   # 可复用的项目级评测与运维 skills
+├── docs/                     # 设计说明、Agent 模型配置与故障/多模态接入检查
 ├── tests/                    # 不加载模型的自动测试
+├── CHANGELOG.md              # 版本变更日志
 └── legacy/                   # 早期探索脚本与历史数据
 ```
 

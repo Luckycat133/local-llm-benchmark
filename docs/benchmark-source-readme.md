@@ -1,6 +1,6 @@
 # DeepSeek V4 Flash 本地能力边界评测
 
-中文文件夹导航见 [`PROJECT_MAP_CN.md`](PROJECT_MAP_CN.md)。DeepSeek 旧视频未复制到本仓库，本机唯一归档位于 `~/deepseek-v4-benchmark/artifacts/video-materials/`；三个前端 Agent 项目的汇总见 [`frontend-comparison/docs/FRONTEND_RESULTS_CN.md`](frontend-comparison/docs/FRONTEND_RESULTS_CN.md)。
+中文文件夹导航见 [`PROJECT_MAP_CN.md`](../PROJECT_MAP_CN.md)。DeepSeek 旧视频未复制到本仓库（历史归档记录）；三个前端 Agent 项目的汇总见 [`frontend-comparison/docs/FRONTEND_RESULTS_CN.md`](../frontend-comparison/docs/FRONTEND_RESULTS_CN.md)。
 
 这套脚本用于测量本机 Ollama 模型的实际能力边界。它把以下结果分开记录：
 
