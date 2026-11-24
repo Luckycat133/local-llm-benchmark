@@ -2,7 +2,9 @@
 .venv/
 .venv-*/
 .venv-optiq/
-.claude/
+.claude/settings.local.json
+.claude/worktrees/
+.agent-context-migration/
 .playwright-cli/
 __pycache__/
 *.pyc
