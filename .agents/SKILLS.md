@@ -2,7 +2,7 @@
 
 This repository keeps task-specific Skills in skills with links from .agents/.codex/.claude. Codex and Claude entry directories point to the same project-owned copies where links are present.
 
-This table records the Skills reviewed or added by the 2026-09-11 audit; it does not remove or replace other project-owned Skills already present in the repository.
+This table lists the project-owned Skills linked from `.agents/skills/`, `.claude/skills/`, and `.codex/skills/`.
 
 Load only the Skill whose trigger matches the current task. A Skill may be reused by several projects, and this project may use several Skills. Existing repository instructions and the user's current request take priority over a Skill.
 
@@ -13,6 +13,9 @@ Load only the Skill whose trigger matches the current task. A Skill may be reuse
 | `benchmark-data-curation` | Evidence normalization and scorecards |
 | `model-community-research` | Current release and community evidence research |
 | `benchmark-video-deck` | Video-ready benchmark presentation |
+| `benchmark-runtime-contracts` | Real HTTP tool-calling, streaming termination, image/video input, and cache identity contract verification for runtime admission or protocol regressions |
+| `darkbloom-serving-audit` | Inspecting Darkbloom provider serving, per-model demand, concurrency, residency costs, earnings evidence, and requested pause/resume or collector behavior |
+| `mlx-cache-diagnostics` | Diagnosing MLX or Bonsai cached-continuation slowdowns, KV allocation/copy behavior, and prefix-cache correctness for cache regressions and resume readiness |
 | `managing-python-dependencies` | Python environment and dependency changes |
 
 ## Maintenance rules

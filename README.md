@@ -19,6 +19,8 @@
 - 打开完整互动数据页：[`artifacts/interactive-dashboard/index.html`](artifacts/interactive-dashboard/index.html)
 - 查看前端 Agent 对比：[`frontend-comparison/docs/FRONTEND_RESULTS_CN.md`](frontend-comparison/docs/FRONTEND_RESULTS_CN.md)
 - 查看项目级 skills：[`skills/README_CN.md`](skills/README_CN.md)
+- 查看文档索引：[`docs/README.md`](docs/README.md)
+- 查看变更记录：[`CHANGELOG.md`](CHANGELOG.md)
 
 ## 目录约定
 
