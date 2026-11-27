@@ -1,0 +1,40 @@
+{
+  "completed_at": "2026-08-09T10:51:36.510034+00:00",
+  "completed_case_ids": [
+    "input-memory-1040384"
+  ],
+  "config_hash": "821d2f4213efc8a81192b9eb19419e610fed8fd77fb70024434b75ef76f64230",
+  "created_at": "2026-08-09T10:51:36.481795+00:00",
+  "current_case": null,
+  "current_phase": null,
+  "input_memory_boundary": {
+    "chars_per_token": 6.866722548197821,
+    "completed_at": "2026-08-09T10:51:36.509359+00:00",
+    "dry_run": true,
+    "fixed_num_ctx": 1048576,
+    "high_target_tokens": 1040384,
+    "known_success_actual_tokens": 251197,
+    "known_success_target_tokens": 262144,
+    "low_success_target_tokens": 1040384,
+    "max_success_actual_tokens": 1040384,
+    "min_failure_target_tokens": null,
+    "model_limit_passed": true,
+    "resolution_tokens": 16384,
+    "schema_version": 1,
+    "source_model_digest": "3b69ec0648ca61f115e1f35fc7631e99d15f5f9acccbc0e9851ab805999ba548",
+    "source_run": "formal-20260809",
+    "started_at": "2026-08-09T10:51:36.483858+00:00",
+    "trials": [
+      {
+        "actual": 1040384,
+        "status": "success",
+        "target": 1040384
+      }
+    ]
+  },
+  "run_id": "boundary-dry-final",
+  "run_mode": "input_memory_boundary",
+  "run_status": "complete",
+  "schema_version": 1,
+  "updated_at": "2026-08-09T10:51:36.510041+00:00"
+}

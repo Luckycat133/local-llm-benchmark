@@ -1,0 +1,16 @@
+[native] loading 原生 256K for 1 remaining cases
+  [native-245760] preparing deterministic prompt
+  [native-245760] running one composite quality + performance request (245616 input, up to 8192 output)
+  [native-245760] success; score=100.0; prefill=131.35013222569816; decode=8.213736392465648; ttft=1870.173554333
+[yarn2] loading YaRN 2x / 512K for 2 remaining cases
+  [yarn2-245760] preparing deterministic prompt
+  [yarn2-245760] running one composite quality + performance request (245616 input, up to 8192 output)
+  [yarn2-245760] success; score=100.0; prefill=138.4873682470858; decode=8.41051446414187; ttft=1773.7896295840005
+  [yarn2-507904] preparing deterministic prompt
+  [yarn2-507904] running one composite quality + performance request (507680 input, up to 8192 output)
+  [yarn2-507904] failed; score=None; prefill=None; decode=None; ttft=None
+[native] all cases already complete
+[yarn2] loading YaRN 2x / 512K for 1 remaining cases
+  skip completed yarn2-245760
+  [yarn2-507904] preparing deterministic prompt
+  [yarn2-507904] running one composite quality + performance request (507680 input, up to 8192 output)

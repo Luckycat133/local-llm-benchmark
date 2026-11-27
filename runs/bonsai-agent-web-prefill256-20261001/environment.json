@@ -1,0 +1,10 @@
+{
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "runtime": {
+    "mlx": "0.32.2",
+    "mlx-vlm": "0.6.8"
+  },
+  "swap_before": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+  "vm_before": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                  3135703.\nPages active:                                3672241.\nPages inactive:                              3727494.\nPages speculative:                             27612.\nPages throttled:                                   0.\nPages wired down:                            1889500.\nPages purgeable:                               27165.\n\"Translation faults\":                      631665699.\nPages copy-on-write:                         7795252.\nPages zero filled:                        2029431826.\nPages reactivated:                            177061.\nPages purged:                                 386032.\nFile-backed pages:                           1730283.\nAnonymous pages:                             5697064.\nPages stored in compressor:                    27524.\nPages occupied by compressor:                  13413.\nDecompressions:                                32365.\nCompressions:                                  66850.\nPageins:                                    36160366.\nPageouts:                                         41.\nSwapins:                                           0.\nSwapouts:                                          0.\n",
+  "disk_free_bytes": 1194798108672
+}

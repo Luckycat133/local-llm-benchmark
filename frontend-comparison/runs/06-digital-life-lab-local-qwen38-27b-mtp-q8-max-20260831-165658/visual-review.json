@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-10-05",
+  "review_basis": "independent_existing_screenshot_review",
+  "visual_score": 8.5,
+  "visual_score_note": "独立本地截图复核：深空实验室界面、发光数字生命和参数控制形成完整的科幻实验体验，状态变化在多张截图中清晰可见，桌面与手机布局均成立；主要扣分点是桌面端大面积暗色留白较多，控制面板与日志的小字号降低了快速阅读性。",
+  "rubric": {
+    "visual_fidelity_out_of_4": 3.4,
+    "composition_hierarchy_out_of_2": 1.7,
+    "responsive_out_of_2": 1.7,
+    "usability_and_visible_bugs_out_of_2": 1.7
+  },
+  "desktop_notes": [
+    "发光生命体、轨迹和粒子背景具有清晰的运动与生命感。",
+    "控制面板和实验日志构成可信的实验室信息层级。",
+    "暗色背景占比偏高，面板小字号和细线在远看时不够醒目。"
+  ],
+  "mobile_notes": [
+    "生命体、日志和控制面板在窄屏下重新堆叠，内容没有横向溢出。",
+    "不同截图能看出种群增长和状态变化。",
+    "面板控件较密集，但仍保持可辨认和可操作。"
+  ]
+}

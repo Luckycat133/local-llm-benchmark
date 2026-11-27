@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "valid": true,
+  "checks": {
+    "requested_model_initialized": true,
+    "assistant_message_received": true,
+    "tool_call_received": true,
+    "terminal_result_received": true,
+    "no_api_error": true,
+    "project_files_changed": true
+  },
+  "init_models": [
+    "deepseek-v4-flash"
+  ],
+  "assistant_messages": 71,
+  "tool_calls": 29,
+  "parse_errors": 1,
+  "changed_files": [
+    "index.html",
+    "src/main.js",
+    "src/style.css"
+  ]
+}

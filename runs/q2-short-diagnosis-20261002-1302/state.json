@@ -1,0 +1,27 @@
+{
+  "status": "needs_diagnosis",
+  "pid": 9055,
+  "completed": [
+    {
+      "model": "q2",
+      "run": "q2-short-diagnosis-20261002-1302-q2",
+      "state": {
+        "status": "running",
+        "pid": 9065,
+        "completed": [
+          "count-thinking1",
+          "format-thinking1"
+        ],
+        "scope": "short diagnostics only; not formal benchmark",
+        "current_case": "arithmetic-thinking1"
+      },
+      "exit_code": -15
+    }
+  ],
+  "scope": "short diagnostics only; not formal benchmark",
+  "current_model": "q2",
+  "current_run": "q2-short-diagnosis-20261002-1302-q2",
+  "child_pid": 9065,
+  "error": "RuntimeError('q2 runtime failure; stop subsequent models')",
+  "worker_finished": true
+}

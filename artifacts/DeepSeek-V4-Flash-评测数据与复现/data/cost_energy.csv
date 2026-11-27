@@ -1,0 +1,4 @@
+model,scope,status,cache_miss_tokens,cache_hit_tokens,output_tokens,total_tokens,energy_wh,runtime_seconds,actual_cost_cny,api_equivalent_cny,notes
+Preview 本地 Q8,三个前端项目合计,terminal_success,79252,291481,49973,420706,108.914,3452,0.072196,0.358331,本地实际成本为深圳居民第一档平期电费
+云端 Flash,三个前端项目合计,terminal_success,120731,30802688,311646,31235065,,3025,3.120000,3.123638,actual_cost 为账户实扣
+0731 本地 Q8,现有三个项目记录段合计,partial_telemetry,70020,1869463,167846,2107329,345.919,9427,0.229299,0.953810,输出 token 采用 Ollama 日志聚合；不是三次完整进程记录

@@ -1,0 +1,1 @@
+{"event": "run_error", "time": "2026-10-04T22:34:25+08:00", "error": "ModuleNotFoundError(\"No module named 'mlx_lm'\")"}

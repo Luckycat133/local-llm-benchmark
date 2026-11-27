@@ -1,0 +1,48 @@
+
+[2026-08-27T09:50:11.333285+00:00] command: /Users/jack/deepseek-v4-benchmark/scripts/benchmark/benchmark.py --config /Users/jack/deepseek-v4-benchmark/configs/qwen38_mtp_q8_256k.json run --phase allocation,context,depth_decode,cache,aggregation --run-id qwen38-mtp-q8-256k-20260827
+Run: /Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-256k-20260827
+
+[allocation]
+  ✓ allocation-262144: success (9.6s)
+
+[context]
+  ✓ context-calibration: success (20.5s)
+  ✓ context-245760-s1: success (1686.4s)
+
+[depth_decode]
+  ✓ depth-decode-253952: success (2283.1s)
+
+[cache]
+
+[2026-08-27T10:56:51.886369+00:00] stopped after depth-decode-253952; case_status=success; model_unload={'requested': True, 'unloaded': True, 'finished_at': '2026-08-27T10:56:51.885340+00:00'}
+
+[2026-08-27T13:40:29.094332+00:00] command: scripts/benchmark/benchmark.py --config configs/qwen38_mtp_q8_256k.json run --phase cache,aggregation --resume --run-id qwen38-mtp-q8-256k-20260827
+Run: /Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-256k-20260827
+
+[cache]
+  ✓ cache-245760-cold: success (1833.8s)
+  ! cache-245760-warm: failed (0.1s)
+
+[aggregation]
+  ! aggregation-253952: failed (5.1s)
+
+Complete: /Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-256k-20260827
+
+[2026-08-27T14:38:08.298987+00:00] command: scripts/benchmark/benchmark.py --config configs/qwen38_mtp_q8_256k.json run --phase cache,aggregation --resume --retry-failed --run-id qwen38-mtp-q8-256k-20260827
+Run: /Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-256k-20260827
+
+[cache]
+  ↪ skip completed cache-245760-cold
+  ✓ cache-245760-warm: success (1665.2s)
+
+[aggregation]
+
+[2026-08-27T15:05:54.076380+00:00] stopped after cache-245760-warm; case_status=success; model_unload={'requested': True, 'unloaded': True, 'finished_at': '2026-08-27T15:05:54.075502+00:00'}
+
+[2026-08-28T00:02:09.257368+00:00] command: scripts/benchmark/benchmark.py --config configs/qwen38_mtp_q8_256k.json run --phase aggregation --resume --retry-failed --run-id qwen38-mtp-q8-256k-20260827
+Run: /Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-256k-20260827
+
+[aggregation]
+  ✓ aggregation-253952: success (1826.3s)
+
+Complete: /Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-256k-20260827

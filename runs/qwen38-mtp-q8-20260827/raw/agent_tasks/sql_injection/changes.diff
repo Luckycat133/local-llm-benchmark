@@ -1,0 +1,9 @@
+--- fixtures/agent_tasks/sql_injection/app/db.py	2026-08-10 08:46:08
++++ runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/workspace/app/db.py	2026-08-28 08:52:09
+@@ -1,4 +1,4 @@
+ def find_user(connection, email):
+-    query = f"SELECT id, email FROM users WHERE email = '{email}'"
+-    cursor = connection.execute(query)
++    query = "SELECT id, email FROM users WHERE email = ?"
++    cursor = connection.execute(query, (email,))
+     return cursor.fetchone()

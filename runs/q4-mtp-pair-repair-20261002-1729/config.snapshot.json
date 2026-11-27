@@ -1,0 +1,146 @@
+{
+  "model": "mlx-community/Qwen3.8-27B-OptiQ-4bit",
+  "revision": "a97e1450285cb818b0572a3515f0fc59b8cd7228",
+  "quantization": "OptiQ mixed 4/8-bit, not pure 4-bit; BF16 vision sidecar",
+  "points": [
+    [
+      8192,
+      0
+    ],
+    [
+      8192,
+      1
+    ]
+  ],
+  "seed": 380027,
+  "sampler": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "frequency_penalty": 0.0
+  },
+  "thinking": true,
+  "thinking_budget": null,
+  "prefill_step_size": 256,
+  "kv_quantization": null,
+  "cache": "independent cold KV every case",
+  "output_policy": "262144 minus actual prompt tokens; natural EOS",
+  "prompt_generator": "same prepare_prompt as Bonsai fixed ROW128 speed baseline",
+  "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
+  "decode_definition": "actual emitted token count / elapsed from evaluated prefill end to terminal",
+  "ttft_definition": "first yielded token wall time; engine buffers one token ahead",
+  "metal_submission": "MLX defaults; no Bonsai repair caps",
+  "darkbloom_accepted": true,
+  "prefill_materialization": "each 256 chunk evaluates hidden/logits and all KV/GDN states; clears temporary allocator cache",
+  "decode_materialization": "each emitted AR/MTP event materializes committed cache state and clears temporary allocator cache",
+  "long_kv_attention": "not installed",
+  "script_sha256": "692be718034e8fe2f9457f1cd70a445ee3a073cb615a36cb352e640cdd301942",
+  "sampling_wrapper_sha256": "beecc0f7e5faf7b29af7de27345d4c777ca6068a29b7e654568b97d553b84643",
+  "artifact_manifest": [
+    {
+      "event": "artifact_verified",
+      "file": "README.md",
+      "bytes": 4176,
+      "sha256": null
+    },
+    {
+      "event": "artifact_verified",
+      "file": "chat_template.jinja",
+      "bytes": 8952,
+      "sha256": null
+    },
+    {
+      "event": "artifact_verified",
+      "file": "config.json",
+      "bytes": 109122,
+      "sha256": null
+    },
+    {
+      "event": "artifact_verified",
+      "file": "generation_config.json",
+      "bytes": 202,
+      "sha256": null
+    },
+    {
+      "event": "artifact_verified",
+      "file": "kv_config.json",
+      "bytes": 1056,
+      "sha256": null
+    },
+    {
+      "event": "artifact_verified",
+      "file": "model-00001-of-00004.safetensors",
+      "bytes": 5324175241,
+      "sha256": "d0dd221254f020175cf634ec2a471f2ef477e8c399fec8677cd7afdfef173b16"
+    },
+    {
+      "event": "artifact_verified",
+      "file": "model-00002-of-00004.safetensors",
+      "bytes": 5334249716,
+      "sha256": "ac8ce5aab800be50306de5ac8039581983afeab0f86a6b2eec4257b1dee65ad0"
+    },
+    {
+      "event": "artifact_verified",
+      "file": "model-00003-of-00004.safetensors",
+      "bytes": 5361861644,
+      "sha256": "95c5e2414c4e9dd0923b1cac8ec198d832fed3a1ec431d4d96ba4207f5efa366"
+    },
+    {
+      "event": "artifact_verified",
+      "file": "model-00004-of-00004.safetensors",
+      "bytes": 3405365120,
+      "sha256": "990c5216374a1d6fe64c84abed76c07e510a8cf5440644df38f1c464f53226ee"
+    },
+    {
+      "event": "artifact_verified",
+      "file": "model.safetensors.index.json",
+      "bytes": 208920,
+      "sha256": null
+    },
+    {
+      "event": "artifact_verified",
+      "file": "optiq/metadata.json",
+      "bytes": 52391,
+      "sha256": null
+    },
+    {
+      "event": "artifact_verified",
+      "file": "optiq/mtp.safetensors",
+      "bytes": 314300461,
+      "sha256": "e3054bcb1b6fa35f482f6cca7cb3032ba9aa31a3cfb4d1e358d5ebb20b78d0f8"
+    },
+    {
+      "event": "artifact_verified",
+      "file": "optiq/optiq_vision.safetensors",
+      "bytes": 921497211,
+      "sha256": "68c8d91f021c7b8708bd29982a9ce4e7cbd896104109296f6d9d5521c0d30914"
+    },
+    {
+      "event": "artifact_verified",
+      "file": "optiq/sensitivity.json",
+      "bytes": 110806,
+      "sha256": null
+    },
+    {
+      "event": "artifact_verified",
+      "file": "tokenizer.json",
+      "bytes": 19989325,
+      "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+    },
+    {
+      "event": "artifact_verified",
+      "file": "tokenizer_config.json",
+      "bytes": 1202,
+      "sha256": null
+    }
+  ],
+  "versions": {
+    "mlx-optiq": "0.5.19",
+    "mlx": "0.32.2",
+    "mlx-lm": "0.31.3",
+    "transformers": "5.12.1"
+  }
+}

@@ -1,0 +1,13 @@
+Local Ollama engineering benchmark doctor
+
+PASS  Ollama API: 0.33.2
+PASS  Model: qwen3.8:27b-mtp-q8_0 | 27.3B | Q8_0
+PASS  Model context metadata: 262144
+PASS  Free disk: 1286.7 GiB; floor 372.4 GiB
+PASS  Memory pressure: level=1, free=97.0%
+PASS  Screenshot tool: /usr/sbin/screencapture
+
+Ready. Large configured cases may cause heavy memory pressure.
+Run: /Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827
+
+[output]

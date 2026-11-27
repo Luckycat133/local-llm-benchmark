@@ -1,0 +1,51 @@
+{
+  "model": "mlx-community/Qwen3.8-27B-8bit",
+  "revision": "815b83c0df8ffd1d1b5244cf75fd6ef14fca9ef9",
+  "quantization": "MLX affine 8-bit",
+  "points": [
+    [
+      8192,
+      0
+    ],
+    [
+      32768,
+      0
+    ],
+    [
+      8192,
+      1
+    ]
+  ],
+  "seed": 380027,
+  "sampler": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "frequency_penalty": 0.0
+  },
+  "thinking": true,
+  "thinking_budget": null,
+  "prefill_step_size": 256,
+  "kv_quantization": null,
+  "cache": "independent cold KV every case",
+  "output_policy": "262144 minus actual prompt tokens; natural EOS",
+  "prompt_generator": "same prepare_prompt as Bonsai fixed ROW128 speed baseline",
+  "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
+  "decode_definition": "actual emitted token count / elapsed from evaluated prefill end to terminal",
+  "ttft_definition": "first yielded token wall time; engine buffers one token ahead",
+  "metal_submission": "MLX defaults; no Bonsai repair caps",
+  "darkbloom_accepted": true,
+  "prefill_materialization": "each 256 chunk evaluates hidden/logits and all KV/GDN states; clears temporary allocator cache",
+  "script_sha256": "7aff7b67189fce7cca990959fe5b6f5e6966f5eed44a46f328e4aede292d2c0a",
+  "sampling_wrapper_sha256": "19a8fcab65a73e909c505fb5c7180033a6aaaa4ecc70883a096e36f4c01f71a8",
+  "artifact_manifest": [],
+  "versions": {
+    "mlx-optiq": "0.5.19",
+    "mlx": "0.32.2",
+    "mlx-lm": "0.31.3",
+    "transformers": "5.12.1"
+  }
+}

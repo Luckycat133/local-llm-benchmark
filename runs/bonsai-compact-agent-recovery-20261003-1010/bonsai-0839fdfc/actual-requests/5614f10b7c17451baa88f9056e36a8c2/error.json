@@ -1,0 +1,4 @@
+{
+  "error": "Actual Agent request is missing required Bash/Read/Edit/Write tools",
+  "phase": "before_model_request"
+}

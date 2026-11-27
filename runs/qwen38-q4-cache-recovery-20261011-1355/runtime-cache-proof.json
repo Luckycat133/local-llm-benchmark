@@ -1,0 +1,22 @@
+[
+  {
+    "source_line": 511,
+    "line": "srv    load_model: prompt cache is enabled, size limit: 32768 MiB"
+  },
+  {
+    "source_line": 939,
+    "line": "srv   prompt_save:  - saving prompt with length 131187, total state size = 8394.866 MiB (draft: 43.050 MiB)"
+  },
+  {
+    "source_line": 942,
+    "line": "srv          load:    - prompt with length  131187, lcp =       3, f_keep = 0.000, f_sim = 0.057"
+  },
+  {
+    "source_line": 996,
+    "line": "srv          load:    - prompt with length  131187, lcp =  131187, f_keep = 1.000, f_sim = 1.000"
+  },
+  {
+    "source_line": 998,
+    "line": "srv          load:  - found better prompt with f_keep = 1.000, f_sim = 1.000"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "case": "off-tool",
+  "finish_reason": "tool_calls",
+  "usage": {
+    "prompt_tokens": 309,
+    "completion_tokens": 49,
+    "total_tokens": 358,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 21
+    }
+  },
+  "ttft_s": 2.87749966600677,
+  "wall_s": 4.18130216600548,
+  "content": "\n\n",
+  "reasoning": "",
+  "tool_calls": [
+    {
+      "name": "report_status",
+      "arguments": "{\"status\": \"READY\"}"
+    }
+  ],
+  "independent_answer_pass": true
+}

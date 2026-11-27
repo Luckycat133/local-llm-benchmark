@@ -1,0 +1,43 @@
+### Browser `01-threejs-ocean-cloud-flash-20260820-223822` opened with pid 71144.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:4173');
+```
+### Page
+- Page URL: http://127.0.0.1:4173/
+- Page Title: 海洋风景 · Three.js Ocean
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-08-20T15-11-39-868Z.yml)
+### Events
+- New console entries: .playwright-cli/console-2026-08-20T15-11-39-007Z.log#L1
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 1440, height: 900 });
+```
+### Result
+- [Screenshot of viewport](../../runs/01-threejs-ocean-cloud-flash-20260820-223822/desktop-1440x900.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../runs/01-threejs-ocean-cloud-flash-20260820-223822/desktop-1440x900.png
+await page.screenshot({
+  path: '../../runs/01-threejs-ocean-cloud-flash-20260820-223822/desktop-1440x900.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 390, height: 844 });
+```
+### Result
+- [Screenshot of viewport](../../runs/01-threejs-ocean-cloud-flash-20260820-223822/mobile-390x844.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../runs/01-threejs-ocean-cloud-flash-20260820-223822/mobile-390x844.png
+await page.screenshot({
+  path: '../../runs/01-threejs-ocean-cloud-flash-20260820-223822/mobile-390x844.png',
+  scale: 'css',
+  type: 'png'
+});
+```

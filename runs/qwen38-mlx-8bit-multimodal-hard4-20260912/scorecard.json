@@ -1,0 +1,85 @@
+{
+  "updated_at": "2026-09-12T09:15:39.130224+00:00",
+  "scoring_revision": 2,
+  "cases": {
+    "hard_image_invoice_reasoning": {
+      "parsed_json": {
+        "order": 794.0,
+        "discount": 95.28,
+        "payable": 724.72,
+        "pickup_code": "雾杉-6418"
+      },
+      "checks": {
+        "order": false,
+        "discount": true,
+        "payable": true,
+        "pickup_code": true
+      },
+      "passed": false,
+      "score": 0.75
+    },
+    "hard_multi_image_inventory_changes": {
+      "parsed_json": {
+        "removed": [
+          "D11"
+        ],
+        "added": [
+          "G55"
+        ],
+        "swapped": [
+          "E08",
+          "F32"
+        ]
+      },
+      "checks": {
+        "removed": true,
+        "added": true,
+        "swapped": true
+      },
+      "passed": true,
+      "score": 1.0
+    },
+    "hard_video_crossing_occlusion": {
+      "parsed_json": {
+        "red": {
+          "start": "left",
+          "end": "right",
+          "direction": "right"
+        },
+        "blue": {
+          "start": "right",
+          "end": "left",
+          "direction": "left"
+        }
+      },
+      "checks": {
+        "red_start": true,
+        "red_end": true,
+        "red_direction": true,
+        "blue_start": true,
+        "blue_end": true,
+        "blue_direction": true
+      },
+      "passed": true,
+      "score": 1.0
+    },
+    "hard_video_alert_code_binding": {
+      "parsed_json": {
+        "code": "CAL-8830",
+        "start_seconds": 3,
+        "end_seconds": 6
+      },
+      "checks": {
+        "code": true,
+        "start_seconds": false,
+        "end_seconds": false
+      },
+      "passed": false,
+      "score": 0.3333333333333333
+    }
+  },
+  "passed_cases": 2,
+  "total_cases": 4,
+  "component_checks_passed": 13,
+  "component_checks_total": 16
+}

@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "pid": 17622,
+  "completed": [
+    "count-thinking0-seed380027",
+    "format-thinking0-seed380027",
+    "arithmetic-thinking0-seed380027",
+    "count-thinking1-seed380027",
+    "format-thinking1-seed380027",
+    "format-thinking1-seed380028",
+    "format-thinking1-seed380029",
+    "format-thinking0-seed380027-greedy",
+    "arithmetic-thinking0-seed380027-greedy"
+  ],
+  "scope": "Q2 short loader diagnostics, not formal speed",
+  "ollama_preflight": "URLError(ConnectionRefusedError(61, 'Connection refused'))",
+  "current_case": null,
+  "worker_finished": true
+}

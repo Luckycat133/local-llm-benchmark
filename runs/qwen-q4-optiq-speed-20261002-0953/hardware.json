@@ -1,0 +1,8 @@
+{
+  "model_identifier": "Mac14,14",
+  "memory_bytes": 206158430208,
+  "macOS": "27.0.1",
+  "build": "26A434",
+  "source": "live sysctl hw.model hw.memsize; sw_vers",
+  "scope": "Q4 fixed speed run; no personal identifiers"
+}

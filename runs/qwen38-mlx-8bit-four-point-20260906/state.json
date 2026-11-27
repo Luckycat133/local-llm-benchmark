@@ -1,0 +1,19 @@
+{
+  "completed_at": "2026-09-06T08:54:54.247413+00:00",
+  "completed_case_ids": [
+    "1k-r1",
+    "1k-r2",
+    "1k-r3",
+    "32k-r1",
+    "128k-r1",
+    "256k-r1"
+  ],
+  "config_hash": "8280fafffe2f21a27e971cc2ff73e51d69b2085d7d3ba1faab410e33a9a8065c",
+  "created_at": "2026-09-06T03:40:06.798487+00:00",
+  "current_case": null,
+  "current_server_pid": 23244,
+  "run_id": "qwen38-mlx-8bit-four-point-20260906",
+  "schema_version": 1,
+  "status": "complete",
+  "updated_at": "2026-09-06T08:54:54.247466+00:00"
+}

@@ -1,0 +1,4 @@
+{
+  "case": "arithmetic-thinking1",
+  "reason": "Both short thinking cases reproduced failure; avoid re-running known long loop"
+}

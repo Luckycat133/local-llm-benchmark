@@ -1,0 +1,17 @@
+Let's break this down step-by-step based on the standard order of operations (PEMDAS).
+
+**Step 1: Perform the multiplication**
+$$ 17 \times 23 $$
+
+**Step 2: Calculate the result of the multiplication**
+$$ 17 \times 23 = 391 $$
+
+**Step 3: Add 9 to the result**
+$$ 391 + 9 = 391 + 9 = 399 $$
+
+Final Answer:
+```
+399
+```
+
+Therefore, the integer result is 399.

@@ -1,0 +1,1 @@
+{"timestamp":"2026-08-09T12:14:20.787816+00:00","swap_used_gib":1.417421875,"memory_pressure_level":1,"memory_free_percent":32.0,"disk":{"total_gib":3723.941,"used_gib":2549.068,"free_gib":1174.874,"free_fraction":0.31549204990858004},"ollama_ps":{"models":[]}}

@@ -1,0 +1,29 @@
+provider:    ollama
+description: Ollama (local/cloud open-weight models) via native Anthropic-compatible Messages API
+config file: /Users/Shared/projects/crouter/providers/ollama.sh
+
+endpoint:    http://127.0.0.1:11435
+default:     demo-model
+context:     65536 tokens
+auto compact: <unset> tokens
+effort:      max
+
+aliases:
+  opus:      demo-model
+  sonnet:    demo-model
+  haiku:     demo-model
+  subagent:  demo-model
+
+auth:        none
+
+extra env:
+  ANTHROPIC_AUTH_TOKEN=ollama
+  ANTHROPIC_API_KEY=
+  API_TIMEOUT_MS=1800000
+  CLAUDE_STREAM_IDLE_TIMEOUT_MS=1800000
+  CLAUDE_BYTE_STREAM_IDLE_TIMEOUT_MS=1800000
+
+hooks:
+  PRE_START:        _OLLAMA_HEARTBEAT_PROXY_PID=; curl -fsS --max-time 3 http://127.0.0.1:11434 >/dev/null 2>&1 || die "Ollama not reachable at http://127.0.0.1:11434 — start it (ollama serve) and pull a model first"; if ! curl -fsS --max-time 1 http://127.0.0.1:11435/health 2>/dev/null | grep -q crouter-ollama-heartbeat; then OLLAMA_HEARTBEAT_INTERVAL_MS=60000 nohup node "$ROOT_DIR/lib/ollama-heartbeat-proxy.mjs" >>/tmp/crouter-ollama-heartbeat-proxy.log 2>&1 & _OLLAMA_HEARTBEAT_PROXY_PID=$!; for _ollama_proxy_try in 1 2 3 4 5 6 7 8 9 10; do curl -fsS --max-time 1 http://127.0.0.1:11435/health 2>/dev/null | grep -q crouter-ollama-heartbeat && break; sleep 0.2; done; fi; curl -fsS --max-time 1 http://127.0.0.1:11435/health 2>/dev/null | grep -q crouter-ollama-heartbeat || die "Ollama heartbeat proxy failed to start at http://127.0.0.1:11435"
+  POST_STOP:        if [ -n "${_OLLAMA_HEARTBEAT_PROXY_PID:-}" ]; then kill "$_OLLAMA_HEARTBEAT_PROXY_PID" 2>/dev/null || true; wait "$_OLLAMA_HEARTBEAT_PROXY_PID" 2>/dev/null || true; _OLLAMA_HEARTBEAT_PROXY_PID=; fi
+  HEALTH_CHECK_URL: http://127.0.0.1:11435/health

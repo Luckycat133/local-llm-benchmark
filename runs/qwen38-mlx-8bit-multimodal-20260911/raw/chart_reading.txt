@@ -1,0 +1,7 @@
+```json
+{
+  "prefill_1k": 259.5,
+  "prefill_256k": 112.6,
+  "decode_256k": 8.9
+}
+```

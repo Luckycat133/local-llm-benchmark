@@ -1,0 +1,50 @@
+2026-09-12 17:14:31,352 - INFO - Request started: endpoint=/chat/completions model=qwen3.8-27b stream=False in_flight=1
+2026-09-12 17:14:31,599 - INFO - Generation queued: request=76b72b1130 prompt_tokens=5156 max_tokens=256 images=0 audio=0 videos=1
+2026-09-12 17:14:31,599 - INFO - Prefill started: request=76b72b1130 backend=continuous_batching prompt_tokens=5156 images=0 audio=0 videos=1
+2026-09-12 17:14:33,637 - INFO - Prefill progress: request=76b72b1130 tokens=128/5156 (2.5%)
+2026-09-12 17:14:34,134 - INFO - Prefill progress: request=76b72b1130 tokens=256/5156 (5.0%)
+2026-09-12 17:14:34,632 - INFO - Prefill progress: request=76b72b1130 tokens=384/5156 (7.4%)
+2026-09-12 17:14:35,131 - INFO - Prefill progress: request=76b72b1130 tokens=512/5156 (9.9%)
+2026-09-12 17:14:35,630 - INFO - Prefill progress: request=76b72b1130 tokens=640/5156 (12.4%)
+2026-09-12 17:14:36,130 - INFO - Prefill progress: request=76b72b1130 tokens=768/5156 (14.9%)
+2026-09-12 17:14:36,632 - INFO - Prefill progress: request=76b72b1130 tokens=896/5156 (17.4%)
+2026-09-12 17:14:37,133 - INFO - Prefill progress: request=76b72b1130 tokens=1024/5156 (19.9%)
+2026-09-12 17:14:37,635 - INFO - Prefill progress: request=76b72b1130 tokens=1152/5156 (22.3%)
+2026-09-12 17:14:38,134 - INFO - Prefill progress: request=76b72b1130 tokens=1280/5156 (24.8%)
+2026-09-12 17:14:38,637 - INFO - Prefill progress: request=76b72b1130 tokens=1408/5156 (27.3%)
+2026-09-12 17:14:39,139 - INFO - Prefill progress: request=76b72b1130 tokens=1536/5156 (29.8%)
+2026-09-12 17:14:39,643 - INFO - Prefill progress: request=76b72b1130 tokens=1664/5156 (32.3%)
+2026-09-12 17:14:40,144 - INFO - Prefill progress: request=76b72b1130 tokens=1792/5156 (34.8%)
+2026-09-12 17:14:40,650 - INFO - Prefill progress: request=76b72b1130 tokens=1920/5156 (37.2%)
+2026-09-12 17:14:41,151 - INFO - Prefill progress: request=76b72b1130 tokens=2048/5156 (39.7%)
+2026-09-12 17:14:41,658 - INFO - Prefill progress: request=76b72b1130 tokens=2176/5156 (42.2%)
+2026-09-12 17:14:42,161 - INFO - Prefill progress: request=76b72b1130 tokens=2304/5156 (44.7%)
+2026-09-12 17:14:42,666 - INFO - Prefill progress: request=76b72b1130 tokens=2432/5156 (47.2%)
+2026-09-12 17:14:43,169 - INFO - Prefill progress: request=76b72b1130 tokens=2560/5156 (49.7%)
+2026-09-12 17:14:43,676 - INFO - Prefill progress: request=76b72b1130 tokens=2688/5156 (52.1%)
+2026-09-12 17:14:44,179 - INFO - Prefill progress: request=76b72b1130 tokens=2816/5156 (54.6%)
+2026-09-12 17:14:44,684 - INFO - Prefill progress: request=76b72b1130 tokens=2944/5156 (57.1%)
+2026-09-12 17:14:45,190 - INFO - Prefill progress: request=76b72b1130 tokens=3072/5156 (59.6%)
+2026-09-12 17:14:45,697 - INFO - Prefill progress: request=76b72b1130 tokens=3200/5156 (62.1%)
+2026-09-12 17:14:46,203 - INFO - Prefill progress: request=76b72b1130 tokens=3328/5156 (64.5%)
+2026-09-12 17:14:46,715 - INFO - Prefill progress: request=76b72b1130 tokens=3456/5156 (67.0%)
+2026-09-12 17:14:47,221 - INFO - Prefill progress: request=76b72b1130 tokens=3584/5156 (69.5%)
+2026-09-12 17:14:47,736 - INFO - Prefill progress: request=76b72b1130 tokens=3712/5156 (72.0%)
+2026-09-12 17:14:48,242 - INFO - Prefill progress: request=76b72b1130 tokens=3840/5156 (74.5%)
+2026-09-12 17:14:48,759 - INFO - Prefill progress: request=76b72b1130 tokens=3968/5156 (77.0%)
+2026-09-12 17:14:49,265 - INFO - Prefill progress: request=76b72b1130 tokens=4096/5156 (79.4%)
+2026-09-12 17:14:49,783 - INFO - Prefill progress: request=76b72b1130 tokens=4224/5156 (81.9%)
+2026-09-12 17:14:50,292 - INFO - Prefill progress: request=76b72b1130 tokens=4352/5156 (84.4%)
+2026-09-12 17:14:50,810 - INFO - Prefill progress: request=76b72b1130 tokens=4480/5156 (86.9%)
+2026-09-12 17:14:51,321 - INFO - Prefill progress: request=76b72b1130 tokens=4608/5156 (89.4%)
+2026-09-12 17:14:51,840 - INFO - Prefill progress: request=76b72b1130 tokens=4736/5156 (91.9%)
+2026-09-12 17:14:52,357 - INFO - Prefill progress: request=76b72b1130 tokens=4864/5156 (94.3%)
+2026-09-12 17:14:52,875 - INFO - Prefill progress: request=76b72b1130 tokens=4992/5156 (96.8%)
+2026-09-12 17:14:53,391 - INFO - Prefill progress: request=76b72b1130 tokens=5120/5156 (99.3%)
+2026-09-12 17:14:53,743 - INFO - Prefill completed: request=76b72b1130 prompt_tokens=5156 cached_tokens=0 elapsed=22.080s rate=233.5 tok/s
+2026-09-12 17:14:53,788 - INFO - Decode started: request=76b72b1130 time_to_first_token=22.436s
+2026-09-12 17:14:54,214 - INFO - Decode progress: request=76b72b1130 generated_tokens=10 elapsed=0.426s rate=21.0 tok/s
+2026-09-12 17:14:54,679 - INFO - Decode progress: request=76b72b1130 generated_tokens=20 elapsed=0.891s rate=21.7 tok/s
+2026-09-12 17:14:55,142 - INFO - Decode progress: request=76b72b1130 generated_tokens=30 elapsed=1.354s rate=21.7 tok/s
+2026-09-12 17:14:55,565 - INFO - Decode completed: request=76b72b1130 generated_tokens=39 elapsed=1.777s rate=21.4 tok/s finish_reason=stop
+2026-09-12 17:14:55,596 - INFO - Request completed: endpoint=/chat/completions model=qwen3.8-27b stream=False backend=continuous_batching prompt_tokens=5156 generated_tokens=39 elapsed=24.245s prefill=233.5 tok/s decode=22.0 tok/s finish_reason=stop in_flight=0

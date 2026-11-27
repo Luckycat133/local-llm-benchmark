@@ -1,0 +1,82 @@
+{
+  "agent_exit_code": 0,
+  "build_exit_code": null,
+  "tool_calls": 4,
+  "failed_tool_results": 1,
+  "claude_result": {
+    "subtype": "success",
+    "num_turns": 6,
+    "duration_ms": 2248766,
+    "duration_api_ms": 2248234,
+    "total_cost_usd": 1.412495,
+    "usage": {
+      "input_tokens": 57324,
+      "output_tokens": 45035,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0
+    },
+    "usage_source": "stream_message_delta_sum",
+    "stream_terminal_turns": 6
+  },
+  "resources": {
+    "started_at": "2026-10-01T01:59:43.583827+00:00",
+    "completed_at": "2026-10-01T02:37:16.993597+00:00",
+    "wall_seconds": 2253.408,
+    "sample_count": 448,
+    "first_effective_file_change_at": null,
+    "final_changed_files": []
+  },
+  "power": {
+    "samples": 0,
+    "average_watts": null,
+    "peak_watts": null,
+    "watt_hours_for_agent": null
+  },
+  "mactop": {
+    "samples": 1797,
+    "average_total_watts": 186.25921663100243,
+    "peak_total_watts": 234.94073486328125,
+    "average_gpu_watts": 77.38686383378118,
+    "average_gpu_utilization_percent": 99.70705464683273,
+    "maximum_memory_gib": 126.00173950195312,
+    "maximum_swap_gib": 0.0,
+    "maximum_soc_celsius": 81.19193,
+    "energy_wh_for_agent": 116.58833578612052,
+    "joules_per_output_token": 9.319818115466502
+  },
+  "artifacts": [
+    "agent-validation.json",
+    "agent-validation.txt",
+    "agent.exit-code",
+    "backend.txt",
+    "claude-session-bytes.txt",
+    "claude-session-id.txt",
+    "claude-session-name.txt",
+    "claude-session-path.txt",
+    "claude.stream.jsonl",
+    "effort.txt",
+    "mactop.json",
+    "mactop.stderr.log",
+    "mlx-models.json",
+    "model-digest.txt",
+    "model-version.txt",
+    "model.txt",
+    "npm-ci.log",
+    "ollama-model-tag.txt",
+    "powermetrics.txt",
+    "prompt.txt",
+    "provider-config-redacted.txt",
+    "provider.txt",
+    "resource-summary.json",
+    "resources.jsonl",
+    "run-summary.txt",
+    "run.completed-at",
+    "run.id",
+    "run.started-at",
+    "run.status",
+    "screen-recording.log",
+    "starter.sha256",
+    "workspace-archive-path.txt",
+    "workspace-runtime-path.txt"
+  ]
+}

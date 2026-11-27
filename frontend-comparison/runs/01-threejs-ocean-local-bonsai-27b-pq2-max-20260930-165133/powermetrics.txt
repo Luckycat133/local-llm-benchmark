@@ -1,0 +1,1 @@
+NOT_COLLECTED: sudo credentials unavailable at run start.

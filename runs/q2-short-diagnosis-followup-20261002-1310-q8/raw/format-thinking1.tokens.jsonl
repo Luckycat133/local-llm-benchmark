@@ -1,0 +1,78 @@
+{"token": 1596, "text": "", "generation_tokens": 1, "finish_reason": null, "elapsed_seconds": 0.628181834006682}
+{"token": 1144, "text": "We", "generation_tokens": 2, "finish_reason": null, "elapsed_seconds": 0.7167435419978574}
+{"token": 4087, "text": " need", "generation_tokens": 3, "finish_reason": null, "elapsed_seconds": 0.8008842919953167}
+{"token": 1156, "text": " answer", "generation_tokens": 4, "finish_reason": null, "elapsed_seconds": 0.8860528749937657}
+{"token": 579, "text": "", "generation_tokens": 5, "finish_reason": null, "elapsed_seconds": 0.9745776249910705}
+{"token": 1622, "text": " user's", "generation_tokens": 6, "finish_reason": null, "elapsed_seconds": 1.0608552919875365}
+{"token": 6681, "text": " request", "generation_tokens": 7, "finish_reason": null, "elapsed_seconds": 1.1481221249850933}
+{"token": 2250, "text": " exactly", "generation_tokens": 8, "finish_reason": null, "elapsed_seconds": 1.234566333994735}
+{"token": 4965, "text": " three", "generation_tokens": 9, "finish_reason": null, "elapsed_seconds": 1.3197565840091556}
+{"token": 874, "text": " lines", "generation_tokens": 10, "finish_reason": null, "elapsed_seconds": 1.401681749994168}
+{"token": 975, "text": " no", "generation_tokens": 11, "finish_reason": null, "elapsed_seconds": 1.4855737499892712}
+{"token": 1414, "text": " other", "generation_tokens": 12, "finish_reason": null, "elapsed_seconds": 1.5721182090055663}
+{"token": 13, "text": "", "generation_tokens": 13, "finish_reason": null, "elapsed_seconds": 1.6583837920043152}
+{"token": 14235, "text": " text.", "generation_tokens": 14, "finish_reason": null, "elapsed_seconds": 1.7443374170106836}
+{"token": 1534, "text": " Need", "generation_tokens": 15, "finish_reason": null, "elapsed_seconds": 1.827996042004088}
+{"token": 6681, "text": " final", "generation_tokens": 16, "finish_reason": null, "elapsed_seconds": 1.909541041997727}
+{"token": 25, "text": "", "generation_tokens": 17, "finish_reason": null, "elapsed_seconds": 1.9931190419883933}
+{"token": 198, "text": "", "generation_tokens": 18, "finish_reason": null, "elapsed_seconds": 2.078879084001528}
+{"token": 14654, "text": "", "generation_tokens": 19, "finish_reason": null, "elapsed_seconds": 2.1641627500066534}
+{"token": 220, "text": " exactly:\nROW", "generation_tokens": 20, "finish_reason": null, "elapsed_seconds": 2.251716458995361}
+{"token": 15, "text": "", "generation_tokens": 21, "finish_reason": null, "elapsed_seconds": 2.3377888750110287}
+{"token": 15, "text": "", "generation_tokens": 22, "finish_reason": null, "elapsed_seconds": 2.422929499996826}
+{"token": 16, "text": "", "generation_tokens": 23, "finish_reason": null, "elapsed_seconds": 2.505237292003585}
+{"token": 735, "text": " 001", "generation_tokens": 24, "finish_reason": null, "elapsed_seconds": 2.5913943339837715}
+{"token": 17944, "text": " |", "generation_tokens": 25, "finish_reason": null, "elapsed_seconds": 2.6764997499994934}
+{"token": 6622, "text": "", "generation_tokens": 26, "finish_reason": null, "elapsed_seconds": 2.7609232499962673}
+{"token": 198, "text": "", "generation_tokens": 27, "finish_reason": null, "elapsed_seconds": 2.8452582499885466}
+{"token": 14654, "text": "", "generation_tokens": 28, "finish_reason": null, "elapsed_seconds": 2.930010249983752}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 29, "finish_reason": null, "elapsed_seconds": 3.01475937498617}
+{"token": 15, "text": "", "generation_tokens": 30, "finish_reason": null, "elapsed_seconds": 3.1008121669874527}
+{"token": 15, "text": "", "generation_tokens": 31, "finish_reason": null, "elapsed_seconds": 3.183642374991905}
+{"token": 17, "text": "", "generation_tokens": 32, "finish_reason": null, "elapsed_seconds": 3.269406292005442}
+{"token": 735, "text": " 002", "generation_tokens": 33, "finish_reason": null, "elapsed_seconds": 3.3459282089897897}
+{"token": 17944, "text": " |", "generation_tokens": 34, "finish_reason": null, "elapsed_seconds": 3.425978666986339}
+{"token": 6622, "text": "", "generation_tokens": 35, "finish_reason": null, "elapsed_seconds": 3.5080961250059772}
+{"token": 198, "text": "", "generation_tokens": 36, "finish_reason": null, "elapsed_seconds": 3.5922802920104004}
+{"token": 14654, "text": "", "generation_tokens": 37, "finish_reason": null, "elapsed_seconds": 3.67659374998766}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 38, "finish_reason": null, "elapsed_seconds": 3.7602686249883845}
+{"token": 15, "text": "", "generation_tokens": 39, "finish_reason": null, "elapsed_seconds": 3.8440137500001583}
+{"token": 15, "text": "", "generation_tokens": 40, "finish_reason": null, "elapsed_seconds": 3.927974458987592}
+{"token": 18, "text": "", "generation_tokens": 41, "finish_reason": null, "elapsed_seconds": 4.010181249992456}
+{"token": 735, "text": " 003", "generation_tokens": 42, "finish_reason": null, "elapsed_seconds": 4.089759624999715}
+{"token": 17944, "text": " |", "generation_tokens": 43, "finish_reason": null, "elapsed_seconds": 4.1658457499870565}
+{"token": 6622, "text": "", "generation_tokens": 44, "finish_reason": null, "elapsed_seconds": 4.240245208988199}
+{"token": 198, "text": "", "generation_tokens": 45, "finish_reason": null, "elapsed_seconds": 4.322882209002273}
+{"token": 2665, "text": "", "generation_tokens": 46, "finish_reason": null, "elapsed_seconds": 4.406267749989638}
+{"token": 4799, "text": " RETAIN\nNo", "generation_tokens": 47, "finish_reason": null, "elapsed_seconds": 4.487616333994083}
+{"token": 13, "text": "", "generation_tokens": 48, "finish_reason": null, "elapsed_seconds": 4.564532291988144}
+{"token": 198, "text": "", "generation_tokens": 49, "finish_reason": null, "elapsed_seconds": 4.64761687500868}
+{"token": 248069, "text": "", "generation_tokens": 50, "finish_reason": null, "elapsed_seconds": 4.731753166997805}
+{"token": 271, "text": "", "generation_tokens": 51, "finish_reason": null, "elapsed_seconds": 4.81346170901088}
+{"token": 14654, "text": "", "generation_tokens": 52, "finish_reason": null, "elapsed_seconds": 4.895239834004315}
+{"token": 220, "text": " extra.\n</think>\n\nROW", "generation_tokens": 53, "finish_reason": null, "elapsed_seconds": 4.975996208988363}
+{"token": 15, "text": "", "generation_tokens": 54, "finish_reason": null, "elapsed_seconds": 5.07118112500757}
+{"token": 15, "text": "", "generation_tokens": 55, "finish_reason": null, "elapsed_seconds": 5.153381834010361}
+{"token": 16, "text": "", "generation_tokens": 56, "finish_reason": null, "elapsed_seconds": 5.2365120419999585}
+{"token": 735, "text": " 001", "generation_tokens": 57, "finish_reason": null, "elapsed_seconds": 5.315648499992676}
+{"token": 17944, "text": " |", "generation_tokens": 58, "finish_reason": null, "elapsed_seconds": 5.3973107089987025}
+{"token": 6622, "text": "", "generation_tokens": 59, "finish_reason": null, "elapsed_seconds": 5.47922366700368}
+{"token": 198, "text": "", "generation_tokens": 60, "finish_reason": null, "elapsed_seconds": 5.560918458999367}
+{"token": 14654, "text": "", "generation_tokens": 61, "finish_reason": null, "elapsed_seconds": 5.639743500010809}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 62, "finish_reason": null, "elapsed_seconds": 5.721169333992293}
+{"token": 15, "text": "", "generation_tokens": 63, "finish_reason": null, "elapsed_seconds": 5.80846308398759}
+{"token": 15, "text": "", "generation_tokens": 64, "finish_reason": null, "elapsed_seconds": 5.89821449998999}
+{"token": 17, "text": "", "generation_tokens": 65, "finish_reason": null, "elapsed_seconds": 6.004212667001411}
+{"token": 735, "text": " 002", "generation_tokens": 66, "finish_reason": null, "elapsed_seconds": 6.107851375010796}
+{"token": 17944, "text": " |", "generation_tokens": 67, "finish_reason": null, "elapsed_seconds": 6.1997479170095176}
+{"token": 6622, "text": "", "generation_tokens": 68, "finish_reason": null, "elapsed_seconds": 6.2820128749881405}
+{"token": 198, "text": "", "generation_tokens": 69, "finish_reason": null, "elapsed_seconds": 6.37055049999617}
+{"token": 14654, "text": "", "generation_tokens": 70, "finish_reason": null, "elapsed_seconds": 6.450916792004136}
+{"token": 220, "text": " RETAIN\nROW", "generation_tokens": 71, "finish_reason": null, "elapsed_seconds": 6.53101816700655}
+{"token": 15, "text": "", "generation_tokens": 72, "finish_reason": null, "elapsed_seconds": 6.609355541993864}
+{"token": 15, "text": "", "generation_tokens": 73, "finish_reason": null, "elapsed_seconds": 6.689257166988682}
+{"token": 18, "text": "", "generation_tokens": 74, "finish_reason": null, "elapsed_seconds": 6.770431374985492}
+{"token": 735, "text": " 003", "generation_tokens": 75, "finish_reason": null, "elapsed_seconds": 6.85289508398273}
+{"token": 17944, "text": " |", "generation_tokens": 76, "finish_reason": null, "elapsed_seconds": 6.937265541986562}
+{"token": 6622, "text": "", "generation_tokens": 77, "finish_reason": null, "elapsed_seconds": 7.020132375007961}
+{"token": 248046, "text": " RETAIN", "generation_tokens": 78, "finish_reason": "stop", "elapsed_seconds": 7.099363999994239}

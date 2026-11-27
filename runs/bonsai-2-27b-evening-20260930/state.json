@@ -1,0 +1,15 @@
+{
+  "completed_at": "2026-09-30T11:53:28.641596+00:00",
+  "completed_case_ids": [
+    "sanity",
+    "quality-8k",
+    "output-8k",
+    "quality-32k"
+  ],
+  "current_case": null,
+  "skipped_case_ids": [
+    "quality-128k",
+    "quality-256k"
+  ],
+  "status": "complete"
+}

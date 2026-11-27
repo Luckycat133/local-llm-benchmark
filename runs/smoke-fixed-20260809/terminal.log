@@ -1,0 +1,28 @@
+
+[2026-08-09T06:23:44.353417+00:00] command: benchmark.py run --smoke --phase allocation,context,cache,combined,reasoning --run-id smoke-fixed-20260809
+Run: /Users/jack/deepseek-v4-benchmark/runs/smoke-fixed-20260809
+
+[allocation]
+  ✓ allocation-32768: success (10.2s)
+
+[context]
+  ✓ context-calibration: success (17.1s)
+  ✓ context-2048-s1: success (22.8s)
+  ✓ context-4096-s1: success (30.4s)
+  ✓ context-16384-s1: success (94.6s)
+  ✓ context-16384-s2: success (172.1s)
+  ✓ context-16384-s3: success (194.5s)
+
+[cache]
+  ✓ cache-2048-cold: success (70.8s)
+  ✓ cache-2048-warm: success (6.1s)
+
+[combined]
+  ✓ combined-2048in-64out: success (19.1s)
+
+[reasoning]
+  ✓ reasoning-logic_schedule-2048-p5: success (68.1s)
+  ✓ reasoning-logic_dependency-2048-p50: success (15.4s)
+  ✓ reasoning-logic_inventory-2048-p95: success (17.6s)
+
+Complete: /Users/jack/deepseek-v4-benchmark/runs/smoke-fixed-20260809

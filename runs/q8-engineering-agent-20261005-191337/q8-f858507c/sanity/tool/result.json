@@ -1,0 +1,26 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": "\n\n",
+    "reasoning_content": "The user is asking to call report_status once with status READY. Simple and clear instruction. I should just call the tool with status \"READY\".\n",
+    "tool_calls": [
+      {
+        "id": "ea471811-e781-46ed-b6df-6b19ef7c2855",
+        "type": "function",
+        "function": {
+          "name": "report_status",
+          "arguments": "{\"status\": \"READY\"}"
+        }
+      }
+    ]
+  },
+  "usage": {
+    "prompt_tokens": 1353,
+    "completion_tokens": 58,
+    "total_tokens": 1411,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "finish_reason": "tool_calls"
+}

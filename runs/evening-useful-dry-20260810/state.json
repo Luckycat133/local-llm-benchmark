@@ -1,0 +1,27 @@
+{
+  "allocation": {
+    "max_success": 131072,
+    "min_failure": null
+  },
+  "chars_per_token": 4.0,
+  "completed_at": "2026-08-10T10:40:48.265925+00:00",
+  "completed_case_ids": [
+    "aggregation-32768",
+    "allocation-131072",
+    "cache-8192-cold",
+    "cache-8192-warm",
+    "depth-decode-1024",
+    "depth-decode-32768",
+    "depth-decode-65536",
+    "depth-decode-8192"
+  ],
+  "config_hash": "15d4499c828165cc54f4929d809d42749c144d22f5efaa22f211e0df6d42f6e2",
+  "created_at": "2026-08-10T10:40:48.118754+00:00",
+  "current_case": null,
+  "current_phase": null,
+  "run_id": "evening-useful-dry-20260810",
+  "run_mode": "dry_run",
+  "run_status": "complete",
+  "schema_version": 1,
+  "updated_at": "2026-08-10T10:40:48.265928+00:00"
+}

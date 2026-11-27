@@ -1,0 +1,42 @@
+{
+  "id": "chatcmpl-afe11888-5603-477b-89b3-bc950bb94314",
+  "object": "chat.completion",
+  "created": 1791206357,
+  "model": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"events\": [\n    \"A 门开启\",\n    \"叉车进入\",\n    \"A 门关闭\",\n    \"人员短暂经过\",\n    \"B 门开启\",\n    \"叉车离开\"\n  ],\n  \"shortest\": \"人员短暂经过\"\n}\n```",
+        "reasoning_content": null,
+        "reasoning": null,
+        "tool_calls": null,
+        "tool_call_id": null,
+        "name": null
+      },
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4650,
+    "completion_tokens": 72,
+    "total_tokens": 4722,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "prompt_n": 4650,
+    "cache_n": 0,
+    "predicted_n": 72,
+    "prompt_ms": 20365.91770790983,
+    "prompt_per_token_ms": 4.3797672490128665,
+    "prompt_per_second": 228.32263523258797,
+    "predicted_ms": 3721.8095919209154,
+    "predicted_per_token_ms": 51.691799887790495,
+    "predicted_per_second": 19.345428136972227,
+    "peak_memory": 34.471536412
+  }
+}

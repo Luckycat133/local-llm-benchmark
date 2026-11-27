@@ -1,0 +1,12 @@
+cf9c83949240f14ba0301576165286b812cb8c5d94b01aa512094fb07fc796a8  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/agent.stdout.log
+f129d4735f7406daaa98611898fa1ddcb6167b9a7e46e16eca1f69203fc32299  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/agent.stderr.log
+b980d8f9c34c7fa5da3c7fc9d3f786285858c001e7857c0a67a57310fda4e56e  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/agent_run.json
+34e127735610fc4d55b19feacf498a0303ea2c2f0d981ce15a66d395ea325db9  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/ollama.server.log
+2573947eed072d4dd44bac513683f50941bb8224f6b9b6bde6833296398247bc  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/changes.diff
+3c08b24361fdc351da7e03421ee4b1beb49cc0f3ad8f57dda11856519e4d1b27  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/score.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/tests.stdout.log
+09b95ce7caafba46938bb3b87ceb151f49e53a9daa319fc19d05b727bcd2fdc1  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/tests.stderr.log
+a14501d85a201da60a0d0610c1c03bd0c38c11a2c9b43db531f3ca59132f5732  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/crouter.last-model.txt
+b09c5c0a660fec7b0cd5e6cf06552cc3371a870acb41ac0d390e15629d73f531  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/power/mactop-20260828T0051Z.json.gz
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/power/mactop-20260828T0051Z.stderr.log
+8500a83aeddee5b4288bd6e8b7a7e2beb98217eba3e41de620d1139dfd4c34d8  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/power/summary.json

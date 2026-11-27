@@ -1,0 +1,151 @@
+### Page
+- Page URL: http://127.0.0.1:4173/
+- Page Title: ⚡ 能源监控仪表盘
+### Snapshot
+```yaml
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: ⚡
+      - generic [ref=e7]: EnergyMonitor
+    - navigation [ref=e8]:
+      - link "📊 总览仪表盘" [ref=e9] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e10]: 📊
+        - generic [ref=e11]: 总览仪表盘
+      - link "📈 发电分析" [ref=e12] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e13]: 📈
+        - generic [ref=e14]: 发电分析
+      - link "🔋 储能管理" [ref=e15] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e16]: 🔋
+        - generic [ref=e17]: 储能管理
+      - link "🏭 设备列表" [ref=e18] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e19]: 🏭
+        - generic [ref=e20]: 设备列表
+      - link "🔔 告警中心" [ref=e21] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e22]: 🔔
+        - generic [ref=e23]: 告警中心
+      - link "⚙️ 系统设置" [ref=e24] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e25]: ⚙️
+        - generic [ref=e26]: 系统设置
+    - generic [ref=e27]: v2.4.1 · 系统运行正常
+  - main [ref=e28]:
+    - generic [ref=e29]:
+      - heading "⚡ 能源监控仪表盘" [level=1] [ref=e31]
+      - generic [ref=e32]: 系统在线 · 数据实时更新
+    - generic [ref=e35]:
+      - 'button "总发电量: 2849.7MWh" [ref=e165]':
+        - generic [ref=e166]:
+          - generic [ref=e167]: 总发电量
+          - generic [ref=e168]: ⚡
+        - generic [ref=e169]: 2,849.7MWh
+        - generic [ref=e170]: ↑ 12.5%
+      - 'button "当前功率: 1252.2MW" [ref=e171]':
+        - generic [ref=e172]:
+          - generic [ref=e173]: 当前功率
+          - generic [ref=e174]: 📊
+        - generic [ref=e175]: 1,252.2MW
+        - generic [ref=e176]: ↑ 3.2%
+      - 'button "太阳能输出: 394.1MW" [ref=e177]':
+        - generic [ref=e178]:
+          - generic [ref=e179]: 太阳能输出
+          - generic [ref=e180]: ☀️
+        - generic [ref=e181]: 394.1MW
+        - generic [ref=e182]: ↓ 8.7%
+      - 'button "电网负载: 71.4%" [ref=e183]':
+        - generic [ref=e184]:
+          - generic [ref=e185]: 电网负载
+          - generic [ref=e186]: 🔌
+        - generic [ref=e187]: 71.4%
+        - generic [ref=e188]: ↑ 1.4%
+    - generic [ref=e61]:
+      - generic [ref=e62]: 📈 功率输出趋势
+      - generic [ref=e63]:
+        - button "24H" [ref=e64] [cursor=pointer]
+        - button "7D" [ref=e65] [cursor=pointer]
+        - button "30D" [ref=e66] [cursor=pointer]
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - generic [ref=e71]:
+          - generic [ref=e72]: 🔧 设备状态
+          - generic [ref=e73]: 4 在线
+        - generic [ref=e74]:
+          - button "🌬️ 风力涡轮机 A-07 转速 14.2 rpm · 输出 2.4 MW 在线" [ref=e75] [cursor=pointer]:
+            - generic [ref=e76]: 🌬️
+            - generic [ref=e77]:
+              - generic [ref=e78]: 风力涡轮机 A-07
+              - generic [ref=e79]: 转速 14.2 rpm · 输出 2.4 MW
+            - generic [ref=e80]: 在线
+          - button "☀️ 太阳能阵列 B-12 效率 87% · 辐照度 820 W/m² 在线" [ref=e83] [cursor=pointer]:
+            - generic [ref=e84]: ☀️
+            - generic [ref=e85]:
+              - generic [ref=e86]: 太阳能阵列 B-12
+              - generic [ref=e87]: 效率 87% · 辐照度 820 W/m²
+            - generic [ref=e88]: 在线
+          - button "🔋 储能系统 C-03 SOC 76% · 充放电 180 MW 在线" [ref=e91] [cursor=pointer]:
+            - generic [ref=e92]: 🔋
+            - generic [ref=e93]:
+              - generic [ref=e94]: 储能系统 C-03
+              - generic [ref=e95]: SOC 76% · 充放电 180 MW
+            - generic [ref=e96]: 在线
+          - button "🔥 燃气轮机 D-09 负载 62% · 排气温度 485°C 告警" [ref=e99] [cursor=pointer]:
+            - generic [ref=e100]: 🔥
+            - generic [ref=e101]:
+              - generic [ref=e102]: 燃气轮机 D-09
+              - generic [ref=e103]: 负载 62% · 排气温度 485°C
+            - generic [ref=e104]: 告警
+          - button "⚡ 变电站 E-05 母线电压 220 kV · 电流 840 A 离线" [ref=e107] [cursor=pointer]:
+            - generic [ref=e108]: ⚡
+            - generic [ref=e109]:
+              - generic [ref=e110]: 变电站 E-05
+              - generic [ref=e111]: 母线电压 220 kV · 电流 840 A
+            - generic [ref=e112]: 离线
+          - button "💧 水力发电机 F-11 水头 85m · 流量 12 m³/s 在线" [ref=e115] [cursor=pointer]:
+            - generic [ref=e116]: 💧
+            - generic [ref=e117]:
+              - generic [ref=e118]: 水力发电机 F-11
+              - generic [ref=e119]: 水头 85m · 流量 12 m³/s
+            - generic [ref=e120]: 在线
+      - generic [ref=e123]:
+        - generic [ref=e124]:
+          - generic [ref=e125]: 🔔 告警列表
+          - generic [ref=e126]: 1 紧急
+        - generic [ref=e127]:
+          - button "变电站 E-05 断路器跳闸 — 需立即检查 2 分钟前 关闭告警" [ref=e128] [cursor=pointer]:
+            - generic [ref=e130]:
+              - generic [ref=e131]: 变电站 E-05 断路器跳闸 — 需立即检查
+              - generic [ref=e132]: 2 分钟前
+            - generic "关闭告警" [ref=e133]: ✕
+          - button "燃气轮机 D-09 排气温度超出正常范围 15 分钟前 关闭告警" [ref=e134] [cursor=pointer]:
+            - generic [ref=e136]:
+              - generic [ref=e137]: 燃气轮机 D-09 排气温度超出正常范围
+              - generic [ref=e138]: 15 分钟前
+            - generic "关闭告警" [ref=e139]: ✕
+          - button "太阳能阵列 B-12 日发电量创本月新高 1 小时前 关闭告警" [ref=e140] [cursor=pointer]:
+            - generic [ref=e142]:
+              - generic [ref=e143]: 太阳能阵列 B-12 日发电量创本月新高
+              - generic [ref=e144]: 1 小时前
+            - generic "关闭告警" [ref=e145]: ✕
+          - button "储能系统 C-03 充电速率低于预期 2 小时前 关闭告警" [ref=e146] [cursor=pointer]:
+            - generic [ref=e148]:
+              - generic [ref=e149]: 储能系统 C-03 充电速率低于预期
+              - generic [ref=e150]: 2 小时前
+            - generic "关闭告警" [ref=e151]: ✕
+          - button "风力涡轮机 A-07 完成定期维护 3 小时前 关闭告警" [ref=e152] [cursor=pointer]:
+            - generic [ref=e154]:
+              - generic [ref=e155]: 风力涡轮机 A-07 完成定期维护
+              - generic [ref=e156]: 3 小时前
+            - generic "关闭告警" [ref=e157]: ✕
+    - generic [ref=e158]:
+      - generic [ref=e159]:
+        - generic [ref=e160]: "🔄 最后更新: 2026/8/20 21:33:33"
+        - generic [ref=e161]: "📡 数据源: SCADA · IoT Hub"
+      - generic [ref=e162]:
+        - generic [ref=e163]: "⚡ 总设备: 6"
+        - generic [ref=e164]: "🔔 活跃告警: 5"
+```

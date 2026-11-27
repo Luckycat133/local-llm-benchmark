@@ -1,0 +1,19 @@
+
+[2026-08-10T00:48:23.291209+00:00] command: benchmark.py run --phase depth_decode,aggregation --dry-run --run-id medium-phases-dry-20260810
+Run: /Users/jack/deepseek-v4-benchmark/runs/medium-phases-dry-20260810
+
+[depth_decode]
+  ✓ depth-decode-1024: success (0.0s)
+  ✓ depth-decode-8192: success (0.0s)
+  ✓ depth-decode-32768: success (0.0s)
+  ✓ depth-decode-65536: success (0.0s)
+  ✓ depth-decode-131072: success (0.0s)
+  ✓ depth-decode-196608: success (0.0s)
+  ✓ depth-decode-262144: success (0.0s)
+
+[aggregation]
+  ✓ aggregation-32768: success (0.0s)
+  ✓ aggregation-131072: success (0.0s)
+  ✓ aggregation-262144: success (0.0s)
+
+Complete: /Users/jack/deepseek-v4-benchmark/runs/medium-phases-dry-20260810

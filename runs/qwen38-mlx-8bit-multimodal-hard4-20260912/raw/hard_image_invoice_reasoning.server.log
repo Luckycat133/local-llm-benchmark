@@ -1,0 +1,25 @@
+2026-09-12 17:13:45,198 - INFO - Request started: endpoint=/chat/completions model=qwen3.8-27b stream=False in_flight=1
+2026-09-12 17:13:45,263 - INFO - Generation queued: request=76b420b710 prompt_tokens=1605 max_tokens=256 images=1 audio=0 videos=0
+2026-09-12 17:13:45,263 - INFO - Prefill started: request=76b420b710 backend=continuous_batching prompt_tokens=1605 images=1 audio=0 videos=0
+2026-09-12 17:13:46,902 - INFO - Prefill progress: request=76b420b710 tokens=128/1605 (8.0%)
+2026-09-12 17:13:47,395 - INFO - Prefill progress: request=76b420b710 tokens=256/1605 (16.0%)
+2026-09-12 17:13:47,896 - INFO - Prefill progress: request=76b420b710 tokens=384/1605 (23.9%)
+2026-09-12 17:13:48,394 - INFO - Prefill progress: request=76b420b710 tokens=512/1605 (31.9%)
+2026-09-12 17:13:48,893 - INFO - Prefill progress: request=76b420b710 tokens=640/1605 (39.9%)
+2026-09-12 17:13:49,393 - INFO - Prefill progress: request=76b420b710 tokens=768/1605 (47.9%)
+2026-09-12 17:13:49,893 - INFO - Prefill progress: request=76b420b710 tokens=896/1605 (55.8%)
+2026-09-12 17:13:50,395 - INFO - Prefill progress: request=76b420b710 tokens=1024/1605 (63.8%)
+2026-09-12 17:13:50,896 - INFO - Prefill progress: request=76b420b710 tokens=1152/1605 (71.8%)
+2026-09-12 17:13:51,397 - INFO - Prefill progress: request=76b420b710 tokens=1280/1605 (79.8%)
+2026-09-12 17:13:51,899 - INFO - Prefill progress: request=76b420b710 tokens=1408/1605 (87.7%)
+2026-09-12 17:13:52,402 - INFO - Prefill progress: request=76b420b710 tokens=1536/1605 (95.7%)
+2026-09-12 17:13:52,888 - INFO - Prefill completed: request=76b420b710 prompt_tokens=1605 cached_tokens=0 elapsed=6.455s rate=248.7 tok/s
+2026-09-12 17:13:52,933 - INFO - Decode started: request=76b420b710 time_to_first_token=7.735s
+2026-09-12 17:13:53,358 - INFO - Decode progress: request=76b420b710 generated_tokens=10 elapsed=0.425s rate=20.8 tok/s
+2026-09-12 17:13:53,820 - INFO - Decode progress: request=76b420b710 generated_tokens=20 elapsed=0.887s rate=21.6 tok/s
+2026-09-12 17:13:54,279 - INFO - Decode progress: request=76b420b710 generated_tokens=30 elapsed=1.346s rate=21.5 tok/s
+2026-09-12 17:13:54,736 - INFO - Decode progress: request=76b420b710 generated_tokens=40 elapsed=1.803s rate=21.9 tok/s
+2026-09-12 17:13:55,201 - INFO - Decode progress: request=76b420b710 generated_tokens=50 elapsed=2.268s rate=19.2 tok/s
+2026-09-12 17:13:55,658 - INFO - Decode progress: request=76b420b710 generated_tokens=60 elapsed=2.726s rate=22.0 tok/s
+2026-09-12 17:13:55,801 - INFO - Decode completed: request=76b420b710 generated_tokens=63 elapsed=2.868s rate=21.6 tok/s finish_reason=stop
+2026-09-12 17:13:55,832 - INFO - Request completed: endpoint=/chat/completions model=qwen3.8-27b stream=False backend=continuous_batching prompt_tokens=1605 generated_tokens=63 elapsed=10.635s prefill=248.7 tok/s decode=22.0 tok/s finish_reason=stop in_flight=0

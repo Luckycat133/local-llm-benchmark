@@ -1,0 +1,11 @@
+{
+  "actual_prompt_tokens": 32760,
+  "attempts": 3,
+  "bytes": 161007,
+  "compressed_bytes": 27559,
+  "path": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-2-27b-no-thinking-20260930/raw/prompts/target-32768.txt.gz",
+  "preparation_seconds": 0.12792779200026416,
+  "seed": 380027,
+  "sha256": "75ec2141776b078f0595c496cfa7dcc322e738c1f8a48a996c26f4d4fb49894e",
+  "target_prompt_tokens": 32768
+}

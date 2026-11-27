@@ -1,0 +1,20 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "jbochi/coedit-small",
+      "object": "model",
+      "created": 1786463718
+    },
+    {
+      "id": "convaiinnovations/laya",
+      "object": "model",
+      "created": 1790479382
+    },
+    {
+      "id": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit",
+      "object": "model",
+      "created": 1791198860
+    }
+  ]
+}

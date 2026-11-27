@@ -1,0 +1,38 @@
+{
+  "api_host": "10.211.55.2",
+  "api_port": 18080,
+  "cases": [
+    {
+      "point": "1k",
+      "repeats": 1,
+      "target_prompt_tokens": 1024
+    },
+    {
+      "point": "128k",
+      "repeats": 1,
+      "target_prompt_tokens": 131072
+    },
+    {
+      "point": "256k",
+      "repeats": 1,
+      "target_prompt_tokens": 253952
+    },
+    {
+      "point": "512k",
+      "repeats": 1,
+      "target_prompt_tokens": 507904
+    }
+  ],
+  "critical_memory_grace_seconds": 60,
+  "model_context_limit": 524288,
+  "model_path": "/Users/Shared/projects/local-llm-benchmark/runs/_qwen38-mlx-yarn/profiles/yarn2",
+  "output_tokens": 2048,
+  "request_timeout_seconds": 43200,
+  "resource_sample_seconds": 10,
+  "schema_version": 1,
+  "seed": 20260916,
+  "server_default_model_path": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit",
+  "server_pid": 19562,
+  "suite_name": "Qwen3.8-27B MLX 8-bit YaRN 2x context-decay benchmark",
+  "temperature": 0.0
+}

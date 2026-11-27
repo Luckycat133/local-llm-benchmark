@@ -1,0 +1,172 @@
+
+[2026-08-09T06:06:38.302720+00:00] command: benchmark.py run --dry-run --run-id dry-run-final
+Run: /Users/jack/deepseek-v4-benchmark/runs/dry-run-final
+
+[baseline]
+  ✓ baseline-1024-r1: success (0.0s)
+  ✓ baseline-1024-r2: success (0.0s)
+  ✓ baseline-1024-r3: success (0.0s)
+  ✓ baseline-4096-r1: success (0.0s)
+  ✓ baseline-8192-r1: success (0.0s)
+
+[allocation]
+  ✓ allocation-262144: success (0.0s)
+  ✓ allocation-327680: success (0.0s)
+  ✓ allocation-393216: success (0.0s)
+  ✓ allocation-458752: success (0.0s)
+  ✓ allocation-524288: success (0.0s)
+  ✓ allocation-655360: success (0.0s)
+  ✓ allocation-786432: success (0.0s)
+  ✓ allocation-917504: success (0.0s)
+  ✓ allocation-1048576: success (0.0s)
+
+[context]
+  ✓ context-8192-s1: success (0.0s)
+  ✓ context-32768-s1: success (0.0s)
+  ✓ context-65536-s1: success (0.0s)
+  ✓ context-131072-s1: success (0.0s)
+  ✓ context-196608-s1: success (0.0s)
+  ✓ context-262144-s1: success (0.0s)
+  ✓ context-327680-s1: success (0.0s)
+  ✓ context-393216-s1: success (0.0s)
+  ✓ context-524288-s1: success (0.0s)
+  ✓ context-655360-s1: success (0.0s)
+  ✓ context-786432-s1: success (0.0s)
+  ✓ context-917504-s1: success (0.0s)
+  ✓ context-983040-s1: success (0.0s)
+  ✓ context-991232-s1: success (0.0s)
+
+[cache]
+  ✓ cache-32768-cold: success (0.0s)
+  ✓ cache-32768-warm: success (0.0s)
+  ✓ cache-131072-cold: success (0.0s)
+  ✓ cache-131072-warm: success (0.0s)
+  ✓ cache-262144-cold: success (0.0s)
+  ✓ cache-262144-warm: success (0.0s)
+  ✓ cache-991232-cold: success (0.0s)
+  ✓ cache-991232-warm: success (0.0s)
+
+[output]
+  ✓ output-8192: success (0.0s)
+  ✓ output-32768: success (0.0s)
+  ✓ output-65536: success (0.0s)
+  ✓ output-131072: success (0.0s)
+  ✓ output-262144: success (0.0s)
+  ✓ output-unlimited-8h: success (0.0s)
+
+[combined]
+  ✓ combined-32768in-32768out: success (0.0s)
+  ✓ combined-131072in-65536out: success (0.0s)
+  ✓ combined-262144in-131072out: success (0.0s)
+  ✓ combined-495616in-247808out: success (0.0s)
+  ✓ combined-743424in-148480out: success (0.0s)
+
+[reasoning]
+  ✓ reasoning-logic_schedule-32768-p5: success (0.0s)
+  ✓ reasoning-logic_dependency-32768-p50: success (0.0s)
+  ✓ reasoning-logic_inventory-32768-p95: success (0.0s)
+  ✓ reasoning-code_off_by_one-131072-p5: success (0.0s)
+  ✓ reasoning-code_mutable_default-131072-p50: success (0.0s)
+  ✓ reasoning-code_boolean_parse-131072-p95: success (0.0s)
+  ✓ reasoning-logic_schedule-495616-p5: success (0.0s)
+  ✓ reasoning-logic_dependency-495616-p50: success (0.0s)
+  ✓ reasoning-logic_inventory-495616-p95: success (0.0s)
+  ✓ reasoning-code_off_by_one-891904-p5: success (0.0s)
+  ✓ reasoning-code_mutable_default-891904-p50: success (0.0s)
+  ✓ reasoning-code_boolean_parse-891904-p95: success (0.0s)
+
+[repo]
+  ✓ repo-pure-model: success (0.0s)
+
+[stability]
+  ✓ stability-cold-r1: success (0.0s)
+  ✓ stability-cold-r2: success (0.0s)
+  ✓ stability-warm-r3: success (0.0s)
+
+Complete: /Users/jack/deepseek-v4-benchmark/runs/dry-run-final
+
+[2026-08-09T06:06:39.787997+00:00] command: benchmark.py run --dry-run --resume --run-id dry-run-final
+Run: /Users/jack/deepseek-v4-benchmark/runs/dry-run-final
+
+[baseline]
+  ↪ skip completed baseline-1024-r1
+  ↪ skip completed baseline-1024-r2
+  ↪ skip completed baseline-1024-r3
+  ↪ skip completed baseline-4096-r1
+  ↪ skip completed baseline-8192-r1
+
+[allocation]
+  ↪ skip completed allocation-262144
+  ↪ skip completed allocation-327680
+  ↪ skip completed allocation-393216
+  ↪ skip completed allocation-458752
+  ↪ skip completed allocation-524288
+  ↪ skip completed allocation-655360
+  ↪ skip completed allocation-786432
+  ↪ skip completed allocation-917504
+  ↪ skip completed allocation-1048576
+
+[context]
+  ↪ skip completed context-8192-s1
+  ↪ skip completed context-32768-s1
+  ↪ skip completed context-65536-s1
+  ↪ skip completed context-131072-s1
+  ↪ skip completed context-196608-s1
+  ↪ skip completed context-262144-s1
+  ↪ skip completed context-327680-s1
+  ↪ skip completed context-393216-s1
+  ↪ skip completed context-524288-s1
+  ↪ skip completed context-655360-s1
+  ↪ skip completed context-786432-s1
+  ↪ skip completed context-917504-s1
+  ↪ skip completed context-983040-s1
+  ↪ skip completed context-991232-s1
+
+[cache]
+  ↪ skip completed cache-32768-cold
+  ↪ skip completed cache-32768-warm
+  ↪ skip completed cache-131072-cold
+  ↪ skip completed cache-131072-warm
+  ↪ skip completed cache-262144-cold
+  ↪ skip completed cache-262144-warm
+  ↪ skip completed cache-991232-cold
+  ↪ skip completed cache-991232-warm
+
+[output]
+  ↪ skip completed output-8192
+  ↪ skip completed output-32768
+  ↪ skip completed output-65536
+  ↪ skip completed output-131072
+  ↪ skip completed output-262144
+  ↪ skip completed output-unlimited-8h
+
+[combined]
+  ↪ skip completed combined-32768in-32768out
+  ↪ skip completed combined-131072in-65536out
+  ↪ skip completed combined-262144in-131072out
+  ↪ skip completed combined-495616in-247808out
+  ↪ skip completed combined-743424in-148480out
+
+[reasoning]
+  ↪ skip completed reasoning-logic_schedule-32768-p5
+  ↪ skip completed reasoning-logic_dependency-32768-p50
+  ↪ skip completed reasoning-logic_inventory-32768-p95
+  ↪ skip completed reasoning-code_off_by_one-131072-p5
+  ↪ skip completed reasoning-code_mutable_default-131072-p50
+  ↪ skip completed reasoning-code_boolean_parse-131072-p95
+  ↪ skip completed reasoning-logic_schedule-495616-p5
+  ↪ skip completed reasoning-logic_dependency-495616-p50
+  ↪ skip completed reasoning-logic_inventory-495616-p95
+  ↪ skip completed reasoning-code_off_by_one-891904-p5
+  ↪ skip completed reasoning-code_mutable_default-891904-p50
+  ↪ skip completed reasoning-code_boolean_parse-891904-p95
+
+[repo]
+  ↪ skip completed repo-pure-model
+
+[stability]
+  ↪ skip completed stability-cold-r1
+  ↪ skip completed stability-cold-r2
+  ↪ skip completed stability-warm-r3
+
+Complete: /Users/jack/deepseek-v4-benchmark/runs/dry-run-final

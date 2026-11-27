@@ -1,0 +1,40 @@
+### Browser `03-energy-dashboard-local-0731-q8-max-20260823-171719` opened with pid 29800.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:4175');
+```
+### Page
+- Page URL: http://127.0.0.1:4175/
+- Page Title: 能量云 · 能源监控中心
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-08-23T10-24-37-974Z.yml)
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 1440, height: 900 });
+```
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/03-energy-dashboard-local-0731-q8-max-20260823-171719/desktop-1440x900.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/03-energy-dashboard-local-0731-q8-max-20260823-171719/desktop-1440x900.png
+await page.screenshot({
+  path: '../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/03-energy-dashboard-local-0731-q8-max-20260823-171719/desktop-1440x900.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 390, height: 844 });
+```
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/03-energy-dashboard-local-0731-q8-max-20260823-171719/mobile-390x844.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/03-energy-dashboard-local-0731-q8-max-20260823-171719/mobile-390x844.png
+await page.screenshot({
+  path: '../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/03-energy-dashboard-local-0731-q8-max-20260823-171719/mobile-390x844.png',
+  scale: 'css',
+  type: 'png'
+});
+```

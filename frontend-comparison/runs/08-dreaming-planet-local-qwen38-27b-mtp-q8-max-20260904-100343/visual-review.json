@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-10-05",
+  "review_basis": "independent_existing_screenshot_review",
+  "visual_score": 9.0,
+  "visual_score_note": "独立本地截图复核：行星材质、云层、光晕和粒子环境具有较高完成度，多种梦境状态在色彩与表面形态上差异鲜明，桌面与手机构图均保持沉浸感；主要扣分点是移动端行星有意放大后裁切较多，顶部信息与底部控制叠加时略显拥挤。",
+  "rubric": {
+    "visual_fidelity_out_of_4": 3.7,
+    "composition_hierarchy_out_of_2": 1.8,
+    "responsive_out_of_2": 1.8,
+    "usability_and_visible_bugs_out_of_2": 1.7
+  },
+  "desktop_notes": [
+    "冷色、岩质和炽热状态的材质与光照差异明显。",
+    "行星始终是稳定的视觉中心，状态面板和选择器退居辅助层。",
+    "光晕、卫星与粒子细节增强了空间深度和梦境氛围。"
+  ],
+  "mobile_notes": [
+    "手机端保持强烈的行星近景，梦境状态变化依然清晰。",
+    "顶部状态卡和底部选择器均完整可见，没有横向溢出。",
+    "行星放大裁切带来沉浸感，同时减少了整体轮廓的展示空间。"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "production_build_passed": true,
+    "threejs_html_scene": true,
+    "ocean_scene": true,
+    "animated_rendering": true,
+    "responsive_viewport": true,
+    "desktop_screenshot": true,
+    "mobile_screenshot": true,
+    "canvas_visible_in_desktop_viewport": true,
+    "canvas_visible_in_mobile_viewport": true,
+    "no_blocking_console_error": true
+  },
+  "passed": 10,
+  "total": 10,
+  "functional_score_percent": 100.0,
+  "visual_score": 8.6,
+  "visual_score_note": "独立本地截图复核：海面材质、波浪层次、反射与黄金时刻氛围完成度高，桌面与移动端均完整覆盖视口；主要扣分点是太阳高光区域仍较大、移动端主光源部分出框且参数面板占据较多上方空间。"
+}

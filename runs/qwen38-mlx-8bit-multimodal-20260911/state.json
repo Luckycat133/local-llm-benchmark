@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "run_id": "qwen38-mlx-8bit-multimodal-20260911",
+  "status": "complete",
+  "current_case": null,
+  "completed_case_ids": [
+    "chart_reading",
+    "multi_image_compare",
+    "ocr_receipt",
+    "spatial_shapes"
+  ],
+  "config_hash": "f9e8e53371302fc6fe738152eda4eaa23ea4602c1f1ab96ffed31282bb324dbb",
+  "updated_at": "2026-09-12T01:05:57.024682+00:00",
+  "completed_at": "2026-09-12T01:05:57.024678+00:00"
+}

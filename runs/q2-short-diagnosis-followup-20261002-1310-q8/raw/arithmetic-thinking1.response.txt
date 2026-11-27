@@ -1,0 +1,4 @@
+We need answer only integer. Compute 17*23=391, +9=400. Final just 400.
+</think>
+
+400

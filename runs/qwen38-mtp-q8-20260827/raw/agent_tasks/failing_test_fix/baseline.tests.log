@@ -1,0 +1,23 @@
+test_includes_last_value (test_ranges.RangeTests) ... FAIL
+test_single_value (test_ranges.RangeTests) ... FAIL
+
+======================================================================
+FAIL: test_includes_last_value (test_ranges.RangeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827/raw/agent_tasks/failing_test_fix/workspace/tests/test_ranges.py", line 8, in test_includes_last_value
+    self.assertEqual(inclusive_total([4, 5, 6]), 15)
+AssertionError: 9 != 15
+
+======================================================================
+FAIL: test_single_value (test_ranges.RangeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827/raw/agent_tasks/failing_test_fix/workspace/tests/test_ranges.py", line 11, in test_single_value
+    self.assertEqual(inclusive_total([9]), 9)
+AssertionError: 0 != 9
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (failures=2)

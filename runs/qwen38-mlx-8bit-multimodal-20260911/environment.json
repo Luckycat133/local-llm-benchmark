@@ -1,0 +1,9 @@
+{
+  "captured_at": "2026-09-12T01:05:17.806117+00:00",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.12.13 (main, Mar 25 2026, 03:16:06) [Clang 22.1.1 ]",
+  "model_path": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit",
+  "model_config_sha256": "8f80874ac3ad8fa386d3f6dc0ea85377f703376e009a03dee0360e08e289a25d",
+  "model_index_sha256": "4301ca600788afb2a45c0aa367140d6144ecf617d0a51a8187fc6755d65301f8",
+  "mlx_vlm": "0.6.8"
+}

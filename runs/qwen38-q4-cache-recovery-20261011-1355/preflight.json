@@ -1,0 +1,7 @@
+{
+  "time": "2026-10-11T05:54:13.047189+00:00",
+  "resident_model": "qwen3.8-27b-heretic:q4-cachefix",
+  "template_sha256": "1c901e23b01719fdbdd8673957ffa401c89d1dbab2d7d1d94879b3ad5567183f",
+  "marker": "CROUTER_QWEN_SYSTEM_ORDER_V1",
+  "system_order_models": "qwen3.8-27b-heretic:q4-cachefix"
+}

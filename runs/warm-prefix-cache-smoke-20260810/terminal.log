@@ -1,0 +1,20 @@
+
+[2026-08-10T02:42:00.871037+00:00] command: benchmark.py run --phase allocation,context,cache --smoke --run-id warm-prefix-cache-smoke-20260810
+Run: /Users/jack/deepseek-v4-benchmark/runs/warm-prefix-cache-smoke-20260810
+
+[allocation]
+  ✓ allocation-32768: success (52.9s)
+
+[context]
+  ✓ context-calibration: success (16.7s)
+  ✓ context-2048-s1: success (22.4s)
+  ✓ context-4096-s1: success (29.9s)
+  ✓ context-16384-s1: success (93.0s)
+  ✓ context-16384-s2: success (92.2s)
+  ✓ context-16384-s3: success (92.8s)
+
+[cache]
+  ✓ cache-2048-cold: success (22.4s)
+  ✓ cache-2048-warm: success (6.1s)
+
+Complete: /Users/jack/deepseek-v4-benchmark/runs/warm-prefix-cache-smoke-20260810

@@ -1,0 +1,8 @@
+```json
+{
+  "image_with_more_fruit": 2,
+  "fruit_count_difference": 2,
+  "image_1_label": "ALPHA",
+  "image_2_label": "BETA"
+}
+```

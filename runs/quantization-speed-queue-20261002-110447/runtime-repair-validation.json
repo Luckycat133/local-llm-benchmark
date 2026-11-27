@@ -1,0 +1,15 @@
+{
+  "original_incident": "runs/quantization-speed-queue-20261002-102225/runtime-incident-20261002.json",
+  "repair": "materialize all KV/GDN state, hidden/logits per256 prefill chunk; clear temporary allocator cache",
+  "model_gate": "Q4 32K terminal plus exact ROW128 and raw token/timing audit passed",
+  "run": "q4-speed-remainder-20261002-110447",
+  "actual_input_tokens": 32768,
+  "actual_output_tokens": 3422,
+  "wall_seconds": 303.1237949589995,
+  "prefill_tok_s": 224.4257877438248,
+  "decode_tok_s": 21.78013892470281,
+  "pressure_peak": 1,
+  "swap_growth_gib": 0,
+  "tests": "12 no-model regressions passed",
+  "limits": "Original SIGKILL sender unconfirmed; fix verified for this Q4 32K path only. Q8 verification still running; no MTP claim yet."
+}

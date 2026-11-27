@@ -1,0 +1,24 @@
+{
+  "revision": "dcc3732f8c93ccf5580bf7a55e4ae639a40f194c",
+  "quantization": "AWQ calibrated affine 2-bit group32; BF16 vision",
+  "backend": "mlx-lm 0.31.3 independent text loader, no artifact changes",
+  "prefill_step_size": 256,
+  "metal_max_ops_per_buffer": 1,
+  "metal_max_mb_per_buffer": 1,
+  "thinking_budget": null,
+  "mtp": false,
+  "extra_kv_quantization": null,
+  "sampler": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "frequency_penalty": 0.0
+  },
+  "seed": 380027,
+  "output_policy": "262144 minus actual prompt; natural EOS",
+  "adaptive_policy": "Skip thinking arithmetic if both short thinking tasks already fail; no repeated long-loop diagnostic",
+  "script_sha256": "85a3555873a467bcc2d359e4e4559b129ec61cfed37caf367eee90efb8b3f667"
+}

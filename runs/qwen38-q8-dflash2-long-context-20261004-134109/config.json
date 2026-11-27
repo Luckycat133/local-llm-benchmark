@@ -1,0 +1,41 @@
+{
+  "run_id": "qwen38-q8-dflash2-long-context-20261004-134109",
+  "purpose": "Qwen3.8-27B Q8 AR versus DFlash2 long-context paired speed sweep",
+  "targets": [8192, 16384, 32768, 65536],
+  "target_model": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit",
+  "target_quantization": "8-bit affine group_size 64",
+  "drafter": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-DFlash2-4bit-g64-50307d4c",
+  "drafter_source_revision": "50307d4c4cde6860d4eee73e2547cd786fe8e8a4",
+  "drafter_quantization": "4-bit affine group_size 64",
+  "runtime": {
+    "environment": ".venv-dflash",
+    "mlx": "0.32.3",
+    "mlx_vlm": "0.7.4",
+    "prefill_step_size": 256,
+    "concurrency": 1,
+    "kv_quantization": null,
+    "cache": "independent cold KV per arm",
+    "metal_submission": "MLX defaults"
+  },
+  "prompt": "same fixed ROW128 generator used by the quantization 8K/16K/32K/64K sweep",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "seed": 380027,
+    "thinking": true,
+    "reasoning_effort": "xhigh",
+    "thinking_budget": null
+  },
+  "output_policy": "natural EOS with native remaining context; independent ROW128 integrity and token parity checks",
+  "arm_order": {
+    "8192": ["ar", "dflash"],
+    "16384": ["dflash", "ar"],
+    "32768": ["ar", "dflash"],
+    "65536": ["dflash", "ar"]
+  },
+  "runner_sha256": "ea61aa0b245498820e53fc46a501235c86f28ebb5c3a4d6eb4d57bccfa14154f",
+  "scorer_sha256": "1ca39cc51469f312565eb04d5dd86228ba193c97fb4bda49be8862272447907a"
+}

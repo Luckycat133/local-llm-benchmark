@@ -1,0 +1,12 @@
+{
+  "content": "ROOT_A_7f31c9|STEP_2",
+  "usage": {
+    "input_tokens": 53,
+    "output_tokens": 14,
+    "cache_read_input_tokens": 131121
+  },
+  "stop_reason": "end_turn",
+  "message_stop": true,
+  "ttft_seconds": 1.8651172090000046,
+  "wall_seconds": 3.0434187500000007
+}

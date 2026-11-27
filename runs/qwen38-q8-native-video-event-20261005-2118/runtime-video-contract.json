@@ -1,0 +1,24 @@
+{
+  "transport": "video_url",
+  "client_preextracted_frames": false,
+  "runtime": "mlx-vlm 0.6.8",
+  "decoder": "OpenCV VideoCapture inside mlx_vlm.utils.load_video",
+  "default_sampling_fps": 2.0,
+  "source_video": {
+    "codec": "h264",
+    "width": 960,
+    "height": 540,
+    "duration_seconds": 9.0,
+    "source_fps": 12.0,
+    "source_frames": 108,
+    "sha256": "ba5e756894556c988ccbe1d41776e70997dbd27daadb915b7444a6f83ef22791"
+  },
+  "derived_sampled_frames": 18,
+  "derivation": "9 seconds x default 2 fps; rounded to frame_factor=2 by mlx_vlm.utils.load_video",
+  "runtime_source_sha256": {
+    "mlx_vlm/utils.py": "66c7ffa3d9579adb47ff832604c180b623f8f5636c691baafbcebe37b9d5d512",
+    "mlx_vlm/server/openai.py": "050bc36ec2ed31134c4262eedc82374f595bf691df7921566d9789a399210b5b",
+    "mlx_vlm/server/generation.py": "10a1543b1d25c57bf196c66f96d49f3ef8667a774ef7129c5b9d38ebb2957119"
+  },
+  "claim_boundary": "proves direct MP4 file reference and runtime video decode/sampling; does not prove every original frame was processed"
+}

@@ -1,0 +1,1 @@
+claude-code|qwen3.8-27b|unknown|Roberts-Mac-Studio|2026-08-31T05:30:00.000Z

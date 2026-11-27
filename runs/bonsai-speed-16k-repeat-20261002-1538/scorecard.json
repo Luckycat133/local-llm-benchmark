@@ -1,0 +1,62 @@
+{
+  "cases": [
+    {
+      "model": "Bonsai",
+      "target": 16384,
+      "status": "terminal",
+      "actual_prompt_tokens": 16384,
+      "actual_output_tokens": 1008,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "prefill_tok_s": 292.55659329823015,
+      "decode_tok_s": 32.30976348986408,
+      "prefill_seconds": 56.00283970800229,
+      "decode_seconds": 31.19799995800713,
+      "ttft_seconds": 56.02950662499643,
+      "wall_seconds": 87.23329291699338,
+      "mlx_peak_memory_gb": 13.086391992,
+      "resources": {
+        "sample_count": 19,
+        "server_rss_peak_gib": 8.353759765625,
+        "swap_start_gib": 8.570615234375,
+        "swap_peak_gib": 8.570615234375,
+        "memory_free_min_percent": 77.0,
+        "pressure_peak": 1,
+        "safety_reason": null
+      },
+      "output_integrity": false,
+      "actual_rows": 0,
+      "rolling_decode": [
+        {
+          "tokens": 128,
+          "tokens_per_second": 32.83349573186909
+        },
+        {
+          "tokens": 256,
+          "tokens_per_second": 32.59937863030444
+        },
+        {
+          "tokens": 384,
+          "tokens_per_second": 31.885624272890592
+        },
+        {
+          "tokens": 512,
+          "tokens_per_second": 32.52703624319271
+        },
+        {
+          "tokens": 640,
+          "tokens_per_second": 32.235885081698896
+        },
+        {
+          "tokens": 768,
+          "tokens_per_second": 31.687153392016207
+        },
+        {
+          "tokens": 896,
+          "tokens_per_second": 32.079366695012794
+        }
+      ],
+      "response": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-speed-16k-repeat-20261002-1538/raw/16384.response.txt"
+    }
+  ]
+}

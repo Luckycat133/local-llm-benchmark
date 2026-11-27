@@ -1,0 +1,47 @@
+
+[2026-08-09T06:39:08.475237+00:00] command: benchmark.py run --phase baseline,allocation --run-id formal-20260809
+Run: /Users/jack/deepseek-v4-benchmark/runs/formal-20260809
+
+[baseline]
+  ✓ baseline-1024-r1: success (95.2s)
+  ✓ baseline-1024-r2: success (45.2s)
+  ✓ baseline-1024-r3: success (45.1s)
+  ✓ baseline-4096-r1: success (235.2s)
+  ✓ baseline-8192-r1: success (388.5s)
+
+[allocation]
+  ✓ allocation-262144: success (13.2s)
+  ✓ allocation-327680: success (13.2s)
+  ✓ allocation-393216: success (13.2s)
+  ✓ allocation-458752: success (13.5s)
+  ✓ allocation-524288: success (13.5s)
+  ✓ allocation-655360: success (13.4s)
+  ✓ allocation-786432: success (13.7s)
+  ✓ allocation-917504: success (13.7s)
+  ✓ allocation-1048576: success (51.7s)
+
+Complete: /Users/jack/deepseek-v4-benchmark/runs/formal-20260809
+
+[2026-08-09T06:56:41.819414+00:00] command: benchmark.py run --phase context --resume --run-id formal-20260809
+Run: /Users/jack/deepseek-v4-benchmark/runs/formal-20260809
+
+[context]
+  ✓ context-calibration: success (60.9s)
+  ✓ context-8192-s1: success (95.1s)
+  ✓ context-32768-s1: success (239.4s)
+  ✓ context-65536-s1: success (649.5s)
+  ✓ context-131072-s1: success (1958.9s)
+  ✓ context-196608-s1: success (3893.5s)
+  ✓ context-262144-s1: success (5859.0s)
+
+[2026-08-09T10:45:54.205616+00:00] stopped after context-262144-s1; case_status=success; model_unload={'requested': True, 'unloaded': True, 'finished_at': '2026-08-09T10:45:54.202904+00:00'}
+
+[2026-08-09T10:54:34.379153+00:00] command: benchmark.py run --phase output --run-id formal-20260809 --resume
+Run: /Users/jack/deepseek-v4-benchmark/runs/formal-20260809
+
+[output]
+  ✓ output-8192: success (389.5s)
+  ✓ output-32768: success (931.2s)
+  ✓ output-65536: success (3465.6s)
+
+[2026-08-09T12:14:22.265692+00:00] stopped after output-65536; case_status=success; model_unload={'requested': True, 'unloaded': True, 'finished_at': '2026-08-09T12:14:22.263685+00:00'}

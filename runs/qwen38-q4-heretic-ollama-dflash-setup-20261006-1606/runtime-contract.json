@@ -1,0 +1,74 @@
+{
+  "ollama_version": "0.35.1",
+  "base_model": {
+    "name": "qwen3.8-27b-heretic:q4-base",
+    "digest": "5b72a1d6719842671b9c426f9ebd22624c9fd7baa9cc954f6f986e4e324eb7a8",
+    "architecture": "qwen35",
+    "parameters": "27.3B",
+    "quantization": "IQ4_NL",
+    "context_length": 262144,
+    "flash_attention": "auto"
+  },
+  "derived_model": {
+    "name": "qwen3.8-27b-heretic:q4",
+    "manifest_sha256": "e4e69ea8b05ba852a8ca41b050274fa0552a5c648f1c53825c3820b94bfb3d22",
+    "main_weight_digest": "7c443c8910022bc6a11ce0dce1a0157f46df10f7f8030119fb82603dbf836bb7",
+    "projector_digest": "2e968a6af97ce35d8971890b257b9b7edabf20ad91450501fa53162a19ee33eb",
+    "draft_digest": "16dacbc25934e4dc6ea9523313db43e924b8a81e298d18c2a38e0f52b86e79ad",
+    "draft_size_bytes": 2056414720,
+    "draft_format": "DFlash2 GGUF Q8_0",
+    "draft_num_predict": 5,
+    "context_length": 262144
+  },
+  "crouter": {
+    "provider": "ollama",
+    "future_default_model": "qwen3.8-27b-heretic:q4",
+    "model_context_override": 262144,
+    "self_route_enabled": true,
+    "sh_provider_matrix": "passed",
+    "dash_provider_matrix": "passed",
+    "doctor": "auth ok; health up"
+  },
+  "activation": {
+    "current_loaded_model": "qwen3.8-27b-heretic:q4",
+    "current_claude_session_hot_swapped": true,
+    "dflash_runtime_loaded": true,
+    "loaded_manifest_sha256": "e4e69ea8b05ba852a8ca41b050274fa0552a5c648f1c53825c3820b94bfb3d22",
+    "runner_pid": 62315,
+    "runner_started_at": "2026-10-06T17:13:50+08:00",
+    "runner_flags_verified": [
+      "--spec-type draft-dflash",
+      "--spec-draft-n-max 5",
+      "--spec-draft-model sha256-16dacbc25934e4dc6ea9523313db43e924b8a81e298d18c2a38e0f52b86e79ad",
+      "--flash-attn auto",
+      "-c 262144",
+      "-np 1"
+    ],
+    "draft_acceptance_observed": true,
+    "speedup_claimed": false,
+    "reason": "The existing Claude Code process continued through crouter and completed six HTTP 200 requests on the reloaded DFlash runner without reopening the session. DFlash generation and accepted draft tokens are proven, but no matched DFlash-OFF request was run, so an acceleration ratio is not claimed."
+  },
+  "real_request_evidence": {
+    "source_log": "/Users/jack/.ollama/logs/server.log",
+    "observed_window": "2026-10-06T17:13:50+08:00/2026-10-06T17:20:35+08:00",
+    "http_terminal_requests": 6,
+    "http_status": 200,
+    "natural_end_observed": true,
+    "requests": [
+      {"task": 0, "prompt_tokens": 53147, "output_tokens": 80, "prefill_tokens_per_second": 253.90, "decode_tokens_per_second": 19.77, "wall_ms": 213316.26, "draft_accepted": 59, "draft_generated": 105, "draft_acceptance": 0.56190},
+      {"task": 128, "prompt_tokens": 174, "output_tokens": 797, "prefill_tokens_per_second": 150.38, "decode_tokens_per_second": 17.41, "wall_ms": 46872.73, "draft_accepted": 552, "draft_generated": 1225, "draft_acceptance": 0.45061},
+      {"task": 376, "prompt_tokens": 911, "output_tokens": 77, "prefill_tokens_per_second": 181.51, "decode_tokens_per_second": 23.59, "wall_ms": 8240.17, "draft_accepted": 60, "draft_generated": 85, "draft_acceptance": 0.70588},
+      {"task": 398, "prompt_tokens": 852, "output_tokens": 229, "prefill_tokens_per_second": 166.55, "decode_tokens_per_second": 15.12, "wall_ms": 20190.46, "draft_accepted": 150, "draft_generated": 395, "draft_acceptance": 0.37975},
+      {"task": 481, "prompt_tokens": 920, "output_tokens": 433, "prefill_tokens_per_second": 167.02, "decode_tokens_per_second": 16.32, "wall_ms": 31980.27, "draft_accepted": 295, "draft_generated": 690, "draft_acceptance": 0.42754},
+      {"task": 623, "prompt_tokens": 582, "output_tokens": 39, "prefill_tokens_per_second": 164.91, "decode_tokens_per_second": 19.79, "wall_ms": 5449.93, "draft_accepted": 29, "draft_generated": 50, "draft_acceptance": 0.58000}
+    ],
+    "runner_cumulative_draft": {
+      "generated_tokens": 2550,
+      "accepted_tokens": 1145,
+      "acceptance": 0.44902,
+      "mean_accepted_length": 3.25
+    },
+    "matched_off_baseline_available": false,
+    "speedup_verified": false
+  }
+}

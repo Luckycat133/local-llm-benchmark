@@ -1,0 +1,13 @@
+model,project,asset,path,duration_seconds,resolution,fps,size_mib,status,note
+preview-q8,ocean,browser,artifacts/video-materials/1080p/preview-local-q8/preview-q8-01-ocean-browser-1080p.mp4,68.2,1920x1080,30,8.7,use,海洋成品动画
+preview-q8,ocean,claude-code,artifacts/video-materials/1080p/preview-local-q8/preview-q8-01-ocean-claude-code-1080p.mp4,1117.8,1920x1080,30,18.8,use,Claude Code 工作过程
+preview-q8,product-landing,browser,artifacts/video-materials/1080p/preview-local-q8/preview-q8-02-product-browser-1080p.mp4,30.4,1920x1080,30,1.3,use,页面浏览
+preview-q8,product-landing,claude-code,artifacts/video-materials/1080p/preview-local-q8/preview-q8-02-product-claude-code-1080p.mp4,1051.5,1920x1080,30,17.5,use,Claude Code 工作过程
+preview-q8,product-landing,mactop,artifacts/video-materials/1080p/preview-local-q8/preview-q8-02-product-mactop-1080p.mp4,1045.6,1920x1080,30,23.7,use,资源监控
+preview-q8,energy-dashboard,browser,artifacts/video-materials/1080p/preview-local-q8/preview-q8-03-dashboard-browser-1080p.mp4,143.9,1920x1080,30,2.3,use,页面浏览
+preview-q8,energy-dashboard,claude-code,artifacts/video-materials/1080p/preview-local-q8/preview-q8-03-dashboard-claude-code-1080p.mp4,759.4,1920x1080,30,11.7,use,Claude Code 工作过程
+preview-q8,energy-dashboard,mactop,artifacts/video-materials/1080p/preview-local-q8/preview-q8-03-dashboard-mactop-1080p.mp4,748.9,1920x1080,30,20.0,use,资源监控
+cloud-flash,ocean,screen-capture,artifacts/video-materials/1080p/cloud-flash/cloud-flash-01-ocean-full-run-1080p.mp4,410.1,1920x1080,30,11.6,use-partial,不覆盖完整任务
+cloud-flash,product-landing,screen-capture,artifacts/video-materials/1080p/cloud-flash/cloud-flash-02-product-full-run-1080p.mp4,362.9,1920x1080,30,58.3,use-partial,任务总时长 6m21s
+cloud-flash,energy-dashboard,screen-capture,artifacts/video-materials/1080p/cloud-flash/cloud-flash-03-dashboard-full-run-1080p.mp4,367.1,1920x1080,30,57.6,use-partial,不覆盖完整任务
+0731-q8,product-landing,waiting-power,artifacts/video-materials/1080p/0731-local-q8/0731-q8-02-product-waiting-power-1080p.mp4,2254.5,1920x1080,30,78.0,context-only,无效 Agent 运行的等待和功耗素材

@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-10-04T10:40:00+08:00",
+  "quality_matrix": "paused_by_user",
+  "active_benchmark_model_process": false,
+  "ollama_loaded_models": [],
+  "target_q8": {
+    "path": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit",
+    "shards_present": "6/6",
+    "index_tensor_count": 2180,
+    "header_tensor_count": 2180,
+    "quantization": "8-bit affine group_size 64"
+  },
+  "darkbloom": {
+    "daemon_pid": 99363,
+    "observation": "Continuous sampler observed active gpt-oss-20b inference despite point-in-time status showing zero unfinished requests",
+    "requests_seen_increase": "93 to 102",
+    "active_memory_observed_gb": "73-80",
+    "speed_pair_valid_while_active": false
+  },
+  "decision": "Continue non-model acquisition and conversion only; gate the paired model run on a fresh live resource check."
+}

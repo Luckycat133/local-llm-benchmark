@@ -1,0 +1,8 @@
+model_version,quantization,status,prompt_tokens,prefill_tps,decode_tps,ttft_s,swap_peak_gib,memory_free_min_pct
+DeepSeek V4 Flash Preview,Q8,terminal_success,1077,262.552,19.609,61.640,0.730,12
+DeepSeek V4 Flash Preview,Q8,terminal_success,8092,253.411,21.381,39.969,0.730,13
+DeepSeek V4 Flash Preview,Q8,terminal_success,32096,158.242,19.203,210.834,0.730,13
+DeepSeek V4 Flash Preview,Q8,terminal_success,64094,101.781,18.157,638.209,0.730,13
+DeepSeek V4 Flash Preview,Q8,terminal_success,127968,57.996,15.026,2216.212,6.318,5
+DeepSeek V4 Flash Preview,Q8,terminal_success,191920,45.617,14.487,4217.394,9.328,4
+DeepSeek V4 Flash Preview,Q8,terminal_success,255873,40.896,13.410,6266.845,11.695,6

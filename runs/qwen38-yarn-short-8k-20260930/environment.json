@@ -1,0 +1,34 @@
+{
+  "disk": {
+    "free_gib": 1107.0536804199219,
+    "total_gib": 3723.941421508789,
+    "used_gib": 2616.887741088867
+  },
+  "llama_server_version": {
+    "command": [
+      "/Applications/Ollama.app/Contents/Resources/llama-server",
+      "--version"
+    ],
+    "returncode": 0,
+    "stderr": "0.00.000.064 I srv  llama_server: initializing ...\nversion: 0.4.1-dev (build 1, commit 161755f29)\nbuilt with AppleClang 21.0.0.21000099 for Darwin arm64",
+    "stdout": ""
+  },
+  "machine": "arm64",
+  "mactop_version": {
+    "command": [
+      "/opt/homebrew/bin/mactop",
+      "--version"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "mactop 版本: v2.1.5"
+  },
+  "memory_free_percent": 97.0,
+  "model_blob": "/Users/jack/.ollama/models/blobs/sha256-2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf",
+  "model_blob_bytes": 29047084384,
+  "model_blob_digest_from_name": "2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "python": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "swap_used_gib": 0.0,
+  "timestamp": "2026-09-30T11:15:11.673592+00:00"
+}

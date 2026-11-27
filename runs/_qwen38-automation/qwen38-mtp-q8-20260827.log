@@ -1,0 +1,47 @@
+2026-08-27T07:16:53Z run_id=qwen38-mtp-q8-20260827 model=qwen3.8:27b-mtp-q8_0
+2026-08-27T07:16:53Z waiting for existing Qwen work: processing=1 deferred=HELP
+2026-08-27T07:17:24Z waiting for existing Qwen work: processing=1 deferred=HELP
+2026-08-27T07:18:04Z run_id=qwen38-mtp-q8-20260827 model=qwen3.8:27b-mtp-q8_0
+2026-08-27T07:18:04Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:18:34Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:19:05Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:19:35Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:20:05Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:20:36Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:21:06Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:21:36Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:22:07Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:22:37Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:23:07Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:23:38Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:24:08Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:24:38Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:25:09Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:25:39Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:26:10Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:26:40Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:27:10Z waiting for existing Qwen work: processing=1 deferred=2
+2026-08-27T07:27:41Z waiting for existing Qwen work: processing=1 deferred=1
+2026-08-27T07:28:11Z waiting for existing Qwen work: processing=1 deferred=1
+2026-08-27T07:28:41Z waiting for existing Qwen work: processing=1 deferred=1
+2026-08-27T07:29:12Z waiting for existing Qwen work: processing=1 deferred=1
+2026-08-27T07:29:42Z waiting for existing Qwen work: processing=1 deferred=1
+2026-08-27T07:30:12Z waiting for existing Qwen work: processing=1 deferred=1
+2026-08-27T07:30:43Z waiting for existing Qwen work: processing=1 deferred=1
+2026-08-27T07:31:13Z waiting for existing Qwen work: processing=1 deferred=1
+2026-08-27T07:31:44Z waiting for existing Qwen work: processing=1 deferred=1
+2026-08-27T07:32:14Z custom Qwen queue idle check 1/2
+2026-08-27T07:32:44Z custom Qwen queue idle check 2/2
+2026-08-27T07:32:44Z paused local.qwen38-cache for uncontaminated measurements
+Local Ollama engineering benchmark doctor
+
+PASS  Ollama API: 0.33.0
+PASS  Model: qwen3.8:27b-mtp-q8_0 | 27.3B | Q8_0
+PASS  Model context metadata: 262144
+PASS  Free disk: 1313.9 GiB; floor 372.4 GiB
+PASS  Memory pressure: level=1, free=71.0%
+PASS  Screenshot tool: /usr/sbin/screencapture
+
+Ready. Large configured cases may cause heavy memory pressure.
+2026-08-27T07:32:44Z sanity check
+2026-08-27T07:32:48Z stage 1: load, fixed-context performance, cache and retrieval

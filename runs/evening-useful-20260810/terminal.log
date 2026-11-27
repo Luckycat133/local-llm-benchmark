@@ -1,0 +1,22 @@
+
+[2026-08-10T10:40:55.105964+00:00] command: benchmark.py --config evening_quick_config.json run --phase allocation,depth_decode,cache,aggregation --run-id evening-useful-20260810
+Run: /Users/jack/deepseek-v4-benchmark/runs/evening-useful-20260810
+
+[allocation]
+  ✓ allocation-131072: success (58.5s)
+
+[depth_decode]
+  ✓ context-calibration: success (67.8s)
+  ✓ depth-decode-1024: success (149.3s)
+  ✓ depth-decode-8192: success (140.8s)
+  ✓ depth-decode-32768: success (306.6s)
+  ✓ depth-decode-65536: success (756.3s)
+
+[cache]
+  ✓ cache-8192-cold: success (49.4s)
+  ✓ cache-8192-warm: success (6.4s)
+
+[aggregation]
+  ✓ aggregation-32768: success (246.8s)
+
+Complete: /Users/jack/deepseek-v4-benchmark/runs/evening-useful-20260810

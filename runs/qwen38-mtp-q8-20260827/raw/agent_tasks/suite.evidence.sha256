@@ -1,0 +1,12 @@
+3e17372213e284932b2b9b82a6028d8b7b55703932aa892ef9d5a708599bbede  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/scorecard.json
+37833dcb9fa08b76c3d66897034e6ae8f1cc9e7b4ad616ba7c06e00168425707  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/final-score.stdout.json
+4fd3bbb8c14362194d178c86a26c2d7fd1b48c3edb5360a1cfb0150728d11702  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/suite_summary.json
+95a105cc6125a38c4c9a32b549def9fb0595a3e6ba7b45a1c74a1b4a2bbd1876  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/final_state.json
+5bebe0326049a6546d0410c434e21d85ba84708f5368148a5b681d95ad08471e  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/ollama-unload.response.json
+a6fe9ec6e26a38d99fca418b69826e0238b7a2bb319ff05eb153a6fcfd1fa28d  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/ollama-ps.final.json
+36aab77b4ea5cb4d9675b15a5ea8d0344ee36ff672d5e794c13e10295aa17913  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/preflight/ollama-sanity-20260828T0836.json
+be74806ab534b5a797d6609c81a8ef1db9cd45f5328ed872cc0e88557437714d  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/failing_test_fix/evidence.sha256
+9b7e8dc509bc2b5e46bbea84c25c692cb281e98d2033e0beaa87ed3eb5f0c18c  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/rest_endpoint/evidence.sha256
+a412a0c2f159250e0f7a21e357815bfb43e1ec86ad243b5704c5c8bb356db2d7  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/cross_file_flow/evidence.sha256
+17a9e1a81f847624e7d452c0924ea39ec45cef94f076aaa8cd888f224fb0138b  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/evidence.sha256
+5adf316b0ea63c28511a86a8585de3cb71b9bbba7d727c4f79334c743c75b42c  runs/qwen38-mtp-q8-20260827/raw/agent_tasks/large_repo_change/evidence.sha256

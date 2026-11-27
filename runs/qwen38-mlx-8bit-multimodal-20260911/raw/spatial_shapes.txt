@@ -1,0 +1,8 @@
+```json
+{
+  "red_circle_position": "upper-left",
+  "blue_square_position": "center",
+  "green_triangle_position": "lower-right",
+  "yellow_star_count": 2
+}
+```

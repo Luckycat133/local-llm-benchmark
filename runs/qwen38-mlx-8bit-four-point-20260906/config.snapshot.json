@@ -1,0 +1,37 @@
+{
+  "api_host": "10.211.55.2",
+  "api_port": 18080,
+  "cases": [
+    {
+      "point": "1k",
+      "repeats": 3,
+      "target_prompt_tokens": 1024
+    },
+    {
+      "point": "32k",
+      "repeats": 1,
+      "target_prompt_tokens": 32768
+    },
+    {
+      "point": "128k",
+      "repeats": 1,
+      "target_prompt_tokens": 131072
+    },
+    {
+      "point": "256k",
+      "repeats": 1,
+      "target_prompt_tokens": 253952
+    }
+  ],
+  "critical_memory_grace_seconds": 60,
+  "model_context_limit": 262144,
+  "model_path": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit",
+  "output_tokens": 2048,
+  "request_timeout_seconds": 43200,
+  "resource_sample_seconds": 10,
+  "schema_version": 1,
+  "seed": 20260906,
+  "server_pid": 21881,
+  "suite_name": "Qwen3.8-27B MLX 8-bit four-point context-decay benchmark",
+  "temperature": 0.0
+}

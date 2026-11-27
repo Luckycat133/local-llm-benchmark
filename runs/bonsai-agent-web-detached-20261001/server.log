@@ -1,0 +1,13 @@
+INFO:     Started server process [21883]
+INFO:     Waiting for application startup.
+2026-10-01 09:04:15,175 - INFO - Pre-loading language model: /Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local
+2026-10-01 09:04:15,176 - INFO - Loading model: /Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local
+2026-10-01 09:04:16,422 - INFO - Model and processor loaded successfully.
+2026-10-01 09:04:16,422 - INFO - Language model ready, continuous batching enabled.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60822 - "GET /health HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [21883]

@@ -1,0 +1,34 @@
+### Page
+- Page URL: http://127.0.0.1:4173/
+- Page Title: 海 · Three.js 海洋风景
+- Console: 1 errors, 0 warnings
+### Snapshot
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic:
+      - generic: 海 · Ocean
+      - generic: Three.js 实时渲染 — 拖拽旋转 · 滚轮缩放
+  - generic [ref=e4]:
+    - button "▾ 参数" [expanded] [ref=e5] [cursor=pointer]
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - generic [ref=e8]: 时间 (黄昏→正午)
+        - textbox "时间 (黄昏→正午)" [ref=e12]: "0.1"
+      - generic [ref=e13]:
+        - generic [ref=e14]: 浪高
+        - textbox "浪高" [ref=e18]: "1"
+      - generic [ref=e19]:
+        - generic [ref=e20]: 涟漪
+        - textbox "涟漪" [ref=e24]: "1"
+      - generic [ref=e25]:
+        - generic [ref=e26]: 云量
+        - textbox "云量" [ref=e30]: "0.3"
+      - generic [ref=e31]:
+        - generic [ref=e32]: 泛光
+        - textbox "泛光" [ref=e36]: "0.15"
+      - generic [ref=e37] [cursor=pointer]:
+        - generic [ref=e38]: 镜头漂移
+        - checkbox "镜头漂移" [checked] [ref=e40]: ✓
+      - button "重置视角" [ref=e43] [cursor=pointer]
+```

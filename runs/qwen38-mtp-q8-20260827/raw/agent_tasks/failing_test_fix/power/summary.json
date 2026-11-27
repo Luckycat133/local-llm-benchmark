@@ -1,0 +1,13 @@
+{
+  "sample_count": 69,
+  "first_timestamp": "2026-08-28T08:37:52+08:00",
+  "last_timestamp": "2026-08-28T08:39:27+08:00",
+  "average_power_w": 158.13530488135765,
+  "peak_power_w": 212.30551147460938,
+  "average_gpu_active_percent": 73.62966115274328,
+  "peak_memory_used_bytes": 103563542528,
+  "peak_swap_used_bytes": 223608832,
+  "thermal_states": [
+    "正常"
+  ]
+}

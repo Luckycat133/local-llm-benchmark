@@ -1,0 +1,2 @@
+"""Boundary benchmark fixture application."""
+

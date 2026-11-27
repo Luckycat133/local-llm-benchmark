@@ -1,0 +1,61 @@
+{
+  "status": "queue_terminal",
+  "source_run": "bonsai-agent-web-metal-submit-20261001-161556",
+  "source_agent_run": "01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-161643",
+  "task": "01-threejs-ocean",
+  "prefill_step_size": 256,
+  "metal_max_ops": 1,
+  "metal_max_mb": 1,
+  "events": [
+    {
+      "time": "2026-10-01T09:09:15Z",
+      "status": "diagnostic_running"
+    },
+    {
+      "time": "2026-10-01T09:21:24Z",
+      "status": "diagnostic_passed"
+    },
+    {
+      "time": "2026-10-01T09:21:24Z",
+      "status": "agent_continuing"
+    },
+    {
+      "time": "2026-10-01T09:22:15Z",
+      "status": "queue_terminal"
+    }
+  ],
+  "long_kv_vector_attention": true,
+  "diagnosis": "Separate command buffers before considering a single long SDPA kernel failure",
+  "automatic_continuation_requires": "76K terminal response, READY, actual tokens, APC hit, server stopped",
+  "updated_at": "2026-10-01T09:22:15Z",
+  "diagnostic_pid": 39921,
+  "diagnostic_run": "bonsai-runtime-sanity-20261001-170915",
+  "current_run": "bonsai-agent-web-metal-submit-20261001-172124",
+  "queue_pid": 42867,
+  "final_queue_state": {
+    "status": "needs_attention",
+    "tasks": [
+      "01-threejs-ocean",
+      "02-product-landing",
+      "03-energy-dashboard",
+      "04-one-take-worlds",
+      "05-mechanical-life-museum",
+      "06-digital-life-lab",
+      "07-droplet-city",
+      "08-dreaming-planet"
+    ],
+    "completed": [
+      {
+        "task": "01-threejs-ocean",
+        "exit_code": 75,
+        "run_paths": [],
+        "wall_seconds": 0.0182273750033346
+      }
+    ],
+    "current_task": "01-threejs-ocean",
+    "updated_at": "2026-10-01T09:22:15Z",
+    "server_pid": 42874,
+    "server_stopped": true,
+    "agent_harness_pid": 42907
+  }
+}

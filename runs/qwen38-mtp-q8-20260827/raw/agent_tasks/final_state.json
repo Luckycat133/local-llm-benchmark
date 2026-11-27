@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-08-28T08:59:59+08:00",
+  "phase": "coding_agent",
+  "status": "complete",
+  "solved": 5,
+  "total": 5,
+  "scorecard_valid": true,
+  "task_evidence_manifests_valid": true,
+  "model_unload_done_reason": "unload",
+  "ollama_loaded_models": 0,
+  "active_agent_processes": 0,
+  "active_task_mactop_processes": 0,
+  "next_phase_started": false
+}

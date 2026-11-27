@@ -1,0 +1,18 @@
+{
+  "started_at": "2026-08-31T12:04:38.645432+00:00",
+  "completed_at": "2026-08-31T13:03:18.713679+00:00",
+  "wall_seconds": 3520.446,
+  "sample_count": 697,
+  "first_effective_file_change_at": "2026-08-31T12:36:17.401231+00:00",
+  "final_changed_files": [
+    "index.html",
+    "src/audio.js",
+    "src/creatures.js",
+    "src/dreams.js",
+    "src/main.js",
+    "src/planet.js",
+    "src/shaders.js",
+    "src/sky.js",
+    "src/style.css"
+  ]
+}

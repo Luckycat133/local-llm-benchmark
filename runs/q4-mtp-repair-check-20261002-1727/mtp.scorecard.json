@@ -1,0 +1,17 @@
+{
+  "head_loaded": true,
+  "requests": [
+    {
+      "generated": 33,
+      "accepted_emitted": 11,
+      "drafts_attempted": 22,
+      "cycles": 22
+    },
+    {
+      "generated": 33,
+      "accepted_emitted": 13,
+      "drafts_attempted": 20,
+      "cycles": 20
+    }
+  ]
+}

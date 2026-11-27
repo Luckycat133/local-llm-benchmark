@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "suite_id": "qwen38-multimodal-assets-hard-v2-20260912",
+  "created_at": "2026-09-12T03:45:51.361221+00:00",
+  "status": "prepared",
+  "model_target": "Qwen3.8-27B MLX-VLM",
+  "case_count": 6,
+  "recommended_subset": [
+    "hard_image_invoice_reasoning",
+    "hard_multi_image_inventory_changes",
+    "hard_video_crossing_occlusion",
+    "hard_video_alert_code_binding"
+  ],
+  "cases": [
+    {
+      "id": "hard_image_invoice_reasoning",
+      "difficulty": "medium_hard",
+      "modality": "image",
+      "files": [
+        "hard-image-01-service-order.png"
+      ],
+      "prompt": "读取服务单并计算最终应付金额。返回单号、优惠金额、应付金额和取件口令；金额保留两位小数。不要把待计算当成答案。",
+      "expected": {
+        "order": "SV-3827-91",
+        "discount": "95.28",
+        "payable": "724.72",
+        "pickup_code": "雾杉-6418"
+      },
+      "skills": [
+        "dense_chinese_ocr",
+        "arithmetic",
+        "distractor_resistance"
+      ],
+      "file_evidence": [
+        {
+          "path": "media/hard-image-01-service-order.png",
+          "bytes": 101068,
+          "sha256": "0dd95f87f7c30d0de2d2518d7aded7a19f0a571981de04c6961689c1e2e55311"
+        }
+      ]
+    },
+    {
+      "id": "hard_image_chart_rule_binding",
+      "difficulty": "medium_hard",
+      "modality": "image",
+      "files": [
+        "hard-image-02-production-dashboard.png"
+      ],
+      "prompt": "按图中完整规则判断哪些产线达标，并给出每条达标产线用于判断的有效产量和返工率。",
+      "expected": {
+        "qualified": [
+          {
+            "line": "乙线",
+            "effective_output": 910,
+            "rework_rate": "2.6%"
+          }
+        ]
+      },
+      "skills": [
+        "table_reasoning",
+        "footnote_binding",
+        "conditional_filtering"
+      ],
+      "file_evidence": [
+        {
+          "path": "media/hard-image-02-production-dashboard.png",
+          "bytes": 95866,
+          "sha256": "5e90df4cab1ae3cec46a86d7c50b73b12a73fa8b3ad21e46c81a299732326ee5"
+        }
+      ]
+    },
+    {
+      "id": "hard_multi_image_inventory_changes",
+      "difficulty": "hard",
+      "modality": "multi_image",
+      "files": [
+        "hard-image-03-inventory-1.png",
+        "hard-image-03-inventory-2.png"
+      ],
+      "prompt": "比较两张盘点图：分别返回被移除、新增和交换位置的货箱。忽略巡检方向箭头。交换位置请作为一对返回。",
+      "expected": {
+        "removed": "D11",
+        "added": "G55",
+        "swapped": [
+          "E08",
+          "F32"
+        ]
+      },
+      "skills": [
+        "multi_image_alignment",
+        "change_detection",
+        "distractor_resistance"
+      ],
+      "file_evidence": [
+        {
+          "path": "media/hard-image-03-inventory-1.png",
+          "bytes": 28561,
+          "sha256": "d870594e3ca404f1a4c9403880bfafa3e520d20206bdda39c4a70cf6549c4b40"
+        },
+        {
+          "path": "media/hard-image-03-inventory-2.png",
+          "bytes": 29089,
+          "sha256": "b18958e0e99c5bac62db2c9e4a73f8583c8119bdb38e44c658d21342d61cdb32"
+        }
+      ]
+    },
+    {
+      "id": "hard_video_crossing_occlusion",
+      "difficulty": "hard",
+      "modality": "video",
+      "files": [
+        "hard-video-01-crossing-occlusion.mp4"
+      ],
+      "prompt": "跟踪红色圆和蓝色方块，即使中途被灰色闸门遮挡。分别返回它们的起点侧、终点侧和移动方向。",
+      "expected": {
+        "red": {
+          "start": "左",
+          "end": "右",
+          "direction": "从左向右"
+        },
+        "blue": {
+          "start": "右",
+          "end": "左",
+          "direction": "从右向左"
+        }
+      },
+      "sampling": {
+        "fps": 3.0,
+        "duration_seconds": 8
+      },
+      "skills": [
+        "object_tracking",
+        "occlusion_reasoning",
+        "temporal_consistency"
+      ],
+      "file_evidence": [
+        {
+          "path": "media/hard-video-01-crossing-occlusion.mp4",
+          "bytes": 36950,
+          "sha256": "6d5615994d3d8cde90566bb38ae1c80fd0dabe905604d09d783cd9791477a03b"
+        }
+      ]
+    },
+    {
+      "id": "hard_video_alert_code_binding",
+      "difficulty": "hard",
+      "modality": "video",
+      "files": [
+        "hard-video-02-alert-code-binding.mp4"
+      ],
+      "prompt": "视频出现多个代码。只返回与琥珀色告警同时出现的代码，以及该代码可见的大致起止时间；不要返回其他代码。",
+      "expected": {
+        "code": "CAL-8830",
+        "start_seconds": 4.2,
+        "end_seconds": 5.2
+      },
+      "tolerance": {
+        "time_seconds": 0.6
+      },
+      "sampling": {
+        "fps": 3.0,
+        "duration_seconds": 10
+      },
+      "skills": [
+        "temporal_ocr",
+        "event_attribute_binding",
+        "distractor_resistance"
+      ],
+      "file_evidence": [
+        {
+          "path": "media/hard-video-02-alert-code-binding.mp4",
+          "bytes": 66359,
+          "sha256": "2146764dbde131e031a4f1dce3a51a5a3af5410722d1bc92b91457e376c1e725"
+        }
+      ]
+    },
+    {
+      "id": "hard_video_event_sequence",
+      "difficulty": "medium_hard",
+      "modality": "video",
+      "files": [
+        "hard-video-03-event-sequence.mp4"
+      ],
+      "prompt": "按时间顺序列出全部事件，并指出持续时间最短的事件。不要把同一扇门的开启和关闭合并。",
+      "expected": {
+        "events": [
+          "A 门开启",
+          "叉车进入",
+          "A 门关闭",
+          "人员短暂经过",
+          "B 门开启",
+          "叉车离开"
+        ],
+        "shortest": "人员短暂经过"
+      },
+      "sampling": {
+        "fps": 4.0,
+        "duration_seconds": 9
+      },
+      "skills": [
+        "fine_grained_event_order",
+        "brief_event_retrieval",
+        "state_transition"
+      ],
+      "file_evidence": [
+        {
+          "path": "media/hard-video-03-event-sequence.mp4",
+          "bytes": 52315,
+          "sha256": "ba5e756894556c988ccbe1d41776e70997dbd27daadb915b7444a6f83ef22791"
+        }
+      ]
+    }
+  ]
+}

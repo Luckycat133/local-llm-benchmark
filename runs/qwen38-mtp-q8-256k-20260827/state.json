@@ -1,0 +1,40 @@
+{
+  "allocation": {
+    "max_success": 262144,
+    "min_failure": null
+  },
+  "chars_per_token": 5.1160031225605,
+  "completed_at": "2026-08-28T00:32:35.544121+00:00",
+  "completed_case_ids": [
+    "aggregation-253952",
+    "allocation-262144",
+    "cache-245760-cold",
+    "cache-245760-warm",
+    "context-245760-s1",
+    "context-calibration",
+    "depth-decode-253952"
+  ],
+  "config_hash": "75b8b4ddaee90e86c515602bee726f8b4b8c6114080e96beb61969db1768cfc8",
+  "context": {
+    "max_processed_actual": 237205,
+    "max_success_actual": 237205,
+    "max_success_target": 245760,
+    "min_failure_target": null
+  },
+  "created_at": "2026-08-27T09:50:11.332942+00:00",
+  "current_case": null,
+  "current_phase": null,
+  "model_unload": {
+    "finished_at": "2026-08-27T15:05:54.075502+00:00",
+    "requested": true,
+    "unloaded": true
+  },
+  "run_id": "qwen38-mtp-q8-256k-20260827",
+  "run_mode": "formal",
+  "run_status": "complete",
+  "schema_version": 1,
+  "stop_case_status": "success",
+  "stopped_after_case": "cache-245760-warm",
+  "stopped_at": "2026-08-27T15:05:54.075825+00:00",
+  "updated_at": "2026-08-28T00:32:35.544124+00:00"
+}

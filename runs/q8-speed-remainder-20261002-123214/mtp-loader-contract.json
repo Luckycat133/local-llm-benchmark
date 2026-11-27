@@ -1,0 +1,8 @@
+{
+  "bits": 4,
+  "group_size": 64,
+  "mode": "affine",
+  "policy": "cyankiwi",
+  "prequantized": true,
+  "base_quantization_unchanged": true
+}

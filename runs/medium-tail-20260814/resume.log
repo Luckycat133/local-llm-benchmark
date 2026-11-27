@@ -1,0 +1,22 @@
+Run: /Users/jack/deepseek-v4-benchmark/runs/medium-tail-20260814
+
+[allocation]
+  ✓ allocation-262144: success (66.0s)
+
+[depth_decode]
+  ✓ context-calibration: success (88.4s)
+  ✓ depth-decode-131072: success (2269.9s)
+  ✓ depth-decode-196608: success (4364.8s)
+  ↪ depth-decode-262144: skipped — requires num_ctx=270336 but allocation max is 262144
+
+[aggregation]
+Run: /Users/jack/deepseek-v4-benchmark/runs/medium-tail-20260814
+
+[allocation]
+  ↪ skip completed allocation-262144
+
+[depth_decode]
+  ↪ skip completed depth-decode-131072
+  ↪ skip completed depth-decode-196608
+
+[aggregation]

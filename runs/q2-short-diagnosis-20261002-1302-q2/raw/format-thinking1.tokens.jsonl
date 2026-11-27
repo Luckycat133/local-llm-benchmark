@@ -1,0 +1,2 @@
+{"token": 248069, "text": "", "generation_tokens": 1, "finish_reason": null, "elapsed_seconds": 0.5579726250143722}
+{"token": 248046, "text": "</think>", "generation_tokens": 2, "finish_reason": "stop", "elapsed_seconds": 0.6185088750207797}

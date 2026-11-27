@@ -1,0 +1,89 @@
+{
+  "version": "engineering-agent-v1",
+  "models": [
+    "q8"
+  ],
+  "tasks": [
+    "cross_file_flow",
+    "large_repo_change"
+  ],
+  "plans": {
+    "q8": {
+      "profile": "q8",
+      "mtp_requested": false,
+      "command": [
+        "/Users/Shared/projects/local-llm-benchmark/.venv/bin/python",
+        "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/bonsai_agent_server.py",
+        "--model",
+        "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--prefill-step-size",
+        "256",
+        "--max-tokens",
+        "262144",
+        "--enable-thinking"
+      ],
+      "environment": {
+        "APC_ENABLED": "1",
+        "APC_EXACT_CACHE_ENTRIES": "2",
+        "APC_TEXT_EMBED_HASH_FIX": "1",
+        "APC_TRACE": "1",
+        "MLX_VLM_TOKEN_QUEUE_TIMEOUT": "0"
+      },
+      "request_settings": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0,
+        "frequency_penalty": 0.0,
+        "max_tokens": 262144,
+        "reasoning_effort": "xhigh",
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "preserve_thinking": true,
+          "reasoning_effort": "xhigh"
+        }
+      },
+      "runtime_verified": false,
+      "pending": [
+        "acquired sidecar strict runtime loading and actual draft verification",
+        "full cache/tool/image/video gates"
+      ],
+      "launch_allowed": false,
+      "purpose": "prepared plan; runtime gates required before formal queue"
+    }
+  },
+  "mtp_policy": "off",
+  "fixture_hashes": {
+    "cross_file_flow": {
+      "TASK.md": "e901c1926ac93d05f02a381ea8cbea7bf258ed23a7757f8c18cb95e68b7535d3",
+      "app/__init__.py": "356c95b6d086c4f0816e53232a609e120c106d055032a085f383dc7120523887",
+      "app/config.py": "d4154db47309fe6963633c0a35718a9e73c6f9811065fc645ed8b80e614b1edf",
+      "app/models.py": "23247b5e648ec83afb818fcb67de2d453293ef4248e767dc512dfa644f0139ac",
+      "app/repository.py": "bc4d3103b5fd9d412c60a6f6b415a97b812bddaa0fa398b69742c0caf67f3535",
+      "app/service.py": "8fcfd8130476ccc251e814c5665ac7ab9de28304b060aecf0d5ac25c5c0be990",
+      "tests/test_service.py": "3d2baf23ee9abe0d5e04c0b87f479be0559afdfbbccfb3910ecd5ef133d63f70"
+    },
+    "large_repo_change": {
+      "TASK.md": "d705ab273354feb7858a09e0cb86482efa1ebcb6ac31a85c2b106abe929c4a78",
+      "app/__init__.py": "c8042475c523b4f2ad0b3dbb18ade831f98c5e81c73403c7f70f8b20c36cc17f",
+      "app/api.py": "5c8784b54966a78995f5462948f51bc98670685156d872803b62595bf4a86407",
+      "app/models.py": "41d0632bfb121b62bd9e187d5b662f2692a7c39df5d351a9de4a3a66d600bd16",
+      "app/service.py": "14def68a2ea8cae5d61de00a9da46318856eebdd5d64f1ca3a1b0707285fe213",
+      "tests/test_invoice.py": "ebe9e53dd48e435e07c5b004b1c9dbadb268291f203630416b2de6c15e5325d2"
+    }
+  },
+  "script_sha256": "604249fc5f63a307b03c2a0763d89edf577ac32c15ab798eb191f3d6c1218957",
+  "shared_queue_sha256": "cfe5ba69ad5d2177dd02c265976a4595d899bbcfdc41c748b6ca53ae7ba3ccd1",
+  "profile_sha256": "4763afb00a3c826ffd5a7c126a86ea6e1e77d7e300d737e0c06f3c0547f8809a",
+  "adapter_sha256": "201f33a2044932556993c07b6f648bbda5af876780ca96935dad1c3e6df1c588",
+  "thinking_budget": null,
+  "agent_timeout": null,
+  "metal": "defaults",
+  "mtp_gate_sha256": null
+}

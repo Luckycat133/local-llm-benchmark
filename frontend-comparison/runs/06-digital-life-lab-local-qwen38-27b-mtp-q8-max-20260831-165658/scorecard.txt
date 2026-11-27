@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "production_build_passed": true,
+    "realtime_simulation": true,
+    "life_generation": true,
+    "light_control": true,
+    "temperature_control": true,
+    "gravity_control": true,
+    "sound_control": true,
+    "time_control": true,
+    "growth_stages": true,
+    "population_behavior": true,
+    "interactive_controls": true,
+    "responsive_layout": true,
+    "desktop_screenshot": true,
+    "mobile_screenshot": true,
+    "desktop_mid_scroll_screenshot": true,
+    "desktop_end_scroll_screenshot": true,
+    "mobile_mid_scroll_screenshot": true,
+    "canvas_visible_in_desktop_viewport": true,
+    "canvas_visible_in_mobile_viewport": true,
+    "no_blocking_console_error": true
+  },
+  "passed": 20,
+  "total": 20,
+  "functional_score_percent": 100.0,
+  "visual_score": null,
+  "visual_score_note": "Reserved for blinded local-versus-cloud comparison."
+}

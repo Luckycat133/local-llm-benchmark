@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "service": "crouter-mlx-anthropic-adapter",
+  "upstream": "127.0.0.1:8001",
+  "model": "qwen3.8-27b",
+  "heartbeat_ms": 60000
+}

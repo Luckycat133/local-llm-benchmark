@@ -1,0 +1,32 @@
+{
+  "disk": {
+    "free_gib": 1284.4475021362305,
+    "total_gib": 3723.941421508789,
+    "used_gib": 2439.4939193725586
+  },
+  "llama_server_version": {
+    "command": [
+      "/Applications/Ollama.app/Contents/Resources/llama-server",
+      "--version"
+    ],
+    "returncode": 0,
+    "stderr": "version: 0.3.0-dev (build 1, commit d222767c7)\nbuilt with AppleClang 21.0.0.21000099 for Darwin arm64",
+    "stdout": ""
+  },
+  "machine": "arm64",
+  "mactop_version": {
+    "command": [
+      "mactop",
+      "--version"
+    ],
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'mactop'"
+  },
+  "memory_free_percent": 48.0,
+  "model_blob": "/Users/jack/.ollama/models/blobs/sha256-2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf",
+  "model_blob_bytes": 29047084384,
+  "model_blob_digest_from_name": "2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "swap_used_gib": 0.00634765625,
+  "timestamp": "2026-09-04T13:06:09.455674+00:00"
+}

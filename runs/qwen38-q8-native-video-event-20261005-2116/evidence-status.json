@@ -1,0 +1,8 @@
+{
+  "classification": "successful_observation_not_selected_for_delivery",
+  "terminal_and_usage_complete": true,
+  "independent_score_passed": true,
+  "server_video_log_captured": false,
+  "reason_not_selected": "foreground server output showed videos=1 but was not persisted into the run raw server log",
+  "replacement_run": "qwen38-q8-native-video-event-20261005-2118"
+}

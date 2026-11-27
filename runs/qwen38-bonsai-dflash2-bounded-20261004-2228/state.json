@@ -1,0 +1,15 @@
+{
+  "run_id": "qwen38-bonsai-dflash2-bounded-20261004-2228",
+  "status": "needs_diagnosis",
+  "stage": "runtime_error",
+  "terminal": false,
+  "independently_scored": false,
+  "completed_cases": [],
+  "darkbloom_pause_authorized": true,
+  "darkbloom_restored": false,
+  "created_at": "2026-10-04T22:28:00+08:00",
+  "pid": 47317,
+  "updated_at": "2026-10-04T22:34:25+08:00",
+  "error": "ModuleNotFoundError(\"No module named 'mlx_lm'\")",
+  "worker_finished": true
+}

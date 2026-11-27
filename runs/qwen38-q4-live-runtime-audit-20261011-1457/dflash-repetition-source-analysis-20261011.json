@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-10-11T17:34:37.982803+08:00",
+  "runtime": "Ollama 0.40.2, llama.cpp 631109b34",
+  "inference_started": false,
+  "runtime_modified": false,
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/631109b34/common/speculative.cpp",
+      "lines": "1119-1138",
+      "supports": "DFlash2 drafts follow selector argmax path in this exact runtime"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/631109b34/common/sampling.cpp",
+      "lines": "633-661",
+      "supports": "target samples and accepts the draft prefix only while exact token identities match"
+    },
+    {
+      "url": "https://github.com/ollama/ollama/blob/v0.40.2/anthropic/anthropic.go#L374-L397",
+      "supports": "explicit thinking enabled maps to bool true and bypasses effort mapping; BudgetTokens is not applied in conversion"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B#best-practices",
+      "supports": "thinking recommended temperature1.0 top_p0.95 top_k20 presence0 repetition1; repetition mitigation has quality tradeoffs"
+    },
+    {
+      "url": "https://huggingface.co/z-lab/Qwen3.8-27B-DFlash2#evaluation",
+      "supports": "published drafter results use SGLang H200, official sampling and base target, incompatible with our exact runtime/device/modified quantized target"
+    }
+  ],
+  "observations": [
+    "current thinking sampling temperature0.7 differs from official1.0",
+    "native thinking budget2147483647 with total output cap32000",
+    "repeated thinking request accepted94.2percent and hit max_tokens",
+    "latest normal completion accepted26.7percent with mean output per verification2.33",
+    "input regrew from44321 to76552 including huge output and later tool turns"
+  ],
+  "confirmed_mechanisms": [
+    "exact match verification constrains accepted draft prefixes under stochastic main sampling",
+    "cache reuse does not eliminate new output decoding",
+    "repeatable loops inflate acceptance and output throughput without task progress",
+    "reasoning has no separate effective budget in this route"
+  ],
+  "unconfirmed_causes": [
+    "why the model entered this particular repetition loop",
+    "how much heretic modifications and IQ4_NL reduce draft alignment",
+    "net DFlash benefit in the current normal coding workload",
+    "whether official temperature1.0 prevents recurrence"
+  ]
+}

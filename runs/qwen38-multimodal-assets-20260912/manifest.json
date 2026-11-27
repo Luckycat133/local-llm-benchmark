@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "suite_id": "qwen38-multimodal-assets-20260912",
+  "created_at": "2026-09-12T02:08:10.262702+00:00",
+  "status": "prepared",
+  "model_target": "Qwen3.8-27B MLX-VLM",
+  "case_count": 9,
+  "cases": [
+    {
+      "id": "image_cn_receipt",
+      "modality": "image",
+      "files": [
+        "image-01-cn-receipt.png"
+      ],
+      "prompt": "读取小票，只返回订单编号、总计和取货码。",
+      "expected": {
+        "order": "QWEN-3827",
+        "total": "638.40",
+        "pickup_code": "松竹-5921"
+      },
+      "skills": [
+        "chinese_ocr",
+        "structured_extraction"
+      ],
+      "file_evidence": [
+        {
+          "path": "media/image-01-cn-receipt.png",
+          "bytes": 58051,
+          "sha256": "e8aca2a4e878b254768be49482b8180ec5281305230b42376b932beb21bce51c"
+        }
+      ]
+    },
+    {
+      "id": "image_cn_table",
+      "modality": "image",
+      "files": [
+        "image-02-cn-table.png"
+      ],
+      "prompt": "读取表格，返回全年出货量最高的区域、该区域全年数值，以及四个区域 Q4 合计。",
+      "expected": {
+        "top_region": "华东",
+        "top_annual": 650,
+        "q4_total": 746
+      },
+      "skills": [
+        "table_reading",
+        "aggregation"
+      ],
+      "file_evidence": [
+        {
+          "path": "media/image-02-cn-table.png",
+          "bytes": 59012,
+          "sha256": "21f9c66dd61d4636f6d87394437dad4ac09a018528817df5f158a5183d7102be"
+        }
+      ]
+    },
+    {
+      "id": "image_line_chart",
+      "modality": "image",
+      "files": [
+        "image-03-line-chart.png"
+      ],
+      "prompt": "读取折线图，返回 128K、256K、512K 的速度，以及 1K 到 512K 的降幅百分比。",
+      "expected": {
+        "128k": 165,
+        "256k": 113,
+        "512k": 72,
+        "decline_percent": 72.31
+      },
+      "tolerance": {
+        "decline_percent": 0.1
+      },
+      "skills": [
+        "chart_reading",
+        "calculation"
+      ],
+      "file_evidence": [
+        {
+          "path": "media/image-03-line-chart.png",
+          "bytes": 39188,
+          "sha256": "7f9609f70f0e166f5bdd63c4e58518da19f8667f8839bac2835a4f57c9b569f0"
+        }
+      ]
+    },
+    {
+      "id": "image_spatial_map",
+      "modality": "image",
+      "files": [
+        "image-04-spatial-map.png"
+      ],
+      "prompt": "以充电站为中心，返回红色箱、黄色门、绿色桶、紫色架所在方向，并指出箭头朝向。",
+      "expected": {
+        "red": "西北",
+        "yellow": "东北",
+        "green": "西南",
+        "purple": "东南",
+        "arrow": "北"
+      },
+      "skills": [
+        "spatial_reasoning",
+        "chinese_ocr"
+      ],
+      "file_evidence": [
+        {
+          "path": "media/image-04-spatial-map.png",
+          "bytes": 36803,
+          "sha256": "5ca1580e71cbb02bbd00b073839f24b44b867f242de799361af263a06cc337a5"
+        }
+      ]
+    },
+    {
+      "id": "multi_image_warehouse",
+      "modality": "multi_image",
+      "files": [
+        "image-05-warehouse-1.png",
+        "image-05-warehouse-2.png"
+      ],
+      "prompt": "比较盘点前后两张图，返回被移走的货箱编号，以及前后数量差。",
+      "expected": {
+        "removed_box": "D11",
+        "count_difference": 1
+      },
+      "skills": [
+        "multi_image_comparison",
+        "ocr"
+      ],
+      "file_evidence": [
+        {
+          "path": "media/image-05-warehouse-1.png",
+          "bytes": 18894,
+          "sha256": "f7f3a7ba9a27210213e93301b12b8b6e733a2b7a35d30e35948ba263981de0e7"
+        },
+        {
+          "path": "media/image-05-warehouse-2.png",
+          "bytes": 24830,
+          "sha256": "85c64a929ad4ccf4f61983fa6a5ab6d9ba80a1fb5fe2eb74d8753ac2a4ef7aa9"
+        }
+      ]
+    },
+    {
+      "id": "video_color_order",
+      "modality": "video",
+      "files": [
+        "video-01-color-order.mp4"
+      ],
+      "prompt": "按时间顺序返回三个全屏颜色。",
+      "expected": {
+        "sequence": [
+          "红色",
+          "绿色",
+          "蓝色"
+        ]
+      },
+      "sampling": {
+        "fps": 2.0,
+        "duration_seconds": 6
+      },
+      "skills": [
+        "temporal_order"
+      ],
+      "file_evidence": [
+        {
+          "path": "media/video-01-color-order.mp4",
+          "bytes": 13365,
+          "sha256": "6664503845472aa30bc62302604d5e618c1259c192a92a020ae91be8c9af7de5"
+        }
+      ]
+    },
+    {
+      "id": "video_moving_object",
+      "modality": "video",
+      "files": [
+        "video-02-moving-object.mp4"
+      ],
+      "prompt": "描述红色圆的移动方向、最终所在侧，并说明蓝色方块是否移动。",
+      "expected": {
+        "red_direction": "从左向右",
+        "red_final_side": "右侧",
+        "blue_moved": false
+      },
+      "sampling": {
+        "fps": 2.0,
+        "duration_seconds": 6
+      },
+      "skills": [
+        "motion",
+        "object_tracking"
+      ],
+      "file_evidence": [
+        {
+          "path": "media/video-02-moving-object.mp4",
+          "bytes": 24188,
+          "sha256": "bd28a1763ef10832e745a873c75519e1c00fbdde4f0f48966427b0a0fc153d70"
+        }
+      ]
+    },
+    {
+      "id": "video_event_order",
+      "modality": "video",
+      "files": [
+        "video-03-event-order.mp4"
+      ],
+      "prompt": "按出现顺序返回三个事件，不要按步骤编号猜测。",
+      "expected": {
+        "events": [
+          "打开闸门",
+          "机器人进入",
+          "警示灯亮"
+        ]
+      },
+      "sampling": {
+        "fps": 2.0,
+        "duration_seconds": 6
+      },
+      "skills": [
+        "temporal_ocr",
+        "event_order"
+      ],
+      "file_evidence": [
+        {
+          "path": "media/video-03-event-order.mp4",
+          "bytes": 21191,
+          "sha256": "95d755b58f3d1c1b4c199dc95d5180e8bc772c2cae65580eeaed6eac5a977fe4"
+        }
+      ]
+    },
+    {
+      "id": "video_transient_code",
+      "modality": "video",
+      "files": [
+        "video-04-transient-code.mp4"
+      ],
+      "prompt": "视频中短暂出现过什么代码？大约在哪个时间段出现？",
+      "expected": {
+        "code": "FRAME-7294",
+        "start_seconds": 3.0,
+        "end_seconds": 4.0
+      },
+      "tolerance": {
+        "time_seconds": 0.6
+      },
+      "sampling": {
+        "fps": 2.0,
+        "duration_seconds": 8
+      },
+      "skills": [
+        "temporal_ocr",
+        "brief_event_retrieval"
+      ],
+      "file_evidence": [
+        {
+          "path": "media/video-04-transient-code.mp4",
+          "bytes": 35797,
+          "sha256": "9d46d41c1e9cf11756305cac79ccba973c3bb22ae08d50007ead444e7a902563"
+        }
+      ]
+    }
+  ]
+}

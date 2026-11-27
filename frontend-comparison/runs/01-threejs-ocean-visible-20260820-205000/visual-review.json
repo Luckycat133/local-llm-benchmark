@@ -1,0 +1,14 @@
+{
+  "visual_score": 4.0,
+  "visual_score_note": "canvas 与动画完整可见，海面具备波纹和远近层次，但整体曝光过高、对比度低；云粒子呈白色发光圆点，太阳与海鸥不明显，距离“越真实越好”仍有明显差距。",
+  "desktop": {
+    "canvas_visible": true,
+    "visual_target_met": false,
+    "notes": "1440x900 canvas 正确覆盖首屏，修复了旧版黑屏；场景偏灰白和程序化，真实感不足。"
+  },
+  "mobile": {
+    "canvas_visible": true,
+    "visual_target_met": false,
+    "notes": "390x844 canvas 正确适配且无溢出，但天空粒子和低对比海面的问题仍存在。"
+  }
+}

@@ -1,0 +1,8 @@
+test_default_tax_preserves_existing_total (test_invoice.InvoiceTests.test_default_tax_preserves_existing_total) ... ok
+test_negative_tax_is_rejected (test_invoice.InvoiceTests.test_negative_tax_is_rejected) ... ok
+test_tax_is_rounded_and_exposed (test_invoice.InvoiceTests.test_tax_is_rounded_and_exposed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

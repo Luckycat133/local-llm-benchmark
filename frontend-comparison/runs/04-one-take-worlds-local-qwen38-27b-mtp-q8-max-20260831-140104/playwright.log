@@ -1,0 +1,97 @@
+### Browser `04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104` opened with pid 36593.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:4176');
+```
+### Page
+- Page URL: http://127.0.0.1:4176/
+- Page Title: 一镜世界列车 · One-Take Worlds
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-08-31T07-44-02-151Z.yml)
+### Events
+- New console entries: .playwright-cli/console-2026-08-31T07-44-01-906Z.log#L1
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 1440, height: 900 });
+```
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/desktop-1440x900.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/desktop-1440x900.png
+await page.screenshot({
+  path: '../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/desktop-1440x900.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+2916
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/desktop-mid-scroll.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/desktop-mid-scroll.png
+await page.screenshot({
+  path: '../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/desktop-mid-scroll.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+5580
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/desktop-end-scroll.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/desktop-end-scroll.png
+await page.screenshot({
+  path: '../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/desktop-end-scroll.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+0
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 390, height: 844 });
+```
+5233
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/desktop-end-scroll.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/desktop-end-scroll.png
+await page.screenshot({
+  path: '../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/desktop-end-scroll.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+0
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 390, height: 844 });
+```
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/mobile-390x844.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/mobile-390x844.png
+await page.screenshot({
+  path: '../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/mobile-390x844.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+2734.5
+### Result
+- [Screenshot of viewport](../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/mobile-mid-scroll.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/mobile-mid-scroll.png
+await page.screenshot({
+  path: '../../../../../../../../Users/jack/deepseek-v4-benchmark/frontend-comparison/runs/04-one-take-worlds-local-qwen38-27b-mtp-q8-max-20260831-140104/mobile-mid-scroll.png',
+  scale: 'css',
+  type: 'png'
+});
+```

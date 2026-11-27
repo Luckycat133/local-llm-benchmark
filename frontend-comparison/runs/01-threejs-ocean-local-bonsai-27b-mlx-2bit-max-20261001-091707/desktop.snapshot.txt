@@ -1,0 +1,9 @@
+### Page
+- Page URL: http://127.0.0.1:4173/
+- Page Title: Three.js Ocean Benchmark
+- Console: 1 errors, 0 warnings
+### Snapshot
+```yaml
+- main [ref=e3]:
+  - heading "Three.js Ocean Starter" [level=1] [ref=e4]
+```

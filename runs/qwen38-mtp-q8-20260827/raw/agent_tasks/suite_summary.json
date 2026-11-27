@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "run_id": "qwen38-mtp-q8-20260827",
+  "phase": "coding_agent",
+  "model": "qwen3.8:27b-mtp-q8_0",
+  "model_digest": "8a15828773037bdbb79b103ca20344c67a05251521b918a534c135ca76f1f04d",
+  "started_at": "2026-08-28T00:37:56.240454+00:00",
+  "completed_at": "2026-08-28T00:57:24.243348+00:00",
+  "scored_at": "2026-08-28T00:58:31.682383+00:00",
+  "solved": 5,
+  "total": 5,
+  "success_rate": 1.0,
+  "timeout_seconds": null,
+  "total_agent_wall_seconds": 701.459839,
+  "total_turns": 61,
+  "total_usage_input_tokens": 166903,
+  "total_usage_output_tokens": 16315,
+  "stream_counted_tasks": 4,
+  "known_tool_calls": 46,
+  "known_failed_tool_results": 5,
+  "power": {
+    "sample_count": 544,
+    "weighted_average_power_w": 194.23975596626624,
+    "peak_power_w": 219.40545654296875,
+    "peak_memory_used_bytes": 107706859520,
+    "peak_swap_used_bytes": 223608832
+  },
+  "tasks": [
+    {
+      "task_id": "failing_test_fix",
+      "solved": true,
+      "wall_seconds": 75.634433,
+      "turns": 11,
+      "input_tokens": 21301,
+      "output_tokens": 1350,
+      "tool_calls": null,
+      "average_power_w": 158.13530488135765,
+      "peak_power_w": 212.30551147460938,
+      "changed_files": ["app/ranges.py"]
+    },
+    {
+      "task_id": "rest_endpoint",
+      "solved": true,
+      "wall_seconds": 118.05926,
+      "turns": 10,
+      "input_tokens": 21142,
+      "output_tokens": 2435,
+      "tool_calls": 9,
+      "average_power_w": 196.3793484195248,
+      "peak_power_w": 219.40545654296875,
+      "changed_files": ["app/router.py"]
+    },
+    {
+      "task_id": "cross_file_flow",
+      "solved": true,
+      "wall_seconds": 194.627236,
+      "turns": 10,
+      "input_tokens": 42674,
+      "output_tokens": 5047,
+      "tool_calls": 9,
+      "average_power_w": 199.7840022267522,
+      "peak_power_w": 216.2626953125,
+      "changed_files": ["app/config.py"]
+    },
+    {
+      "task_id": "sql_injection",
+      "solved": true,
+      "wall_seconds": 175.015033,
+      "turns": 15,
+      "input_tokens": 43428,
+      "output_tokens": 4048,
+      "tool_calls": 14,
+      "average_power_w": 201.99731907877694,
+      "peak_power_w": 216.2462615966797,
+      "changed_files": ["app/db.py"]
+    },
+    {
+      "task_id": "large_repo_change",
+      "solved": true,
+      "wall_seconds": 138.123877,
+      "turns": 15,
+      "input_tokens": 38358,
+      "output_tokens": 3435,
+      "tool_calls": 14,
+      "average_power_w": 198.6179940359933,
+      "peak_power_w": 218.54620361328125,
+      "changed_files": ["app/api.py", "app/models.py", "app/service.py"]
+    }
+  ],
+  "next_phase_started": false
+}

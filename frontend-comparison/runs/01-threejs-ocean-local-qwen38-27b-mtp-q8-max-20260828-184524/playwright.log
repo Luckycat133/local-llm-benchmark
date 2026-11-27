@@ -1,0 +1,43 @@
+### Browser `01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524` opened with pid 69383.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:4173');
+```
+### Page
+- Page URL: http://127.0.0.1:4173/
+- Page Title: 海 · Three.js 海洋风景
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-08-28T12-30-43-452Z.yml)
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 1440, height: 900 });
+```
+### Events
+- New console entries: .playwright-cli/console-2026-08-28T12-30-41-547Z.log#L1
+### Result
+- [Screenshot of viewport](../../runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/desktop-1440x900.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/desktop-1440x900.png
+await page.screenshot({
+  path: '../../runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/desktop-1440x900.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 390, height: 844 });
+```
+### Result
+- [Screenshot of viewport](../../runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/mobile-390x844.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/mobile-390x844.png
+await page.screenshot({
+  path: '../../runs/01-threejs-ocean-local-qwen38-27b-mtp-q8-max-20260828-184524/mobile-390x844.png',
+  scale: 'css',
+  type: 'png'
+});
+```

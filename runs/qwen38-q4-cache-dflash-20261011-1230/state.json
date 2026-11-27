@@ -1,0 +1,207 @@
+{
+  "run_id": "qwen38-q4-cache-dflash-20261011-1230",
+  "status": "cache_fix_active_additional_comparison_cancelled_by_user",
+  "created_at": "2026-10-11T12:27:26.329304+08:00",
+  "scope": [
+    "prompt_cache_retention",
+    "prefix_recovery",
+    "dflash_off_on_pair"
+  ],
+  "constraints": {
+    "do_not_interrupt_existing_task": false,
+    "autocompact": "official_default",
+    "do_not_resume_historical_experiments": true,
+    "pause_and_switch_authorized": true
+  },
+  "protected_runtime": {
+    "ollama_pid": 62854,
+    "runner_pid": 99278,
+    "proxy_pid": 62904,
+    "client_pid": 99176,
+    "runner_port": 61484,
+    "model": "qwen3.8-27b-heretic:q4",
+    "manifest_digest": "e4e69ea8b05ba852a8ca41b050274fa0552a5c648f1c53825c3820b94bfb3d22",
+    "client_session": "69274be0-4662-4429-99d9-15d454d97372"
+  },
+  "runtime_changed": true,
+  "inference_started": true,
+  "cache_retention": {
+    "configured_mib": 32768,
+    "persistent_launcher": "local.ollama-prompt-cache",
+    "running_mib": 32768,
+    "activation": "requires_ollama_restart_after_protected_task_finishes",
+    "keep_alive_configured": "-1",
+    "keep_alive_running": "-1",
+    "keep_alive_persistent_launcher": "local.ollama-keepalive"
+  },
+  "candidate": {
+    "registered": true,
+    "active": true,
+    "manifest_digest": "03115344aca534319981125af41693eba9183be28d27b1a9bcbf5485db3a2e54",
+    "runner_pid": 90217,
+    "runner_port": 53259,
+    "proxy_pid": 90606,
+    "proxy_port": 11437,
+    "sanity_passed": true,
+    "stable_proxy_pid": 94424
+  },
+  "last_checked_at": "2026-10-11T16:38:14.349734+08:00",
+  "protected_request": {
+    "is_processing": true,
+    "id_task": 2394,
+    "n_prompt_tokens_cache": 203881,
+    "n_prompt_tokens_processed": 1371
+  },
+  "offline_validation": "passed",
+  "pending": [],
+  "background_followup_created": true,
+  "background_followup_choice": "user_authorized_after_original_task_finishes",
+  "background_followup": {
+    "automation_id": "ollama-dflash",
+    "kind": "heartbeat",
+    "status": "PAUSED",
+    "target_thread_id": "01a128fd-89e4-7070-8d11-c5c8bab4d828",
+    "interval_minutes": 5,
+    "stop_after_completion": true,
+    "remaining_scope": []
+  },
+  "client_pause": {
+    "pid": 99176,
+    "signal": "SIGSTOP",
+    "resume_required": false,
+    "time": "2026-10-11T13:51:36.689044+08:00"
+  },
+  "protected_request_interruption": {
+    "task_id": 19254,
+    "classification": "user_authorized_pause_and_runtime_switch",
+    "natural_terminal": false,
+    "original_session_preserved": true
+  },
+  "cache_recovery_run": "qwen38-q4-cache-recovery-20261011-1355",
+  "cache_recovery_passed": true,
+  "dflash_8k_driver_run": "qwen38-q4-ollama-dflash-pair-20261011-1407/dflash-pair-driver-8192",
+  "client_resume": {
+    "signal_sent": "SIGCONT",
+    "verified_inference": true,
+    "verified_new_http_connection": true,
+    "phase": "natural_model_responses_and_tool_continuations_verified_user_turn_still_active",
+    "pid": 99176,
+    "natural_terminal_verified": true,
+    "user_turn_complete": false
+  },
+  "dflash_8k_verified": true,
+  "dflash_64k_verified": false,
+  "active_runtime": {
+    "ollama_pid": 90211,
+    "runner_pid": 95392,
+    "runner_port": 56578,
+    "proxy_pid": 94424,
+    "model": "qwen3.8-27b-heretic:q4",
+    "manifest_digest": "03115344aca534319981125af41693eba9183be28d27b1a9bcbf5485db3a2e54",
+    "batch": "official_auto_selected_512"
+  },
+  "backup_model": "qwen3.8-27b-heretic:q4-before-cachefix-20261011",
+  "dflash_64k_cancelled_by_user": true,
+  "additional_benchmark_authorized": false,
+  "user_scope_correction": {
+    "at": "2026-10-11T14:40:45.460028+08:00",
+    "instruction": "不需要做对照",
+    "action": "cancel_remaining_comparison_and_pause_task_automation",
+    "preserve_active_runtime": true,
+    "original_client_terminal": "unverified_no_further_automatic_checks"
+  },
+  "live_cache_and_dflash": {
+    "observed_at": "2026-10-11T14:51:04.229752+08:00",
+    "cold_request": {
+      "task_id": 0,
+      "prompt_tokens": 202040,
+      "output_tokens": 2766,
+      "prefill_ms": 1387518.0,
+      "decode_ms": 559720.7,
+      "decode_tokens_per_second": 4.94,
+      "draft_generated": 4560,
+      "draft_accepted": 1853
+    },
+    "completed_cached_continuation": {
+      "task_id": 1321,
+      "cached_input_tokens": 202036,
+      "new_input_tokens": 1511,
+      "output_tokens": 623,
+      "prefill_ms": 23395.11,
+      "decode_ms": 156001.58,
+      "decode_tokens_per_second": 3.99,
+      "draft_generated": 1075,
+      "draft_accepted": 407,
+      "stop_reason": "tool_use",
+      "tool_result_continuation_verified": true
+    },
+    "relative_speedup_measured_on_user_task": false,
+    "sources": "Current runner native timing logs and protected Claude session metadata; no prompt content copied"
+  },
+  "additional_optimization": {
+    "authorization": "user_requested_all_suitable_configuration_optimizations",
+    "saved_at": "2026-10-11T14:51:04.229752+08:00",
+    "persistent_next_ollama_start": {
+      "OLLAMA_NUM_PARALLEL": "1",
+      "OLLAMA_MAX_LOADED_MODELS": "1"
+    },
+    "already_active": {
+      "flash_attention": "auto_verified_enabled",
+      "main_gpu_layers": "66/66",
+      "draft_gpu_layers": "6/6",
+      "cache_ram_mib": 32768,
+      "keep_alive": "-1",
+      "context": 262144,
+      "kv_type": "f16",
+      "batch": "official_auto",
+      "threads": "official_auto",
+      "sampling": "0.7/top_k20/top_p0.95",
+      "compression": "official_default"
+    },
+    "restart_performed": false,
+    "new_benchmark_started": false,
+    "automation_resumed": false,
+    "kv_quantization_applied": false,
+    "kv_quantization_reason": "Current RAM ample and no CPU offload; long-context precision and model/draft cache configurations would need additional verification; user cancelled additional comparisons"
+  },
+  "latest_runtime_audit": "qwen38-q4-live-runtime-audit-20261011-1457",
+  "slow_decode_diagnosis": {
+    "cache_hit": true,
+    "gpu_contention_observed": true,
+    "darkbloom_stop_awaiting_user_choice": false,
+    "additional_benchmark_authorized": false,
+    "evidence_run": "qwen38-q4-live-runtime-audit-20261011-1457",
+    "darkbloom_stop": {
+      "authorized": true,
+      "state": "stopped",
+      "remaining_accepted_requests": 0,
+      "coordinator_acknowledged": true,
+      "watchdog_disabled": true,
+      "force_used": false,
+      "daemon_exit_verified": true
+    },
+    "current_request_post_stop_window": {
+      "first": {
+        "at": 1791707812.601546,
+        "task": 2394,
+        "processing": true,
+        "decoded": 4192,
+        "cached": 203881,
+        "processed": 1371
+      },
+      "last": {
+        "at": 1791707853.819903,
+        "task": 2394,
+        "processing": true,
+        "decoded": 4395,
+        "cached": 203881,
+        "processed": 1371
+      },
+      "seconds": 41.21835684776306,
+      "generated": 203,
+      "tokens_per_second": 4.92499011422909,
+      "same_task": true
+    },
+    "interpretation_after_stop": "Same active request measured 4.925 tokens/s over 41.218s after Darkbloom exit; competition does not explain all slow decode and no net improvement is established."
+  }
+}

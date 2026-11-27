@@ -1,0 +1,15 @@
+{"timestamp":"2026-10-04T14:31:10.206195+00:00","server_pid":46363,"server_rss_gib":20.3082275390625,"swap_used_gib":2.9962109375,"memory_free_percent":80.0,"memory_pressure_level":1}
+{"timestamp":"2026-10-04T14:31:15.248997+00:00","server_pid":46363,"server_rss_gib":20.308425903320312,"swap_used_gib":2.9962109375,"memory_free_percent":81.0,"memory_pressure_level":1}
+{"timestamp":"2026-10-04T14:31:20.284876+00:00","server_pid":46363,"server_rss_gib":20.308502197265625,"swap_used_gib":2.9962109375,"memory_free_percent":81.0,"memory_pressure_level":1}
+{"timestamp":"2026-10-04T14:31:25.318115+00:00","server_pid":46363,"server_rss_gib":20.308502197265625,"swap_used_gib":2.9962109375,"memory_free_percent":81.0,"memory_pressure_level":1}
+{"timestamp":"2026-10-04T14:31:30.353853+00:00","server_pid":46363,"server_rss_gib":20.30853271484375,"swap_used_gib":2.9962109375,"memory_free_percent":81.0,"memory_pressure_level":1}
+{"timestamp":"2026-10-04T14:31:35.385258+00:00","server_pid":46363,"server_rss_gib":20.30853271484375,"swap_used_gib":2.9962109375,"memory_free_percent":81.0,"memory_pressure_level":1}
+{"timestamp":"2026-10-04T14:31:40.417488+00:00","server_pid":46363,"server_rss_gib":20.30853271484375,"swap_used_gib":2.9962109375,"memory_free_percent":81.0,"memory_pressure_level":1}
+{"timestamp":"2026-10-04T14:31:45.451396+00:00","server_pid":46363,"server_rss_gib":20.309310913085938,"swap_used_gib":2.9962109375,"memory_free_percent":81.0,"memory_pressure_level":1}
+{"timestamp":"2026-10-04T14:31:50.490017+00:00","server_pid":46363,"server_rss_gib":20.309326171875,"swap_used_gib":2.9962109375,"memory_free_percent":81.0,"memory_pressure_level":1}
+{"timestamp":"2026-10-04T14:31:55.527852+00:00","server_pid":46363,"server_rss_gib":20.309524536132812,"swap_used_gib":2.9962109375,"memory_free_percent":81.0,"memory_pressure_level":1}
+{"timestamp":"2026-10-04T14:32:00.567991+00:00","server_pid":46363,"server_rss_gib":20.309539794921875,"swap_used_gib":2.9962109375,"memory_free_percent":81.0,"memory_pressure_level":1}
+{"timestamp":"2026-10-04T14:32:05.610489+00:00","server_pid":46363,"server_rss_gib":20.3095703125,"swap_used_gib":2.9962109375,"memory_free_percent":80.0,"memory_pressure_level":1}
+{"timestamp":"2026-10-04T14:32:10.647154+00:00","server_pid":46363,"server_rss_gib":20.309616088867188,"swap_used_gib":2.9962109375,"memory_free_percent":81.0,"memory_pressure_level":1}
+{"timestamp":"2026-10-04T14:32:15.686485+00:00","server_pid":46363,"server_rss_gib":20.309677124023438,"swap_used_gib":2.9962109375,"memory_free_percent":80.0,"memory_pressure_level":1}
+{"timestamp":"2026-10-04T14:32:20.695368+00:00","server_pid":46363,"server_rss_gib":20.309661865234375,"swap_used_gib":2.9962109375,"memory_free_percent":81.0,"memory_pressure_level":1}

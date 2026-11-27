@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/bonsai_frontend_queue.py", line 99, in main
+    stdout=log, stderr=subprocess.STDOUT)
+
+  File "/Users/jack/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/subprocess.py", line 2053, in _wait
+    (pid, sts) = self._try_wait(0)
+                 ^^^^^^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/subprocess.py", line 2011, in _try_wait
+    (pid, sts) = os.waitpid(self.pid, wait_flags)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/bonsai_frontend_queue.py", line 71, in stop
+    def stop(*_):
+        ^^^^^^^^^^
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/bonsai_frontend_queue.py", line 133, in <module>
+    
+  File "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/bonsai_frontend_queue.py", line 119, in main
+    finally:
+            ^
+  File "/Users/jack/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/subprocess.py", line 2045, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['/Users/Shared/projects/local-llm-benchmark/frontend-comparison/scripts/run_project.zsh', '--backend', 'bonsai', '01-threejs-ocean']' timed out after 30 seconds

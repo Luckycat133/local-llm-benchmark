@@ -1,0 +1,30 @@
+### Page
+- Page URL: http://127.0.0.1:4177/
+- Page Title: 从未存在过的机械生命博物馆
+- Console: 1 errors, 0 warnings
+### Snapshot
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: MUSEUM OF MECHANICAL LIFE
+    - heading "从未存在过的 机械生命博物馆" [level=1] [ref=e6]: 从未存在过的机械生命博物馆
+    - generic [ref=e7]: THAT NEVER EXISTED · EST. 无年
+    - list [ref=e9]:
+      - listitem [ref=e10]: 呼吸每一件展品的胸腔都在起伏，核心随呼吸明灭
+      - listitem [ref=e11]: 捕食金色养料孢子在厅内漂浮，饥饿的机械生物会追踪并吞食它们
+      - listitem [ref=e12]: 繁殖能量满溢时，成体会分裂出更小的下一代
+      - listitem [ref=e13]: 衰老机龄渐长，镀层锈蚀、动作迟滞，直至停止运转、零件散落
+      - listitem [ref=e14]: 触碰靠近后点击（或轻点）可改变它：色相、体型、速度、甲片
+      - listitem [ref=e15]: 变形展厅之间没有门，空间本身会连续地、不可能地折叠
+    - generic [ref=e16]: W A S D 移动 · 鼠标 环视 · SHIFT 疾行 · E 投喂 · 1–5 直达展厅 · M 静音
+    - button "进入博物馆" [ref=e17] [cursor=pointer]
+  - generic:
+    - generic: 第 1 厅 / 共 5 厅
+    - generic: 中央中庭
+    - generic: THE ATRIUM · 0
+  - generic: 馆藏时间 00:00本厅个体 5 / 9总世代峰值 1
+  - generic:
+    - generic: 能量50%
+    - generic: 点击 · 触碰改变 E · 投喂
+  - generic: WASD 移动 · 鼠标 环视SHIFT 疾行 · E 投喂1–5 直达展厅 · M 静音
+```

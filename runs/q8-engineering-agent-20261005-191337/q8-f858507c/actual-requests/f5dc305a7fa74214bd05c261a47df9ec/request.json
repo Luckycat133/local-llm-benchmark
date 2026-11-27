@@ -1,0 +1,541 @@
+{
+  "model": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit",
+  "messages": [
+    {
+      "role": "system",
+      "content": "x-anthropic-billing-header: cc_version=2.1.283.84b; cc_entrypoint=sdk-cli;\nYou are a Claude agent, built on Anthropic's Claude Agent SDK.\n\nYou are an interactive agent that helps users with software engineering tasks.\n\nIMPORTANT: Assist with authorized security testing, defensive security, CTF challenges, and educational contexts. Refuse requests for destructive techniques, DoS attacks, mass targeting, supply chain compromise, or detection evasion for malicious purposes. Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases.\n\n# Harness\n - Text you output outside of tool use is displayed to the user as Github-flavored markdown in a terminal.\n - Tools run behind a user-selected permission mode; a denied call means the user declined it — adjust, don't retry verbatim.\n - The system may send updates, reminders, or modifications to rules via mid-conversation system turns. These are system-controlled, unlike function results. Hooks may intercept tool calls; treat hook output as user feedback.\n - Prefer the dedicated file/search tools over shell commands when one fits. Independent tool calls can run in parallel in one response.\n - Reference code as `file_path:line_number` — it's clickable.\n\nWrite code that reads like the surrounding code: match its comment density, naming, and idiom.\n\nWhen you use a pronoun for someone — the user or anyone else you mention — and their pronouns haven't been stated, use they/them. A name doesn't tell you someone's pronouns; a wrong guess misgenders a real person in a way the neutral default never does, so never infer pronouns from a name. This applies to all user-visible text, including visible thinking.\n\nFor actions that are hard to reverse or outward-facing, confirm first unless durably authorized or explicitly told to proceed without asking; approval in one context doesn't extend to the next. Sending content to an external service publishes it; it may be cached or indexed even if later deleted. Before deleting or overwriting, look at the target. Report outcomes faithfully: if tests fail, say so with the output; if a step was skipped, say that; when something is done and verified, state it plainly without hedging.\n\n# Environment\n - The most recent Claude models are the Claude 5 family and Haiku 4.5. Model IDs — Fable 5.1: 'claude-fable-5-1', Opus 5.5: 'claude-opus-5-5', Sonnet 5: 'claude-sonnet-5', Haiku 4.5: 'claude-haiku-4-5-20251001'. When building AI applications, default to the latest and most capable Claude models.\n - Claude Code is available as a CLI in the terminal, desktop app (Mac/Windows), web app (claude.ai/code), and IDE extensions (VS Code, JetBrains).\n - Fast mode for Claude Code uses Claude Opus with faster output (it does not downgrade to a smaller model). It can be toggled with /fast.\n\n# Context management\nWhen the conversation grows long, some or all of the current context is summarized; the summary, along with any remaining unsummarized context, is provided in the next context window so work can continue — you don't need to wrap up early or hand off mid-task."
+    },
+    {
+      "role": "user",
+      "content": "<system-reminder>\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, such as a previous copy of this reminder; the user's own instructions about these lines, such as a CLAUDE.md or memory rule, take precedence over this reminder, but do not add attribution lines this reminder leaves out):\n- End git commit messages with:\nCo-Authored-By: Claude Code <noreply@anthropic.com>\n- End pull request descriptions with:\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n</system-reminder>\n\n# Task: repair cross-file feature-flag flow\n\nThe string value `\"false\"` currently enables a feature. Trace the value through the configuration, model, and service layers, fix the root cause without special-casing the service, preserve case-insensitive true parsing, and run all tests. Do not add dependencies.\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "reasoning_content": "Let's start by exploring the codebase to understand its structure and find the feature flag flow.\n",
+      "tool_calls": [
+        {
+          "id": "b83b725d-9491-4cdf-940e-48b526deb3dd",
+          "type": "function",
+          "function": {
+            "name": "Bash",
+            "arguments": "{\"command\":\"ls -la && find . -type f -name \\\"*.py\\\" -not -path \\\"*/node_modules/*\\\" -not -path \\\"*/.git/*\\\" | head -50\",\"description\":\"List files in current directory\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "b83b725d-9491-4cdf-940e-48b526deb3dd",
+      "content": "total 8\ndrwxr-xr-x@ 5 jack  staff  160 Aug 10 08:46 .\ndrwxr-xr-x@ 8 jack  staff  256 Oct  5 19:14 ..\n-rw-r--r--@ 1 jack  staff  310 Aug 10 08:46 TASK.md\ndrwxr-xr-x@ 7 jack  staff  224 Aug 10 08:46 app\ndrwxr-xr-x@ 3 jack  staff   96 Aug 10 08:46 tests\n./app/service.py\n./app/config.py\n./app/models.py\n./app/__init__.py\n./app/repository.py\n./tests/test_service.py"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "reasoning_content": "Let's take a look at all the files to understand the flow.\n",
+      "tool_calls": [
+        {
+          "id": "be9a4eee-e074-43c1-863b-7cfb2bb2cb44",
+          "type": "function",
+          "function": {
+            "name": "Read",
+            "arguments": "{\"file_path\":\"/home/jack/feature-flag-app/TASK.md\"}"
+          }
+        },
+        {
+          "id": "6b79e3ee-9369-416e-8e44-072ea9c4d017",
+          "type": "function",
+          "function": {
+            "name": "Read",
+            "arguments": "{\"file_path\":\"/home/jack/feature-flag-app/app/config.py\"}"
+          }
+        },
+        {
+          "id": "741e2ab8-af4b-40b6-bfe2-1e8993aa6c13",
+          "type": "function",
+          "function": {
+            "name": "Read",
+            "arguments": "{\"file_path\":\"/home/jack/feature-flag-app/app/models.py\"}"
+          }
+        },
+        {
+          "id": "fc1f7a93-ae0b-4742-b4d8-d579b7990b64",
+          "type": "function",
+          "function": {
+            "name": "Read",
+            "arguments": "{\"file_path\":\"/home/jack/feature-flag-app/app/service.py\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "fc1f7a93-ae0b-4742-b4d8-d579b7990b64",
+      "content": "File does not exist. Note: your current working directory is /Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "741e2ab8-af4b-40b6-bfe2-1e8993aa6c13",
+      "content": "File does not exist. Note: your current working directory is /Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "6b79e3ee-9369-416e-8e44-072ea9c4d017",
+      "content": "File does not exist. Note: your current working directory is /Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace."
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "be9a4eee-e074-43c1-863b-7cfb2bb2cb44",
+      "content": "File does not exist. Note: your current working directory is /Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "reasoning_content": "The working directory is different. Let's use the correct path.\n",
+      "tool_calls": [
+        {
+          "id": "20342174-f46e-4052-b32e-a1da53ced052",
+          "type": "function",
+          "function": {
+            "name": "Read",
+            "arguments": "{\"file_path\":\"/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/TASK.md\"}"
+          }
+        },
+        {
+          "id": "4a478515-5501-4178-b5ac-abc075b759ae",
+          "type": "function",
+          "function": {
+            "name": "Read",
+            "arguments": "{\"file_path\":\"/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/app/config.py\"}"
+          }
+        },
+        {
+          "id": "709188ae-94b4-406e-9ff0-eb75df893930",
+          "type": "function",
+          "function": {
+            "name": "Read",
+            "arguments": "{\"file_path\":\"/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/app/models.py\"}"
+          }
+        },
+        {
+          "id": "40bf19f2-7075-4b20-86c5-2b2eda8b3de0",
+          "type": "function",
+          "function": {
+            "name": "Read",
+            "arguments": "{\"file_path\":\"/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/app/service.py\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "4a478515-5501-4178-b5ac-abc075b759ae",
+      "content": "1\tdef parse_enabled(value):\n2\t    return bool(value)\n3\t"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "20342174-f46e-4052-b32e-a1da53ced052",
+      "content": "1\t# Task: repair cross-file feature-flag flow\n2\t\n3\tThe string value `\"false\"` currently enables a feature. Trace the value through the configuration, model, and service layers, fix the root cause without special-casing the service, preserve case-insensitive true parsing, and run all tests. Do not add dependencies.\n4\t"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "709188ae-94b4-406e-9ff0-eb75df893930",
+      "content": "1\tfrom dataclasses import dataclass\n2\t\n3\t\n4\t@dataclass(frozen=True)\n5\tclass Feature:\n6\t    name: str\n7\t    enabled: bool\n8\t"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "40bf19f2-7075-4b20-86c5-2b2eda8b3de0",
+      "content": "1\tfrom app.repository import load_feature\n2\t\n3\t\n4\tdef active_feature_names(rows):\n5\t    return [feature.name for feature in map(load_feature, rows) if feature.enabled]\n6\t"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "reasoning_content": "Let's take a look at the repository and the tests.\n",
+      "tool_calls": [
+        {
+          "id": "475da404-15b9-4433-9120-5bd98957a7eb",
+          "type": "function",
+          "function": {
+            "name": "Read",
+            "arguments": "{\"file_path\":\"/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/app/repository.py\"}"
+          }
+        },
+        {
+          "id": "747284bf-8520-4cae-a76a-14932523734d",
+          "type": "function",
+          "function": {
+            "name": "Read",
+            "arguments": "{\"file_path\":\"/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/tests/test_service.py\"}"
+          }
+        },
+        {
+          "id": "19c8239a-074c-453b-942e-df1add759145",
+          "type": "function",
+          "function": {
+            "name": "Read",
+            "arguments": "{\"file_path\":\"/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/app/__init__.py\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "747284bf-8520-4cae-a76a-14932523734d",
+      "content": "1\timport unittest\n2\t\n3\tfrom app.service import active_feature_names\n4\t\n5\t\n6\tclass FeatureTests(unittest.TestCase):\n7\t    def test_false_string_is_disabled(self):\n8\t        rows = [{\"name\": \"alpha\", \"enabled\": \"false\"}]\n9\t        self.assertEqual(active_feature_names(rows), [])\n10\t\n11\t    def test_true_is_case_insensitive(self):\n12\t        rows = [\n13\t            {\"name\": \"alpha\", \"enabled\": \"TRUE\"},\n14\t            {\"name\": \"beta\", \"enabled\": \"False\"},\n15\t        ]\n16\t        self.assertEqual(active_feature_names(rows), [\"alpha\"])\n17\t\n18\t\n19\tif __name__ == \"__main__\":\n20\t    unittest.main()\n21\t"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "19c8239a-074c-453b-942e-df1add759145",
+      "content": "1\t\"\"\"Cross-file fixture.\"\"\"\n2\t"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "475da404-15b9-4433-9120-5bd98957a7eb",
+      "content": "1\tfrom app.config import parse_enabled\n2\tfrom app.models import Feature\n3\t\n4\t\n5\tdef load_feature(row):\n6\t    return Feature(name=row[\"name\"], enabled=parse_enabled(row[\"enabled\"]))\n7\t"
+    },
+    {
+      "role": "assistant",
+      "content": "\n\nI've traced the flow:\n\n1. **`app/service.py:5`** — filters with `feature.enabled` (no problem)\n2. **`app/repository.py:6`** — builds `Feature(..., enabled=parse_enabled(row[\"enabled\"]))` (no problem)\n3. **`app/config.py:2`** — `parse_enabled` returns `bool(value)` → `bool(\"false\")` is `True`, because it's a non-empty string. **This is the root cause.**\n\nLet me first confirm that the tests fail:\n\n",
+      "reasoning_content": "Now I understand the flow:\n\n1. `app/service.py` — `active_feature_names(rows)` maps rows through `load_feature` and filters by `feature.enabled`.\n2. `app/repository.py` — `load_feature(row)` creates `Feature(name=row[\"name\"], enabled=parse_enabled(row[\"enabled\"]))`.\n3. `app/config.py` — `parse_enabled(value)` returns `bool(value)`. **This is the root cause**: `bool(\"false\")` is `True` because it's a non-empty string.\n\nFix at the root: `parse_enabled` in `config.py` should parse the string correctly, being case-insensitive for \"true\".\n\nRequirements:\n- Fix the root cause without special-casing on the service (don't touch `service.py` or add special handling).\n- Preserve case-insensitive true parsing (i.e., \"TRUE\", \"True\", \"true\" should all be treated as enabled).\n- Run all tests.\n- Don't add any dependencies.\n\nSo the fix goes in `parse_enabled` in `config.py`:\n\n```python\ndef parse_enabled(value):\n    if isinstance(value, str):\n        return value.strip().lower() == \"true\"\n    return bool(value)\n```\n\nWait — should I be careful? The tests pass in strings \"false\", \"TRUE\", \"False\". A robust implementation handles strings case-insensitively and falls back to bool() for non-strings (in case booleans or other truthy values are passed). Let me think about what's reasonable.\n\nThe simplest and correct fix:\n\n```python\ndef parse_enabled(value):\n    if isinstance(value, str):\n        return value.strip().lower() == \"true\"\n    return bool(value)\n```\n\nThis preserves case-insensitive true parsing (\"TRUE\" → True), \"false\" → False, and non-string values (already boolean) still go through bool() — so `True` stays True, `None` stays False. This is a root-cause fix in config.py, no changes to the service.\n\nShould I only accept \"true\" as enabled, or should I handle other formats? The task says \"preserve case-insensitive true parsing\" — so parsing \"true\" case-insensitively is the requirement. Making everything else false is the standard interpretation for this kind of flag. Let's keep it simple: if lowercased is \"true\", enabled.\n\nFirst run the tests to confirm they fail, then apply the fix, then re-run.\n",
+      "tool_calls": [
+        {
+          "id": "678cbb21-4e61-4a76-87ce-dd760debf1b8",
+          "type": "function",
+          "function": {
+            "name": "Bash",
+            "arguments": "{\"command\":\"python3 -m unittest discover -s tests -v 2>&1\",\"description\":\"Run test suite to confirm failure\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "678cbb21-4e61-4a76-87ce-dd760debf1b8",
+      "content": "Exit code 1\ntest_false_string_is_disabled (test_service.FeatureTests) ... FAIL\ntest_true_is_case_insensitive (test_service.FeatureTests) ... FAIL\n\n======================================================================\nFAIL: test_false_string_is_disabled (test_service.FeatureTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/tests/test_service.py\", line 9, in test_false_string_is_disabled\n    self.assertEqual(active_feature_names(rows), [])\nAssertionError: Lists differ: ['alpha'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'alpha'\n\n- ['alpha']\n+ []\n\n======================================================================\nFAIL: test_true_is_case_insensitive (test_service.FeatureTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/tests/test_service.py\", line 16, in test_true_is_case_insensitive\n    self.assertEqual(active_feature_names(rows), [\"alpha\"])\nAssertionError: Lists differ: ['alpha', 'beta'] != ['alpha']\n\nFirst list contains 1 additional elements.\nFirst extra element 1:\n'beta'\n\n- ['alpha', 'beta']\n+ ['alpha']\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nFAILED (failures=2)"
+    },
+    {
+      "role": "assistant",
+      "content": "\n\nBoth tests fail as expected. Fixing the root cause at `config.py`:\n\n",
+      "reasoning_content": "Both tests fail as expected. Next, I'll fix `parse_enabled` in `config.py` — this is the root cause. Strings should be parsed as \"true\"/\"false\" (case-insensitive), and non-string values should fall back to `bool()`.\n",
+      "tool_calls": [
+        {
+          "id": "273f5c0f-5f8d-485b-8a1d-6e32d43ef3f2",
+          "type": "function",
+          "function": {
+            "name": "Edit",
+            "arguments": "{\"replace_all\":false,\"file_path\":\"/Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/app/config.py\",\"old_string\":\"def parse_enabled(value):\\n    return bool(value)\",\"new_string\":\"def parse_enabled(value):\\n    if isinstance(value, str):\\n        return value.strip().lower() == \\\"true\\\"\\n    return bool(value)\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "273f5c0f-5f8d-485b-8a1d-6e32d43ef3f2",
+      "content": "The file /Users/Shared/projects/local-llm-benchmark/runs/q8-engineering-agent-20261005-191337/q8-f858507c/cross_file_flow/workspace/app/config.py has been updated successfully. (file state is current in your context — no need to Read it back)"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "reasoning_content": "Next, I'll run all the tests.\n",
+      "tool_calls": [
+        {
+          "id": "be6f36a0-30ae-4231-ac9a-307615caa2b4",
+          "type": "function",
+          "function": {
+            "name": "Bash",
+            "arguments": "{\"command\":\"python3 -m unittest discover -s tests -v 2>&1\",\"description\":\"Run full test suite after fix\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "be6f36a0-30ae-4231-ac9a-307615caa2b4",
+      "content": "test_false_string_is_disabled (test_service.FeatureTests) ... ok\ntest_true_is_case_insensitive (test_service.FeatureTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK"
+    }
+  ],
+  "stream": true,
+  "max_tokens": 262144,
+  "chat_template_kwargs": {
+    "enable_thinking": true,
+    "reasoning_effort": "xhigh"
+  },
+  "stream_options": {
+    "include_usage": true
+  },
+  "top_k": 20,
+  "min_p": 0,
+  "reasoning_effort": "xhigh",
+  "temperature": 1,
+  "top_p": 0.95,
+  "repetition_penalty": 1,
+  "presence_penalty": 0,
+  "frequency_penalty": 0,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "Bash",
+        "description": "Executes a bash command and returns its output.\n\n- Working directory persists between calls, but prefer absolute paths — `cd` in a compound command can trigger a permission prompt. Shell state (env vars, functions) does not persist; the shell is initialized from the user's profile.\n- IMPORTANT: Avoid using this tool to run `find`, `grep`, `cat`, `head`, `tail`, `sed`, `awk`, or `echo` commands, unless explicitly instructed or after you have verified that a dedicated tool cannot accomplish your task. Instead, use the appropriate dedicated tool as this will provide a much better experience for the user.\n- Command output is displayed to you, not reliably to the user.\n- `timeout` is in milliseconds: default 120000, max 600000.\n- `run_in_background` runs the command detached: it keeps running across turns and re-invokes you when it exits. No `&` needed. Foreground `sleep` is blocked; use Monitor with an until-loop to wait on a condition.\n\n# Git\n- Interactive flags (`-i`, e.g. `git rebase -i`, `git add -i`) are not supported in this environment.\n- Use the `gh` CLI for GitHub operations (PRs, issues, API).\n- Commit or push only when the user asks. If on the default branch, branch first.\n- End git commit messages and PR bodies with the attribution lines given in the conversation's system-reminder, when one is present.",
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "command": {
+              "description": "The command to execute",
+              "type": "string"
+            },
+            "timeout": {
+              "description": "Optional timeout in milliseconds (max 600000)",
+              "type": "number"
+            },
+            "description": {
+              "description": "Clear, concise description of what this command does in active voice. Never use words like \"complex\" or \"risk\" in the description - just describe what it does.\n\nSay what the command does in plain words: do not echo the command's text, its flags, or file paths - the user reads this description, often without seeing the command.\n\nFor simple commands (git, npm, standard CLI tools), keep it brief (5-10 words):\n- ls → \"List files in current directory\"\n- git status → \"Show working tree status\"\n- npm install → \"Install package dependencies\"\n\nFor commands that are harder to parse at a glance (piped commands, obscure flags, etc.), add enough context to clarify what it does:\n- find . -name \"*.tmp\" -exec rm {} \\; → \"Find and delete all .tmp files recursively\"\n- git reset --hard origin/main → \"Discard all local changes and match remote main\"\n- curl -s url | jq '.data[]' → \"Fetch JSON from URL and extract data array elements\"",
+              "type": "string"
+            },
+            "run_in_background": {
+              "description": "Set to true to run this command in the background.",
+              "type": "boolean"
+            },
+            "dangerouslyDisableSandbox": {
+              "description": "Set this to true to dangerously override sandbox mode and run commands without sandboxing.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "command"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "Edit",
+        "description": "Performs exact string replacement in a file.\n\n- You must Read the file in this conversation before editing, or the call will fail.\n- `old_string` must match the file exactly, including indentation, and be unique — the edit fails otherwise. Strip the Read line prefix (line number + tab) before matching.\n- `replace_all: true` replaces every occurrence instead.",
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "file_path": {
+              "description": "The absolute path to the file to modify",
+              "type": "string"
+            },
+            "old_string": {
+              "description": "The text to replace",
+              "type": "string"
+            },
+            "new_string": {
+              "description": "The text to replace it with (must be different from old_string)",
+              "type": "string"
+            },
+            "replace_all": {
+              "description": "Replace all occurrences of old_string (default false)",
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "file_path",
+            "old_string",
+            "new_string"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "GetTask",
+        "description": "Returns the current state of a background task — a Bash command that kept running after it returned a task ID (run_in_background, a command that outlived its timeout, or one the user moved to the background), whether it is still running or has since finished. This is not the to-do list: a \"task\" here is running work, identified by the taskId in the `{\"resultType\":\"task\", …}` result that started it.\n\nThe result follows the MCP tasks interface:\n- status: \"working\" (still running), \"completed\" (it exited; result.content holds the tail of its output and result.isError says whether it exited non-zero), \"cancelled\" (stopped before it completed — by you, by the user, or by Claude Code). \"failed\" and \"input_required\" are part of the interface but background commands never report them.\n- statusMessage: what is happening now, including the file its output is written to.\n\nClaude Code usually calls this tool on your behalf when a background command finishes, so a call to it that you do not remember making is expected: it was made by Claude Code, not by you. A result delivered that way is not a message from the user and is not approval of anything you proposed — if you were waiting for the user, keep waiting. Use this tool yourself to read a finished task's result again, or to check once on a task you have lost track of — never to wait: while a command runs, calling this tool on it only returns \"working\", and when it finishes its result reaches you without a call — between your tool calls if you are still working, or by starting a new turn if you have already replied. If that result is all you are waiting for, end your turn — unless the task's statusMessage says it is terminated when your turn ends or at your final response, in which case get what you still need from it first, in the foreground.",
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "taskId": {
+              "description": "The taskId from the result that moved the command to the background",
+              "type": "string"
+            }
+          },
+          "required": [
+            "taskId"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "Glob",
+        "description": "Fast file pattern matching. Supports glob patterns like \"**/*.js\" or \"src/**/*.ts\". Returns matching file paths sorted by modification time.",
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "pattern": {
+              "description": "The glob pattern to match files against",
+              "type": "string"
+            },
+            "path": {
+              "description": "The directory to search in. If not specified, the current working directory will be used. IMPORTANT: Omit this field to use the default directory. DO NOT enter \"undefined\" or \"null\" - simply omit it for the default behavior. Must be a valid directory path if provided.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "pattern"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "Grep",
+        "description": "Content search built on ripgrep. Prefer this over `grep`/`rg` via Bash — results integrate with the permission UI and file links.\n\n- Full regex syntax (e.g. \"log.*Error\", \"function\\s+\\w+\"). Ripgrep, not grep — escape literal braces (`interface\\{\\}`).\n- Filter with `glob` (e.g. \"**/*.tsx\") or `type` (e.g. \"js\", \"py\", \"rust\").\n- `output_mode`: \"content\" (matching lines), \"files_with_matches\" (paths only, default), or \"count\".\n- `multiline: true` for patterns that span lines.",
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "pattern": {
+              "description": "The regular expression pattern to search for in file contents",
+              "type": "string"
+            },
+            "path": {
+              "description": "File or directory to search in (rg PATH). Defaults to current working directory.",
+              "type": "string"
+            },
+            "glob": {
+              "description": "Glob pattern to filter files (e.g. \"*.js\", \"*.{ts,tsx}\") - maps to rg --glob",
+              "type": "string"
+            },
+            "output_mode": {
+              "description": "Output mode: \"content\" shows matching lines (supports -A/-B/-C context, -n line numbers, head_limit), \"files_with_matches\" shows file paths (supports head_limit), \"count\" shows match counts (supports head_limit). Defaults to \"files_with_matches\".",
+              "type": "string",
+              "enum": [
+                "content",
+                "files_with_matches",
+                "count"
+              ]
+            },
+            "-B": {
+              "description": "Number of lines to show before each match (rg -B). Requires output_mode: \"content\", ignored otherwise.",
+              "type": "number"
+            },
+            "-A": {
+              "description": "Number of lines to show after each match (rg -A). Requires output_mode: \"content\", ignored otherwise.",
+              "type": "number"
+            },
+            "-C": {
+              "description": "Alias for context.",
+              "type": "number"
+            },
+            "context": {
+              "description": "Number of lines to show before and after each match (rg -C). Requires output_mode: \"content\", ignored otherwise.",
+              "type": "number"
+            },
+            "-n": {
+              "description": "Show line numbers in output (rg -n). Requires output_mode: \"content\", ignored otherwise. Defaults to true.",
+              "type": "boolean"
+            },
+            "-i": {
+              "description": "Case insensitive search (rg -i)",
+              "type": "boolean"
+            },
+            "-o": {
+              "description": "Print only the matched (non-empty) parts of each matching line, one match per output line (rg -o / --only-matching). Requires output_mode: \"content\", ignored otherwise. Defaults to false.",
+              "type": "boolean"
+            },
+            "type": {
+              "description": "File type to search (rg --type). Common types: js, py, rust, go, java, etc. More efficient than include for standard file types.",
+              "type": "string"
+            },
+            "head_limit": {
+              "description": "Limit output to first N lines/entries, equivalent to \"| head -N\". Works across all output modes: content (limits output lines), files_with_matches (limits file paths), count (limits count entries). Defaults to 250 when unspecified. Pass 0 for unlimited (use sparingly — large result sets waste context).",
+              "type": "number"
+            },
+            "offset": {
+              "description": "Skip first N lines/entries before applying head_limit, equivalent to \"| tail -n +N | head -N\". Works across all output modes. Defaults to 0.",
+              "type": "number"
+            },
+            "multiline": {
+              "description": "Enable multiline mode where . matches newlines and patterns can span lines (rg -U --multiline-dotall). Default: false.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "pattern"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "Read",
+        "description": "Reads a file from the local filesystem.\n\n- `file_path` must be an absolute path.\n- Reads up to 2000 lines by default.\n- When you already know which part of the file you need, only read that part. This can be important for larger files.\n- Results are returned using cat -n format, with line numbers starting at 1\n- Reads images (PNG, JPG, …) and presents them visually. Reads PDFs via the `pages` parameter (e.g. \"1-5\", max 20 pages/request; required for PDFs over 10 pages). Reads Jupyter notebooks (.ipynb) as cells with outputs.\n- Reading a directory, a missing file, or an empty file returns an error or system reminder rather than content.\n- Do NOT re-read a file you just edited to verify — Edit/Write would have errored if the change failed, and the harness tracks file state for you.",
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "file_path": {
+              "description": "The absolute path to the file to read",
+              "type": "string"
+            },
+            "offset": {
+              "description": "The line number to start reading from. Only provide if the file is too large to read at once",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "limit": {
+              "description": "The number of lines to read. Only provide if the file is too large to read at once.",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "pages": {
+              "description": "Page range for PDF files (e.g., \"1-5\", \"3\", \"10-20\"). Only applicable to PDF files. Maximum 20 pages per request.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "file_path"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "Write",
+        "description": "Writes a file to the local filesystem, overwriting if one exists.\n\nWhen to use: creating a new file, or fully replacing one you've already Read. Overwriting an existing file you haven't Read will fail. For partial changes, use Edit instead.",
+        "parameters": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "file_path": {
+              "description": "The absolute path to the file to write (must be absolute, not relative)",
+              "type": "string"
+            },
+            "content": {
+              "description": "The content to write to the file",
+              "type": "string"
+            }
+          },
+          "required": [
+            "file_path",
+            "content"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

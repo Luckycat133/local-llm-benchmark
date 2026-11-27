@@ -1,0 +1,42 @@
+{
+  "id": "chatcmpl-54991c0c-6e28-4d72-b6da-cef5e85d1641",
+  "object": "chat.completion",
+  "created": 1790840057,
+  "model": "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "READY",
+        "reasoning_content": "The user is asking me to repeat only \"READY\". This is a simple instruction. I should respond with exactly \"READY\" and nothing else.",
+        "reasoning": "The user is asking me to repeat only \"READY\". This is a simple instruction. I should respond with exactly \"READY\" and nothing else.",
+        "tool_calls": null,
+        "tool_call_id": null,
+        "name": null
+      },
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8085,
+    "completion_tokens": 34,
+    "total_tokens": 8119,
+    "prompt_tokens_details": {
+      "cached_tokens": 8050
+    }
+  },
+  "timings": {
+    "prompt_n": 35,
+    "cache_n": 8050,
+    "predicted_n": 34,
+    "prompt_ms": 746.8775829984224,
+    "prompt_per_token_ms": 21.33935951424064,
+    "prompt_per_second": 46.86176261910103,
+    "predicted_ms": 5091.701596303293,
+    "predicted_per_token_ms": 149.75592930303802,
+    "predicted_per_second": 6.677531932484984,
+    "peak_memory": 14.814591756
+  }
+}

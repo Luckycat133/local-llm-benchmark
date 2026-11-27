@@ -1,0 +1,117 @@
+{
+  "run_id": "qwen38-q4-heretic-ollama-dflash-setup-20261006-1606",
+  "status": "complete_runtime_activation",
+  "stage": "real_request_terminal_recorded",
+  "terminal": true,
+  "worker_finished": true,
+  "created_at": "2026-10-06T16:06:01+08:00",
+  "updated_at": "2026-10-06T18:37:45+08:00",
+  "derived_model": "qwen3.8-27b-heretic:q4-dflash",
+  "derived_manifest_sha256": "e4e69ea8b05ba852a8ca41b050274fa0552a5c648f1c53825c3820b94bfb3d22",
+  "runtime_contract": "runtime-contract.json",
+  "current_session_model": "qwen3.8-27b-heretic:q4",
+  "future_crouter_default_model": "qwen3.8-27b-heretic:q4",
+  "base_backup_model": "qwen3.8-27b-heretic:q4-base",
+  "runtime_activation_verified": true,
+  "speedup_verified": false,
+  "real_request_terminal_verified": true,
+  "real_request_http_200_count": 6,
+  "draft_acceptance_observed": true,
+  "runner_cumulative_draft_accepted": 1145,
+  "runner_cumulative_draft_generated": 2550,
+  "runner_cumulative_draft_acceptance": 0.44902,
+  "runner_pid": 62315,
+  "runner_started_at": "2026-10-06T17:13:50+08:00",
+  "monitor_automation_id": "q4-dflash",
+  "post_activation_incidents": [
+    {
+      "observed_at": "2026-10-06T17:30:39+08:00",
+      "classification": "ollama_desktop_voluntary_exit_during_request",
+      "request_result": "HTTP 500 after 55210 prompt tokens, before generation terminal",
+      "not_oom": true,
+      "evidence": [
+        "/Users/jack/.ollama/logs/server-1.log",
+        "/Users/jack/.ollama/logs/app-1.log",
+        "macOS RunningBoard exit context: voluntary"
+      ],
+      "recovered_at": "2026-10-06T18:37:45+08:00",
+      "recovery": "Restarted Ollama after restoring the existing launchctl performance environment; crouter doctor reports health up.",
+      "effective_runtime": {
+        "context_length": 262144,
+        "num_parallel": 1,
+        "max_loaded_models": 1,
+        "keep_alive": "2h",
+        "flash_attention": true
+      },
+      "model_request_resent": false
+    }
+  ],
+  "attempts": [
+    {
+      "stage": "single_step_create",
+      "status": "failed_before_model_registration",
+      "error": "draft quantization during create is only supported for safetensors imports; quantize GGUF draft models before importing"
+    },
+    {
+      "stage": "draft_model_create_q4_k_m",
+      "status": "failed_before_model_registration",
+      "error": "unsupported --quantize Q4_K_M; Ollama 0.35.1 accepts int4, int8, nvfp4, mxfp4, or mxfp8 for this Safetensors import"
+    },
+    {
+      "stage": "draft_model_create_int4",
+      "status": "failed_before_model_registration",
+      "error": "unsupported MLX architecture: DFlash2DraftModel"
+    },
+    {
+      "stage": "draft_gguf_conversion",
+      "status": "complete",
+      "format": "GGUF Q8_0",
+      "tensors": 81,
+      "size_reported": "2.0G"
+    },
+    {
+      "stage": "derived_model_create",
+      "status": "complete",
+      "model": "qwen3.8-27b-heretic:q4-dflash",
+      "manifest_sha256": "e4e69ea8b05ba852a8ca41b050274fa0552a5c648f1c53825c3820b94bfb3d22"
+    },
+    {
+      "stage": "crouter_contract",
+      "status": "complete",
+      "checks": [
+        "sh provider matrix",
+        "dash provider matrix",
+        "crouter doctor ollama",
+        "git diff --check"
+      ]
+    },
+    {
+      "stage": "original_tag_repoint",
+      "status": "complete",
+      "original_tag": "qwen3.8-27b-heretic:q4",
+      "original_tag_manifest_sha256": "e4e69ea8b05ba852a8ca41b050274fa0552a5c648f1c53825c3820b94bfb3d22",
+      "base_backup": "qwen3.8-27b-heretic:q4-base",
+      "base_backup_manifest_sha256": "5b72a1d6719842671b9c426f9ebd22624c9fd7baa9cc954f6f986e4e324eb7a8"
+    },
+    {
+      "stage": "dflash_runtime_load",
+      "status": "complete",
+      "runner_pid": 62315,
+      "manifest_sha256": "e4e69ea8b05ba852a8ca41b050274fa0552a5c648f1c53825c3820b94bfb3d22",
+      "spec_type": "draft-dflash",
+      "draft_n_max": 5,
+      "draft_digest": "16dacbc25934e4dc6ea9523313db43e924b8a81e298d18c2a38e0f52b86e79ad"
+    },
+    {
+      "stage": "existing_claude_session_real_requests",
+      "status": "complete",
+      "http_200_requests": 6,
+      "natural_end_observed": true,
+      "draft_accepted_tokens": 1145,
+      "draft_generated_tokens": 2550,
+      "draft_acceptance": 0.44902,
+      "speedup_verified": false,
+      "reason": "No matched DFlash-OFF request was run for this live conversation."
+    }
+  ]
+}

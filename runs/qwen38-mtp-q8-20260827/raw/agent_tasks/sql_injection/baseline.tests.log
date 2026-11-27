@@ -1,0 +1,14 @@
+test_uses_parameterized_query (test_db.DatabaseTests) ... FAIL
+
+======================================================================
+FAIL: test_uses_parameterized_query (test_db.DatabaseTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827/raw/agent_tasks/sql_injection/workspace/tests/test_db.py", line 26, in test_uses_parameterized_query
+    self.assertNotIn(payload, query)
+AssertionError: "x' OR 1=1 --" unexpectedly found in "SELECT id, email FROM users WHERE email = 'x' OR 1=1 --'"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

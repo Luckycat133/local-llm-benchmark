@@ -1,0 +1,18 @@
+{
+  "completed_at": "2026-09-12T04:11:27.326319+00:00",
+  "completed_case_ids": [
+    "1k-r1",
+    "128k-r1",
+    "256k-r1",
+    "512k-r1"
+  ],
+  "config_hash": "af2892e2304c3fbe931697cc5f399daf6758fea0baa1b1271b546f7a69f3e1b9",
+  "created_at": "2026-09-06T06:44:37.861880+00:00",
+  "current_case": null,
+  "current_server_pid": 18818,
+  "paused_at": "2026-09-12T02:08:31.759551+00:00",
+  "run_id": "qwen38-mlx-8bit-yarn2-decay-20260906",
+  "schema_version": 1,
+  "status": "complete",
+  "updated_at": "2026-09-12T04:11:27.326397+00:00"
+}

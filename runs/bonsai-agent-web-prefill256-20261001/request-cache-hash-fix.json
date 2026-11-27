@@ -1,0 +1,10 @@
+{
+  "status": "needs_attention",
+  "client_pid": 52224,
+  "old_server_pid": 68446,
+  "queue_pid": 52116,
+  "scope": "same Agent session; request boundary; no task restart",
+  "updated_at": "2026-10-01T13:09:04.155571+08:00",
+  "last_uncached_request": 23,
+  "error": "current request failed; do not relabel it as cache transition"
+}

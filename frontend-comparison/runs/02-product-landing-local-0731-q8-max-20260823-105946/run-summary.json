@@ -1,0 +1,79 @@
+{
+  "agent_exit_code": 120,
+  "build_exit_code": null,
+  "tool_calls": 0,
+  "failed_tool_results": 0,
+  "claude_result": {
+    "subtype": null,
+    "num_turns": null,
+    "duration_ms": null,
+    "duration_api_ms": null,
+    "total_cost_usd": null,
+    "usage": {}
+  },
+  "resources": {
+    "started_at": "2026-08-23T02:59:56.192952+00:00",
+    "completed_at": "2026-08-23T03:44:25.337103+00:00",
+    "wall_seconds": 2669.161,
+    "sample_count": 531,
+    "first_effective_file_change_at": "2026-08-23T03:21:32.975872+00:00",
+    "final_changed_files": [
+      "index.html",
+      "src/main.js",
+      "src/style.css"
+    ]
+  },
+  "power": {
+    "samples": 0,
+    "average_watts": null,
+    "peak_watts": null,
+    "watt_hours_for_agent": null
+  },
+  "mactop": {
+    "samples": 2035,
+    "average_total_watts": 136.23581293622146,
+    "peak_total_watts": 175.41439819335938,
+    "average_gpu_watts": 45.92170153432454,
+    "average_gpu_utilization_percent": 96.53312427721855,
+    "maximum_memory_gib": 181.34344482421875,
+    "maximum_swap_gib": 0.7149658203125,
+    "maximum_soc_celsius": 78.285034,
+    "energy_wh_for_agent": 101.0098107479605,
+    "joules_per_output_token": null
+  },
+  "artifacts": [
+    "agent-validation.json",
+    "agent-validation.txt",
+    "agent.exit-code",
+    "backend.txt",
+    "claude.stream.jsonl",
+    "effort.txt",
+    "full-run-5k-crf18.log",
+    "full-run-5k-crf18.mov",
+    "full-run-5k-crf18.pid",
+    "full-run.mov",
+    "mactop.json",
+    "mactop.stderr.log",
+    "model-version.txt",
+    "model.txt",
+    "npm-ci.log",
+    "ollama-model-list.txt",
+    "ollama-model-show.txt",
+    "ollama-server-delta.log",
+    "powermetrics.txt",
+    "prompt.txt",
+    "provider-config-redacted.txt",
+    "provider.txt",
+    "resource-summary.json",
+    "resources.jsonl",
+    "run-summary.txt",
+    "run.completed-at",
+    "run.id",
+    "run.started-at",
+    "run.status",
+    "screen-recording.log",
+    "starter.sha256",
+    "workspace-archive-path.txt",
+    "workspace-runtime-path.txt"
+  ]
+}

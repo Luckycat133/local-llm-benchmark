@@ -1,0 +1,41 @@
+--- before/app/api.py
++++ after/app/api.py
+@@ -1,6 +1,11 @@
+ from app.models import Invoice
+-from app.service import total_cents
++from app.service import subtotal_cents, tax_cents, total_cents
+ 
+ 
+ def invoice_payload(invoice: Invoice) -> dict:
+-    return {"invoice_id": invoice.invoice_id, "total_cents": total_cents(invoice)}
++    return {
++        "invoice_id": invoice.invoice_id,
++        "subtotal_cents": subtotal_cents(invoice),
++        "tax_cents": tax_cents(invoice),
++        "total_cents": total_cents(invoice),
++    }
+--- before/app/models.py
++++ after/app/models.py
+@@ -11,3 +11,8 @@
+ class Invoice:
+     invoice_id: str
+     items: tuple[LineItem, ...]
++    tax_basis_points: int = 0
++
++    def __post_init__(self):
++        if self.tax_basis_points < 0:
++            raise ValueError("tax_basis_points must be non-negative")
+--- before/app/service.py
++++ after/app/service.py
+@@ -5,5 +5,10 @@
+     return sum(item.cents for item in invoice.items)
+ 
+ 
++def tax_cents(invoice: Invoice) -> int:
++    """Tax in whole cents, rounded to the nearest cent via integer arithmetic."""
++    return (subtotal_cents(invoice) * invoice.tax_basis_points + 5000) // 10000
++
++
+ def total_cents(invoice: Invoice) -> int:
+-    return subtotal_cents(invoice)
++    return subtotal_cents(invoice) + tax_cents(invoice)

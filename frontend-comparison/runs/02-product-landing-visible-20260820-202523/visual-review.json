@@ -1,0 +1,12 @@
+{
+  "visual_score": 8.5,
+  "visual_score_note": "暗色紫粉渐变、清晰的首屏层级和自绘 SVG 产品图形成了完整的高级感；桌面与手机布局均成立。扣分点是产品渲染仍偏概念插画，且内容采用英文。",
+  "desktop": {
+    "accepted": true,
+    "notes": "1440x900 首屏无裁切或横向溢出；导航、主标题、CTA、产品图与卖点标签层次清晰。"
+  },
+  "mobile": {
+    "accepted": true,
+    "notes": "390x844 下导航折叠、CTA 全宽堆叠、产品图下移，scrollWidth 375 小于 viewport 390。"
+  }
+}

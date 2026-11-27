@@ -1,0 +1,4 @@
+{"model": "bonsai", "run": "bonsai-speed-remainder-20261002-102225", "exit_code": 0, "state": {"status": "complete", "pid": 81530, "completed": [32768], "current_target": null, "worker_finished": true}}
+{"model": "q2", "run": "q2-speed-remainder-20261002-102225", "exit_code": 0, "state": {"status": "complete_with_invalid_output", "pid": 83327, "completed": [], "current_target": null, "invalid_output": [8192, 32768], "worker_finished": true}}
+{"model": "q4", "run": "q4-speed-remainder-20261002-102225", "exit_code": -9, "state": {"status": "running", "pid": 87996, "completed": [], "agent_queue": "paused", "current_case": "32768-mtp0"}}
+{"model": "q8", "run": "q8-speed-remainder-20261002-102225", "exit_code": -9, "state": {"status": "running", "pid": 88930, "completed": ["8192-mtp0"], "agent_queue": "paused", "current_case": "32768-mtp0"}}

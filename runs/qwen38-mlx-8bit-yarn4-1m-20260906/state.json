@@ -1,0 +1,11 @@
+{
+  "completed_case_ids": [],
+  "config_hash": "3dc8bb2ac6a1ba33caf5be55884590e211b22b15f38dbf9921003a20327cd0a5",
+  "created_at": "2026-09-12T04:11:31.288101+00:00",
+  "current_case": null,
+  "current_server_pid": 35221,
+  "run_id": "qwen38-mlx-8bit-yarn4-1m-20260906",
+  "schema_version": 1,
+  "status": "failed",
+  "updated_at": "2026-09-12T06:08:45.547130+00:00"
+}

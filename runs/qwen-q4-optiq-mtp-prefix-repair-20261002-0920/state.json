@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "pid": 69784,
+  "completed": [
+    "on-text",
+    "on-warm"
+  ],
+  "formal_tests": "paused",
+  "accepted_background": "Darkbloom",
+  "runtime_ready": false,
+  "server_pid": null,
+  "mtp": "on",
+  "active_case": null,
+  "image_cache": "unsupported",
+  "video": "NOT_RUN",
+  "worker_finished": true
+}

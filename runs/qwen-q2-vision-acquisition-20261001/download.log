@@ -1,0 +1,4 @@
+Warning: 83 remote file(s) are missing locally. Use --fail-on-missing-files for details.
+repo_id=PocketAiHub/Qwen3.8-27B-MLX repo_type=model checked=16 path=/Volumes/Models/HuggingFace/hub/models--PocketAiHub--Qwen3.8-27B-MLX/snapshots/dcc3732f8c93ccf5580bf7a55e4ae639a40f194c
+true
+true

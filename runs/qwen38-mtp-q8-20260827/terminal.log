@@ -1,0 +1,61 @@
+
+[2026-08-27T07:32:48.315920+00:00] command: /Users/jack/deepseek-v4-benchmark/scripts/benchmark/benchmark.py --config /Users/jack/deepseek-v4-benchmark/configs/qwen38_mtp_q8.json run --phase baseline,allocation,context,depth_decode,cache,aggregation --run-id qwen38-mtp-q8-20260827
+Run: /Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827
+
+[baseline]
+  ✓ baseline-1024-r1: success (41.6s)
+  ✓ baseline-1024-r2: success (33.4s)
+  ✓ baseline-1024-r3: success (33.1s)
+  ✓ baseline-4096-r1: success (122.8s)
+  ✓ baseline-8192-r1: success (177.1s)
+
+[allocation]
+  ✓ allocation-262144: success (9.9s)
+
+[context]
+  ✓ context-calibration: success (20.5s)
+  ✓ context-8192-s1: success (35.0s)
+  ✓ context-32768-s1: success (111.9s)
+  ✓ context-65536-s1: success (247.0s)
+  ✓ context-131072-s1: success (627.9s)
+  ✓ context-196608-s1: success (1158.5s)
+
+[depth_decode]
+  ✓ depth-decode-1024: success (84.6s)
+  ✓ depth-decode-8192: success (83.6s)
+  ✓ depth-decode-32768: success (181.9s)
+  ✓ depth-decode-65536: success (356.5s)
+  ✓ depth-decode-131072: success (802.1s)
+  ✓ depth-decode-196608: success (1408.3s)
+
+[cache]
+  ✓ cache-8192-cold: success (35.0s)
+  ✓ cache-8192-warm: success (7.2s)
+  ✓ cache-131072-cold: success (625.8s)
+  ✓ cache-131072-warm: success (27.5s)
+
+[aggregation]
+  ✓ aggregation-32768: success (121.1s)
+  ✓ aggregation-131072: success (655.7s)
+  ✓ aggregation-196608: success (1209.6s)
+
+Complete: /Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827
+
+[2026-09-04T04:01:40.835403+00:00] command: /Users/jack/deepseek-v4-benchmark/scripts/benchmark/benchmark.py --config /Users/jack/deepseek-v4-benchmark/configs/qwen38_mtp_q8.json run --phase output,combined,reasoning,repo,stability --resume --retry-failed --run-id qwen38-mtp-q8-20260827
+Run: /Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827
+
+[output]
+
+[2026-09-04T07:51:59.339257+00:00] command: /Users/jack/deepseek-v4-benchmark/scripts/benchmark/benchmark.py --config /Users/jack/deepseek-v4-benchmark/configs/qwen38_mtp_q8.json run --phase output,combined,reasoning,repo,stability --resume --retry-failed --run-id qwen38-mtp-q8-20260827
+Run: /Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827
+
+[output]
+  ✓ output-8192: success (172.0s)
+  ✓ output-32768: success (461.1s)
+  ✓ output-65536: success (444.1s)
+  ✓ output-unlimited: success (201.8s)
+
+[combined]
+  ✓ combined-32768in-32768out: success (359.3s)
+  ✓ combined-131072in-65536out: success (2120.7s)
+  ✓ combined-94208in-47104out: success (897.8s)

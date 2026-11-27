@@ -1,0 +1,8 @@
+{"case": "short", "wall_seconds": 31.46272733301157, "usage": {"prompt_tokens": 8066, "completion_tokens": 43, "total_tokens": 8109, "prompt_tokens_details": {"cached_tokens": 0}}, "answer": "READY", "passed": true}
+{"case": "short-conversation-cache", "wall_seconds": 4.259667458987678, "usage": {"prompt_tokens": 8085, "completion_tokens": 34, "total_tokens": 8119, "prompt_tokens_details": {"cached_tokens": 8050}}, "answer": "READY", "passed": true}
+{"case": "image-cache-cold", "wall_seconds": 40.24860383399937, "usage": {"prompt_tokens": 8137, "completion_tokens": 55, "total_tokens": 8192, "prompt_tokens_details": {"cached_tokens": 0}}, "answer": "Red", "passed": true}
+{"case": "image-cache-append", "wall_seconds": 10.965124833004666, "usage": {"prompt_tokens": 8167, "completion_tokens": 57, "total_tokens": 8224, "prompt_tokens_details": {"cached_tokens": 8121}}, "answer": "Red", "passed": true}
+{"case": "image-cache-changed", "wall_seconds": 44.51521412500006, "usage": {"prompt_tokens": 8137, "completion_tokens": 64, "total_tokens": 8201, "prompt_tokens_details": {"cached_tokens": 0}}, "answer": "Blue", "passed": true}
+{"case": "image-cache-changed-append", "wall_seconds": 7.418221583997365, "usage": {"prompt_tokens": 8167, "completion_tokens": 57, "total_tokens": 8224, "prompt_tokens_details": {"cached_tokens": 8121}}, "answer": "Blue", "passed": true}
+{"case": "image-cache-append-cold", "wall_seconds": 35.87336650000361, "usage": {"prompt_tokens": 8167, "completion_tokens": 57, "total_tokens": 8224, "prompt_tokens_details": {"cached_tokens": 0}}, "answer": "Red", "passed": true}
+/Users/Shared/projects/local-llm-benchmark/runs/bonsai-runtime-sanity-20261001-204339

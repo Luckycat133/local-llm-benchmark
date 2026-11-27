@@ -1,0 +1,15 @@
+{
+  "started_at": "2026-08-20T15:19:11.717506+00:00",
+  "completed_at": "2026-08-20T15:30:15.170475+00:00",
+  "wall_seconds": 663.432,
+  "sample_count": 132,
+  "first_effective_file_change_at": "2026-08-20T15:22:02.643598+00:00",
+  "final_changed_files": [
+    "index.html",
+    "preview-desktop.png",
+    "preview-mobile.png",
+    "src/charts.js",
+    "src/main.js",
+    "src/style.css"
+  ]
+}

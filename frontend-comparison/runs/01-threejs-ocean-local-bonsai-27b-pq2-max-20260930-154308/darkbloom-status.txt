@@ -1,0 +1,22 @@
+darkbloom 0.9.10
+Provider: darkbloom-mac14-14
+Config: /Users/jack/.config/darkbloom/provider.toml
+Coordinator: wss://api.darkbloom.dev/ws/provider
+Backend port: 8100
+Configured model: auto-select
+Memory when idle: always ready (models stay loaded) (manage with `darkbloom idle`)
+Beta features: gemma-prefill-layer18=on, gemma-weighted-r1=on, mtp=auto (model-aware) (manage with `darkbloom beta`)
+Auto-restart: on (watchdog installed but not loaded)
+Hardware: Apple M2 Ultra, 192 GB RAM, 76 GPU cores
+Inference memory: 188 GB available
+Local boot checks: [PASS] macOS 27 meets the recommended macOS 26 (Tahoe) posture; SIP enabled (full protection); Secure Boot has no local public check
+Schedule: always available
+Enabled model filter: gpt-oss-20b, gemma-4-26b-qat-4bit, qwen3.6-35b-a3b-vl-mtp-mxfp8, Qwen3.5-9B, ternary-bonsai-2-27b
+Local MLX models: 5
+
+Daemon: running (pid 8818, up 5m)
+Trust: awaiting coordinator status
+Warm models: none loaded
+Most recently used: none loaded
+Requests served: 0  |  tokens: 0
+Slot posture: not reported by this daemon (state written 0s ago; upgrade and restart to see KV backends)

@@ -1,0 +1,50 @@
+{
+  "model": "mlx-community/Qwen3.8-27B-8bit",
+  "revision": "815b83c0df8ffd1d1b5244cf75fd6ef14fca9ef9",
+  "quantization": "MLX affine 8-bit",
+  "points": [
+    [
+      8192,
+      0
+    ],
+    [
+      32768,
+      0
+    ],
+    [
+      8192,
+      1
+    ]
+  ],
+  "seed": 380027,
+  "sampler": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "frequency_penalty": 0.0
+  },
+  "thinking": true,
+  "thinking_budget": null,
+  "prefill_step_size": 256,
+  "kv_quantization": null,
+  "cache": "independent cold KV every case",
+  "output_policy": "262144 minus actual prompt tokens; natural EOS",
+  "prompt_generator": "same prepare_prompt as Bonsai fixed ROW128 speed baseline",
+  "backend": "OptiQ OptiqEngine.generate_stream, identical engine for AR and MTP",
+  "decode_definition": "actual emitted token count / elapsed from evaluated prefill end to terminal",
+  "ttft_definition": "first yielded token wall time; engine buffers one token ahead",
+  "metal_submission": "MLX defaults; no Bonsai repair caps",
+  "darkbloom_accepted": true,
+  "script_sha256": "b3218ecd28cba48e7ecba5ee6102543e3f794fb24b04a5d276cf26bd6994a635",
+  "sampling_wrapper_sha256": "688e51235f607ce7131d5fe33ae73e495db22349a8bad607545a7cecd1e8ff5f",
+  "artifact_manifest": [],
+  "versions": {
+    "mlx-optiq": "0.5.19",
+    "mlx": "0.32.2",
+    "mlx-lm": "0.31.3",
+    "transformers": "5.12.1"
+  }
+}

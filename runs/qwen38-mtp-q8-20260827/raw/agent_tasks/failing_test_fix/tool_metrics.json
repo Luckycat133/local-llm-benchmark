@@ -1,0 +1,9 @@
+{
+  "output_format": "json",
+  "event_count": 1,
+  "tool_calls": null,
+  "tool_results": null,
+  "failed_tool_results": null,
+  "tool_names": null,
+  "note": "The original non-stream JSON output does not expose individual tool events."
+}

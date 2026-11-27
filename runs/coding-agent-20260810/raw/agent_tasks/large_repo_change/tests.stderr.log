@@ -1,0 +1,21 @@
+test_default_tax_preserves_existing_total (test_invoice.InvoiceTests) ... ok
+test_negative_tax_is_rejected (test_invoice.InvoiceTests) ... ok
+test_tax_is_rounded_and_exposed (test_invoice.InvoiceTests) ... FAIL
+
+======================================================================
+FAIL: test_tax_is_rounded_and_exposed (test_invoice.InvoiceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jack/deepseek-v4-benchmark/runs/coding-agent-20260810/raw/agent_tasks/large_repo_change/workspace/tests/test_invoice.py", line 21, in test_tax_is_rounded_and_exposed
+    self.assertEqual(
+AssertionError: {'invoice_id': 'B', 'total_cents': 2164} != {'invoice_id': 'B', 'subtotal_cents': 1999, 'tax_cents': 165, [15 chars]2164}
+- {'invoice_id': 'B', 'total_cents': 2164}
++ {'invoice_id': 'B',
++  'subtotal_cents': 1999,
++  'tax_cents': 165,
++  'total_cents': 2164}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=1)

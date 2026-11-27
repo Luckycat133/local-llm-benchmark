@@ -1,0 +1,24 @@
+{
+  "classification": "external_interruption_observed_after_system_restart",
+  "observed_at": "2026-10-02T20:29:54+08:00",
+  "system_boot_time": "2026-10-02T20:25:21+08:00",
+  "worker_and_server_absent": true,
+  "ollama_loaded_models": [],
+  "agent_terminal_present": false,
+  "completed_formal_tasks": 0,
+  "last_model_log": "2026-10-02T19:44:55+08:00",
+  "last_resource_sample": "2026-10-02T19:45:05+08:00",
+  "swap_observed_gib": 70.77869140625,
+  "pressure_observed": [4, 1],
+  "completed_requests": [
+    {"prompt_tokens": 1424, "output_tokens": 27228, "cached_tokens": 0, "finish_reason": "tool_calls"},
+    {"prompt_tokens": 28664, "output_tokens": 11616, "cached_tokens": 1424, "finish_reason": "tool_calls"}
+  ],
+  "partial_request": {"prompt_tokens": 40326, "cached_tokens": 28664, "last_logged_generated_tokens": 32420, "terminal": false},
+  "tool_result": "Write rejected: tool disabled by harness tool list",
+  "artifact": "original starter source unchanged; no independently accepted product",
+  "confirmed_fix": "include Write in webpage and engineering CLI tool/allowedTool lists",
+  "memory_candidate": "MLX_VLM_BATCH_CACHE_EVAL_INTERVAL=1 instead of runtime default50; existing built-in cache-state eval/clear code; long-run effect not yet verified",
+  "not_proven": ["reboot cause", "Metal OOM", "process exit time or sender", "causal attribution of Swap growth"],
+  "recovery_policy": "new configuration new run; preserve raw logs/session/workspace; do not schedule-resume interrupted run; tonight sanity only, formal Agent deferred"
+}

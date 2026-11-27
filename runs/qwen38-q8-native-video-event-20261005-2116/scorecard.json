@@ -1,0 +1,26 @@
+{
+  "updated_at": "2026-10-05T13:16:28.569954+00:00",
+  "cases": {
+    "hard_video_event_sequence": {
+      "parsed_json": {
+        "events": [
+          "A 门开启",
+          "叉车进入",
+          "A 门关闭",
+          "人员短暂经过",
+          "B 门开启",
+          "叉车离开"
+        ],
+        "shortest": "人员短暂经过"
+      },
+      "checks": {
+        "event_order": true,
+        "shortest": true
+      },
+      "passed": true,
+      "score": 1.0
+    }
+  },
+  "passed_cases": 1,
+  "total_cases": 1
+}

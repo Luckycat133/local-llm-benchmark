@@ -1,0 +1,10 @@
+Python 3.12.13
+mlx==0.32.3
+mlx-metal==0.32.3
+mlx-vlm==0.7.4
+transformers==5.18.0
+huggingface_hub==1.33.0
+safetensors==0.8.0
+numpy==2.5.3
+Environment: /Users/Shared/projects/local-llm-benchmark/.venv-dflash
+Installation isolated from the existing benchmark environments.

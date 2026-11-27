@@ -1,0 +1,9 @@
+{
+  "status": "waiting_for_current_task",
+  "task": "01-threejs-ocean",
+  "queue_pid": 52116,
+  "harness_pid": 52135,
+  "target_run": "bonsai-agent-web-cache-20261001",
+  "note": "Only scheduler held. Agent, model and resource collectors keep running.",
+  "updated_at": "2026-10-01T04:27:36Z"
+}

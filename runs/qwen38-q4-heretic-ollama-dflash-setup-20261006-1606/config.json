@@ -1,0 +1,25 @@
+{
+  "run_id": "qwen38-q4-heretic-ollama-dflash-setup-20261006-1606",
+  "purpose": "Create a separate Ollama Qwen3.8 27B Heretic IQ4_NL variant with a local Qwen3.8 DFlash2 draft model for the user's current review workflow, without overwriting the base tag.",
+  "target_model": "qwen3.8-27b-heretic:q4",
+  "target_digest": "5b72a1d6719842671b9c426f9ebd22624c9fd7baa9cc954f6f986e4e324eb7a8",
+  "target_quantization": "GGUF IQ4_NL",
+  "derived_model": "qwen3.8-27b-heretic:q4-dflash",
+  "draft_source": "/Volumes/Models/HuggingFace/z-lab/Qwen3.8-27B-DFlash2-BF16-50307d4c",
+  "draft_revision": "50307d4c4cde6860d4eee73e2547cd786fe8e8a4",
+  "draft_quantization": "GGUF Q8_0",
+  "draft_gguf": "/Volumes/Models/HuggingFace/derived/Qwen3.8-27B-DFlash2-Q8_0-50307d4c.gguf",
+  "draft_num_predict": 5,
+  "context_tokens": 262144,
+  "base_runtime_before_change": {
+    "ollama_version": "0.35.1",
+    "flash_attention": "auto",
+    "parallel": 1,
+    "context": 262144
+  },
+  "notes": [
+    "The base model tag is preserved.",
+    "The current Claude Code process cannot hot-swap its model; this variant is for a model switch or a later crouter launch.",
+    "A successful create is not evidence of speedup; runtime activation and a terminal request with speculative counters are still required."
+  ]
+}

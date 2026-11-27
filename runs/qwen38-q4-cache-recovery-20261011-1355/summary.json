@@ -1,0 +1,47 @@
+{
+  "status": "complete",
+  "requests_and_canaries_passed": true,
+  "requested_input_tokens": 131072,
+  "plain_system_tokens": 131073,
+  "short_sanity_only": false,
+  "actual_usage_by_step": {
+    "a_initial": {
+      "input_tokens": 131108,
+      "output_tokens": 14,
+      "cache_read_input_tokens": 0
+    },
+    "a_append": {
+      "input_tokens": 53,
+      "output_tokens": 14,
+      "cache_read_input_tokens": 131121
+    },
+    "b_switch": {
+      "input_tokens": 53,
+      "output_tokens": 11,
+      "cache_read_input_tokens": 0
+    },
+    "a_restore": {
+      "input_tokens": 54,
+      "output_tokens": 14,
+      "cache_read_input_tokens": 131187
+    }
+  },
+  "cache_usage_by_step": {
+    "a_initial": {
+      "cache_read_input_tokens": 0
+    },
+    "a_append": {
+      "cache_read_input_tokens": 131121
+    },
+    "b_switch": {
+      "cache_read_input_tokens": 0
+    },
+    "a_restore": {
+      "cache_read_input_tokens": 131187
+    }
+  },
+  "full_cache_recovery_passed": true,
+  "remaining_evidence": [],
+  "ram_snapshot_mib": 8394.866,
+  "restored_prefix_tokens": 131187
+}

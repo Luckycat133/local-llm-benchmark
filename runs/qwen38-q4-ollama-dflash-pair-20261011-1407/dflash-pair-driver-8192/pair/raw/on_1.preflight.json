@@ -1,0 +1,12 @@
+{
+  "time": "2026-10-11T06:08:49.764397+00:00",
+  "runtime_version": "version: 0.5.0-dev (build 1, commit 631109b34)\nbuilt with AppleClang 21.0.0.21000099 for Darwin arm64",
+  "batch": 2048,
+  "ubatch": 2048,
+  "concurrency": 1,
+  "slot_idle": true,
+  "ollama_loaded_models": 0,
+  "verified_model_sha256": "7c443c8910022bc6a11ce0dce1a0157f46df10f7f8030119fb82603dbf836bb7",
+  "verified_draft_sha256": "16dacbc25934e4dc6ea9523313db43e924b8a81e298d18c2a38e0f52b86e79ad",
+  "verified_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+}

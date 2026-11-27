@@ -1,0 +1,10 @@
+{
+  "status": "running",
+  "pid": 9065,
+  "completed": [
+    "count-thinking1",
+    "format-thinking1"
+  ],
+  "scope": "short diagnostics only; not formal benchmark",
+  "current_case": "arithmetic-thinking1"
+}

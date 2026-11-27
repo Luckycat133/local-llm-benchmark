@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-08-31T07:45:22.359946+00:00",
+  "completed_at": "2026-08-31T08:55:39.477231+00:00",
+  "wall_seconds": 4217.122,
+  "sample_count": 835,
+  "first_effective_file_change_at": "2026-08-31T08:31:04.065724+00:00",
+  "final_changed_files": [
+    "index.html",
+    "src/audio.js",
+    "src/creatures.js",
+    "src/halls.js",
+    "src/main.js",
+    "src/player.js",
+    "src/style.css",
+    "src/ui.js"
+  ]
+}

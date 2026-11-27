@@ -1,0 +1,2 @@
+NAME                          ID              SIZE      MODIFIED     
+deepseek-v4-flash:q8          6c882b9b27f3    161 GB    6 hours ago     

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>梦境星球 · Dreaming Planet</title>
+  <script type="module" crossorigin src="/assets/index-C3Vm3dBE.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CelEJKo3.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+  <div id="vignette"></div>
+  <div id="ui">
+    <header class="panel">
+      <h1>梦境星球</h1>
+      <p class="sub">一颗漂浮在黑暗中、会做梦的孤独星球。它的梦由你的鼠标、停留与选择编织。</p>
+    </header>
+
+    <div id="status" class="panel">
+      <div id="state-line">清醒 · 它在黑暗中漂浮</div>
+      <div id="dream-desc">移动鼠标去刺激它，静止时它会慢慢入梦；也可以为它选择一颗梦境种子。</div>
+      <div id="depth"><div id="depth-bar"></div></div>
+      <div id="depth-label"><span>梦境压力 0%</span><span id="session-label">漂浮 0:00</span></div>
+      <button id="wake-btn">醒 来</button>
+    </div>
+
+    <div id="seeds">
+      <div class="seeds-title">梦境种子</div>
+      <div id="seed-row"></div>
+    </div>
+
+    <div id="dream-announce"></div>
+    <div id="audio-hint">点击任意处，唤醒这颗星球的声音</div>
+  </div>
+</div>
+</body>
+</html>

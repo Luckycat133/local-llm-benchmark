@@ -1,0 +1,23 @@
+{
+  "model": "qwen3.8-27b",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "video_url",
+          "video_url": {
+            "url": "file:///Users/Shared/projects/local-llm-benchmark/runs/qwen38-multimodal-assets-hard-v2-20260912/media/hard-video-01-crossing-occlusion.mp4"
+          }
+        },
+        {
+          "type": "text",
+          "text": "跟踪红色圆和蓝色方块，即使中途被灰色闸门遮挡。只返回 JSON，格式为{\"red\":{\"start\":...,\"end\":...,\"direction\":...},\"blue\":{\"start\":...,\"end\":...,\"direction\":...}}。"
+        }
+      ]
+    }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 256,
+  "stream": false
+}

@@ -1,0 +1,21 @@
+{
+  "case": "off-image-red",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 266,
+    "completion_tokens": 80,
+    "total_tokens": 346,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 76
+    }
+  },
+  "ttft_s": 6.83903800000553,
+  "wall_s": 6.885816291003721,
+  "content": "\n\nRED",
+  "reasoning": "",
+  "tool_calls": [],
+  "independent_answer_pass": true
+}

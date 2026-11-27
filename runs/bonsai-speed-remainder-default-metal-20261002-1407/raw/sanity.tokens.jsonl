@@ -1,0 +1,25 @@
+{"token": 1596, "text": "", "generation_tokens": 1, "finish_reason": null, "done": false}
+{"token": 1144, "text": "We", "generation_tokens": 2, "finish_reason": null, "done": false}
+{"token": 310, "text": " need", "generation_tokens": 3, "finish_reason": null, "done": false}
+{"token": 5707, "text": " to", "generation_tokens": 4, "finish_reason": null, "done": false}
+{"token": 310, "text": " respond", "generation_tokens": 5, "finish_reason": null, "done": false}
+{"token": 1156, "text": " to", "generation_tokens": 6, "finish_reason": null, "done": false}
+{"token": 25, "text": "", "generation_tokens": 7, "finish_reason": null, "done": false}
+{"token": 328, "text": " user:", "generation_tokens": 8, "finish_reason": null, "done": false}
+{"token": 5423, "text": "", "generation_tokens": 9, "finish_reason": null, "done": false}
+{"token": 6681, "text": " \"Return", "generation_tokens": 10, "finish_reason": null, "done": false}
+{"token": 82385, "text": " exactly", "generation_tokens": 11, "finish_reason": null, "done": false}
+{"token": 1149, "text": "", "generation_tokens": 12, "finish_reason": null, "done": false}
+{"token": 14235, "text": " READY.\"", "generation_tokens": 13, "finish_reason": null, "done": false}
+{"token": 1534, "text": " Need", "generation_tokens": 14, "finish_reason": null, "done": false}
+{"token": 6681, "text": " final", "generation_tokens": 15, "finish_reason": null, "done": false}
+{"token": 82385, "text": " exactly", "generation_tokens": 16, "finish_reason": null, "done": false}
+{"token": 13, "text": "", "generation_tokens": 17, "finish_reason": null, "done": false}
+{"token": 2233, "text": " READY.", "generation_tokens": 18, "finish_reason": null, "done": false}
+{"token": 4799, "text": " No", "generation_tokens": 19, "finish_reason": null, "done": false}
+{"token": 13, "text": "", "generation_tokens": 20, "finish_reason": null, "done": false}
+{"token": 198, "text": "", "generation_tokens": 21, "finish_reason": null, "done": false}
+{"token": 248069, "text": "", "generation_tokens": 22, "finish_reason": null, "done": false}
+{"token": 271, "text": "", "generation_tokens": 23, "finish_reason": null, "done": false}
+{"token": 44061, "text": "", "generation_tokens": 24, "finish_reason": null, "done": false}
+{"token": 248046, "text": " extra.\n</think>\n\nREADY", "generation_tokens": 25, "finish_reason": "stop", "done": true}

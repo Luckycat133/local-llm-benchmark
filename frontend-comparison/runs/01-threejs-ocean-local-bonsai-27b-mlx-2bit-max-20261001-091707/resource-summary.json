@@ -1,0 +1,10 @@
+{
+  "started_at": "2026-10-01T01:17:08.824732+00:00",
+  "completed_at": "2026-10-01T01:59:03.019519+00:00",
+  "wall_seconds": 2514.195,
+  "sample_count": 498,
+  "first_effective_file_change_at": "2026-10-01T01:52:34.354065+00:00",
+  "final_changed_files": [
+    "libs/three.min.js"
+  ]
+}

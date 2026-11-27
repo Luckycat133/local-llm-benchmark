@@ -1,0 +1,284 @@
+2026-10-01 20:43:40,756 - WARNING - Bonsai prompt-only base-model alias enabled; weight identity unchanged
+2026-10-01 20:43:40,959 - WARNING - Long-KV vector attention workaround enabled: threshold=61440 query_step<=4; full context preserved
+2026-10-01 20:43:40,960 - WARNING - APC internal unmasked text embedding hash workaround enabled; media/external embeddings unchanged
+2026-10-01 20:43:40,961 - WARNING - Opt-in image APC fix enabled; image/model/tenant identity retained; no video/audio workaround
+INFO:     Started server process [89455]
+INFO:     Waiting for application startup.
+2026-10-01 20:43:40,977 - INFO - Pre-loading language model: /Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local
+2026-10-01 20:43:40,979 - INFO - APC enabled (block_size=16, num_blocks=2048, hash=fast, disk=False)
+2026-10-01 20:43:40,980 - INFO - Loading model: /Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local
+2026-10-01 20:43:43,179 - INFO - Model and processor loaded successfully.
+2026-10-01 20:43:43,180 - INFO - APC self-check ok mode=exact schema=v1 layers=64 types=[ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache] caps=[checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable]
+2026-10-01 20:43:43,180 - INFO - APC_TRACE self_check ok=True mode=exact schema_version=1 layers=64 unsupported=0 kv_bits=None
+2026-10-01 20:43:43,180 - INFO - Language model ready, continuous batching enabled.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50902 - "GET /health HTTP/1.1" 200 OK
+2026-10-01 20:43:43,471 - INFO - Request started: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False in_flight=1
+2026-10-01 20:43:43,479 - INFO - Bonsai context envelope: prompt=8066 requested_output=64 allowed_output=64 thinking_budget=None
+2026-10-01 20:43:43,480 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=64, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=None, presence_context_size=20, frequency_penalty=None, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort=None, thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=True, logits_processors=None, tenant_id=None)
+2026-10-01 20:43:43,489 - INFO - Generation queued: request=71a961eed0 prompt_tokens=8066 max_tokens=64 images=0 audio=0 videos=0
+2026-10-01 20:43:43,489 - INFO - Prefill started: request=71a961eed0 backend=continuous_batching prompt_tokens=8066 images=0 audio=0 videos=0
+2026-10-01 20:43:43,492 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-01 20:43:44,572 - INFO - Prefill progress: request=71a961eed0 tokens=256/8066 (3.2%)
+2026-10-01 20:43:45,556 - INFO - Prefill progress: request=71a961eed0 tokens=512/8066 (6.3%)
+2026-10-01 20:43:46,531 - INFO - Prefill progress: request=71a961eed0 tokens=768/8066 (9.5%)
+2026-10-01 20:43:47,375 - INFO - Prefill progress: request=71a961eed0 tokens=1024/8066 (12.7%)
+2026-10-01 20:43:48,187 - INFO - Prefill progress: request=71a961eed0 tokens=1280/8066 (15.9%)
+2026-10-01 20:43:49,005 - INFO - Prefill progress: request=71a961eed0 tokens=1536/8066 (19.0%)
+2026-10-01 20:43:49,822 - INFO - Prefill progress: request=71a961eed0 tokens=1792/8066 (22.2%)
+2026-10-01 20:43:50,645 - INFO - Prefill progress: request=71a961eed0 tokens=2048/8066 (25.4%)
+2026-10-01 20:43:51,471 - INFO - Prefill progress: request=71a961eed0 tokens=2304/8066 (28.6%)
+2026-10-01 20:43:52,296 - INFO - Prefill progress: request=71a961eed0 tokens=2560/8066 (31.7%)
+2026-10-01 20:43:53,125 - INFO - Prefill progress: request=71a961eed0 tokens=2816/8066 (34.9%)
+2026-10-01 20:43:53,957 - INFO - Prefill progress: request=71a961eed0 tokens=3072/8066 (38.1%)
+2026-10-01 20:43:54,789 - INFO - Prefill progress: request=71a961eed0 tokens=3328/8066 (41.3%)
+2026-10-01 20:43:55,625 - INFO - Prefill progress: request=71a961eed0 tokens=3584/8066 (44.4%)
+2026-10-01 20:43:56,463 - INFO - Prefill progress: request=71a961eed0 tokens=3840/8066 (47.6%)
+2026-10-01 20:43:57,307 - INFO - Prefill progress: request=71a961eed0 tokens=4096/8066 (50.8%)
+2026-10-01 20:43:58,157 - INFO - Prefill progress: request=71a961eed0 tokens=4352/8066 (54.0%)
+2026-10-01 20:43:59,007 - INFO - Prefill progress: request=71a961eed0 tokens=4608/8066 (57.1%)
+2026-10-01 20:43:59,861 - INFO - Prefill progress: request=71a961eed0 tokens=4864/8066 (60.3%)
+2026-10-01 20:44:00,721 - INFO - Prefill progress: request=71a961eed0 tokens=5120/8066 (63.5%)
+2026-10-01 20:44:01,580 - INFO - Prefill progress: request=71a961eed0 tokens=5376/8066 (66.7%)
+2026-10-01 20:44:02,437 - INFO - Prefill progress: request=71a961eed0 tokens=5632/8066 (69.8%)
+2026-10-01 20:44:03,297 - INFO - Prefill progress: request=71a961eed0 tokens=5888/8066 (73.0%)
+2026-10-01 20:44:04,160 - INFO - Prefill progress: request=71a961eed0 tokens=6144/8066 (76.2%)
+2026-10-01 20:44:05,026 - INFO - Prefill progress: request=71a961eed0 tokens=6400/8066 (79.3%)
+2026-10-01 20:44:05,893 - INFO - Prefill progress: request=71a961eed0 tokens=6656/8066 (82.5%)
+2026-10-01 20:44:06,765 - INFO - Prefill progress: request=71a961eed0 tokens=6912/8066 (85.7%)
+2026-10-01 20:44:07,640 - INFO - Prefill progress: request=71a961eed0 tokens=7168/8066 (88.9%)
+2026-10-01 20:44:08,516 - INFO - Prefill progress: request=71a961eed0 tokens=7424/8066 (92.0%)
+2026-10-01 20:44:09,395 - INFO - Prefill progress: request=71a961eed0 tokens=7680/8066 (95.2%)
+2026-10-01 20:44:10,278 - INFO - Prefill progress: request=71a961eed0 tokens=7936/8066 (98.4%)
+2026-10-01 20:44:10,855 - INFO - APC_TRACE store mode=exact ok=True token_len=8050 layers=64
+2026-10-01 20:44:10,863 - INFO - Prefill progress: request=71a961eed0 tokens=8050/8066 (99.8%)
+2026-10-01 20:44:11,139 - INFO - APC_TRACE store mode=exact ok=True token_len=8066 layers=64
+2026-10-01 20:44:11,143 - INFO - Prefill completed: request=71a961eed0 prompt_tokens=8066 cached_tokens=0 elapsed=27.640s rate=291.8 tok/s
+2026-10-01 20:44:11,241 - INFO - Decode started: request=71a961eed0 time_to_first_token=27.761s
+2026-10-01 20:44:12,005 - INFO - Decode progress: request=71a961eed0 generated_tokens=10 elapsed=0.764s rate=11.6 tok/s
+2026-10-01 20:44:12,873 - INFO - Decode progress: request=71a961eed0 generated_tokens=20 elapsed=1.632s rate=11.2 tok/s
+2026-10-01 20:44:13,741 - INFO - Decode progress: request=71a961eed0 generated_tokens=30 elapsed=2.500s rate=11.1 tok/s
+2026-10-01 20:44:14,612 - INFO - Decode progress: request=71a961eed0 generated_tokens=40 elapsed=3.371s rate=11.3 tok/s
+2026-10-01 20:44:14,872 - INFO - Decode completed: request=71a961eed0 generated_tokens=43 elapsed=3.631s rate=11.6 tok/s finish_reason=stop
+2026-10-01 20:44:14,900 - INFO - Request completed: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False backend=continuous_batching prompt_tokens=8066 generated_tokens=43 elapsed=31.457s prefill=291.8 tok/s decode=11.8 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:50903 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-01 20:44:14,904 - INFO - Request started: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False in_flight=1
+2026-10-01 20:44:14,913 - INFO - Bonsai context envelope: prompt=8085 requested_output=64 allowed_output=64 thinking_budget=None
+2026-10-01 20:44:14,913 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=64, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=None, presence_context_size=20, frequency_penalty=None, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort=None, thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=True, logits_processors=None, tenant_id=None)
+2026-10-01 20:44:14,921 - INFO - Generation queued: request=11d4f24e0 prompt_tokens=8085 max_tokens=64 images=0 audio=0 videos=0
+2026-10-01 20:44:14,922 - INFO - Prefill started: request=11d4f24e0 backend=continuous_batching prompt_tokens=8085 images=0 audio=0 videos=0
+2026-10-01 20:44:14,924 - INFO - APC hash fix: internal pure-text embedding salt omitted; token prefix and model/tenant identity retained
+2026-10-01 20:44:15,226 - INFO - APC_TRACE store mode=exact ok=True token_len=8069 layers=64
+2026-10-01 20:44:15,237 - INFO - Prefill progress: request=11d4f24e0 tokens=8069/8085 (99.8%)
+2026-10-01 20:44:15,524 - INFO - APC_TRACE store mode=exact ok=True token_len=8085 layers=64
+2026-10-01 20:44:15,536 - INFO - Prefill completed: request=11d4f24e0 prompt_tokens=8085 cached_tokens=8050 elapsed=0.581s rate=13922.5 tok/s
+2026-10-01 20:44:15,660 - INFO - Decode started: request=11d4f24e0 time_to_first_token=0.747s
+2026-10-01 20:44:16,602 - INFO - Decode progress: request=11d4f24e0 generated_tokens=10 elapsed=0.941s rate=9.8 tok/s
+2026-10-01 20:44:17,644 - INFO - Decode progress: request=11d4f24e0 generated_tokens=20 elapsed=1.983s rate=10.0 tok/s
+2026-10-01 20:44:18,684 - INFO - Decode progress: request=11d4f24e0 generated_tokens=30 elapsed=3.024s rate=9.9 tok/s
+2026-10-01 20:44:19,101 - INFO - Decode completed: request=11d4f24e0 generated_tokens=34 elapsed=3.441s rate=9.6 tok/s finish_reason=stop
+2026-10-01 20:44:19,161 - INFO - Request completed: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False backend=continuous_batching prompt_tokens=8085 generated_tokens=34 elapsed=4.257s prefill=13922.5 tok/s decode=9.9 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:50952 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-01 20:44:19,183 - INFO - Request started: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False in_flight=1
+2026-10-01 20:44:19,199 - INFO - Bonsai context envelope: prompt=8137 requested_output=2048 allowed_output=2048 thinking_budget=None
+2026-10-01 20:44:19,199 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=2048, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=None, presence_context_size=20, frequency_penalty=None, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort=None, thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=True, logits_processors=None, tenant_id=None)
+2026-10-01 20:44:19,208 - INFO - Generation queued: request=71a9d73a70 prompt_tokens=8137 max_tokens=2048 images=1 audio=0 videos=0
+2026-10-01 20:44:19,209 - INFO - Prefill started: request=71a9d73a70 backend=continuous_batching prompt_tokens=8137 images=1 audio=0 videos=0
+2026-10-01 20:44:19,273 - INFO - APC image hash fix: internal embedding salt omitted; independent image identity retained
+2026-10-01 20:44:19,274 - INFO - APC image identity: image_hash=-2091100558643264829 semantic_hash=-2091100558643264829
+2026-10-01 20:44:19,274 - INFO - APC image identity: image_hash=-2091100558643264829 semantic_hash=-2091100558643264829
+2026-10-01 20:44:20,093 - INFO - Prefill progress: request=71a9d73a70 tokens=256/8137 (3.1%)
+2026-10-01 20:44:20,904 - INFO - Prefill progress: request=71a9d73a70 tokens=512/8137 (6.3%)
+2026-10-01 20:44:21,714 - INFO - Prefill progress: request=71a9d73a70 tokens=768/8137 (9.4%)
+2026-10-01 20:44:22,531 - INFO - Prefill progress: request=71a9d73a70 tokens=1024/8137 (12.6%)
+2026-10-01 20:44:23,347 - INFO - Prefill progress: request=71a9d73a70 tokens=1280/8137 (15.7%)
+2026-10-01 20:44:24,163 - INFO - Prefill progress: request=71a9d73a70 tokens=1536/8137 (18.9%)
+2026-10-01 20:44:24,983 - INFO - Prefill progress: request=71a9d73a70 tokens=1792/8137 (22.0%)
+2026-10-01 20:44:25,803 - INFO - Prefill progress: request=71a9d73a70 tokens=2048/8137 (25.2%)
+2026-10-01 20:44:26,625 - INFO - Prefill progress: request=71a9d73a70 tokens=2304/8137 (28.3%)
+2026-10-01 20:44:27,448 - INFO - Prefill progress: request=71a9d73a70 tokens=2560/8137 (31.5%)
+2026-10-01 20:44:28,280 - INFO - Prefill progress: request=71a9d73a70 tokens=2816/8137 (34.6%)
+2026-10-01 20:44:29,113 - INFO - Prefill progress: request=71a9d73a70 tokens=3072/8137 (37.8%)
+2026-10-01 20:44:29,951 - INFO - Prefill progress: request=71a9d73a70 tokens=3328/8137 (40.9%)
+2026-10-01 20:44:30,789 - INFO - Prefill progress: request=71a9d73a70 tokens=3584/8137 (44.0%)
+2026-10-01 20:44:31,627 - INFO - Prefill progress: request=71a9d73a70 tokens=3840/8137 (47.2%)
+2026-10-01 20:44:32,468 - INFO - Prefill progress: request=71a9d73a70 tokens=4096/8137 (50.3%)
+2026-10-01 20:44:33,308 - INFO - Prefill progress: request=71a9d73a70 tokens=4352/8137 (53.5%)
+2026-10-01 20:44:34,155 - INFO - Prefill progress: request=71a9d73a70 tokens=4608/8137 (56.6%)
+2026-10-01 20:44:35,006 - INFO - Prefill progress: request=71a9d73a70 tokens=4864/8137 (59.8%)
+2026-10-01 20:44:36,134 - INFO - Prefill progress: request=71a9d73a70 tokens=5120/8137 (62.9%)
+2026-10-01 20:44:37,764 - INFO - Prefill progress: request=71a9d73a70 tokens=5376/8137 (66.1%)
+2026-10-01 20:44:39,477 - INFO - Prefill progress: request=71a9d73a70 tokens=5632/8137 (69.2%)
+2026-10-01 20:44:41,199 - INFO - Prefill progress: request=71a9d73a70 tokens=5888/8137 (72.4%)
+2026-10-01 20:44:42,925 - INFO - Prefill progress: request=71a9d73a70 tokens=6144/8137 (75.5%)
+2026-10-01 20:44:44,432 - INFO - Prefill progress: request=71a9d73a70 tokens=6400/8137 (78.7%)
+2026-10-01 20:44:45,403 - INFO - Prefill progress: request=71a9d73a70 tokens=6656/8137 (81.8%)
+2026-10-01 20:44:46,377 - INFO - Prefill progress: request=71a9d73a70 tokens=6912/8137 (84.9%)
+2026-10-01 20:44:47,359 - INFO - Prefill progress: request=71a9d73a70 tokens=7168/8137 (88.1%)
+2026-10-01 20:44:48,334 - INFO - Prefill progress: request=71a9d73a70 tokens=7424/8137 (91.2%)
+2026-10-01 20:44:49,312 - INFO - Prefill progress: request=71a9d73a70 tokens=7680/8137 (94.4%)
+2026-10-01 20:44:50,304 - INFO - Prefill progress: request=71a9d73a70 tokens=7936/8137 (97.5%)
+2026-10-01 20:44:51,171 - INFO - APC_TRACE store mode=exact ok=True token_len=8121 layers=64
+2026-10-01 20:44:51,184 - INFO - Prefill progress: request=71a9d73a70 tokens=8121/8137 (99.8%)
+2026-10-01 20:44:51,482 - INFO - APC_TRACE store mode=exact ok=True token_len=8137 layers=64
+2026-10-01 20:44:51,489 - INFO - Prefill completed: request=71a9d73a70 prompt_tokens=8137 cached_tokens=0 elapsed=32.196s rate=252.7 tok/s
+2026-10-01 20:44:51,602 - INFO - Decode started: request=71a9d73a70 time_to_first_token=32.398s
+2026-10-01 20:44:52,556 - INFO - Decode progress: request=71a9d73a70 generated_tokens=10 elapsed=0.954s rate=9.5 tok/s
+2026-10-01 20:44:53,485 - INFO - Decode progress: request=71a9d73a70 generated_tokens=20 elapsed=1.882s rate=11.4 tok/s
+2026-10-01 20:44:54,536 - INFO - Decode progress: request=71a9d73a70 generated_tokens=30 elapsed=2.934s rate=10.0 tok/s
+2026-10-01 20:44:55,420 - INFO - Decode progress: request=71a9d73a70 generated_tokens=40 elapsed=3.817s rate=11.4 tok/s
+2026-10-01 20:44:58,008 - INFO - Decode progress: request=71a9d73a70 generated_tokens=50 elapsed=6.406s rate=4.0 tok/s
+2026-10-01 20:44:59,397 - INFO - Decode completed: request=71a9d73a70 generated_tokens=55 elapsed=7.794s rate=6.9 tok/s finish_reason=stop
+2026-10-01 20:44:59,435 - INFO - Request completed: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False backend=continuous_batching prompt_tokens=8137 generated_tokens=55 elapsed=40.246s prefill=252.7 tok/s decode=7.1 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:50971 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-01 20:44:59,440 - INFO - Request started: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False in_flight=1
+2026-10-01 20:44:59,451 - INFO - Bonsai context envelope: prompt=8167 requested_output=2048 allowed_output=2048 thinking_budget=None
+2026-10-01 20:44:59,451 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=2048, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=None, presence_context_size=20, frequency_penalty=None, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort=None, thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=True, logits_processors=None, tenant_id=None)
+2026-10-01 20:44:59,461 - INFO - Generation queued: request=11d4f1eb0 prompt_tokens=8167 max_tokens=2048 images=1 audio=0 videos=0
+2026-10-01 20:44:59,461 - INFO - Prefill started: request=11d4f1eb0 backend=continuous_batching prompt_tokens=8167 images=1 audio=0 videos=0
+2026-10-01 20:44:59,488 - INFO - APC image hash fix: internal embedding salt omitted; independent image identity retained
+2026-10-01 20:44:59,488 - INFO - APC image identity: image_hash=-2091100558643264829 semantic_hash=-2091100558643264829
+2026-10-01 20:45:00,179 - INFO - APC_TRACE store mode=exact ok=True token_len=8151 layers=64
+2026-10-01 20:45:00,190 - INFO - Prefill progress: request=11d4f1eb0 tokens=8151/8167 (99.8%)
+2026-10-01 20:45:00,743 - INFO - APC_TRACE store mode=exact ok=True token_len=8167 layers=64
+2026-10-01 20:45:00,754 - INFO - Prefill completed: request=11d4f1eb0 prompt_tokens=8167 cached_tokens=8121 elapsed=1.227s rate=6656.5 tok/s
+2026-10-01 20:45:01,065 - INFO - Decode started: request=11d4f1eb0 time_to_first_token=1.614s
+2026-10-01 20:45:03,915 - INFO - Decode progress: request=11d4f1eb0 generated_tokens=10 elapsed=2.850s rate=3.5 tok/s
+2026-10-01 20:45:05,877 - INFO - Decode progress: request=11d4f1eb0 generated_tokens=20 elapsed=4.812s rate=8.5 tok/s
+2026-10-01 20:45:07,098 - INFO - Decode progress: request=11d4f1eb0 generated_tokens=30 elapsed=6.033s rate=8.5 tok/s
+2026-10-01 20:45:08,343 - INFO - Decode progress: request=11d4f1eb0 generated_tokens=40 elapsed=7.278s rate=8.2 tok/s
+2026-10-01 20:45:09,621 - INFO - Decode progress: request=11d4f1eb0 generated_tokens=50 elapsed=8.556s rate=6.5 tok/s
+2026-10-01 20:45:10,367 - INFO - Decode completed: request=11d4f1eb0 generated_tokens=57 elapsed=9.302s rate=6.0 tok/s finish_reason=stop
+2026-10-01 20:45:10,402 - INFO - Request completed: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False backend=continuous_batching prompt_tokens=8167 generated_tokens=57 elapsed=10.963s prefill=6656.5 tok/s decode=6.1 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:51001 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-01 20:45:10,406 - INFO - Request started: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False in_flight=1
+2026-10-01 20:45:10,417 - INFO - Bonsai context envelope: prompt=8137 requested_output=2048 allowed_output=2048 thinking_budget=None
+2026-10-01 20:45:10,417 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=2048, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=None, presence_context_size=20, frequency_penalty=None, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort=None, thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=True, logits_processors=None, tenant_id=None)
+2026-10-01 20:45:10,427 - INFO - Generation queued: request=71a95cade0 prompt_tokens=8137 max_tokens=2048 images=1 audio=0 videos=0
+2026-10-01 20:45:10,428 - INFO - Prefill started: request=71a95cade0 backend=continuous_batching prompt_tokens=8137 images=1 audio=0 videos=0
+2026-10-01 20:45:10,489 - INFO - APC image hash fix: internal embedding salt omitted; independent image identity retained
+2026-10-01 20:45:10,489 - INFO - APC image identity: image_hash=4128569167953097091 semantic_hash=4128569167953097091
+2026-10-01 20:45:10,490 - INFO - APC image identity: image_hash=4128569167953097091 semantic_hash=4128569167953097091
+2026-10-01 20:45:11,953 - INFO - Prefill progress: request=71a95cade0 tokens=256/8137 (3.1%)
+2026-10-01 20:45:13,515 - INFO - Prefill progress: request=71a95cade0 tokens=512/8137 (6.3%)
+2026-10-01 20:45:15,084 - INFO - Prefill progress: request=71a95cade0 tokens=768/8137 (9.4%)
+2026-10-01 20:45:16,734 - INFO - Prefill progress: request=71a95cade0 tokens=1024/8137 (12.6%)
+2026-10-01 20:45:18,355 - INFO - Prefill progress: request=71a95cade0 tokens=1280/8137 (15.7%)
+2026-10-01 20:45:20,024 - INFO - Prefill progress: request=71a95cade0 tokens=1536/8137 (18.9%)
+2026-10-01 20:45:21,702 - INFO - Prefill progress: request=71a95cade0 tokens=1792/8137 (22.0%)
+2026-10-01 20:45:23,560 - INFO - Prefill progress: request=71a95cade0 tokens=2048/8137 (25.2%)
+2026-10-01 20:45:25,050 - INFO - Prefill progress: request=71a95cade0 tokens=2304/8137 (28.3%)
+2026-10-01 20:45:25,975 - INFO - Prefill progress: request=71a95cade0 tokens=2560/8137 (31.5%)
+2026-10-01 20:45:26,915 - INFO - Prefill progress: request=71a95cade0 tokens=2816/8137 (34.6%)
+2026-10-01 20:45:27,854 - INFO - Prefill progress: request=71a95cade0 tokens=3072/8137 (37.8%)
+2026-10-01 20:45:28,802 - INFO - Prefill progress: request=71a95cade0 tokens=3328/8137 (40.9%)
+2026-10-01 20:45:29,684 - INFO - Prefill progress: request=71a95cade0 tokens=3584/8137 (44.0%)
+2026-10-01 20:45:30,525 - INFO - Prefill progress: request=71a95cade0 tokens=3840/8137 (47.2%)
+2026-10-01 20:45:32,026 - INFO - Prefill progress: request=71a95cade0 tokens=4096/8137 (50.3%)
+2026-10-01 20:45:33,328 - INFO - Prefill progress: request=71a95cade0 tokens=4352/8137 (53.5%)
+2026-10-01 20:45:34,270 - INFO - Prefill progress: request=71a95cade0 tokens=4608/8137 (56.6%)
+2026-10-01 20:45:35,224 - INFO - Prefill progress: request=71a95cade0 tokens=4864/8137 (59.8%)
+2026-10-01 20:45:36,171 - INFO - Prefill progress: request=71a95cade0 tokens=5120/8137 (62.9%)
+2026-10-01 20:45:37,129 - INFO - Prefill progress: request=71a95cade0 tokens=5376/8137 (66.1%)
+2026-10-01 20:45:38,081 - INFO - Prefill progress: request=71a95cade0 tokens=5632/8137 (69.2%)
+2026-10-01 20:45:39,041 - INFO - Prefill progress: request=71a95cade0 tokens=5888/8137 (72.4%)
+2026-10-01 20:45:40,010 - INFO - Prefill progress: request=71a95cade0 tokens=6144/8137 (75.5%)
+2026-10-01 20:45:40,974 - INFO - Prefill progress: request=71a95cade0 tokens=6400/8137 (78.7%)
+2026-10-01 20:45:41,938 - INFO - Prefill progress: request=71a95cade0 tokens=6656/8137 (81.8%)
+2026-10-01 20:45:42,900 - INFO - Prefill progress: request=71a95cade0 tokens=6912/8137 (84.9%)
+2026-10-01 20:45:43,870 - INFO - Prefill progress: request=71a95cade0 tokens=7168/8137 (88.1%)
+2026-10-01 20:45:44,839 - INFO - Prefill progress: request=71a95cade0 tokens=7424/8137 (91.2%)
+2026-10-01 20:45:45,810 - INFO - Prefill progress: request=71a95cade0 tokens=7680/8137 (94.4%)
+2026-10-01 20:45:46,790 - INFO - Prefill progress: request=71a95cade0 tokens=7936/8137 (97.5%)
+2026-10-01 20:45:47,656 - INFO - APC_TRACE store mode=exact ok=True token_len=8121 layers=64
+2026-10-01 20:45:47,670 - INFO - Prefill progress: request=71a95cade0 tokens=8121/8137 (99.8%)
+2026-10-01 20:45:47,959 - INFO - APC_TRACE store mode=exact ok=True token_len=8137 layers=64
+2026-10-01 20:45:47,967 - INFO - Prefill completed: request=71a95cade0 prompt_tokens=8137 cached_tokens=0 elapsed=37.460s rate=217.2 tok/s
+2026-10-01 20:45:48,080 - INFO - Decode started: request=71a95cade0 time_to_first_token=37.661s
+2026-10-01 20:45:49,043 - INFO - Decode progress: request=71a95cade0 generated_tokens=10 elapsed=0.963s rate=9.5 tok/s
+2026-10-01 20:45:50,111 - INFO - Decode progress: request=71a95cade0 generated_tokens=20 elapsed=2.031s rate=9.3 tok/s
+2026-10-01 20:45:51,178 - INFO - Decode progress: request=71a95cade0 generated_tokens=30 elapsed=3.099s rate=9.3 tok/s
+2026-10-01 20:45:52,236 - INFO - Decode progress: request=71a95cade0 generated_tokens=40 elapsed=4.156s rate=9.5 tok/s
+2026-10-01 20:45:53,321 - INFO - Decode progress: request=71a95cade0 generated_tokens=50 elapsed=5.242s rate=9.0 tok/s
+2026-10-01 20:45:54,436 - INFO - Decode progress: request=71a95cade0 generated_tokens=60 elapsed=6.357s rate=9.3 tok/s
+2026-10-01 20:45:54,879 - INFO - Decode completed: request=71a95cade0 generated_tokens=64 elapsed=6.800s rate=9.3 tok/s finish_reason=stop
+2026-10-01 20:45:54,918 - INFO - Request completed: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False backend=continuous_batching prompt_tokens=8137 generated_tokens=64 elapsed=44.513s prefill=217.2 tok/s decode=9.4 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:51004 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-10-01 20:45:54,923 - INFO - Request started: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False in_flight=1
+2026-10-01 20:45:54,934 - INFO - Bonsai context envelope: prompt=8167 requested_output=2048 allowed_output=2048 thinking_budget=None
+2026-10-01 20:45:54,934 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=2048, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=None, presence_context_size=20, frequency_penalty=None, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort=None, thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=True, logits_processors=None, tenant_id=None)
+2026-10-01 20:45:54,944 - INFO - Generation queued: request=71a95c8830 prompt_tokens=8167 max_tokens=2048 images=1 audio=0 videos=0
+2026-10-01 20:45:54,945 - INFO - Prefill started: request=71a95c8830 backend=continuous_batching prompt_tokens=8167 images=1 audio=0 videos=0
+2026-10-01 20:45:54,965 - INFO - APC image hash fix: internal embedding salt omitted; independent image identity retained
+2026-10-01 20:45:54,965 - INFO - APC image identity: image_hash=4128569167953097091 semantic_hash=4128569167953097091
+2026-10-01 20:45:55,334 - INFO - APC_TRACE store mode=exact ok=True token_len=8151 layers=64
+2026-10-01 20:45:55,348 - INFO - Prefill progress: request=71a95c8830 tokens=8151/8167 (99.8%)
+2026-10-01 20:45:55,678 - INFO - APC_TRACE store mode=exact ok=True token_len=8167 layers=64
+2026-10-01 20:45:55,690 - INFO - Prefill completed: request=71a95c8830 prompt_tokens=8167 cached_tokens=8121 elapsed=0.671s rate=12168.1 tok/s
+2026-10-01 20:45:55,841 - INFO - Decode started: request=71a95c8830 time_to_first_token=0.907s
+2026-10-01 20:45:56,998 - INFO - Decode progress: request=71a95c8830 generated_tokens=10 elapsed=1.158s rate=8.1 tok/s
+2026-10-01 20:45:58,291 - INFO - Decode progress: request=71a95c8830 generated_tokens=20 elapsed=2.450s rate=8.7 tok/s
+2026-10-01 20:45:59,373 - INFO - Decode progress: request=71a95c8830 generated_tokens=30 elapsed=3.533s rate=9.6 tok/s
+2026-10-01 20:46:00,466 - INFO - Decode progress: request=71a95c8830 generated_tokens=40 elapsed=4.625s rate=9.8 tok/s
+2026-10-01 20:46:01,552 - INFO - Decode progress: request=71a95c8830 generated_tokens=50 elapsed=5.711s rate=6.6 tok/s
+2026-10-01 20:46:02,303 - INFO - Decode completed: request=71a95c8830 generated_tokens=57 elapsed=6.462s rate=8.7 tok/s finish_reason=stop
+2026-10-01 20:46:02,338 - INFO - Request completed: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False backend=continuous_batching prompt_tokens=8167 generated_tokens=57 elapsed=7.416s prefill=12168.1 tok/s decode=8.8 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:51055 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51062 - "POST /v1/cache/reset HTTP/1.1" 200 OK
+2026-10-01 20:46:02,344 - INFO - Request started: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False in_flight=1
+2026-10-01 20:46:02,355 - INFO - Bonsai context envelope: prompt=8167 requested_output=2048 allowed_output=2048 thinking_budget=None
+2026-10-01 20:46:02,355 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=2048, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=None, presence_context_size=20, frequency_penalty=None, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort=None, thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=True, logits_processors=None, tenant_id=None)
+2026-10-01 20:46:02,365 - INFO - Generation queued: request=11d4f2630 prompt_tokens=8167 max_tokens=2048 images=1 audio=0 videos=0
+2026-10-01 20:46:02,366 - INFO - Prefill started: request=11d4f2630 backend=continuous_batching prompt_tokens=8167 images=1 audio=0 videos=0
+2026-10-01 20:46:02,383 - INFO - APC image hash fix: internal embedding salt omitted; independent image identity retained
+2026-10-01 20:46:02,384 - INFO - APC image identity: image_hash=-2091100558643264829 semantic_hash=-2091100558643264829
+2026-10-01 20:46:02,384 - INFO - APC image identity: image_hash=-2091100558643264829 semantic_hash=-2091100558643264829
+2026-10-01 20:46:03,206 - INFO - Prefill progress: request=11d4f2630 tokens=256/8167 (3.1%)
+2026-10-01 20:46:04,020 - INFO - Prefill progress: request=11d4f2630 tokens=512/8167 (6.3%)
+2026-10-01 20:46:04,833 - INFO - Prefill progress: request=11d4f2630 tokens=768/8167 (9.4%)
+2026-10-01 20:46:05,646 - INFO - Prefill progress: request=11d4f2630 tokens=1024/8167 (12.5%)
+2026-10-01 20:46:06,459 - INFO - Prefill progress: request=11d4f2630 tokens=1280/8167 (15.7%)
+2026-10-01 20:46:07,276 - INFO - Prefill progress: request=11d4f2630 tokens=1536/8167 (18.8%)
+2026-10-01 20:46:08,097 - INFO - Prefill progress: request=11d4f2630 tokens=1792/8167 (21.9%)
+2026-10-01 20:46:08,917 - INFO - Prefill progress: request=11d4f2630 tokens=2048/8167 (25.1%)
+2026-10-01 20:46:09,742 - INFO - Prefill progress: request=11d4f2630 tokens=2304/8167 (28.2%)
+2026-10-01 20:46:10,564 - INFO - Prefill progress: request=11d4f2630 tokens=2560/8167 (31.3%)
+2026-10-01 20:46:11,392 - INFO - Prefill progress: request=11d4f2630 tokens=2816/8167 (34.5%)
+2026-10-01 20:46:12,224 - INFO - Prefill progress: request=11d4f2630 tokens=3072/8167 (37.6%)
+2026-10-01 20:46:13,058 - INFO - Prefill progress: request=11d4f2630 tokens=3328/8167 (40.7%)
+2026-10-01 20:46:13,891 - INFO - Prefill progress: request=11d4f2630 tokens=3584/8167 (43.9%)
+2026-10-01 20:46:14,728 - INFO - Prefill progress: request=11d4f2630 tokens=3840/8167 (47.0%)
+2026-10-01 20:46:15,568 - INFO - Prefill progress: request=11d4f2630 tokens=4096/8167 (50.2%)
+2026-10-01 20:46:16,409 - INFO - Prefill progress: request=11d4f2630 tokens=4352/8167 (53.3%)
+2026-10-01 20:46:17,259 - INFO - Prefill progress: request=11d4f2630 tokens=4608/8167 (56.4%)
+2026-10-01 20:46:18,110 - INFO - Prefill progress: request=11d4f2630 tokens=4864/8167 (59.6%)
+2026-10-01 20:46:18,964 - INFO - Prefill progress: request=11d4f2630 tokens=5120/8167 (62.7%)
+2026-10-01 20:46:19,819 - INFO - Prefill progress: request=11d4f2630 tokens=5376/8167 (65.8%)
+2026-10-01 20:46:20,811 - INFO - Prefill progress: request=11d4f2630 tokens=5632/8167 (69.0%)
+2026-10-01 20:46:22,464 - INFO - Prefill progress: request=11d4f2630 tokens=5888/8167 (72.1%)
+2026-10-01 20:46:23,980 - INFO - Prefill progress: request=11d4f2630 tokens=6144/8167 (75.2%)
+2026-10-01 20:46:25,011 - INFO - Prefill progress: request=11d4f2630 tokens=6400/8167 (78.4%)
+2026-10-01 20:46:25,947 - INFO - Prefill progress: request=11d4f2630 tokens=6656/8167 (81.5%)
+2026-10-01 20:46:26,843 - INFO - Prefill progress: request=11d4f2630 tokens=6912/8167 (84.6%)
+2026-10-01 20:46:27,723 - INFO - Prefill progress: request=11d4f2630 tokens=7168/8167 (87.8%)
+2026-10-01 20:46:29,029 - INFO - Prefill progress: request=11d4f2630 tokens=7424/8167 (90.9%)
+2026-10-01 20:46:30,149 - INFO - Prefill progress: request=11d4f2630 tokens=7680/8167 (94.0%)
+2026-10-01 20:46:31,045 - INFO - Prefill progress: request=11d4f2630 tokens=7936/8167 (97.2%)
+2026-10-01 20:46:31,924 - INFO - APC_TRACE store mode=exact ok=True token_len=8151 layers=64
+2026-10-01 20:46:31,932 - INFO - Prefill progress: request=11d4f2630 tokens=8151/8167 (99.8%)
+2026-10-01 20:46:32,184 - INFO - APC_TRACE store mode=exact ok=True token_len=8167 layers=64
+2026-10-01 20:46:32,187 - INFO - Prefill completed: request=11d4f2630 prompt_tokens=8167 cached_tokens=0 elapsed=29.794s rate=274.1 tok/s
+2026-10-01 20:46:32,280 - INFO - Decode started: request=11d4f2630 time_to_first_token=29.925s
+2026-10-01 20:46:33,066 - INFO - Decode progress: request=11d4f2630 generated_tokens=10 elapsed=0.786s rate=11.5 tok/s
+2026-10-01 20:46:34,794 - INFO - Decode progress: request=11d4f2630 generated_tokens=20 elapsed=2.514s rate=9.5 tok/s
+2026-10-01 20:46:35,769 - INFO - Decode progress: request=11d4f2630 generated_tokens=30 elapsed=3.489s rate=10.8 tok/s
+2026-10-01 20:46:36,672 - INFO - Decode progress: request=11d4f2630 generated_tokens=40 elapsed=4.392s rate=11.0 tok/s
+2026-10-01 20:46:37,563 - INFO - Decode progress: request=11d4f2630 generated_tokens=50 elapsed=5.283s rate=10.5 tok/s
+2026-10-01 20:46:38,187 - INFO - Decode completed: request=11d4f2630 generated_tokens=57 elapsed=5.907s rate=9.5 tok/s finish_reason=stop
+2026-10-01 20:46:38,214 - INFO - Request completed: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False backend=continuous_batching prompt_tokens=8167 generated_tokens=57 elapsed=35.871s prefill=274.1 tok/s decode=9.6 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:51063 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [89455]

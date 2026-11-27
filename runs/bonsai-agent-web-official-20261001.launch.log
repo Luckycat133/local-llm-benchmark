@@ -1,0 +1,2 @@
+{"task": "01-threejs-ocean", "exit_code": 0, "run_paths": ["frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-091707"]}
+{"task": "02-product-landing", "exit_code": 2, "run_paths": ["frontend-comparison/runs/02-product-landing-local-bonsai-27b-mlx-2bit-max-20261001-095941"]}

@@ -1,0 +1,14 @@
+{
+  "created_at": "2026-08-25T15:20:32.380742+08:00",
+  "model": "/Users/jack/.ollama/models/blobs/sha256-8c606b61b527df9f6a47c67cae40392c9a19c0ad42407d0a1aa625dd9b06d7f3",
+  "drafter": "/Users/jack/deepseek-v4-benchmark/models/dspark/dspark-DeepSeek-V4-Flash-0731-Q8_0.gguf",
+  "context": 8192,
+  "output_tokens": 512,
+  "draft_n": 3,
+  "modes": [
+    "off",
+    "on"
+  ],
+  "platform": "Darwin Roberts-Mac-Studio.local 25.6.0 Darwin Kernel Version 25.6.0: Fri Jul 31 19:18:48 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T6020 arm64",
+  "llama_version": ""
+}

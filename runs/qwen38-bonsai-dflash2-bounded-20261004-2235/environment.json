@@ -1,0 +1,18 @@
+{
+  "model_label": "Bonsai",
+  "target_model": "/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local",
+  "target_loader": "bonsai",
+  "drafter": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-DFlash2-4bit-g64-50307d4c",
+  "versions": {
+    "mlx": "0.32.3",
+    "mlx-vlm": "0.7.4",
+    "mlx-lm": "0.31.3",
+    "transformers": "5.18.0"
+  },
+  "target_config_sha256": "238de7c512cc56a733421e3fd011d88f8260739e3d00e32c5d65b7943cc9f837",
+  "target_tokenizer_sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+  "target_load_seconds": 1.97800733402255,
+  "drafter_load_seconds": 0.05205191599088721,
+  "draft_kind": "dflash",
+  "dflash_max_block_size": 5
+}

@@ -1,0 +1,2 @@
+{"timestamp":"2026-08-09T10:51:36.484795+00:00","swap_used_gib":1.029970703125,"memory_pressure_level":1,"memory_free_percent":94.0,"disk":{"total_gib":3723.941,"used_gib":2543.437,"free_gib":1180.505,"free_fraction":0.3170040592746081},"ollama_ps":{"models":[]}}
+{"timestamp":"2026-08-09T10:51:36.496727+00:00","swap_used_gib":1.029970703125,"memory_pressure_level":1,"memory_free_percent":94.0,"disk":{"total_gib":3723.941,"used_gib":2543.434,"free_gib":1180.508,"free_fraction":0.31700489106378765},"ollama_ps":{"models":[]}}

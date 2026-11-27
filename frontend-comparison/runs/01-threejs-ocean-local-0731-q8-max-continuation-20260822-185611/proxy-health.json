@@ -1,0 +1,1 @@
+{"ok":true,"service":"crouter-ollama-heartbeat","upstream":"127.0.0.1:11434","heartbeat_ms":60000,"effort_rewrite":"deepseek-anthropic-v1","image_fallback":"deepseek-text-image-v1"}

@@ -1,0 +1,8 @@
+test_create_note (test_router.RouterTests) ... ok
+test_existing_status_route (test_router.RouterTests) ... ok
+test_rejects_missing_title (test_router.RouterTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

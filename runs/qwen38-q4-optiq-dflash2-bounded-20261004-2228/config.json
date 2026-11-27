@@ -1,0 +1,18 @@
+{
+  "purpose": "OptiQ mixed 4/8-bit weights through MLX-VLM 8K AR/DFlash2 bounded compatibility and speed pair",
+  "target_model": "/Volumes/Models/HuggingFace/hub/models--mlx-community--Qwen3.8-27B-OptiQ-4bit/snapshots/a97e1450285cb818b0572a3515f0fc59b8cd7228",
+  "target_revision": "a97e1450285cb818b0572a3515f0fc59b8cd7228",
+  "target_quantization": "OptiQ mixed 4/8-bit weights",
+  "target_loader": "MLX-VLM standard loader; exact weights retained; not merged with OptiQ-engine baseline",
+  "drafter": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-DFlash2-4bit-g64-50307d4c",
+  "drafter_revision": "50307d4c4cde6860d4eee73e2547cd786fe8e8a4",
+  "target_tokens": 8192,
+  "max_output_tokens": 1024,
+  "prefill_step_size": 256,
+  "concurrency": 1,
+  "cache": "cold KV per arm",
+  "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "repetition_penalty": 1.0, "seed": 380027},
+  "thinking": true,
+  "thinking_budget": null,
+  "dflash_max_block_size": 5
+}

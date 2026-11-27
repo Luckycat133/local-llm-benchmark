@@ -1,0 +1,14 @@
+Run: /Users/jack/deepseek-v4-benchmark/runs/medium-after-192k-20260814
+
+[allocation]
+  ✓ allocation-270336: success (68.7s)
+
+[depth_decode]
+  ✓ context-calibration: success (70.3s)
+  ✓ depth-decode-262144: success (6319.4s)
+
+[aggregation]
+  ✓ aggregation-131072: success (2062.1s)
+  ✓ aggregation-262144: success (6148.5s)
+
+Complete: /Users/jack/deepseek-v4-benchmark/runs/medium-after-192k-20260814

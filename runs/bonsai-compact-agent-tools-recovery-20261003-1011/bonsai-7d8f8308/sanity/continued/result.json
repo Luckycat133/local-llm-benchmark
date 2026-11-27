@@ -1,0 +1,16 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": "\n\nREADY",
+    "reasoning_content": "The user is asking for the exact text \"READY\" to be returned.\n"
+  },
+  "usage": {
+    "prompt_tokens": 1441,
+    "completion_tokens": 20,
+    "total_tokens": 1461,
+    "prompt_tokens_details": {
+      "cached_tokens": 1353
+    }
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,130 @@
+{
+  "purpose": "integration sanity, not speed/quality matrix",
+  "plans": {
+    "off": {
+      "profile": "q4",
+      "mtp_requested": false,
+      "command": [
+        "/Users/Shared/projects/local-llm-benchmark/.venv-optiq/bin/python",
+        "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/q4_optiq_server.py",
+        "serve",
+        "--model",
+        "/Volumes/Models/HuggingFace/hub/models--mlx-community--Qwen3.8-27B-OptiQ-4bit/snapshots/a97e1450285cb818b0572a3515f0fc59b8cd7228",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--max-tokens",
+        "262144",
+        "--temp",
+        "1.0",
+        "--top-p",
+        "0.95",
+        "--top-k",
+        "20",
+        "--prompt-cache-bytes",
+        "8000000000",
+        "--max-concurrent",
+        "1",
+        "--prefill-step-size",
+        "256",
+        "--max-context",
+        "off",
+        "--on-generation-death",
+        "exit"
+      ],
+      "environment": {},
+      "request_settings": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0,
+        "frequency_penalty": 0.0,
+        "max_tokens": 262144,
+        "reasoning_effort": "xhigh",
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "preserve_thinking": true,
+          "reasoning_effort": "xhigh"
+        }
+      },
+      "runtime_verified": false,
+      "pending": [
+        "cache + tool + vision/video + MTP compatibility verification",
+        "verify streaming sampler adapter with actual first/AR/bonus tokens",
+        "image prefill bypasses _prefill_chunked: enforce 256 before vision gate"
+      ],
+      "launch_allowed": false,
+      "purpose": "prepared plan; runtime gates required before formal queue"
+    },
+    "on": {
+      "profile": "q4",
+      "mtp_requested": true,
+      "command": [
+        "/Users/Shared/projects/local-llm-benchmark/.venv-optiq/bin/python",
+        "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/q4_optiq_server.py",
+        "serve",
+        "--model",
+        "/Volumes/Models/HuggingFace/hub/models--mlx-community--Qwen3.8-27B-OptiQ-4bit/snapshots/a97e1450285cb818b0572a3515f0fc59b8cd7228",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--max-tokens",
+        "262144",
+        "--temp",
+        "1.0",
+        "--top-p",
+        "0.95",
+        "--top-k",
+        "20",
+        "--prompt-cache-bytes",
+        "8000000000",
+        "--max-concurrent",
+        "1",
+        "--prefill-step-size",
+        "256",
+        "--max-context",
+        "off",
+        "--on-generation-death",
+        "exit",
+        "--mtp",
+        "--mtp-depth",
+        "1"
+      ],
+      "environment": {},
+      "request_settings": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0,
+        "frequency_penalty": 0.0,
+        "max_tokens": 262144,
+        "reasoning_effort": "xhigh",
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "preserve_thinking": true,
+          "reasoning_effort": "xhigh"
+        }
+      },
+      "runtime_verified": false,
+      "pending": [
+        "cache + tool + vision/video + MTP compatibility verification",
+        "verify streaming sampler adapter with actual first/AR/bonus tokens",
+        "image prefill bypasses _prefill_chunked: enforce 256 before vision gate"
+      ],
+      "launch_allowed": false,
+      "purpose": "prepared plan; runtime gates required before formal queue"
+    }
+  },
+  "thinking_budget": null,
+  "seed": 380027,
+  "wrapper_sha256": "76e3b1af94abc119f9e77f3ee835df315f5f5fac1e4a74cb0245f9acac081475",
+  "background_serving_accepted": true,
+  "image_cache": "unsupported",
+  "video": "NOT_RUN"
+}

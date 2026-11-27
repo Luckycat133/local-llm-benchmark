@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "/Users/Shared/projects/crouter/lib/anthropic-openai-proxy.mjs",
+    "--port",
+    "11436",
+    "--upstream-host",
+    "127.0.0.1",
+    "--upstream-port",
+    "8001",
+    "--model",
+    "qwen3.8-27b",
+    "--upstream-model",
+    "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit"
+  ]
+}

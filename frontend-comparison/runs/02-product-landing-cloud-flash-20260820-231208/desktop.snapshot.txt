@@ -1,0 +1,165 @@
+### Page
+- Page URL: http://127.0.0.1:4174/
+- Page Title: AURA ONE · 无线降噪耳机
+- Console: 1 errors, 0 warnings
+### Snapshot
+```yaml
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - link "AURA 首页" [ref=e4] [cursor=pointer]:
+      - /url: "#hero"
+      - generic [ref=e5]: A
+      - generic [ref=e6]: AURA
+    - navigation "主导航" [ref=e7]:
+      - link "亮点" [ref=e8] [cursor=pointer]:
+        - /url: "#features"
+      - link "规格" [ref=e9] [cursor=pointer]:
+        - /url: "#specs"
+      - link "细节" [ref=e10] [cursor=pointer]:
+        - /url: "#gallery"
+      - link "立即购买" [ref=e11] [cursor=pointer]:
+        - /url: "#buy"
+    - group "切换配色" [ref=e12]:
+      - button "曜石黑" [ref=e13] [cursor=pointer]
+      - button "月光银" [ref=e14] [cursor=pointer]
+      - button "深海蓝" [ref=e15] [cursor=pointer]
+      - button "暮霞粉" [ref=e16] [cursor=pointer]
+  - generic [ref=e17]:
+    - link "亮点" [ref=e18] [cursor=pointer]:
+      - /url: "#features"
+    - link "规格" [ref=e19] [cursor=pointer]:
+      - /url: "#specs"
+    - link "细节" [ref=e20] [cursor=pointer]:
+      - /url: "#gallery"
+    - link "立即购买" [ref=e21] [cursor=pointer]:
+      - /url: "#buy"
+  - main [ref=e22]:
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - paragraph [ref=e25]: AURA ONE · 旗舰系列
+        - heading "听见 每一个细节" [level=1] [ref=e26]
+        - paragraph [ref=e27]: 自适应主动降噪 · 40 小时续航 · 38g 轻盈机身 为纯粹的声音而生。
+        - generic [ref=e28]:
+          - link "选购 AURA ONE" [ref=e29] [cursor=pointer]:
+            - /url: "#buy"
+          - link "了解亮点" [ref=e30] [cursor=pointer]:
+            - /url: "#features"
+        - paragraph [ref=e31]: ¥ 2,299 起 · 支持 12 期免息分期
+      - generic [ref=e32]:
+        - img "AURA ONE 头戴式无线耳机" [ref=e33]
+        - generic [ref=e46]:
+          - generic [ref=e47]: 🔋
+          - generic [ref=e48]:
+            - strong [ref=e49]: 40h
+            - text: 超长续航
+        - generic [ref=e50]:
+          - generic [ref=e51]: 🎧
+          - generic [ref=e52]:
+            - strong [ref=e53]: "-45dB"
+            - text: 自适应降噪
+        - generic [ref=e54]:
+          - generic [ref=e55]: 🪶
+          - generic [ref=e56]:
+            - strong [ref=e57]: 38g
+            - text: 轻盈无感
+    - generic [ref=e58]:
+      - heading "选择你的色彩" [level=2] [ref=e59]
+      - paragraph [ref=e60]: 四种配色，四种气质。机身配色随主题实时联动。
+      - group "颜色选择" [ref=e61]:
+        - button "曜石黑" [ref=e62] [cursor=pointer]
+        - button "月光银" [ref=e64] [cursor=pointer]
+        - button "深海蓝" [ref=e66] [cursor=pointer]
+        - button "暮霞粉" [ref=e68] [cursor=pointer]
+    - generic [ref=e70]:
+      - heading "为发烧友而生" [level=2] [ref=e71]
+      - paragraph [ref=e72]: 旗舰配置，只为还原声音的本真。
+      - generic [ref=e73]:
+        - article [ref=e74]:
+          - generic [ref=e75]: 🎵
+          - heading "40mm 镀铍振膜" [level=3] [ref=e76]
+          - paragraph [ref=e77]: 高刚性镀铍单元，解析力提升 60%，人声与乐器的每个气息都清晰可辨。
+        - article [ref=e78]:
+          - generic [ref=e79]: 🌊
+          - heading "自适应主动降噪" [level=3] [ref=e80]
+          - paragraph [ref=e81]: 8 颗麦克风实时采集环境声，最深 -45dB 降噪深度，一键进入静界。
+        - article [ref=e82]:
+          - generic [ref=e83]: ⚡
+          - heading "40 小时长续航" [level=3] [ref=e84]
+          - paragraph [ref=e85]: 充电 10 分钟，聆听 6 小时。Type-C 快充，告别电量焦虑。
+        - article [ref=e86]:
+          - generic [ref=e87]: 🪶
+          - heading "38g 轻盈机身" [level=3] [ref=e88]
+          - paragraph [ref=e89]: 航空级铝合金骨架，记忆棉耳垫，长时间佩戴依旧舒适无感。
+        - article [ref=e90]:
+          - generic [ref=e91]: 📡
+          - heading "蓝牙 5.4 · 双设备" [level=3] [ref=e92]
+          - paragraph [ref=e93]: 低至 60ms 延迟，可同时连接两台设备，娱乐办公无缝切换。
+        - article [ref=e94]:
+          - generic [ref=e95]: 🔊
+          - heading "空间音频" [level=3] [ref=e96]
+          - paragraph [ref=e97]: 头部追踪空间音频，影院级环绕声场，声随影动，如临现场。
+    - generic [ref=e98]:
+      - heading "细节，见真章" [level=2] [ref=e99]
+      - generic [ref=e100]:
+        - figure "蛋白皮记忆棉耳垫 · 慢回弹贴合" [ref=e101]
+        - figure "双轴折叠结构 · 收纳仅手掌大小" [ref=e107]
+        - figure "高密度声学网布 · 通气不闷耳" [ref=e114]
+    - generic [ref=e122]:
+      - heading "技术规格" [level=2] [ref=e123]
+      - table [ref=e124]:
+        - rowgroup [ref=e125]:
+          - row [ref=e126]:
+            - rowheader "单元" [ref=e127]
+            - cell "40mm 镀铍动圈" [ref=e128]
+          - row [ref=e129]:
+            - rowheader "降噪" [ref=e130]
+            - cell "自适应 ANC，最深 -45dB" [ref=e131]
+          - row [ref=e132]:
+            - rowheader "续航" [ref=e133]
+            - cell "降噪开 40h / 关 60h" [ref=e134]
+          - row [ref=e135]:
+            - rowheader "充电" [ref=e136]
+            - cell "USB-C 快充，10 分钟 = 6 小时" [ref=e137]
+          - row [ref=e138]:
+            - rowheader "连接" [ref=e139]
+            - cell "蓝牙 5.4 / 3.5mm / USB-C 音频" [ref=e140]
+          - row [ref=e141]:
+            - rowheader "重量" [ref=e142]
+            - cell "38g（不含线材）" [ref=e143]
+          - row [ref=e144]:
+            - rowheader "防护" [ref=e145]
+            - cell "IPX4 防汗防溅" [ref=e146]
+    - generic [ref=e148]:
+      - generic [ref=e149]:
+        - heading "AURA ONE" [level=2] [ref=e150]
+        - paragraph [ref=e151]: ¥2,299 含税 · 顺丰包邮
+      - generic [ref=e152]:
+        - paragraph [ref=e153]: 配色
+        - radiogroup "选择配色" [ref=e154]:
+          - radio "曜石黑" [checked] [ref=e155] [cursor=pointer]
+          - radio "月光银" [ref=e156] [cursor=pointer]
+          - radio "深海蓝" [ref=e157] [cursor=pointer]
+          - radio "暮霞粉" [ref=e158] [cursor=pointer]
+        - generic [ref=e159]: 曜石黑
+      - generic [ref=e160]:
+        - paragraph [ref=e161]: 数量
+        - generic [ref=e162]:
+          - button "减少数量" [ref=e163] [cursor=pointer]: −
+          - status [ref=e164]: "1"
+          - button "增加数量" [ref=e165] [cursor=pointer]: +
+        - generic [ref=e166]: ¥2,299
+      - button "加入购物车" [ref=e167] [cursor=pointer]
+      - paragraph [ref=e168]: ✔ 7 天无理由退换 · ✔ 12 期免息分期 · ✔ 2 年质保
+  - contentinfo [ref=e169]:
+    - paragraph [ref=e170]: © 2026 AURA Audio · 用心还原声音
+    - paragraph [ref=e171]:
+      - link "返回顶部" [ref=e172] [cursor=pointer]:
+        - /url: "#hero"
+      - text: ·
+      - link "规格" [ref=e173] [cursor=pointer]:
+        - /url: "#specs"
+      - text: ·
+      - link "购买" [ref=e174] [cursor=pointer]:
+        - /url: "#buy"
+  - status: 已加入购物车
+```

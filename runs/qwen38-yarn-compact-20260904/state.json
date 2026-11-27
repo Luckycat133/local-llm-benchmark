@@ -1,0 +1,21 @@
+{
+  "completed_case_ids": [
+    "native-245760",
+    "yarn2-245760"
+  ],
+  "config_hash": "4e52281858f4be48fd2f5ae5467b409f619c44f61805e1fe21fa6e57c17e6917",
+  "current_case": "yarn2-507904",
+  "current_profile": "yarn2",
+  "interrupted_by": "SIGTERM",
+  "matrix": "compact",
+  "profiles": [
+    "native",
+    "yarn2",
+    "yarn4"
+  ],
+  "run_id": "qwen38-yarn-compact-20260904",
+  "schema_version": 1,
+  "started_at": "2026-09-04T09:50:44.183137+00:00",
+  "status": "running",
+  "updated_at": "2026-09-04T13:07:34.721866+00:00"
+}

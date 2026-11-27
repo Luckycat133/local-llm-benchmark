@@ -1,0 +1,19 @@
+{
+  "available_daylight_seconds": 31389,
+  "completed_stages": [
+    "yarn2"
+  ],
+  "created_at": "2026-09-06T05:49:59.131519+00:00",
+  "current_run_id": "qwen38-mlx-8bit-yarn4-1m-20260906",
+  "current_stage": "yarn4",
+  "error": "RuntimeError: yarn4 exited with 1",
+  "estimate_checked_at": "2026-09-12T05:16:50.632333+00:00",
+  "estimated_required_seconds": 28800,
+  "failed_at": "2026-09-12T06:08:47.240128+00:00",
+  "next_eligible_at": "2026-09-12T09:00:00+08:00",
+  "paused_at": "2026-09-12T02:08:31.845516+00:00",
+  "returncode": 1,
+  "schema_version": 1,
+  "status": "failed",
+  "updated_at": "2026-09-12T06:08:47.240190+00:00"
+}

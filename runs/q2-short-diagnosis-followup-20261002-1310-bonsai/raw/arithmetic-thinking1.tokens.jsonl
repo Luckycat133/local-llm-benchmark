@@ -1,0 +1,73 @@
+{"token": 1596, "text": "", "generation_tokens": 1, "finish_reason": null, "elapsed_seconds": 0.5479056669864804}
+{"token": 1144, "text": "We", "generation_tokens": 2, "finish_reason": null, "elapsed_seconds": 0.6547052919922862}
+{"token": 4087, "text": " need", "generation_tokens": 3, "finish_reason": null, "elapsed_seconds": 0.7571454590070061}
+{"token": 1156, "text": " answer", "generation_tokens": 4, "finish_reason": null, "elapsed_seconds": 0.8577547919994686}
+{"token": 579, "text": "", "generation_tokens": 5, "finish_reason": null, "elapsed_seconds": 0.9579645420017187}
+{"token": 4145, "text": " user's", "generation_tokens": 6, "finish_reason": null, "elapsed_seconds": 1.0597275419859216}
+{"token": 33633, "text": " simple", "generation_tokens": 7, "finish_reason": null, "elapsed_seconds": 1.1633505419886205}
+{"token": 13, "text": "", "generation_tokens": 8, "finish_reason": null, "elapsed_seconds": 1.266704709007172}
+{"token": 21902, "text": " arithmetic.", "generation_tokens": 9, "finish_reason": null, "elapsed_seconds": 1.368887166987406}
+{"token": 220, "text": " Compute", "generation_tokens": 10, "finish_reason": null, "elapsed_seconds": 1.47194145899266}
+{"token": 16, "text": "", "generation_tokens": 11, "finish_reason": null, "elapsed_seconds": 1.573469875002047}
+{"token": 22, "text": "", "generation_tokens": 12, "finish_reason": null, "elapsed_seconds": 1.673984124994604}
+{"token": 9, "text": "", "generation_tokens": 13, "finish_reason": null, "elapsed_seconds": 1.7742023339960724}
+{"token": 17, "text": "", "generation_tokens": 14, "finish_reason": null, "elapsed_seconds": 1.8766500419878867}
+{"token": 18, "text": "", "generation_tokens": 15, "finish_reason": null, "elapsed_seconds": 1.9784147090103943}
+{"token": 478, "text": " 17*23", "generation_tokens": 16, "finish_reason": null, "elapsed_seconds": 2.08173370899749}
+{"token": 24, "text": "", "generation_tokens": 17, "finish_reason": null, "elapsed_seconds": 2.18554549998953}
+{"token": 13, "text": "", "generation_tokens": 18, "finish_reason": null, "elapsed_seconds": 2.2911565839895047}
+{"token": 220, "text": " +9.", "generation_tokens": 19, "finish_reason": null, "elapsed_seconds": 2.3936793339962605}
+{"token": 16, "text": "", "generation_tokens": 20, "finish_reason": null, "elapsed_seconds": 2.496017750003375}
+{"token": 22, "text": "", "generation_tokens": 21, "finish_reason": null, "elapsed_seconds": 2.6005917500006035}
+{"token": 9, "text": "", "generation_tokens": 22, "finish_reason": null, "elapsed_seconds": 2.703102208994096}
+{"token": 17, "text": "", "generation_tokens": 23, "finish_reason": null, "elapsed_seconds": 2.8061284589930438}
+{"token": 18, "text": "", "generation_tokens": 24, "finish_reason": null, "elapsed_seconds": 2.9116485840058886}
+{"token": 283, "text": " 17*23", "generation_tokens": 25, "finish_reason": null, "elapsed_seconds": 3.0128566249914}
+{"token": 220, "text": " =", "generation_tokens": 26, "finish_reason": null, "elapsed_seconds": 3.1155432089872193}
+{"token": 16, "text": "", "generation_tokens": 27, "finish_reason": null, "elapsed_seconds": 3.216213625011733}
+{"token": 22, "text": "", "generation_tokens": 28, "finish_reason": null, "elapsed_seconds": 3.318442249990767}
+{"token": 9, "text": "", "generation_tokens": 29, "finish_reason": null, "elapsed_seconds": 3.421915958984755}
+{"token": 17, "text": "", "generation_tokens": 30, "finish_reason": null, "elapsed_seconds": 3.524059749994194}
+{"token": 15, "text": "", "generation_tokens": 31, "finish_reason": null, "elapsed_seconds": 3.62423229200067}
+{"token": 478, "text": " 17*20", "generation_tokens": 32, "finish_reason": null, "elapsed_seconds": 3.724216875009006}
+{"token": 16, "text": "", "generation_tokens": 33, "finish_reason": null, "elapsed_seconds": 3.823749458999373}
+{"token": 22, "text": "", "generation_tokens": 34, "finish_reason": null, "elapsed_seconds": 3.922024875006173}
+{"token": 9, "text": "", "generation_tokens": 35, "finish_reason": null, "elapsed_seconds": 4.02224533399567}
+{"token": 18, "text": "", "generation_tokens": 36, "finish_reason": null, "elapsed_seconds": 4.122889416990802}
+{"token": 283, "text": " +17*3", "generation_tokens": 37, "finish_reason": null, "elapsed_seconds": 4.222775750007713}
+{"token": 18, "text": "", "generation_tokens": 38, "finish_reason": null, "elapsed_seconds": 4.324068749992875}
+{"token": 19, "text": "", "generation_tokens": 39, "finish_reason": null, "elapsed_seconds": 4.42411654200987}
+{"token": 15, "text": "", "generation_tokens": 40, "finish_reason": null, "elapsed_seconds": 4.5254692919843365}
+{"token": 10, "text": "", "generation_tokens": 41, "finish_reason": null, "elapsed_seconds": 4.627716999995755}
+{"token": 20, "text": "", "generation_tokens": 42, "finish_reason": null, "elapsed_seconds": 4.729905999993207}
+{"token": 16, "text": "", "generation_tokens": 43, "finish_reason": null, "elapsed_seconds": 4.833019791985862}
+{"token": 28, "text": "", "generation_tokens": 44, "finish_reason": null, "elapsed_seconds": 4.934416542004328}
+{"token": 18, "text": "", "generation_tokens": 45, "finish_reason": null, "elapsed_seconds": 5.036463416996412}
+{"token": 24, "text": "", "generation_tokens": 46, "finish_reason": null, "elapsed_seconds": 5.157044666993897}
+{"token": 16, "text": "", "generation_tokens": 47, "finish_reason": null, "elapsed_seconds": 5.262092208984541}
+{"token": 13, "text": "", "generation_tokens": 48, "finish_reason": null, "elapsed_seconds": 5.365658166992944}
+{"token": 478, "text": " =340+51=391.", "generation_tokens": 49, "finish_reason": null, "elapsed_seconds": 5.467619959003059}
+{"token": 24, "text": "", "generation_tokens": 50, "finish_reason": null, "elapsed_seconds": 5.5702034999849275}
+{"token": 28, "text": "", "generation_tokens": 51, "finish_reason": null, "elapsed_seconds": 5.6728189589921385}
+{"token": 19, "text": "", "generation_tokens": 52, "finish_reason": null, "elapsed_seconds": 5.774892416986404}
+{"token": 15, "text": "", "generation_tokens": 53, "finish_reason": null, "elapsed_seconds": 5.878667249984574}
+{"token": 15, "text": "", "generation_tokens": 54, "finish_reason": null, "elapsed_seconds": 5.983257499989122}
+{"token": 13, "text": "", "generation_tokens": 55, "finish_reason": null, "elapsed_seconds": 6.0876447089831345}
+{"token": 8984, "text": " +9=400.", "generation_tokens": 56, "finish_reason": null, "elapsed_seconds": 6.191912209003931}
+{"token": 1132, "text": " Output", "generation_tokens": 57, "finish_reason": null, "elapsed_seconds": 6.29515699998592}
+{"token": 7308, "text": " only", "generation_tokens": 58, "finish_reason": null, "elapsed_seconds": 6.399933542008512}
+{"token": 4087, "text": " integer", "generation_tokens": 59, "finish_reason": null, "elapsed_seconds": 6.504072374984389}
+{"token": 13, "text": "", "generation_tokens": 60, "finish_reason": null, "elapsed_seconds": 6.60688208398642}
+{"token": 1534, "text": " answer.", "generation_tokens": 61, "finish_reason": null, "elapsed_seconds": 6.7133900839835405}
+{"token": 220, "text": " final", "generation_tokens": 62, "finish_reason": null, "elapsed_seconds": 6.816045708983438}
+{"token": 19, "text": "", "generation_tokens": 63, "finish_reason": null, "elapsed_seconds": 6.919365709007252}
+{"token": 15, "text": "", "generation_tokens": 64, "finish_reason": null, "elapsed_seconds": 7.023851959005697}
+{"token": 15, "text": "", "generation_tokens": 65, "finish_reason": null, "elapsed_seconds": 7.1246727500110865}
+{"token": 13, "text": "", "generation_tokens": 66, "finish_reason": null, "elapsed_seconds": 7.227856834011618}
+{"token": 198, "text": "", "generation_tokens": 67, "finish_reason": null, "elapsed_seconds": 7.33077129200683}
+{"token": 248069, "text": "", "generation_tokens": 68, "finish_reason": null, "elapsed_seconds": 7.433641874988098}
+{"token": 271, "text": "", "generation_tokens": 69, "finish_reason": null, "elapsed_seconds": 7.535905917000491}
+{"token": 19, "text": "", "generation_tokens": 70, "finish_reason": null, "elapsed_seconds": 7.638678208983038}
+{"token": 15, "text": "", "generation_tokens": 71, "finish_reason": null, "elapsed_seconds": 7.739814041997306}
+{"token": 15, "text": "", "generation_tokens": 72, "finish_reason": null, "elapsed_seconds": 7.845794916996965}
+{"token": 248046, "text": " 400.\n</think>\n\n400", "generation_tokens": 73, "finish_reason": "stop", "elapsed_seconds": 7.953185416990891}

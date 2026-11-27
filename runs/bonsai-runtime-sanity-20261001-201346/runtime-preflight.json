@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": [
+    "APC_ENABLED",
+    "APC_TEXT_EMBED_HASH_FIX",
+    "MLX_VLM_TOKEN_QUEUE_TIMEOUT",
+    "MLX_UPSTREAM_MODEL",
+    "MLX_MAX_OUTPUT_TOKENS",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+    "MLX_REASONING_EFFORT",
+    "MLX_TEMPERATURE",
+    "MLX_TOP_P",
+    "MLX_TOP_K",
+    "MLX_MIN_P",
+    "MLX_PRESENCE_PENALTY",
+    "MLX_REPETITION_PENALTY",
+    "MLX_FREQUENCY_PENALTY"
+  ],
+  "thinking_budget_absent": true,
+  "token_wait_timeout_disabled": true,
+  "runtime_stage_explicit": true
+}

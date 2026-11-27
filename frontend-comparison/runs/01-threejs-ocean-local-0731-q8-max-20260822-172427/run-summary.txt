@@ -1,0 +1,94 @@
+{
+  "agent_exit_code": 1,
+  "build_exit_code": null,
+  "tool_calls": 15,
+  "failed_tool_results": 0,
+  "claude_result": {
+    "subtype": "success",
+    "num_turns": 16,
+    "duration_ms": 2734906,
+    "duration_api_ms": 2546285,
+    "total_cost_usd": 1.5435049999999997,
+    "usage": {
+      "input_tokens": 53096,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 50767,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "",
+      "iterations": [],
+      "speed": "standard"
+    }
+  },
+  "resources": {
+    "started_at": "2026-08-22T09:24:28.523878+00:00",
+    "completed_at": "2026-08-22T10:10:07.838855+00:00",
+    "wall_seconds": 2739.231,
+    "sample_count": 542,
+    "first_effective_file_change_at": "2026-08-22T10:04:13.659968+00:00",
+    "final_changed_files": [
+      "src/main.js",
+      "src/style.css"
+    ]
+  },
+  "power": {
+    "samples": 0,
+    "average_watts": null,
+    "peak_watts": null,
+    "watt_hours_for_agent": null
+  },
+  "mactop": {
+    "samples": 2034,
+    "average_total_watts": 123.01057570922116,
+    "peak_total_watts": 155.1346435546875,
+    "average_gpu_watts": 42.78366541555759,
+    "average_gpu_utilization_percent": 92.90221282561073,
+    "maximum_memory_gib": 170.733642578125,
+    "maximum_swap_gib": 1.5648193359375,
+    "maximum_soc_celsius": 71.810555,
+    "energy_wh_for_agent": 93.59843953070711,
+    "joules_per_output_token": 6.6372718953364505
+  },
+  "artifacts": [
+    "agent-validation.json",
+    "agent-validation.txt",
+    "agent.exit-code",
+    "backend.txt",
+    "claude.stream.jsonl",
+    "effort.txt",
+    "mactop.json",
+    "mactop.stderr.log",
+    "model-version.txt",
+    "model.txt",
+    "npm-ci.log",
+    "ollama-model-list.txt",
+    "ollama-model-show.txt",
+    "ollama-server-delta.log",
+    "powermetrics.txt",
+    "prompt.txt",
+    "provider-config-redacted.txt",
+    "provider.txt",
+    "resource-summary.json",
+    "resources.jsonl",
+    "run-summary.txt",
+    "run.completed-at",
+    "run.id",
+    "run.started-at",
+    "run.status",
+    "screen-recording.log",
+    "starter.sha256",
+    "workspace-archive-path.txt",
+    "workspace-runtime-path.txt"
+  ]
+}

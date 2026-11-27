@@ -1,0 +1,245 @@
+### Page
+- Page URL: http://127.0.0.1:4175/
+- Page Title: 云闪能源 · 智能监控仪表盘
+- Console: 1 errors, 0 warnings
+### Snapshot
+```yaml
+- generic [ref=e2]:
+  - complementary [ref=e3]:
+    - generic [ref=e8]:
+      - generic [ref=e9]: 云闪能源
+      - text: CloudFlash · EMS
+    - navigation "主导航" [ref=e10]:
+      - button "总览" [ref=e11] [cursor=pointer]
+      - button "设备管理 6" [ref=e18] [cursor=pointer]:
+        - generic [ref=e23]: 设备管理
+        - generic [ref=e24]: "6"
+      - button "告警中心 3" [ref=e25] [cursor=pointer]:
+        - generic [ref=e29]: 告警中心
+        - generic [ref=e30]: "3"
+      - button "报表分析" [ref=e31] [cursor=pointer]
+      - button "系统设置" [ref=e35] [cursor=pointer]
+    - generic [ref=e39]:
+      - generic [ref=e40]: 网关连接正常 · 12ms
+      - generic [ref=e43]: EMS v2.4.0
+  - generic [ref=e44]:
+    - banner [ref=e45]:
+      - generic [ref=e46]:
+        - heading "能源监控总览" [level=1] [ref=e47]
+        - paragraph [ref=e48]: 云闪智能园区 · 数据每 2 秒自动刷新
+      - generic [ref=e49]:
+        - generic [ref=e50]:
+          - searchbox / [ref=e55]
+          - generic [ref=e56]: /
+        - generic [ref=e57]:
+          - generic [ref=e58]: 23:30:25
+          - generic [ref=e59]: 2026/08/20 · 周四
+        - button "刷新数据" [ref=e60] [cursor=pointer]
+        - generic "管理员" [ref=e65]: 管
+    - main [ref=e66]:
+      - region "关键指标" [ref=e67]:
+        - article "当前总功率：338.4 kW" [ref=e68]:
+          - generic [ref=e69]: ▲ 4.2%
+          - generic [ref=e74]:
+            - generic [ref=e75]: "353.0"
+            - generic [ref=e76]: kW
+          - generic [ref=e77]: 当前总功率 · 较昨日同时段
+        - article "今日累计用电：2,847 kWh" [ref=e81]:
+          - generic [ref=e82]: ▼ 2.8%
+          - generic [ref=e88]:
+            - generic [ref=e89]: 2,847
+            - generic [ref=e90]: kWh
+          - generic [ref=e91]: 今日累计用电 · 较昨日累计
+        - article "光伏发电量：1,024 kWh" [ref=e95]:
+          - generic [ref=e96]: ▲ 12.6%
+          - generic [ref=e102]:
+            - generic [ref=e103]: 1,024
+            - generic [ref=e104]: kWh
+          - generic [ref=e105]: 光伏发电量 · 较昨日同时段
+        - article "设备在线率：96.8 %" [ref=e109]:
+          - generic [ref=e110]: ▲ 0.5%
+          - generic [ref=e117]:
+            - generic [ref=e118]: "96.8"
+            - generic [ref=e119]: "%"
+          - generic [ref=e120]: 设备在线率 · 5 / 6 台在线
+      - generic [ref=e124]:
+        - article [ref=e125]:
+          - generic [ref=e126]:
+            - generic [ref=e127]:
+              - heading "功率实时曲线" [level=2] [ref=e128]
+              - paragraph [ref=e129]: 园区总负荷 · 单位 kW · 每点 2 秒
+            - generic [ref=e130]:
+              - button "LIVE 实时" [ref=e131] [cursor=pointer]
+              - tablist "时间范围" [ref=e134]:
+                - tab "实时" [ref=e135] [cursor=pointer]
+                - tab "1 小时" [ref=e136] [cursor=pointer]
+                - tab "24 小时" [ref=e137] [cursor=pointer]
+                - tab "7 天" [ref=e138] [cursor=pointer]
+          - img [ref=e140]:
+            - generic [ref=e147]:
+              - generic [ref=e384]: "0"
+              - generic [ref=e385]: "100"
+              - generic [ref=e386]: "200"
+              - generic [ref=e387]: "300"
+              - generic [ref=e388]: "400"
+              - generic [ref=e389]: 23:29:02
+              - generic [ref=e390]: 23:29:42
+              - generic [ref=e391]: 23:30:24
+          - generic [ref=e157]: 峰值 387.9 kW · 谷值 256.1 kW · 均值 322.0 kW
+        - article [ref=e158]:
+          - generic [ref=e159]:
+            - generic [ref=e160]:
+              - heading "能源构成" [level=2] [ref=e161]
+              - paragraph [ref=e162]: 今日总供应 4,856 kWh
+            - button "重置筛选" [ref=e163] [cursor=pointer]
+          - generic [ref=e164]:
+            - generic "点击扇区可按能源类型筛选设备" [ref=e165] [cursor=pointer]:
+              - generic:
+                - generic: 4,856
+                - generic: 今日总供应 kWh
+            - list [ref=e172]:
+              - button "按光伏筛选设备" [ref=e173] [cursor=pointer]:
+                - text: 光伏
+                - generic [ref=e175]: 1,845
+                - generic [ref=e176]: 38%
+              - button "按风电筛选设备" [ref=e177] [cursor=pointer]:
+                - text: 风电
+                - generic [ref=e179]: 1,166
+                - generic [ref=e180]: 24%
+              - button "按电网筛选设备" [ref=e181] [cursor=pointer]:
+                - text: 电网
+                - generic [ref=e183]: 1,360
+                - generic [ref=e184]: 28%
+              - button "按储能筛选设备" [ref=e185] [cursor=pointer]:
+                - text: 储能
+                - generic [ref=e187]: "485"
+                - generic [ref=e188]: 10%
+      - generic [ref=e189]:
+        - article [ref=e190]:
+          - generic [ref=e192]:
+            - heading "设备状态" [level=2] [ref=e193]
+            - paragraph [ref=e194]: 共 6 台设备 · 3 台运行中
+          - list [ref=e200]:
+            - listitem [ref=e201]:
+              - generic [ref=e206]:
+                - generic [ref=e207]:
+                  - text: "光伏逆变器 #1"
+                  - generic [ref=e208]: 运行中
+                - generic [ref=e209]: A 区 · 屋顶 · 388.2 V
+              - generic [ref=e210]:
+                - generic [ref=e211]: "128.4"
+                - text: kW
+              - generic [ref=e212]: 78%
+              - 'generic "启停 光伏逆变器 #1" [ref=e216] [cursor=pointer]':
+                - 'checkbox "启停 光伏逆变器 #1" [checked] [ref=e217]'
+            - listitem [ref=e218]:
+              - generic [ref=e223]:
+                - generic [ref=e224]:
+                  - text: 储能电池组 B-2
+                  - generic [ref=e225]: 运行中
+                - generic [ref=e226]: B 区 · 储能站 · SOC 68%
+              - generic [ref=e227]:
+                - generic [ref=e228]: "56.2"
+                - text: kW
+              - generic [ref=e229]: 45%
+              - generic "启停 储能电池组 B-2" [ref=e233] [cursor=pointer]:
+                - checkbox "启停 储能电池组 B-2" [checked] [ref=e234]
+            - listitem [ref=e235]:
+              - generic [ref=e241]:
+                - generic [ref=e242]:
+                  - text: 风力发电机 W-3
+                  - generic [ref=e243]: 待机
+                - generic [ref=e244]: C 区 · 风场 · 风速 3.2 m/s
+              - generic [ref=e245]: —
+              - generic [ref=e247]: —
+              - generic "启停 风力发电机 W-3" [ref=e250] [cursor=pointer]:
+                - checkbox "启停 风力发电机 W-3" [ref=e251]
+            - listitem [ref=e252]:
+              - generic [ref=e257]:
+                - generic [ref=e258]:
+                  - text: 充电桩集群（12 桩）
+                  - generic [ref=e259]: 运行中
+                - generic [ref=e260]: D 区 · 停车场 · 4 桩使用中
+              - generic [ref=e261]:
+                - generic [ref=e262]: "86.5"
+                - text: kW
+              - generic [ref=e263]: 62%
+              - generic "启停 充电桩集群（12 桩）" [ref=e267] [cursor=pointer]:
+                - checkbox "启停 充电桩集群（12 桩）" [checked] [ref=e268]
+            - listitem [ref=e269]:
+              - generic [ref=e274]:
+                - generic [ref=e275]:
+                  - text: 中央空调主机
+                  - generic [ref=e276]: 告警
+                - generic [ref=e277]: A 区 · 机房 · 温度 46°C
+              - generic [ref=e278]:
+                - generic [ref=e279]: "142.1"
+                - text: kW
+              - generic [ref=e280]: 94%
+              - generic "启停 中央空调主机" [ref=e284] [cursor=pointer]:
+                - checkbox "启停 中央空调主机" [ref=e285]
+            - listitem [ref=e286]:
+              - generic [ref=e290]:
+                - generic [ref=e291]:
+                  - text: 园区照明系统
+                  - generic [ref=e292]: 离线
+                - generic [ref=e293]: 全域 · 智慧灯杆 · 通信中断
+              - generic [ref=e294]: —
+              - generic [ref=e296]: —
+              - generic "启停 园区照明系统" [ref=e299] [cursor=pointer]:
+                - checkbox "启停 园区照明系统" [disabled] [ref=e300]
+        - article [ref=e301]:
+          - generic [ref=e302]:
+            - generic [ref=e303]:
+              - heading "告警中心" [level=2] [ref=e304]
+              - paragraph [ref=e305]: 3 条待处理
+            - tablist "告警级别筛选" [ref=e306]:
+              - tab "全部" [ref=e307] [cursor=pointer]
+              - tab "严重" [ref=e308] [cursor=pointer]
+              - tab "警告" [ref=e309] [cursor=pointer]
+              - tab "提示" [ref=e310] [cursor=pointer]
+          - list [ref=e311]:
+            - listitem [ref=e312]:
+              - generic [ref=e317]:
+                - generic [ref=e318]: 中央空调主机负载超限（94%），建议立即降载
+                - generic [ref=e319]: AL-8821 · 10 分钟前 · 中央空调主机
+              - generic [ref=e320]:
+                - generic [ref=e321]: 严重
+                - button "确认" [ref=e322] [cursor=pointer]
+            - listitem [ref=e323]:
+              - generic [ref=e328]:
+                - generic [ref=e329]: 风力发电机 W-3 风速波动异常，已自动切入待机
+                - generic [ref=e330]: AL-8820 · 26 分钟前 · 风力发电机 W-3
+              - generic [ref=e331]:
+                - generic [ref=e332]: 警告
+                - button "确认" [ref=e333] [cursor=pointer]
+            - listitem [ref=e334]:
+              - generic [ref=e339]:
+                - generic [ref=e340]: 储能电池组 B-2 已完成夜间谷时充电
+                - generic [ref=e341]: AL-8819 · 1 小时前 · 储能电池组 B-2
+              - generic [ref=e342]:
+                - generic [ref=e343]: 提示
+                - button "确认" [ref=e344] [cursor=pointer]
+            - listitem [ref=e345]:
+              - generic [ref=e350]:
+                - generic [ref=e351]: D 区充电桩 06 号直流输出电流偏高
+                - generic [ref=e352]: AL-8818 · 2 小时前 · 充电桩集群
+              - generic [ref=e353]:
+                - generic [ref=e354]: 已确认
+                - button "✓ 已确认" [disabled] [ref=e355]
+            - listitem [ref=e356]:
+              - generic [ref=e361]:
+                - generic [ref=e362]: "光伏逆变器 #1 单日发电量突破 1,000 kWh"
+                - generic [ref=e363]: "AL-8817 · 3 小时前 · 光伏逆变器 #1"
+              - generic [ref=e364]:
+                - generic [ref=e365]: 已确认
+                - button "✓ 已确认" [disabled] [ref=e366]
+            - listitem [ref=e367]:
+              - generic [ref=e372]:
+                - generic [ref=e373]: A 区配电柜温度偏高（82°C），已通知值班人员
+                - generic [ref=e374]: AL-8816 · 5 小时前 · A 区配电柜
+              - generic [ref=e375]:
+                - generic [ref=e376]: 已确认
+                - button "✓ 已确认" [disabled] [ref=e377]
+      - generic [ref=e378]: 云闪能源 CloudFlash EMS · 演示数据仅供界面评估
+```

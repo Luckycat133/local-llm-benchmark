@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/bonsai_request_cache_switch.py", line 149, in <module>
+    main()
+  File "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/bonsai_request_cache_switch.py", line 74, in main
+    raise RuntimeError('current request failed; do not relabel it as cache transition')
+RuntimeError: current request failed; do not relabel it as cache transition

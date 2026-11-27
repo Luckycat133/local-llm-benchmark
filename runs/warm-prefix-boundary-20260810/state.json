@@ -1,0 +1,27 @@
+{
+  "completed_at": null,
+  "completed_case_ids": [
+    "warm-seed-262144-e0"
+  ],
+  "config_hash": "cd4ebdf5a0a36d054662e39a210d4c7c192fca5ee288dc75836089a4f135a9a7",
+  "created_at": "2026-08-10T02:52:34.700507+00:00",
+  "current_case": null,
+  "current_phase": null,
+  "run_id": "warm-prefix-boundary-20260810",
+  "run_mode": "warm_prefix_boundary",
+  "run_status": "in_progress",
+  "schema_version": 1,
+  "updated_at": "2026-08-10T03:44:07.141222+00:00",
+  "warm_prefix_boundary": {
+    "fixed_num_ctx": 1048576,
+    "high_failure_target": 1040384,
+    "known_cold_success": 262144,
+    "known_practical_failure": 1040384,
+    "low_success_target": 262144,
+    "resolution_tokens": 16384,
+    "schema_version": 1,
+    "shared_master_seed": 20260810,
+    "started_at": "2026-08-10T02:52:34.702053+00:00",
+    "trials": []
+  }
+}

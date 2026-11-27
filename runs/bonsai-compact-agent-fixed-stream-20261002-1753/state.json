@@ -1,0 +1,15 @@
+{
+  "status": "interrupted_external",
+  "completed": [],
+  "pid": 42113,
+  "updated_at": "2026-10-02T17:51:50.083212+08:00",
+  "server_pid": 42120,
+  "model": "bonsai",
+  "task": "05-mechanical-life-museum",
+  "supervisor_reconciled_at": "2026-10-02T20:32:09+08:00",
+  "worker_process_absent": true,
+  "worker_finished": false,
+  "terminal_missing": true,
+  "incident": "runtime-incident-after-restart.json",
+  "resume_allowed": false
+}

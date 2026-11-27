@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "production_build_passed": true,
+    "product_identity": true,
+    "responsive_layout": true,
+    "scroll_animation": true,
+    "color_switcher": true,
+    "product_highlights": true,
+    "purchase_area": true,
+    "navigation": true,
+    "interactive_control": true,
+    "desktop_screenshot": true,
+    "mobile_screenshot": true,
+    "no_blocking_console_error": true
+  },
+  "passed": 12,
+  "total": 12,
+  "functional_score_percent": 100.0,
+  "visual_score": 8.8,
+  "visual_score_note": "暗色蓝黑视觉体系统一，产品、标题、CTA 和参数层级清晰，桌面与移动端均完整成立；耳机仍偏 SVG 概念渲染。"
+}

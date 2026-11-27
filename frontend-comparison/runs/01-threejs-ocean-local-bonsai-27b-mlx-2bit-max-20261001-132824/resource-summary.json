@@ -1,0 +1,10 @@
+{
+  "started_at": "2026-10-01T05:28:26.844429+00:00",
+  "completed_at": "2026-10-01T05:53:26.505202+00:00",
+  "wall_seconds": 1499.662,
+  "sample_count": 297,
+  "first_effective_file_change_at": "2026-10-01T05:41:19.224965+00:00",
+  "final_changed_files": [
+    "src/main.js"
+  ]
+}

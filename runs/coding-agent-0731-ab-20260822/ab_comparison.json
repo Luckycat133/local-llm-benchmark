@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "comparison": "deepseek-v4-flash-preview-q8-vs-0731-q8",
+  "agent_client_0731": "Claude Code 2.1.238",
+  "agent_client_preview": "Claude Code, exact version not recorded",
+  "weights_only_ab": false,
+  "prompt_and_tools_identical": true,
+  "preview_large_repo_note": "The first Preview attempt was interrupted by the old 1800-second timeout; this comparison uses the later successful no-timeout rerun.",
+  "groups": {
+    "preview": {
+      "model": "DeepSeek V4 Flash Preview Q8",
+      "runs": [
+        "coding-agent-20260810",
+        "coding-agent-large-unlimited-20260811"
+      ],
+      "solved": 5,
+      "total": 5,
+      "wall_seconds": 1485.274976,
+      "turns": 68,
+      "input_tokens": 161745,
+      "output_tokens": 26789
+    },
+    "0731": {
+      "model": "DeepSeek V4 Flash 0731 Q8",
+      "ollama_tag": "deepseek-v4-flash:q8",
+      "ollama_model_id": "6c882b9b27f3",
+      "run": "coding-agent-0731-ab-20260822",
+      "solved": 5,
+      "total": 5,
+      "wall_seconds": 1034.96343,
+      "turns": 73,
+      "input_tokens": 178710,
+      "output_tokens": 16166
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "failing_test_fix",
+      "preview_solved": true,
+      "v0731_solved": true,
+      "preview_wall_seconds": 148.060788,
+      "v0731_wall_seconds": 130.507575,
+      "wall_delta_percent": -11.8554,
+      "preview_turns": 11,
+      "v0731_turns": 10,
+      "preview_input_tokens": 21046,
+      "v0731_input_tokens": 19717,
+      "preview_output_tokens": 1878,
+      "v0731_output_tokens": 1567
+    },
+    {
+      "task_id": "rest_endpoint",
+      "preview_solved": true,
+      "v0731_solved": true,
+      "preview_wall_seconds": 210.670373,
+      "v0731_wall_seconds": 136.146623,
+      "wall_delta_percent": -35.3746,
+      "preview_turns": 14,
+      "v0731_turns": 11,
+      "preview_input_tokens": 25900,
+      "v0731_input_tokens": 21205,
+      "preview_output_tokens": 3172,
+      "v0731_output_tokens": 1821
+    },
+    {
+      "task_id": "cross_file_flow",
+      "preview_solved": true,
+      "v0731_solved": true,
+      "preview_wall_seconds": 124.098074,
+      "v0731_wall_seconds": 244.193807,
+      "wall_delta_percent": 96.7749,
+      "preview_turns": 13,
+      "v0731_turns": 15,
+      "preview_input_tokens": 17032,
+      "v0731_input_tokens": 31477,
+      "preview_output_tokens": 1751,
+      "v0731_output_tokens": 4184
+    },
+    {
+      "task_id": "sql_injection",
+      "preview_solved": true,
+      "v0731_solved": true,
+      "preview_wall_seconds": 104.826825,
+      "v0731_wall_seconds": 130.643352,
+      "wall_delta_percent": 24.6278,
+      "preview_turns": 10,
+      "v0731_turns": 13,
+      "preview_input_tokens": 17090,
+      "v0731_input_tokens": 25049,
+      "preview_output_tokens": 1448,
+      "v0731_output_tokens": 1779
+    },
+    {
+      "task_id": "large_repo_change",
+      "preview_solved": true,
+      "v0731_solved": true,
+      "preview_wall_seconds": 897.618916,
+      "v0731_wall_seconds": 393.472073,
+      "wall_delta_percent": -56.1649,
+      "preview_turns": 20,
+      "v0731_turns": 24,
+      "preview_input_tokens": 80677,
+      "v0731_input_tokens": 81262,
+      "preview_output_tokens": 18540,
+      "v0731_output_tokens": 6815
+    }
+  ],
+  "aggregate_delta": {
+    "wall_percent": -30.3184,
+    "turns_percent": 7.3529,
+    "input_tokens_percent": 10.4887,
+    "output_tokens_percent": -39.6543
+  }
+}

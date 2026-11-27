@@ -1,0 +1,2 @@
+﻿agent_run,harness_terminal,request_count,completed_requests,failed_requests,completed_output_tokens,weighted_decode_tok_s
+frontend-comparison/runs/01-threejs-ocean-local-bonsai-27b-mlx-2bit-max-20261001-172905,False,3,2,1,6069,6.946305156465488

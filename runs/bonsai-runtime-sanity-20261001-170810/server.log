@@ -1,0 +1,38 @@
+2026-10-01 17:08:11,950 - WARNING - Bonsai prompt-only base-model alias enabled; weight identity unchanged
+2026-10-01 17:08:12,116 - WARNING - Long-KV vector attention workaround enabled: threshold=61440 query_step<=4; full context preserved
+2026-10-01 17:08:12,116 - WARNING - APC internal unmasked text embedding hash workaround enabled; media/external embeddings unchanged
+INFO:     Started server process [38664]
+INFO:     Waiting for application startup.
+2026-10-01 17:08:12,128 - INFO - Pre-loading language model: /Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local
+2026-10-01 17:08:12,130 - INFO - APC enabled (block_size=16, num_blocks=2048, hash=fast, disk=False)
+2026-10-01 17:08:12,131 - INFO - Loading model: /Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local
+2026-10-01 17:08:13,291 - INFO - Model and processor loaded successfully.
+2026-10-01 17:08:13,292 - INFO - APC self-check ok mode=exact schema=v1 layers=64 types=[ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache,ArraysCache,ArraysCache,ArraysCache,KVCache] caps=[checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable,checkpoint,checkpoint,checkpoint,pageable]
+2026-10-01 17:08:13,292 - INFO - APC_TRACE self_check ok=True mode=exact schema_version=1 layers=64 unsupported=0 kv_bits=None
+2026-10-01 17:08:13,292 - INFO - Language model ready, continuous batching enabled.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:58947 - "GET /health HTTP/1.1" 200 OK
+2026-10-01 17:08:14,024 - INFO - Request started: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False in_flight=1
+2026-10-01 17:08:14,040 - INFO - Bonsai context envelope: prompt=132 requested_output=64 allowed_output=64 thinking_budget=None
+2026-10-01 17:08:14,040 - INFO - Bonsai effective generation arguments: GenerationArguments(max_tokens=64, temperature=1.0, top_p=0.95, top_k=20, min_p=0.0, top_n_sigma=0.0, p_less=False, typical_p=1.0, seed=0, logprobs=False, repetition_penalty=1.0, repetition_context_size=20, presence_penalty=None, presence_context_size=20, frequency_penalty=None, frequency_context_size=20, max_denoising_steps=None, block_length=None, num_to_transfer=None, max_transfer_per_step=None, editing_threshold=None, max_post_steps=None, stability_steps=None, diffusion_full_canvas=None, diffusion_min_canvas_length=None, diffusion_max_canvas_length=None, diffusion_sampler=None, threshold=None, min_threshold=None, logit_bias=None, enable_thinking=True, reasoning=True, reasoning_effort=None, thinking_budget=None, thinking_start_token=None, thinking_end_token=None, skip_special_tokens=True, logits_processors=None, tenant_id=None)
+2026-10-01 17:08:14,044 - INFO - Generation queued: request=11f406900 prompt_tokens=132 max_tokens=64 images=1 audio=0 videos=0
+2026-10-01 17:08:14,044 - INFO - Prefill started: request=11f406900 backend=continuous_batching prompt_tokens=132 images=1 audio=0 videos=0
+2026-10-01 17:08:15,867 - INFO - APC_TRACE store mode=exact ok=True token_len=116 layers=64
+2026-10-01 17:08:15,874 - INFO - Prefill progress: request=11f406900 tokens=116/132 (87.9%)
+2026-10-01 17:08:16,110 - INFO - APC_TRACE store mode=exact ok=True token_len=132 layers=64
+2026-10-01 17:08:16,112 - INFO - Prefill completed: request=11f406900 prompt_tokens=132 cached_tokens=0 elapsed=1.268s rate=104.1 tok/s
+2026-10-01 17:08:16,313 - INFO - Decode started: request=11f406900 time_to_first_token=2.273s
+2026-10-01 17:08:17,290 - INFO - Decode progress: request=11f406900 generated_tokens=10 elapsed=0.977s rate=9.2 tok/s
+2026-10-01 17:08:18,330 - INFO - Decode progress: request=11f406900 generated_tokens=20 elapsed=2.016s rate=9.6 tok/s
+2026-10-01 17:08:19,434 - INFO - Decode progress: request=11f406900 generated_tokens=30 elapsed=3.121s rate=9.4 tok/s
+2026-10-01 17:08:20,497 - INFO - Decode progress: request=11f406900 generated_tokens=40 elapsed=4.184s rate=9.2 tok/s
+2026-10-01 17:08:21,589 - INFO - Decode progress: request=11f406900 generated_tokens=50 elapsed=5.276s rate=9.0 tok/s
+2026-10-01 17:08:22,694 - INFO - Decode progress: request=11f406900 generated_tokens=60 elapsed=6.381s rate=9.2 tok/s
+2026-10-01 17:08:23,128 - INFO - Decode completed: request=11f406900 generated_tokens=64 elapsed=6.815s rate=9.2 tok/s finish_reason=length
+2026-10-01 17:08:23,164 - INFO - Request completed: endpoint=/chat/completions model=/Users/jack/.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local stream=False backend=continuous_batching prompt_tokens=132 generated_tokens=64 elapsed=9.169s prefill=104.1 tok/s decode=9.4 tok/s finish_reason=length in_flight=0
+INFO:     127.0.0.1:58966 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [38664]

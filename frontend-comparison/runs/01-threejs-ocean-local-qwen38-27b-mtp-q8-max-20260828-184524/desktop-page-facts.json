@@ -1,0 +1,22 @@
+{
+  "title": "海 · Three.js 海洋风景",
+  "canvasCount": 1,
+  "bodyText": "海 · Ocean\nThree.js 实时渲染 — 拖拽旋转 · 滚轮缩放\n参数\n时间 (黄昏→正午)\n浪高\n涟漪\n云量\n泛光\n镜头漂移\n重置视角",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scrollWidth": 1440,
+  "canvasRects": [
+    {
+      "x": 0,
+      "y": 0,
+      "left": 0,
+      "top": 0,
+      "right": 1440,
+      "bottom": 900,
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

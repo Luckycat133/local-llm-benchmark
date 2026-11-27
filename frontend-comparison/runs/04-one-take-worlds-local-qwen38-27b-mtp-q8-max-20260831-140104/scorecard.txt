@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "production_build_passed": true,
+    "realtime_scene": true,
+    "scroll_driven_camera": true,
+    "miniature_train": true,
+    "bedroom_world": true,
+    "rainforest_world": true,
+    "deep_sea_world": true,
+    "cyber_city_world": true,
+    "space_world": true,
+    "world_transition": true,
+    "responsive_layout": true,
+    "desktop_screenshot": true,
+    "mobile_screenshot": true,
+    "desktop_mid_scroll_screenshot": true,
+    "desktop_end_scroll_screenshot": true,
+    "mobile_mid_scroll_screenshot": true,
+    "canvas_visible_in_desktop_viewport": true,
+    "canvas_visible_in_mobile_viewport": true,
+    "no_blocking_console_error": true
+  },
+  "passed": 19,
+  "total": 19,
+  "functional_score_percent": 100.0,
+  "visual_score": null,
+  "visual_score_note": "Reserved for blinded local-versus-cloud comparison."
+}

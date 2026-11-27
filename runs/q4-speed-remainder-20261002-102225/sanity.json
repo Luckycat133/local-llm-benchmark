@@ -1,0 +1,5 @@
+{
+  "prompt_tokens": 56,
+  "output_tokens": 21,
+  "response": "We need answer to user: \"Return exactly READY.\" Need final exactly READY.\n</think>\n\nREADY<|im_end|>"
+}

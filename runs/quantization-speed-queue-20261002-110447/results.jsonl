@@ -1,0 +1,2 @@
+{"model": "q4", "run": "q4-speed-remainder-20261002-110447", "exit_code": 0, "state": {"status": "complete", "pid": 90981, "completed": ["32768-mtp0"], "agent_queue": "paused", "current_case": null, "worker_finished": true}}
+{"model": "q8", "run": "q8-speed-remainder-20261002-110447", "exit_code": -9, "state": {"status": "running", "pid": 91884, "completed": ["8192-mtp0", "32768-mtp0"], "agent_queue": "paused", "current_case": "8192-mtp1"}}

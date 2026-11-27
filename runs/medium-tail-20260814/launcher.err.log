@@ -1,0 +1,8 @@
+
+ERROR: BenchmarkError: allocation phase has no successful context size
+
+ERROR: BenchmarkError: run directory already exists: /Users/jack/deepseek-v4-benchmark/runs/medium-tail-20260814
+
+ERROR: BenchmarkError: run directory already exists: /Users/jack/deepseek-v4-benchmark/runs/medium-tail-20260814
+
+ERROR: BenchmarkError: run directory already exists: /Users/jack/deepseek-v4-benchmark/runs/medium-tail-20260814

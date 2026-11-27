@@ -1,0 +1,83 @@
+{
+  "status": "finished_with_failures",
+  "pid": 29137,
+  "completed": [
+    {
+      "model": "q4",
+      "run": "q4-speed-remainder-16k-20261002-1518",
+      "exit_code": 0,
+      "state": {
+        "status": "complete",
+        "pid": 29879,
+        "completed": [
+          "16384-mtp0"
+        ],
+        "agent_queue": "paused",
+        "current_case": null,
+        "worker_finished": true
+      }
+    },
+    {
+      "model": "q8",
+      "run": "q8-speed-remainder-16k-20261002-1518",
+      "exit_code": 0,
+      "state": {
+        "status": "complete",
+        "pid": 30404,
+        "completed": [
+          "16384-mtp0"
+        ],
+        "agent_queue": "paused",
+        "current_case": null,
+        "worker_finished": true
+      }
+    }
+  ],
+  "failures": [
+    {
+      "model": "bonsai",
+      "run": "bonsai-speed-remainder-16k-20261002-1518",
+      "exit_code": 0,
+      "state": {
+        "status": "complete_with_invalid_output",
+        "pid": 29138,
+        "completed": [],
+        "current_target": null,
+        "invalid_output": [
+          16384
+        ],
+        "worker_finished": true
+      }
+    },
+    {
+      "model": "q2",
+      "run": "q2-speed-remainder-16k-20261002-1518",
+      "exit_code": 0,
+      "state": {
+        "status": "complete_with_invalid_output",
+        "pid": 29508,
+        "completed": [],
+        "current_target": null,
+        "invalid_output": [
+          16384
+        ],
+        "worker_finished": true
+      }
+    }
+  ],
+  "models": [
+    "bonsai",
+    "q2",
+    "q4",
+    "q8"
+  ],
+  "targets": [
+    16384
+  ],
+  "after_queue": null,
+  "render_after": true,
+  "scope": "remaining fixed speed only; Agent and multimodal paused",
+  "current_model": null,
+  "current_run": "q8-speed-remainder-16k-20261002-1518",
+  "child_pid": null
+}

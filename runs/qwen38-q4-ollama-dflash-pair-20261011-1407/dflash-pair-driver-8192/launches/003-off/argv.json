@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/Applications/Ollama.app/Contents/Resources/llama-server",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "11438",
+    "-m",
+    "<HOME>/.ollama/models/blobs/sha256-7c443c8910022bc6a11ce0dce1a0157f46df10f7f8030119fb82603dbf836bb7",
+    "--mmproj",
+    "<HOME>/.ollama/models/blobs/sha256-2e968a6af97ce35d8971890b257b9b7edabf20ad91450501fa53162a19ee33eb",
+    "-c",
+    "262144",
+    "-np",
+    "1",
+    "-b",
+    "2048",
+    "-ub",
+    "2048",
+    "-ngl",
+    "999",
+    "-fa",
+    "auto",
+    "--cache-ram",
+    "32768",
+    "--slots",
+    "--spec-type",
+    "none"
+  ],
+  "mode": "off",
+  "time": "2026-10-11T06:10:18.332131+00:00"
+}

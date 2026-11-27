@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/q4_optiq_speed.py", line 300, in <module>
+    main()
+  File "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/q4_optiq_speed.py", line 114, in main
+    install_text()
+  File "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/long_kv_vector_attention.py", line 61, in install_text
+    qwen3_5.scaled_dot_product_attention = make_attention(qwen3_5.scaled_dot_product_attention)
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'mlx_lm.models.qwen3_5' has no attribute 'scaled_dot_product_attention'

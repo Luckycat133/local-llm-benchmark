@@ -1,0 +1,2069 @@
+[GIN] 2026/08/22 - 17:24:28 | 200 |      28.375µs |       127.0.0.1 | GET      "/"
+[GIN] 2026/08/22 - 17:24:28 | 200 |      43.833µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 17:24:28 | 404 |       5.333µs |       127.0.0.1 | HEAD     "/api/hello"
+time=2026-08-22T17:24:28.766+08:00 level=INFO source=server.go:109 msg="using llama-server for model" model=/Users/jack/.ollama/models/blobs/sha256-8c606b61b527df9f6a47c67cae40392c9a19c0ad42407d0a1aa625dd9b06d7f3
+time=2026-08-22T17:24:28.767+08:00 level=INFO source=llama_server.go:433 msg="starting llama-server" cmd="/Applications/Ollama.app/Contents/Resources/llama-server --model /Users/jack/.ollama/models/blobs/sha256-8c606b61b527df9f6a47c67cae40392c9a19c0ad42407d0a1aa625dd9b06d7f3 --port 62947 --host 127.0.0.1 --no-webui --offline -c 262144 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+time=2026-08-22T17:24:28.769+08:00 level=INFO source=sched.go:613 msg="system memory" total="192.0 GiB" free="177.4 GiB" free_swap="0 B"
+time=2026-08-22T17:24:28.769+08:00 level=INFO source=sched.go:620 msg="gpu memory" id=0 library=Metal available="160.8 GiB" free="161.3 GiB" minimum="512.0 MiB" overhead="0 B"
+time=2026-08-22T17:24:28.769+08:00 level=INFO source=llama_server.go:1048 msg="loading model via llama-server" model=/Users/jack/.ollama/models/blobs/sha256-8c606b61b527df9f6a47c67cae40392c9a19c0ad42407d0a1aa625dd9b06d7f3
+time=2026-08-22T17:24:28.769+08:00 level=INFO source=llama_server.go:1295 msg="waiting for llama-server to start responding"
+time=2026-08-22T17:24:28.769+08:00 level=INFO source=llama_server.go:1350 msg="waiting for llama-server to become available" status="llm server not responding"
+cmn  common_param: common_params_print_info: build 1 (9d77fa172) with AppleClang 21.0.0.21000099 for Darwin arm64
+cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+cmn  common_param: device_info:
+cmn  common_param:   - MTL0    : Apple M2 Ultra (165150 MiB, 165150 MiB free)
+cmn  common_param:   - BLAS    : Accelerate (0 MiB, 0 MiB free)
+cmn  common_param:   - CPU     : Apple M2 Ultra (196608 MiB, 196608 MiB free)
+cmn  common_param: system_info: n_threads = 16 (n_threads_batch = 16) / 24 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | LLAMAFILE = 1 | ACCELERATE = 1 | REPACK = 1 | 
+srv          init: using 23 threads for HTTP server
+srv          init: The UI is disabled
+srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+srv  llama_server: -----------------
+srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+srv  llama_server: this can be a security risk (cross-origin attacks)
+srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+srv  llama_server: -----------------
+srv         start: binding port with default address family
+srv    load_model: loading model '/Users/jack/.ollama/models/blobs/sha256-8c606b61b527df9f6a47c67cae40392c9a19c0ad42407d0a1aa625dd9b06d7f3'
+srv    load_model: local path '/Users/jack/.ollama/models/blobs/sha256-8c606b61b527df9f6a47c67cae40392c9a19c0ad42407d0a1aa625dd9b06d7f3'
+cmn  common_init_: fitting params to device memory ...
+cmn  common_init_: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+common_params_fit_impl: getting device memory data for initial parameters:
+common_memory_breakdown_print: | memory breakdown [MiB]    |  total     free      self    model   context   compute    unaccounted |
+common_memory_breakdown_print: |   - MTL0 (Apple M2 Ultra) | 165150 = 165138 + (155886 = 153355 +    1763 +     766) +     -155874 |
+common_memory_breakdown_print: |   - Host                  |                      1303 =   1010 +       0 +     293                |
+common_params_fit_impl: projected to use 155886 MiB of device memory vs. 165138 MiB of free device memory
+common_params_fit_impl: will leave 9252 >= 1024 MiB of free device memory, no changes needed
+common_fit_params: successfully fit params to free device memory
+common_fit_params: fitting params to free memory took 0.17 seconds
+time=2026-08-22T17:24:29.022+08:00 level=INFO source=llama_server.go:1350 msg="waiting for llama-server to become available" status="llm server loading model"
+llama_model_loader: loaded meta data with 67 key-value pairs and 1328 tensors from /Users/jack/.ollama/models/blobs/sha256-8c606b61b527df9f6a47c67cae40392c9a19c0ad42407d0a1aa625dd9b06d7f3 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = deepseek4
+llama_model_loader: - kv   1:                    tokenizer.chat_template str              = {#- Unsloth template fixes #}\n{%- if ...
+llama_model_loader: - kv   2:                               general.type str              = model
+llama_model_loader: - kv   3:                     general.sampling.top_p f32              = 1.000000
+llama_model_loader: - kv   4:                      general.sampling.temp f32              = 1.000000
+llama_model_loader: - kv   5:                               general.name str              = Deepseek-V4-Flash-0731
+llama_model_loader: - kv   6:                            general.version str              = 0731
+llama_model_loader: - kv   7:                           general.basename str              = Deepseek-V4-Flash-0731
+llama_model_loader: - kv   8:                       general.quantized_by str              = Unsloth
+llama_model_loader: - kv   9:                         general.size_label str              = 256x8.4B
+llama_model_loader: - kv  10:                            general.license str              = mit
+llama_model_loader: - kv  11:                           general.repo_url str              = https://huggingface.co/unsloth
+llama_model_loader: - kv  12:                   general.base_model.count u32              = 1
+llama_model_loader: - kv  13:                  general.base_model.0.name str              = DeepSeek V4 Flash 0731
+llama_model_loader: - kv  14:               general.base_model.0.version str              = 0731
+llama_model_loader: - kv  15:          general.base_model.0.organization str              = Deepseek Ai
+llama_model_loader: - kv  16:              general.base_model.0.repo_url str              = https://huggingface.co/deepseek-ai/De...
+llama_model_loader: - kv  17:                               general.tags arr[str,1]       = ["unsloth"]
+llama_model_loader: - kv  18:                      deepseek4.block_count u32              = 43
+llama_model_loader: - kv  19:                   deepseek4.context_length u32              = 1048576
+llama_model_loader: - kv  20:                 deepseek4.embedding_length u32              = 4096
+llama_model_loader: - kv  21:             deepseek4.attention.head_count u32              = 64
+llama_model_loader: - kv  22:          deepseek4.attention.head_count_kv u32              = 1
+llama_model_loader: - kv  23:                deepseek4.rope.scaling.type str              = yarn
+llama_model_loader: - kv  24:              deepseek4.rope.scaling.factor f32              = 16.000000
+llama_model_loader: - kv  25: deepseek4.rope.scaling.original_context_length u32              = 65536
+llama_model_loader: - kv  26:      deepseek4.rope.scaling.yarn_beta_fast f32              = 32.000000
+llama_model_loader: - kv  27:      deepseek4.rope.scaling.yarn_beta_slow f32              = 1.000000
+llama_model_loader: - kv  28:                   deepseek4.rope.freq_base f32              = 10000.000000
+llama_model_loader: - kv  29: deepseek4.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  30:                     deepseek4.expert_count u32              = 256
+llama_model_loader: - kv  31:                deepseek4.expert_used_count u32              = 6
+llama_model_loader: - kv  32:               deepseek4.expert_gating_func u32              = 4
+llama_model_loader: - kv  33:             deepseek4.attention.key_length u32              = 512
+llama_model_loader: - kv  34:           deepseek4.attention.value_length u32              = 512
+llama_model_loader: - kv  35:             deepseek4.rope.dimension_count u32              = 64
+llama_model_loader: - kv  36:            deepseek4.attention.q_lora_rank u32              = 1024
+llama_model_loader: - kv  37:         deepseek4.attention.sliding_window u32              = 128
+llama_model_loader: - kv  38:       deepseek4.expert_feed_forward_length u32              = 2048
+llama_model_loader: - kv  39:              deepseek4.expert_shared_count u32              = 1
+llama_model_loader: - kv  40:             deepseek4.expert_weights_scale f32              = 1.500000
+llama_model_loader: - kv  41:              deepseek4.expert_weights_norm bool             = true
+llama_model_loader: - kv  42:                 deepseek4.swiglu_clamp_exp arr[f32,43]      = [10.000000, 10.000000, 10.000000, 10....
+llama_model_loader: - kv  43:               deepseek4.swiglu_clamp_shexp arr[f32,43]      = [10.000000, 10.000000, 10.000000, 10....
+llama_model_loader: - kv  44:     deepseek4.attention.indexer.head_count u32              = 64
+llama_model_loader: - kv  45:     deepseek4.attention.indexer.key_length u32              = 128
+llama_model_loader: - kv  46:          deepseek4.attention.indexer.top_k u32              = 512
+llama_model_loader: - kv  47:     deepseek4.attention.output_group_count u32              = 8
+llama_model_loader: - kv  48:       deepseek4.attention.output_lora_rank u32              = 1024
+llama_model_loader: - kv  49:        deepseek4.attention.compress_ratios arr[i32,46]      = [0, 0, 4, 128, 4, 128, 4, 128, 4, 128...
+llama_model_loader: - kv  50: deepseek4.attention.compress_rope_freq_base f32              = 160000.000000
+llama_model_loader: - kv  51:           deepseek4.hyper_connection.count u32              = 4
+llama_model_loader: - kv  52: deepseek4.hyper_connection.sinkhorn_iterations u32              = 20
+llama_model_loader: - kv  53:         deepseek4.hyper_connection.epsilon f32              = 0.000001
+llama_model_loader: - kv  54:                 deepseek4.hash_layer_count u32              = 3
+llama_model_loader: - kv  55:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  56:                         tokenizer.ggml.pre str              = joyai-llm
+llama_model_loader: - kv  57:                      tokenizer.ggml.tokens arr[str,129280]  = ["<｜begin▁of▁sentence｜>", "<�...
+llama_model_loader: - kv  58:                  tokenizer.ggml.token_type arr[i32,129280]  = [3, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  59:                      tokenizer.ggml.merges arr[str,127741]  = ["Ġ t", "Ġ a", "i n", "Ġ Ġ", "h e...
+llama_model_loader: - kv  60:                tokenizer.ggml.bos_token_id u32              = 0
+llama_model_loader: - kv  61:                tokenizer.ggml.eos_token_id u32              = 1
+llama_model_loader: - kv  62:            tokenizer.ggml.padding_token_id u32              = 2
+llama_model_loader: - kv  63:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  64:               tokenizer.ggml.add_eos_token bool             = false
+llama_model_loader: - kv  65:               general.quantization_version u32              = 2
+llama_model_loader: - kv  66:                          general.file_type u32              = 38
+llama_model_loader: - type  f32:  641 tensors
+llama_model_loader: - type  i32:    3 tensors
+llama_model_loader: - type bf16:  555 tensors
+llama_model_loader: - type mxfp4:  129 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = MXFP4 MoE
+print_info: file size   = 150.75 GiB (4.55 BPW) 
+llama_prepare_model_devices: using device MTL0 (Apple M2 Ultra) (unknown id) - 165150 MiB free
+load: 0 unused tokens
+load: printing all EOG tokens:
+load:   - 1 ('<｜end▁of▁sentence｜>')
+load: special tokens cache size = 1283
+load: token to piece cache size = 0.8346 MB
+print_info: arch                  = deepseek4
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 1048576
+print_info: n_embd_inp            = 4096
+print_info: n_embd                = 4096
+print_info: n_embd_out            = 16384
+print_info: n_layer               = 43
+print_info: n_layer_all           = 43
+print_info: n_head                = 64
+print_info: n_head_kv             = 1
+print_info: n_rot                 = 64
+print_info: n_swa                 = 128
+print_info: is_swa_any            = 1
+print_info: n_embd_head_k         = 512
+print_info: n_embd_head_v         = 512
+print_info: n_gqa                 = 64
+print_info: n_embd_k_gqa          = 512
+print_info: n_embd_v_gqa          = 512
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-06
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 0.0e+00
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 0
+print_info: n_expert              = 256
+print_info: n_expert_used         = 6
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 1
+print_info: pooling type          = -1
+print_info: rope type             = 0
+print_info: rope scaling          = yarn
+print_info: freq_base_train       = 10000.0
+print_info: freq_scale_train      = 0.0625
+print_info: freq_base_swa         = 10000.0
+print_info: freq_scale_swa        = 1
+print_info: n_embd_head_k_swa     = 512
+print_info: n_embd_head_v_swa     = 512
+print_info: n_rot_swa             = 64
+print_info: n_ctx_orig_yarn       = 65536
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: model type            = ?B
+print_info: model params          = 284.33 B
+print_info: general.name          = Deepseek-V4-Flash-0731
+print_info: vocab type            = BPE
+print_info: n_vocab               = 129280
+print_info: n_merges              = 127741
+print_info: BOS token             = 0 '<｜begin▁of▁sentence｜>'
+print_info: EOS token             = 1 '<｜end▁of▁sentence｜>'
+print_info: EOT token             = 1 '<｜end▁of▁sentence｜>'
+print_info: PAD token             = 2 '<｜▁pad▁｜>'
+print_info: LF token              = 201 'Ċ'
+print_info: FIM PRE token         = 128801 '<｜fim▁begin｜>'
+print_info: FIM SUF token         = 128800 '<｜fim▁hole｜>'
+print_info: FIM MID token         = 128802 '<｜fim▁end｜>'
+print_info: EOG token             = 1 '<｜end▁of▁sentence｜>'
+print_info: max token length      = 256
+load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+[GIN] 2026/08/22 - 17:24:33 | 200 |      20.875µs |       127.0.0.1 | GET      "/api/ps"
+
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 42 repeating layers to GPU
+load_tensors: offloaded 44/44 layers to GPU
+load_tensors:   CPU_Mapped model buffer size =  1010.00 MiB
+load_tensors:  MTL0_Mapped model buffer size = 154365.80 MiB
+cmn  common_init_: added <｜end▁of▁sentence｜> logit bias = -inf
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 262144
+llama_context: n_ctx_seq             = 262144
+llama_context: n_batch               = 512
+llama_context: n_ubatch              = 512
+llama_context: causal_attn           = 1
+llama_context: flash_attn            = auto
+llama_context: kv_unified            = false
+llama_context: freq_base             = 10000.0
+llama_context: freq_scale            = 0.0625
+llama_context: n_rs_seq              = 0
+llama_context: n_outputs_max         = 1
+llama_context: n_outputs_max_per_seq = 1
+llama_context: n_ctx_seq (262144) < n_ctx_train (1048576) -- the full capacity of the model will not be utilized
+ggml_metal_init: allocating
+ggml_metal_init: found device: Apple M2 Ultra
+ggml_metal_init: picking default device: Apple M2 Ultra
+ggml_metal_init: use fusion         = true
+ggml_metal_init: use concurrency    = true
+ggml_metal_init: use graph optimize = true
+llama_context:        CPU  output buffer size =     0.49 MiB
+llama_kv_cache_dsv4: creating DSV4 raw KV cache
+llama_kv_cache_iswa: creating non-SWA KV cache, size = 262144 cells
+llama_kv_cache: size =    0.00 MiB (262144 cells,   0 layers,  1/1 seqs), K (f16):    0.00 MiB, V (f16):    0.00 MiB
+llama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 0
+llama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 0
+llama_kv_cache_iswa: creating     SWA KV cache, size = 768 cells
+llama_kv_cache:       MTL0 KV buffer size =    32.25 MiB
+llama_kv_cache: size =   32.25 MiB (   768 cells,  43 layers,  1/1 seqs), K (f16):   32.25 MiB, V (f16):    0.00 MiB
+llama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 512
+llama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 0
+llama_kv_cache_dsv4: creating DSV4 CSA compressed KV cache, size = 65536 cells
+llama_kv_cache:       MTL0 KV buffer size =  1344.00 MiB
+llama_kv_cache: size = 1344.00 MiB ( 65536 cells,  21 layers,  1/1 seqs), K (f16): 1344.00 MiB, V (f16):    0.00 MiB
+llama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 512
+llama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 0
+llama_kv_cache_dsv4: creating DSV4 HCA compressed KV cache, size = 2048 cells
+llama_kv_cache:       MTL0 KV buffer size =    40.00 MiB
+llama_kv_cache: size =   40.00 MiB (  2048 cells,  20 layers,  1/1 seqs), K (f16):   40.00 MiB, V (f16):    0.00 MiB
+llama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 512
+llama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 0
+llama_kv_cache_dsv4: creating DSV4 lightning-indexer KV cache, size = 65536 cells
+llama_kv_cache:       MTL0 KV buffer size =   336.00 MiB
+llama_kv_cache: size =  336.00 MiB ( 65536 cells,  21 layers,  1/1 seqs), K (f16):  336.00 MiB, V (f16):    0.00 MiB
+llama_kv_cache: attn_rot_k = 1, n_embd_head_k_all = 128
+llama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 0
+llama_kv_cache_dsv4: creating DSV4 CSA compressor state
+llama_dsv4_comp_state:       MTL0 DSV4 csa state buffer size =     1.31 MiB
+llama_dsv4_comp_state: csa ratio = 4, state = 8 x 1024, streams = 1, rs_seq = 0, layers = 21, size =    1.31 MiB
+llama_kv_cache_dsv4: creating DSV4 HCA compressor state
+llama_dsv4_comp_state:       MTL0 DSV4 hca state buffer size =    10.00 MiB
+llama_dsv4_comp_state: hca ratio = 128, state = 128 x 512, streams = 1, rs_seq = 0, layers = 20, size =   10.00 MiB
+llama_kv_cache_dsv4: creating DSV4 lightning-indexer compressor state
+llama_dsv4_comp_state:       MTL0 DSV4 lid state buffer size =     0.33 MiB
+llama_dsv4_comp_state: lid ratio = 4, state = 8 x 256, streams = 1, rs_seq = 0, layers = 21, size =    0.33 MiB
+sched_reserve: reserving ...
+resolve_fused_ops: Flash Attention enabled
+resolve_fused_ops: resolving fused Gated Delta Net support:
+resolve_fused_ops: fused Gated Delta Net (autoregressive) enabled
+resolve_fused_ops: fused Gated Delta Net (chunked) enabled
+resolve_fused_ops: resolving fused Lightning Indexer support:
+resolve_fused_ops: Lightning Indexer enabled
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:       MTL0 compute buffer size =   766.84 MiB
+sched_reserve:        CPU compute buffer size =   146.84 MiB
+sched_reserve: graph nodes  = 9157
+sched_reserve: graph splits = 2
+sched_reserve: reserve took 43.94 ms, sched copies = 1
+cmn          init: llama threadpool init, n_threads = 16
+cmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting
+cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+cmn  common_conte: the context does not support partial sequence removal
+srv    load_model: speculative decoding will use checkpoints
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'false'
+spec common_specu: no implementations specified for speculative decoding
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 262144
+srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+srv    load_model: use `--cache-ram 0` to disable the prompt cache
+srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+srv          init: idle slots will be saved to prompt cache upon starting a new task
+srv          init: init: chat template, example_format: '<｜begin▁of▁sentence｜>You are a helpful assistant<｜User｜>Hello<｜Assistant｜></think>Hi there<｜end▁of▁sentence｜><｜User｜>How are you?<｜Assistant｜><think>'
+srv          init: init: chat template, thinking = 1
+srv  llama_server: model loaded
+srv  llama_server: listening on http://127.0.0.1:62947
+srv  update_slots: all slots are idle
+time=2026-08-22T17:24:36.091+08:00 level=INFO source=llama_server.go:1362 msg="llama-server started in 7.32 seconds"
+time=2026-08-22T17:24:36.139+08:00 level=INFO source=images.go:381 msg="template selection" model=registry.ollama.ai/library/deepseek-v4-flash:q8 selected=gguf_chat_template renderer="" parser="" go_template=[completion] chat_template="[tools thinking completion]" harmony=null renderer_parser=null
+time=2026-08-22T17:24:36.139+08:00 level=INFO source=sched.go:728 msg="loaded runners" count=1
+time=2026-08-22T17:24:36.139+08:00 level=INFO source=llama_server.go:1295 msg="waiting for llama-server to start responding"
+time=2026-08-22T17:24:36.140+08:00 level=INFO source=llama_server.go:1362 msg="llama-server started in 7.37 seconds"
+srv  server_strea: conv_id= (empty=1)
+srv    operator(): chat format: peg-native
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+srv  get_availabl: updating prompt cache
+srv          load:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 262144 tokens, 8589934592 est)
+srv  get_availabl: prompt cache update took 0.00 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 262144, n_keep = 4, task.n_tokens = 840
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot   operator(): id  0 | task 0 | cached n_tokens = 328, memory_seq_rm [328, end)
+slot create_check: id  0 | task 0 | created context checkpoint 1 of 32 (pos_min = 327, pos_max = 327, n_tokens = 328, size = 17.021 MiB)
+slot   operator(): id  0 | task 0 | cached n_tokens = 836, memory_seq_rm [836, end)
+slot init_sampler: id  0 | task 0 | init sampler, took 0.07 ms, tokens: text = 840, total = 840
+[GIN] 2026/08/22 - 17:24:38 | 200 |        58.5µs |       127.0.0.1 | GET      "/api/ps"
+slot create_check: id  0 | task 0 | created context checkpoint 2 of 32 (pos_min = 835, pos_max = 835, n_tokens = 836, size = 17.021 MiB)
+slot print_timing: id  0 | task 0 | n_gen =    100, tg =  22.59 t/s, tg_3s =  22.82 t/s
+[GIN] 2026/08/22 - 17:24:43 | 200 |      51.917µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 0 | n_gen =    168, tg =  22.56 t/s, tg_3s =  22.50 t/s
+slot print_timing: id  0 | task 0 | prompt eval time =    3080.61 ms /   840 tokens (    3.67 ms per token,   272.67 tokens per second)
+slot print_timing: id  0 | task 0 |        eval time =    8211.08 ms /   186 tokens (   44.38 ms per token,    22.53 tokens per second)
+slot print_timing: id  0 | task 0 |       total time =   11291.68 ms /  1026 tokens
+slot print_timing: id  0 | task 0 |    graphs reused =        181
+slot      release: id  0 | task 0 | stop processing: n_tokens = 1025, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/08/22 - 17:24:47 | 200 | 18.708774458s |       127.0.0.1 | POST     "/v1/messages?beta=true"
+srv  server_strea: conv_id= (empty=1)
+srv    operator(): chat format: peg-native
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.005 (6/1203) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 79608912914
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 1025, total state size = 23.754 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.006, f_sim = 0.005
+srv          load:    - prompt with length    1025, lcp =       6, f_keep = 0.006, f_sim = 0.005
+srv        update:  - cache state: 1 prompts, 57.796 MiB (limits: 8192.000 MiB, 262144 tokens, 262144 est)
+srv        update:    - prompt 0xa4391c970:    1025 tokens, checkpoints:  2,    57.796 MiB
+srv  get_availabl: prompt cache update took 4.57 ms
+cmn  common_reaso: activated, budget=2147483647 tokens
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 189 | processing task, is_child = 0
+slot   operator(): id  0 | task 189 | new prompt, n_ctx_slot = 262144, n_keep = 4, task.n_tokens = 1203
+slot   operator(): id  0 | task 189 | checking checkpoint with [835, 835] against 6...
+slot   operator(): id  0 | task 189 | checking checkpoint with [327, 327] against 6...
+slot   operator(): id  0 | task 189 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+slot   operator(): id  0 | task 189 | erased invalidated context checkpoint (pos_min = 327, pos_max = 327, n_tokens = 328, n_swa = 0, pos_next = 0, size = 17.021 MiB)
+slot   operator(): id  0 | task 189 | erased invalidated context checkpoint (pos_min = 835, pos_max = 835, n_tokens = 836, n_swa = 0, pos_next = 0, size = 17.021 MiB)
+slot   operator(): id  0 | task 189 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot   operator(): id  0 | task 189 | cached n_tokens = 512, memory_seq_rm [512, end)
+[GIN] 2026/08/22 - 17:24:48 | 200 |      55.167µs |       127.0.0.1 | GET      "/api/ps"
+slot   operator(): id  0 | task 189 | cached n_tokens = 691, memory_seq_rm [691, end)
+slot create_check: id  0 | task 189 | created context checkpoint 1 of 32 (pos_min = 690, pos_max = 690, n_tokens = 691, size = 17.021 MiB)
+slot   operator(): id  0 | task 189 | cached n_tokens = 1199, memory_seq_rm [1199, end)
+slot init_sampler: id  0 | task 189 | init sampler, took 0.10 ms, tokens: text = 1203, total = 1203
+slot create_check: id  0 | task 189 | created context checkpoint 2 of 32 (pos_min = 1198, pos_max = 1198, n_tokens = 1199, size = 17.021 MiB)
+cmn  common_reaso: deactivated (natural end)
+[GIN] 2026/08/22 - 17:24:53 | 200 |      54.083µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 189 | n_gen =    100, tg =  22.55 t/s, tg_3s =  22.78 t/s
+slot print_timing: id  0 | task 189 | prompt eval time =    4574.78 ms /  1203 tokens (    3.80 ms per token,   262.96 tokens per second)
+slot print_timing: id  0 | task 189 |        eval time =    4611.40 ms /   105 tokens (   44.34 ms per token,    22.55 tokens per second)
+slot print_timing: id  0 | task 189 |       total time =    9186.18 ms /  1308 tokens
+slot print_timing: id  0 | task 189 |    graphs reused =        282
+slot      release: id  0 | task 189 | stop processing: n_tokens = 1307, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/08/22 - 17:24:56 | 200 |    27.906991s |       127.0.0.1 | POST     "/v1/messages?beta=true"
+srv  server_strea: conv_id= (empty=1)
+srv    operator(): chat format: peg-native
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.808 (1203/1488) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.808 (> 0.100 thold), f_keep = 0.920
+cmn  common_reaso: activated, budget=2147483647 tokens
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 298 | processing task, is_child = 0
+slot   operator(): id  0 | task 298 | new prompt, n_ctx_slot = 262144, n_keep = 4, task.n_tokens = 1488
+slot   operator(): id  0 | task 298 | checking checkpoint with [1198, 1198] against 1203...
+slot   operator(): id  0 | task 298 | restored context checkpoint (pos_min = 1198, pos_max = 1198, n_tokens = 1199, n_past = 1199, size = 17.021 MiB)
+slot   operator(): id  0 | task 298 | cached n_tokens = 1199, memory_seq_rm [1199, end)
+slot create_check: id  0 | task 298 | erasing context checkpoint too close to an earlier one (pos_min = 1198, pos_max = 1198, n_tokens = 1199, size = 17.021 MiB)
+slot create_check: id  0 | task 298 | created context checkpoint 2 of 32 (pos_min = 1198, pos_max = 1198, n_tokens = 1199, size = 17.021 MiB)
+slot   operator(): id  0 | task 298 | cached n_tokens = 1484, memory_seq_rm [1484, end)
+slot init_sampler: id  0 | task 298 | init sampler, took 0.19 ms, tokens: text = 1488, total = 1488
+slot create_check: id  0 | task 298 | created context checkpoint 3 of 32 (pos_min = 1483, pos_max = 1483, n_tokens = 1484, size = 17.021 MiB)
+cmn  common_reaso: deactivated (natural end)
+[GIN] 2026/08/22 - 17:24:58 | 200 |      52.084µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 298 | n_gen =    100, tg =  22.56 t/s, tg_3s =  22.79 t/s
+[GIN] 2026/08/22 - 17:25:03 | 200 |          61µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 298 | n_gen =    168, tg =  22.54 t/s, tg_3s =  22.50 t/s
+[GIN] 2026/08/22 - 17:25:07 | 200 |      18.125µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/08/22 - 17:25:07 | 200 |      51.583µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 298 | n_gen =    236, tg =  22.51 t/s, tg_3s =  22.43 t/s
+[GIN] 2026/08/22 - 17:25:08 | 200 |       52.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 298 | n_gen =    304, tg =  22.48 t/s, tg_3s =  22.40 t/s
+[GIN] 2026/08/22 - 17:25:14 | 200 |        70.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 298 | prompt eval time =    1330.82 ms /   289 tokens (    4.60 ms per token,   217.16 tokens per second)
+slot print_timing: id  0 | task 298 |        eval time =   15859.04 ms /   357 tokens (   44.55 ms per token,    22.45 tokens per second)
+slot print_timing: id  0 | task 298 |       total time =   17189.86 ms /   646 tokens
+slot print_timing: id  0 | task 298 |    graphs reused =        630
+slot      release: id  0 | task 298 | stop processing: n_tokens = 1844, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/08/22 - 17:25:14 | 200 | 17.232384542s |       127.0.0.1 | POST     "/v1/messages?beta=true"
+srv  server_strea: conv_id= (empty=1)
+srv    operator(): chat format: peg-native
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.847 (1844/2178) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.847 (> 0.100 thold), f_keep = 1.000
+cmn  common_reaso: activated, budget=2147483647 tokens
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 657 | processing task, is_child = 0
+slot   operator(): id  0 | task 657 | new prompt, n_ctx_slot = 262144, n_keep = 4, task.n_tokens = 2178
+slot   operator(): id  0 | task 657 | cached n_tokens = 1844, memory_seq_rm [1844, end)
+slot create_check: id  0 | task 657 | erasing context checkpoint too close to an earlier one (pos_min = 1198, pos_max = 1198, n_tokens = 1199, size = 17.021 MiB)
+slot create_check: id  0 | task 657 | erasing context checkpoint too close to an earlier one (pos_min = 1483, pos_max = 1483, n_tokens = 1484, size = 17.021 MiB)
+slot create_check: id  0 | task 657 | created context checkpoint 2 of 32 (pos_min = 1843, pos_max = 1843, n_tokens = 1844, size = 17.021 MiB)
+slot   operator(): id  0 | task 657 | cached n_tokens = 2174, memory_seq_rm [2174, end)
+slot init_sampler: id  0 | task 657 | init sampler, took 0.31 ms, tokens: text = 2178, total = 2178
+slot create_check: id  0 | task 657 | created context checkpoint 3 of 32 (pos_min = 2173, pos_max = 2173, n_tokens = 2174, size = 17.021 MiB)
+cmn  common_reaso: deactivated (natural end)
+[GIN] 2026/08/22 - 17:25:19 | 200 |      61.791µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 657 | n_gen =    100, tg =  22.36 t/s, tg_3s =  22.59 t/s
+slot print_timing: id  0 | task 657 | n_gen =    167, tg =  22.31 t/s, tg_3s =  22.23 t/s
+[GIN] 2026/08/22 - 17:25:24 | 200 |       60.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 657 | prompt eval time =    1543.26 ms /   334 tokens (    4.62 ms per token,   216.42 tokens per second)
+slot print_timing: id  0 | task 657 |        eval time =    9146.95 ms /   205 tokens (   44.84 ms per token,    22.30 tokens per second)
+slot print_timing: id  0 | task 657 |       total time =   10690.21 ms /   539 tokens
+slot print_timing: id  0 | task 657 |    graphs reused =        831
+slot      release: id  0 | task 657 | stop processing: n_tokens = 2382, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/08/22 - 17:25:25 | 200 |  10.73060975s |       127.0.0.1 | POST     "/v1/messages?beta=true"
+srv  server_strea: conv_id= (empty=1)
+srv    operator(): chat format: peg-native
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.943 (2382/2526) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.943 (> 0.100 thold), f_keep = 1.000
+cmn  common_reaso: activated, budget=2147483647 tokens
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 864 | processing task, is_child = 0
+slot   operator(): id  0 | task 864 | new prompt, n_ctx_slot = 262144, n_keep = 4, task.n_tokens = 2526
+slot   operator(): id  0 | task 864 | cached n_tokens = 2382, memory_seq_rm [2382, end)
+slot create_check: id  0 | task 864 | erasing context checkpoint too close to an earlier one (pos_min = 1843, pos_max = 1843, n_tokens = 1844, size = 17.021 MiB)
+slot create_check: id  0 | task 864 | erasing context checkpoint too close to an earlier one (pos_min = 2173, pos_max = 2173, n_tokens = 2174, size = 17.021 MiB)
+slot create_check: id  0 | task 864 | created context checkpoint 2 of 32 (pos_min = 2381, pos_max = 2381, n_tokens = 2382, size = 17.021 MiB)
+slot   operator(): id  0 | task 864 | cached n_tokens = 2522, memory_seq_rm [2522, end)
+slot init_sampler: id  0 | task 864 | init sampler, took 0.29 ms, tokens: text = 2526, total = 2526
+slot create_check: id  0 | task 864 | created context checkpoint 3 of 32 (pos_min = 2521, pos_max = 2521, n_tokens = 2522, size = 17.021 MiB)
+[GIN] 2026/08/22 - 17:25:29 | 200 |      54.333µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =    100, tg =  22.19 t/s, tg_3s =  22.41 t/s
+slot print_timing: id  0 | task 864 | n_gen =    167, tg =  22.15 t/s, tg_3s =  22.10 t/s
+[GIN] 2026/08/22 - 17:25:34 | 200 |      66.209µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =    234, tg =  22.19 t/s, tg_3s =  22.27 t/s
+[GIN] 2026/08/22 - 17:25:39 | 200 |      58.042µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =    301, tg =  22.18 t/s, tg_3s =  22.16 t/s
+slot print_timing: id  0 | task 864 | n_gen =    368, tg =  22.19 t/s, tg_3s =  22.22 t/s
+[GIN] 2026/08/22 - 17:25:44 | 200 |      55.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =    435, tg =  22.18 t/s, tg_3s =  22.16 t/s
+slot print_timing: id  0 | task 864 | n_gen =    502, tg =  22.19 t/s, tg_3s =  22.23 t/s
+[GIN] 2026/08/22 - 17:25:49 | 200 |      47.375µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =    569, tg =  22.18 t/s, tg_3s =  22.12 t/s
+[GIN] 2026/08/22 - 17:25:54 | 200 |       59.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =    636, tg =  22.19 t/s, tg_3s =  22.23 t/s
+slot print_timing: id  0 | task 864 | n_gen =    703, tg =  22.18 t/s, tg_3s =  22.10 t/s
+[GIN] 2026/08/22 - 17:25:59 | 200 |          53µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =    770, tg =  22.17 t/s, tg_3s =  22.12 t/s
+slot print_timing: id  0 | task 864 | n_gen =    836, tg =  22.16 t/s, tg_3s =  21.98 t/s
+[GIN] 2026/08/22 - 17:26:04 | 200 |      64.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =    903, tg =  22.15 t/s, tg_3s =  22.03 t/s
+[GIN] 2026/08/22 - 17:26:09 | 200 |      49.584µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =    970, tg =  22.14 t/s, tg_3s =  22.10 t/s
+slot print_timing: id  0 | task 864 | n_gen =   1037, tg =  22.15 t/s, tg_3s =  22.19 t/s
+[GIN] 2026/08/22 - 17:26:14 | 200 |      47.791µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   1104, tg =  22.14 t/s, tg_3s =  22.10 t/s
+slot print_timing: id  0 | task 864 | n_gen =   1171, tg =  22.15 t/s, tg_3s =  22.17 t/s
+[GIN] 2026/08/22 - 17:26:19 | 200 |      53.542µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   1238, tg =  22.14 t/s, tg_3s =  22.12 t/s
+[GIN] 2026/08/22 - 17:26:24 | 200 |      52.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   1305, tg =  22.15 t/s, tg_3s =  22.17 t/s
+slot print_timing: id  0 | task 864 | n_gen =   1372, tg =  22.14 t/s, tg_3s =  22.09 t/s
+[GIN] 2026/08/22 - 17:26:29 | 200 |      58.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   1439, tg =  22.14 t/s, tg_3s =  22.16 t/s
+slot print_timing: id  0 | task 864 | n_gen =   1506, tg =  22.14 t/s, tg_3s =  22.03 t/s
+[GIN] 2026/08/22 - 17:26:34 | 200 |      60.459µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   1572, tg =  22.13 t/s, tg_3s =  21.97 t/s
+[GIN] 2026/08/22 - 17:26:39 | 200 |      59.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   1638, tg =  22.12 t/s, tg_3s =  21.78 t/s
+slot print_timing: id  0 | task 864 | n_gen =   1704, tg =  22.10 t/s, tg_3s =  21.75 t/s
+[GIN] 2026/08/22 - 17:26:45 | 200 |      67.292µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   1770, tg =  22.10 t/s, tg_3s =  21.92 t/s
+slot print_timing: id  0 | task 864 | n_gen =   1836, tg =  22.08 t/s, tg_3s =  21.79 t/s
+[GIN] 2026/08/22 - 17:26:50 | 200 |          46µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   1902, tg =  22.08 t/s, tg_3s =  21.89 t/s
+[GIN] 2026/08/22 - 17:26:55 | 200 |       63.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   1968, tg =  22.07 t/s, tg_3s =  21.82 t/s
+slot print_timing: id  0 | task 864 | n_gen =   2034, tg =  22.06 t/s, tg_3s =  21.91 t/s
+[GIN] 2026/08/22 - 17:27:00 | 200 |      57.083µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   2100, tg =  22.06 t/s, tg_3s =  21.80 t/s
+slot print_timing: id  0 | task 864 | n_gen =   2166, tg =  22.05 t/s, tg_3s =  21.85 t/s
+[GIN] 2026/08/22 - 17:27:05 | 200 |          56µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   2232, tg =  22.04 t/s, tg_3s =  21.78 t/s
+[GIN] 2026/08/22 - 17:27:10 | 200 |      47.542µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   2298, tg =  22.03 t/s, tg_3s =  21.76 t/s
+slot print_timing: id  0 | task 864 | n_gen =   2364, tg =  22.02 t/s, tg_3s =  21.69 t/s
+[GIN] 2026/08/22 - 17:27:15 | 200 |      42.917µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   2430, tg =  22.01 t/s, tg_3s =  21.70 t/s
+slot print_timing: id  0 | task 864 | n_gen =   2496, tg =  22.01 t/s, tg_3s =  21.76 t/s
+[GIN] 2026/08/22 - 17:27:20 | 200 |      44.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   2562, tg =  22.00 t/s, tg_3s =  21.88 t/s
+[GIN] 2026/08/22 - 17:27:25 | 200 |     112.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   2628, tg =  22.00 t/s, tg_3s =  21.73 t/s
+slot print_timing: id  0 | task 864 | n_gen =   2694, tg =  21.99 t/s, tg_3s =  21.83 t/s
+[GIN] 2026/08/22 - 17:27:30 | 200 |      54.708µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   2760, tg =  21.99 t/s, tg_3s =  21.71 t/s
+slot print_timing: id  0 | task 864 | n_gen =   2826, tg =  21.98 t/s, tg_3s =  21.75 t/s
+[GIN] 2026/08/22 - 17:27:35 | 200 |     118.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   2892, tg =  21.97 t/s, tg_3s =  21.68 t/s
+[GIN] 2026/08/22 - 17:27:40 | 200 |      47.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   2958, tg =  21.97 t/s, tg_3s =  21.77 t/s
+slot print_timing: id  0 | task 864 | n_gen =   3023, tg =  21.96 t/s, tg_3s =  21.65 t/s
+[GIN] 2026/08/22 - 17:27:45 | 200 |      58.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   3089, tg =  21.96 t/s, tg_3s =  21.72 t/s
+slot print_timing: id  0 | task 864 | n_gen =   3154, tg =  21.95 t/s, tg_3s =  21.62 t/s
+[GIN] 2026/08/22 - 17:27:50 | 200 |       47.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   3219, tg =  21.94 t/s, tg_3s =  21.66 t/s
+[GIN] 2026/08/22 - 17:27:55 | 200 |          51µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   3284, tg =  21.94 t/s, tg_3s =  21.66 t/s
+slot print_timing: id  0 | task 864 | n_gen =   3350, tg =  21.93 t/s, tg_3s =  21.70 t/s
+[GIN] 2026/08/22 - 17:28:00 | 200 |      56.833µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   3415, tg =  21.93 t/s, tg_3s =  21.66 t/s
+slot print_timing: id  0 | task 864 | n_gen =   3481, tg =  21.92 t/s, tg_3s =  21.69 t/s
+[GIN] 2026/08/22 - 17:28:05 | 200 |      54.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   3547, tg =  21.92 t/s, tg_3s =  21.68 t/s
+[GIN] 2026/08/22 - 17:28:10 | 200 |     110.542µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   3613, tg =  21.91 t/s, tg_3s =  21.71 t/s
+slot print_timing: id  0 | task 864 | n_gen =   3678, tg =  21.91 t/s, tg_3s =  21.57 t/s
+[GIN] 2026/08/22 - 17:28:15 | 200 |        59.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   3743, tg =  21.90 t/s, tg_3s =  21.66 t/s
+slot print_timing: id  0 | task 864 | n_gen =   3808, tg =  21.90 t/s, tg_3s =  21.57 t/s
+[GIN] 2026/08/22 - 17:28:21 | 200 |      53.333µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   3873, tg =  21.89 t/s, tg_3s =  21.64 t/s
+slot print_timing: id  0 | task 864 | n_gen =   3938, tg =  21.89 t/s, tg_3s =  21.50 t/s
+[GIN] 2026/08/22 - 17:28:26 | 200 |          50µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   4003, tg =  21.88 t/s, tg_3s =  21.55 t/s
+[GIN] 2026/08/22 - 17:28:31 | 200 |      55.791µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   4068, tg =  21.88 t/s, tg_3s =  21.62 t/s
+slot print_timing: id  0 | task 864 | n_gen =   4133, tg =  21.87 t/s, tg_3s =  21.54 t/s
+[GIN] 2026/08/22 - 17:28:36 | 200 |      89.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   4198, tg =  21.87 t/s, tg_3s =  21.65 t/s
+slot print_timing: id  0 | task 864 | n_gen =   4263, tg =  21.86 t/s, tg_3s =  21.53 t/s
+[GIN] 2026/08/22 - 17:28:41 | 200 |        56.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   4328, tg =  21.86 t/s, tg_3s =  21.60 t/s
+[GIN] 2026/08/22 - 17:28:46 | 200 |      48.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   4393, tg =  21.85 t/s, tg_3s =  21.50 t/s
+slot print_timing: id  0 | task 864 | n_gen =   4458, tg =  21.85 t/s, tg_3s =  21.58 t/s
+[GIN] 2026/08/22 - 17:28:51 | 200 |      51.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   4523, tg =  21.84 t/s, tg_3s =  21.46 t/s
+slot print_timing: id  0 | task 864 | n_gen =   4588, tg =  21.84 t/s, tg_3s =  21.51 t/s
+[GIN] 2026/08/22 - 17:28:56 | 200 |        47.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   4653, tg =  21.83 t/s, tg_3s =  21.41 t/s
+[GIN] 2026/08/22 - 17:29:01 | 200 |      51.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   4718, tg =  21.83 t/s, tg_3s =  21.43 t/s
+slot print_timing: id  0 | task 864 | n_gen =   4783, tg =  21.82 t/s, tg_3s =  21.41 t/s
+[GIN] 2026/08/22 - 17:29:06 | 200 |        52.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   4848, tg =  21.82 t/s, tg_3s =  21.56 t/s
+slot print_timing: id  0 | task 864 | n_gen =   4913, tg =  21.81 t/s, tg_3s =  21.49 t/s
+[GIN] 2026/08/22 - 17:29:11 | 200 |     122.667µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   4978, tg =  21.81 t/s, tg_3s =  21.55 t/s
+[GIN] 2026/08/22 - 17:29:16 | 200 |      50.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   5043, tg =  21.81 t/s, tg_3s =  21.46 t/s
+slot print_timing: id  0 | task 864 | n_gen =   5108, tg =  21.80 t/s, tg_3s =  21.54 t/s
+[GIN] 2026/08/22 - 17:29:21 | 200 |      48.291µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   5173, tg =  21.80 t/s, tg_3s =  21.46 t/s
+slot print_timing: id  0 | task 864 | n_gen =   5238, tg =  21.79 t/s, tg_3s =  21.49 t/s
+[GIN] 2026/08/22 - 17:29:26 | 200 |      51.083µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   5303, tg =  21.79 t/s, tg_3s =  21.42 t/s
+[GIN] 2026/08/22 - 17:29:31 | 200 |      55.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   5368, tg =  21.79 t/s, tg_3s =  21.48 t/s
+slot print_timing: id  0 | task 864 | n_gen =   5433, tg =  21.78 t/s, tg_3s =  21.39 t/s
+[GIN] 2026/08/22 - 17:29:36 | 200 |      52.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   5498, tg =  21.78 t/s, tg_3s =  21.38 t/s
+slot print_timing: id  0 | task 864 | n_gen =   5563, tg =  21.77 t/s, tg_3s =  21.38 t/s
+[GIN] 2026/08/22 - 17:29:41 | 200 |          47µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   5628, tg =  21.77 t/s, tg_3s =  21.49 t/s
+[GIN] 2026/08/22 - 17:29:46 | 200 |       70.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   5692, tg =  21.76 t/s, tg_3s =  21.33 t/s
+slot print_timing: id  0 | task 864 | n_gen =   5756, tg =  21.76 t/s, tg_3s =  21.31 t/s
+[GIN] 2026/08/22 - 17:29:51 | 200 |      49.916µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   5820, tg =  21.75 t/s, tg_3s =  21.27 t/s
+slot print_timing: id  0 | task 864 | n_gen =   5884, tg =  21.75 t/s, tg_3s =  21.31 t/s
+[GIN] 2026/08/22 - 17:29:57 | 200 |      50.166µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   5948, tg =  21.74 t/s, tg_3s =  21.19 t/s
+[GIN] 2026/08/22 - 17:30:02 | 200 |      44.416µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   6012, tg =  21.74 t/s, tg_3s =  21.27 t/s
+slot print_timing: id  0 | task 864 | n_gen =   6076, tg =  21.73 t/s, tg_3s =  21.18 t/s
+[GIN] 2026/08/22 - 17:30:07 | 200 |      52.792µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   6140, tg =  21.73 t/s, tg_3s =  21.23 t/s
+slot print_timing: id  0 | task 864 | n_gen =   6204, tg =  21.72 t/s, tg_3s =  21.18 t/s
+[GIN] 2026/08/22 - 17:30:12 | 200 |      45.042µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   6268, tg =  21.71 t/s, tg_3s =  21.20 t/s
+[GIN] 2026/08/22 - 17:30:17 | 200 |      51.375µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   6332, tg =  21.71 t/s, tg_3s =  21.22 t/s
+slot print_timing: id  0 | task 864 | n_gen =   6396, tg =  21.70 t/s, tg_3s =  21.29 t/s
+[GIN] 2026/08/22 - 17:30:22 | 200 |      56.666µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   6460, tg =  21.70 t/s, tg_3s =  21.21 t/s
+slot print_timing: id  0 | task 864 | n_gen =   6524, tg =  21.70 t/s, tg_3s =  21.28 t/s
+[GIN] 2026/08/22 - 17:30:27 | 200 |      62.417µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   6588, tg =  21.69 t/s, tg_3s =  21.22 t/s
+[GIN] 2026/08/22 - 17:30:32 | 200 |      63.917µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   6652, tg =  21.69 t/s, tg_3s =  21.29 t/s
+slot print_timing: id  0 | task 864 | n_gen =   6716, tg =  21.68 t/s, tg_3s =  21.13 t/s
+[GIN] 2026/08/22 - 17:30:37 | 200 |     108.458µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   6780, tg =  21.68 t/s, tg_3s =  21.23 t/s
+slot print_timing: id  0 | task 864 | n_gen =   6844, tg =  21.67 t/s, tg_3s =  21.13 t/s
+[GIN] 2026/08/22 - 17:30:42 | 200 |      54.166µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   6908, tg =  21.67 t/s, tg_3s =  21.21 t/s
+[GIN] 2026/08/22 - 17:30:47 | 200 |      57.791µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   6972, tg =  21.66 t/s, tg_3s =  21.14 t/s
+slot print_timing: id  0 | task 864 | n_gen =   7036, tg =  21.66 t/s, tg_3s =  21.10 t/s
+[GIN] 2026/08/22 - 17:30:52 | 200 |      62.042µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   7100, tg =  21.65 t/s, tg_3s =  21.10 t/s
+slot print_timing: id  0 | task 864 | n_gen =   7164, tg =  21.65 t/s, tg_3s =  21.18 t/s
+[GIN] 2026/08/22 - 17:30:57 | 200 |      55.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   7228, tg =  21.64 t/s, tg_3s =  21.12 t/s
+[GIN] 2026/08/22 - 17:31:02 | 200 |      60.584µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   7292, tg =  21.64 t/s, tg_3s =  21.18 t/s
+slot print_timing: id  0 | task 864 | n_gen =   7356, tg =  21.63 t/s, tg_3s =  21.11 t/s
+[GIN] 2026/08/22 - 17:31:07 | 200 |      55.041µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   7420, tg =  21.63 t/s, tg_3s =  21.18 t/s
+slot print_timing: id  0 | task 864 | n_gen =   7484, tg =  21.62 t/s, tg_3s =  21.06 t/s
+[GIN] 2026/08/22 - 17:31:12 | 200 |      53.917µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   7548, tg =  21.62 t/s, tg_3s =  21.14 t/s
+[GIN] 2026/08/22 - 17:31:17 | 200 |        47.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   7612, tg =  21.62 t/s, tg_3s =  21.08 t/s
+slot print_timing: id  0 | task 864 | n_gen =   7676, tg =  21.61 t/s, tg_3s =  21.13 t/s
+[GIN] 2026/08/22 - 17:31:22 | 200 |      62.417µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   7740, tg =  21.61 t/s, tg_3s =  21.02 t/s
+slot print_timing: id  0 | task 864 | n_gen =   7804, tg =  21.60 t/s, tg_3s =  21.06 t/s
+[GIN] 2026/08/22 - 17:31:27 | 200 |      50.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   7868, tg =  21.60 t/s, tg_3s =  21.07 t/s
+[GIN] 2026/08/22 - 17:31:33 | 200 |     124.583µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   7932, tg =  21.59 t/s, tg_3s =  21.13 t/s
+slot print_timing: id  0 | task 864 | n_gen =   7996, tg =  21.59 t/s, tg_3s =  21.05 t/s
+[GIN] 2026/08/22 - 17:31:38 | 200 |       60.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   8060, tg =  21.59 t/s, tg_3s =  21.18 t/s
+slot print_timing: id  0 | task 864 | n_gen =   8124, tg =  21.58 t/s, tg_3s =  21.08 t/s
+[GIN] 2026/08/22 - 17:31:43 | 200 |      55.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   8188, tg =  21.58 t/s, tg_3s =  21.18 t/s
+[GIN] 2026/08/22 - 17:31:48 | 200 |     109.541µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   8252, tg =  21.57 t/s, tg_3s =  21.03 t/s
+slot print_timing: id  0 | task 864 | n_gen =   8316, tg =  21.57 t/s, tg_3s =  21.14 t/s
+[GIN] 2026/08/22 - 17:31:53 | 200 |      67.083µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   8380, tg =  21.57 t/s, tg_3s =  21.02 t/s
+slot print_timing: id  0 | task 864 | n_gen =   8444, tg =  21.56 t/s, tg_3s =  21.05 t/s
+[GIN] 2026/08/22 - 17:31:58 | 200 |      51.916µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   8508, tg =  21.56 t/s, tg_3s =  21.03 t/s
+[GIN] 2026/08/22 - 17:32:03 | 200 |      49.542µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   8572, tg =  21.55 t/s, tg_3s =  21.02 t/s
+slot print_timing: id  0 | task 864 | n_gen =   8635, tg =  21.55 t/s, tg_3s =  20.97 t/s
+[GIN] 2026/08/22 - 17:32:08 | 200 |       58.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   8699, tg =  21.55 t/s, tg_3s =  21.08 t/s
+slot print_timing: id  0 | task 864 | n_gen =   8762, tg =  21.54 t/s, tg_3s =  20.95 t/s
+[GIN] 2026/08/22 - 17:32:13 | 200 |      55.333µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   8826, tg =  21.54 t/s, tg_3s =  21.05 t/s
+[GIN] 2026/08/22 - 17:32:18 | 200 |        65.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   8889, tg =  21.53 t/s, tg_3s =  20.93 t/s
+slot print_timing: id  0 | task 864 | n_gen =   8953, tg =  21.53 t/s, tg_3s =  21.02 t/s
+[GIN] 2026/08/22 - 17:32:23 | 200 |      45.542µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   9016, tg =  21.53 t/s, tg_3s =  20.89 t/s
+slot print_timing: id  0 | task 864 | n_gen =   9079, tg =  21.52 t/s, tg_3s =  20.96 t/s
+[GIN] 2026/08/22 - 17:32:28 | 200 |      47.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   9142, tg =  21.52 t/s, tg_3s =  20.88 t/s
+[GIN] 2026/08/22 - 17:32:33 | 200 |      46.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   9205, tg =  21.51 t/s, tg_3s =  20.96 t/s
+slot print_timing: id  0 | task 864 | n_gen =   9268, tg =  21.51 t/s, tg_3s =  20.87 t/s
+[GIN] 2026/08/22 - 17:32:38 | 200 |      54.084µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   9331, tg =  21.50 t/s, tg_3s =  20.86 t/s
+slot print_timing: id  0 | task 864 | n_gen =   9394, tg =  21.50 t/s, tg_3s =  20.83 t/s
+[GIN] 2026/08/22 - 17:32:43 | 200 |      46.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   9457, tg =  21.50 t/s, tg_3s =  20.98 t/s
+[GIN] 2026/08/22 - 17:32:48 | 200 |      46.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   9520, tg =  21.49 t/s, tg_3s =  20.92 t/s
+slot print_timing: id  0 | task 864 | n_gen =   9583, tg =  21.49 t/s, tg_3s =  20.94 t/s
+[GIN] 2026/08/22 - 17:32:53 | 200 |      53.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   9646, tg =  21.48 t/s, tg_3s =  20.88 t/s
+slot print_timing: id  0 | task 864 | n_gen =   9709, tg =  21.48 t/s, tg_3s =  20.94 t/s
+[GIN] 2026/08/22 - 17:32:58 | 200 |          58µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   9772, tg =  21.48 t/s, tg_3s =  20.80 t/s
+[GIN] 2026/08/22 - 17:33:03 | 200 |        51.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   9835, tg =  21.47 t/s, tg_3s =  20.89 t/s
+slot print_timing: id  0 | task 864 | n_gen =   9898, tg =  21.47 t/s, tg_3s =  20.88 t/s
+[GIN] 2026/08/22 - 17:33:09 | 200 |      55.083µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =   9961, tg =  21.46 t/s, tg_3s =  20.87 t/s
+slot print_timing: id  0 | task 864 | n_gen =  10024, tg =  21.46 t/s, tg_3s =  20.85 t/s
+[GIN] 2026/08/22 - 17:33:14 | 200 |      49.542µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  10087, tg =  21.46 t/s, tg_3s =  20.86 t/s
+[GIN] 2026/08/22 - 17:33:19 | 200 |      47.667µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  10150, tg =  21.45 t/s, tg_3s =  20.78 t/s
+slot print_timing: id  0 | task 864 | n_gen =  10213, tg =  21.45 t/s, tg_3s =  20.99 t/s
+[GIN] 2026/08/22 - 17:33:24 | 200 |      58.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  10276, tg =  21.45 t/s, tg_3s =  20.78 t/s
+slot print_timing: id  0 | task 864 | n_gen =  10339, tg =  21.44 t/s, tg_3s =  20.87 t/s
+[GIN] 2026/08/22 - 17:33:29 | 200 |      51.042µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  10402, tg =  21.44 t/s, tg_3s =  20.85 t/s
+[GIN] 2026/08/22 - 17:33:34 | 200 |      46.416µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  10465, tg =  21.43 t/s, tg_3s =  20.77 t/s
+slot print_timing: id  0 | task 864 | n_gen =  10528, tg =  21.43 t/s, tg_3s =  20.83 t/s
+[GIN] 2026/08/22 - 17:33:39 | 200 |      59.666µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  10591, tg =  21.43 t/s, tg_3s =  20.74 t/s
+slot print_timing: id  0 | task 864 | n_gen =  10654, tg =  21.42 t/s, tg_3s =  20.83 t/s
+[GIN] 2026/08/22 - 17:33:44 | 200 |      61.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  10717, tg =  21.42 t/s, tg_3s =  20.71 t/s
+[GIN] 2026/08/22 - 17:33:49 | 200 |          56µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  10780, tg =  21.41 t/s, tg_3s =  20.80 t/s
+slot print_timing: id  0 | task 864 | n_gen =  10842, tg =  21.41 t/s, tg_3s =  20.48 t/s
+[GIN] 2026/08/22 - 17:33:54 | 200 |      91.833µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  10904, tg =  21.40 t/s, tg_3s =  20.48 t/s
+slot print_timing: id  0 | task 864 | n_gen =  10966, tg =  21.40 t/s, tg_3s =  20.50 t/s
+[GIN] 2026/08/22 - 17:33:59 | 200 |      58.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  11028, tg =  21.39 t/s, tg_3s =  20.54 t/s
+[GIN] 2026/08/22 - 17:34:04 | 200 |      61.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  11090, tg =  21.39 t/s, tg_3s =  20.51 t/s
+slot print_timing: id  0 | task 864 | n_gen =  11152, tg =  21.38 t/s, tg_3s =  20.53 t/s
+[GIN] 2026/08/22 - 17:34:09 | 200 |     114.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  11214, tg =  21.38 t/s, tg_3s =  20.45 t/s
+slot print_timing: id  0 | task 864 | n_gen =  11276, tg =  21.37 t/s, tg_3s =  20.48 t/s
+[GIN] 2026/08/22 - 17:34:14 | 200 |      51.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  11338, tg =  21.37 t/s, tg_3s =  20.42 t/s
+slot print_timing: id  0 | task 864 | n_gen =  11400, tg =  21.36 t/s, tg_3s =  20.53 t/s
+[GIN] 2026/08/22 - 17:34:19 | 200 |      50.458µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  11462, tg =  21.36 t/s, tg_3s =  20.43 t/s
+[GIN] 2026/08/22 - 17:34:24 | 200 |      54.333µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  11524, tg =  21.35 t/s, tg_3s =  20.52 t/s
+slot print_timing: id  0 | task 864 | n_gen =  11586, tg =  21.35 t/s, tg_3s =  20.41 t/s
+[GIN] 2026/08/22 - 17:34:29 | 200 |      47.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  11648, tg =  21.34 t/s, tg_3s =  20.44 t/s
+slot print_timing: id  0 | task 864 | n_gen =  11710, tg =  21.34 t/s, tg_3s =  20.41 t/s
+[GIN] 2026/08/22 - 17:34:34 | 200 |      49.417µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  11772, tg =  21.33 t/s, tg_3s =  20.54 t/s
+[GIN] 2026/08/22 - 17:34:40 | 200 |      47.334µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  11834, tg =  21.33 t/s, tg_3s =  20.40 t/s
+slot print_timing: id  0 | task 864 | n_gen =  11896, tg =  21.32 t/s, tg_3s =  20.47 t/s
+[GIN] 2026/08/22 - 17:34:45 | 200 |      50.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  11958, tg =  21.32 t/s, tg_3s =  20.42 t/s
+slot print_timing: id  0 | task 864 | n_gen =  12020, tg =  21.31 t/s, tg_3s =  20.45 t/s
+[GIN] 2026/08/22 - 17:34:50 | 200 |      56.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  12082, tg =  21.31 t/s, tg_3s =  20.37 t/s
+[GIN] 2026/08/22 - 17:34:55 | 200 |      50.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  12144, tg =  21.30 t/s, tg_3s =  20.46 t/s
+slot print_timing: id  0 | task 864 | n_gen =  12206, tg =  21.30 t/s, tg_3s =  20.35 t/s
+[GIN] 2026/08/22 - 17:35:00 | 200 |      46.334µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  12268, tg =  21.29 t/s, tg_3s =  20.35 t/s
+slot print_timing: id  0 | task 864 | n_gen =  12329, tg =  21.29 t/s, tg_3s =  20.33 t/s
+[GIN] 2026/08/22 - 17:35:05 | 200 |      57.291µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  12390, tg =  21.28 t/s, tg_3s =  20.32 t/s
+[GIN] 2026/08/22 - 17:35:10 | 200 |      56.417µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  12451, tg =  21.28 t/s, tg_3s =  20.26 t/s
+slot print_timing: id  0 | task 864 | n_gen =  12513, tg =  21.27 t/s, tg_3s =  20.35 t/s
+[GIN] 2026/08/22 - 17:35:15 | 200 |      62.333µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  12575, tg =  21.27 t/s, tg_3s =  20.35 t/s
+slot print_timing: id  0 | task 864 | n_gen =  12637, tg =  21.26 t/s, tg_3s =  20.35 t/s
+[GIN] 2026/08/22 - 17:35:20 | 200 |      58.292µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  12699, tg =  21.26 t/s, tg_3s =  20.42 t/s
+[GIN] 2026/08/22 - 17:35:25 | 200 |      62.583µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  12761, tg =  21.26 t/s, tg_3s =  20.37 t/s
+slot print_timing: id  0 | task 864 | n_gen =  12823, tg =  21.25 t/s, tg_3s =  20.39 t/s
+[GIN] 2026/08/22 - 17:35:30 | 200 |       58.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  12884, tg =  21.25 t/s, tg_3s =  20.23 t/s
+[GIN] 2026/08/22 - 17:35:35 | 200 |      62.917µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  12946, tg =  21.24 t/s, tg_3s =  20.35 t/s
+slot print_timing: id  0 | task 864 | n_gen =  13007, tg =  21.24 t/s, tg_3s =  20.22 t/s
+[GIN] 2026/08/22 - 17:35:40 | 200 |      53.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  13068, tg =  21.23 t/s, tg_3s =  20.32 t/s
+slot print_timing: id  0 | task 864 | n_gen =  13129, tg =  21.23 t/s, tg_3s =  20.30 t/s
+[GIN] 2026/08/22 - 17:35:45 | 200 |      46.583µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  13190, tg =  21.22 t/s, tg_3s =  20.27 t/s
+slot print_timing: id  0 | task 864 | n_gen =  13251, tg =  21.22 t/s, tg_3s =  20.26 t/s
+[GIN] 2026/08/22 - 17:35:50 | 200 |      48.916µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  13313, tg =  21.21 t/s, tg_3s =  20.37 t/s
+[GIN] 2026/08/22 - 17:35:55 | 200 |      49.833µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  13374, tg =  21.21 t/s, tg_3s =  20.29 t/s
+slot print_timing: id  0 | task 864 | n_gen =  13435, tg =  21.20 t/s, tg_3s =  20.32 t/s
+[GIN] 2026/08/22 - 17:36:00 | 200 |      60.667µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  13496, tg =  21.20 t/s, tg_3s =  20.27 t/s
+slot print_timing: id  0 | task 864 | n_gen =  13557, tg =  21.20 t/s, tg_3s =  20.32 t/s
+[GIN] 2026/08/22 - 17:36:05 | 200 |      46.959µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  13618, tg =  21.19 t/s, tg_3s =  20.22 t/s
+[GIN] 2026/08/22 - 17:36:10 | 200 |      45.333µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  13679, tg =  21.19 t/s, tg_3s =  20.29 t/s
+slot print_timing: id  0 | task 864 | n_gen =  13740, tg =  21.18 t/s, tg_3s =  20.18 t/s
+[GIN] 2026/08/22 - 17:36:16 | 200 |     105.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  13801, tg =  21.18 t/s, tg_3s =  20.23 t/s
+slot print_timing: id  0 | task 864 | n_gen =  13862, tg =  21.17 t/s, tg_3s =  20.22 t/s
+[GIN] 2026/08/22 - 17:36:21 | 200 |      58.792µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  13923, tg =  21.17 t/s, tg_3s =  20.07 t/s
+[GIN] 2026/08/22 - 17:36:26 | 200 |      53.917µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  13984, tg =  21.16 t/s, tg_3s =  20.03 t/s
+slot print_timing: id  0 | task 864 | n_gen =  14045, tg =  21.16 t/s, tg_3s =  20.05 t/s
+[GIN] 2026/08/22 - 17:36:31 | 200 |      54.334µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  14106, tg =  21.15 t/s, tg_3s =  20.08 t/s
+slot print_timing: id  0 | task 864 | n_gen =  14167, tg =  21.15 t/s, tg_3s =  20.05 t/s
+[GIN] 2026/08/22 - 17:36:36 | 200 |      60.667µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  14228, tg =  21.14 t/s, tg_3s =  20.11 t/s
+[GIN] 2026/08/22 - 17:36:41 | 200 |      49.458µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  14289, tg =  21.14 t/s, tg_3s =  20.03 t/s
+slot print_timing: id  0 | task 864 | n_gen =  14350, tg =  21.13 t/s, tg_3s =  20.04 t/s
+[GIN] 2026/08/22 - 17:36:46 | 200 |      64.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  14410, tg =  21.13 t/s, tg_3s =  19.97 t/s
+slot print_timing: id  0 | task 864 | n_gen =  14471, tg =  21.12 t/s, tg_3s =  20.07 t/s
+[GIN] 2026/08/22 - 17:36:51 | 200 |      48.541µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  14531, tg =  21.12 t/s, tg_3s =  20.00 t/s
+[GIN] 2026/08/22 - 17:36:56 | 200 |      58.041µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  14592, tg =  21.11 t/s, tg_3s =  20.05 t/s
+slot print_timing: id  0 | task 864 | n_gen =  14652, tg =  21.11 t/s, tg_3s =  19.96 t/s
+[GIN] 2026/08/22 - 17:37:01 | 200 |      58.792µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  14713, tg =  21.10 t/s, tg_3s =  20.03 t/s
+slot print_timing: id  0 | task 864 | n_gen =  14773, tg =  21.10 t/s, tg_3s =  19.95 t/s
+[GIN] 2026/08/22 - 17:37:06 | 200 |      58.375µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  14834, tg =  21.10 t/s, tg_3s =  20.08 t/s
+[GIN] 2026/08/22 - 17:37:11 | 200 |      56.333µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  14894, tg =  21.09 t/s, tg_3s =  19.96 t/s
+slot print_timing: id  0 | task 864 | n_gen =  14954, tg =  21.09 t/s, tg_3s =  20.00 t/s
+[GIN] 2026/08/22 - 17:37:16 | 200 |       57.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  15014, tg =  21.08 t/s, tg_3s =  19.94 t/s
+slot print_timing: id  0 | task 864 | n_gen =  15075, tg =  21.08 t/s, tg_3s =  20.01 t/s
+[GIN] 2026/08/22 - 17:37:21 | 200 |      63.792µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  15136, tg =  21.07 t/s, tg_3s =  20.01 t/s
+[GIN] 2026/08/22 - 17:37:26 | 200 |      45.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  15196, tg =  21.07 t/s, tg_3s =  19.95 t/s
+slot print_timing: id  0 | task 864 | n_gen =  15256, tg =  21.06 t/s, tg_3s =  19.97 t/s
+[GIN] 2026/08/22 - 17:37:31 | 200 |      54.458µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  15316, tg =  21.06 t/s, tg_3s =  19.89 t/s
+slot print_timing: id  0 | task 864 | n_gen =  15377, tg =  21.05 t/s, tg_3s =  20.01 t/s
+[GIN] 2026/08/22 - 17:37:36 | 200 |      45.334µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  15437, tg =  21.05 t/s, tg_3s =  19.90 t/s
+[GIN] 2026/08/22 - 17:37:41 | 200 |       47.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  15497, tg =  21.04 t/s, tg_3s =  19.92 t/s
+slot print_timing: id  0 | task 864 | n_gen =  15557, tg =  21.04 t/s, tg_3s =  19.88 t/s
+[GIN] 2026/08/22 - 17:37:46 | 200 |      47.209µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  15617, tg =  21.04 t/s, tg_3s =  19.98 t/s
+slot print_timing: id  0 | task 864 | n_gen =  15677, tg =  21.03 t/s, tg_3s =  19.91 t/s
+[GIN] 2026/08/22 - 17:37:52 | 200 |      63.791µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  15737, tg =  21.03 t/s, tg_3s =  19.98 t/s
+[GIN] 2026/08/22 - 17:37:57 | 200 |      44.042µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  15797, tg =  21.02 t/s, tg_3s =  19.94 t/s
+slot print_timing: id  0 | task 864 | n_gen =  15858, tg =  21.02 t/s, tg_3s =  20.02 t/s
+[GIN] 2026/08/22 - 17:38:02 | 200 |       61.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  15918, tg =  21.01 t/s, tg_3s =  19.90 t/s
+slot print_timing: id  0 | task 864 | n_gen =  15978, tg =  21.01 t/s, tg_3s =  19.95 t/s
+[GIN] 2026/08/22 - 17:38:07 | 200 |      47.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  16038, tg =  21.01 t/s, tg_3s =  19.93 t/s
+[GIN] 2026/08/22 - 17:38:12 | 200 |      50.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  16098, tg =  21.00 t/s, tg_3s =  19.97 t/s
+slot print_timing: id  0 | task 864 | n_gen =  16158, tg =  21.00 t/s, tg_3s =  19.97 t/s
+[GIN] 2026/08/22 - 17:38:17 | 200 |      48.166µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  16218, tg =  20.99 t/s, tg_3s =  19.94 t/s
+slot print_timing: id  0 | task 864 | n_gen =  16278, tg =  20.99 t/s, tg_3s =  19.93 t/s
+[GIN] 2026/08/22 - 17:38:22 | 200 |      44.791µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  16338, tg =  20.98 t/s, tg_3s =  19.96 t/s
+[GIN] 2026/08/22 - 17:38:27 | 200 |      61.417µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  16398, tg =  20.98 t/s, tg_3s =  19.93 t/s
+slot print_timing: id  0 | task 864 | n_gen =  16458, tg =  20.98 t/s, tg_3s =  19.86 t/s
+[GIN] 2026/08/22 - 17:38:32 | 200 |      58.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  16518, tg =  20.97 t/s, tg_3s =  19.93 t/s
+slot print_timing: id  0 | task 864 | n_gen =  16578, tg =  20.97 t/s, tg_3s =  19.86 t/s
+[GIN] 2026/08/22 - 17:38:37 | 200 |      51.375µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  16638, tg =  20.96 t/s, tg_3s =  19.96 t/s
+[GIN] 2026/08/22 - 17:38:42 | 200 |      57.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  16698, tg =  20.96 t/s, tg_3s =  19.82 t/s
+slot print_timing: id  0 | task 864 | n_gen =  16758, tg =  20.96 t/s, tg_3s =  19.88 t/s
+[GIN] 2026/08/22 - 17:38:47 | 200 |      46.416µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  16818, tg =  20.95 t/s, tg_3s =  19.84 t/s
+slot print_timing: id  0 | task 864 | n_gen =  16878, tg =  20.95 t/s, tg_3s =  19.89 t/s
+[GIN] 2026/08/22 - 17:38:52 | 200 |      41.708µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  16938, tg =  20.94 t/s, tg_3s =  19.80 t/s
+[GIN] 2026/08/22 - 17:38:57 | 200 |      58.041µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  16998, tg =  20.94 t/s, tg_3s =  19.85 t/s
+slot print_timing: id  0 | task 864 | n_gen =  17058, tg =  20.94 t/s, tg_3s =  19.80 t/s
+[GIN] 2026/08/22 - 17:39:02 | 200 |       58.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  17118, tg =  20.93 t/s, tg_3s =  19.81 t/s
+slot print_timing: id  0 | task 864 | n_gen =  17178, tg =  20.93 t/s, tg_3s =  19.84 t/s
+[GIN] 2026/08/22 - 17:39:07 | 200 |      47.375µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  17238, tg =  20.92 t/s, tg_3s =  19.78 t/s
+[GIN] 2026/08/22 - 17:39:12 | 200 |     108.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  17298, tg =  20.92 t/s, tg_3s =  19.86 t/s
+slot print_timing: id  0 | task 864 | n_gen =  17358, tg =  20.91 t/s, tg_3s =  19.78 t/s
+[GIN] 2026/08/22 - 17:39:17 | 200 |       56.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  17418, tg =  20.91 t/s, tg_3s =  19.88 t/s
+slot print_timing: id  0 | task 864 | n_gen =  17478, tg =  20.91 t/s, tg_3s =  19.81 t/s
+[GIN] 2026/08/22 - 17:39:22 | 200 |      58.834µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  17538, tg =  20.90 t/s, tg_3s =  19.87 t/s
+[GIN] 2026/08/22 - 17:39:27 | 200 |      44.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  17598, tg =  20.90 t/s, tg_3s =  19.81 t/s
+slot print_timing: id  0 | task 864 | n_gen =  17658, tg =  20.90 t/s, tg_3s =  19.85 t/s
+[GIN] 2026/08/22 - 17:39:33 | 200 |      43.292µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  17718, tg =  20.89 t/s, tg_3s =  19.82 t/s
+slot print_timing: id  0 | task 864 | n_gen =  17778, tg =  20.89 t/s, tg_3s =  19.84 t/s
+[GIN] 2026/08/22 - 17:39:38 | 200 |      48.833µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  17838, tg =  20.88 t/s, tg_3s =  19.82 t/s
+[GIN] 2026/08/22 - 17:39:43 | 200 |      40.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  17898, tg =  20.88 t/s, tg_3s =  19.95 t/s
+slot print_timing: id  0 | task 864 | n_gen =  17958, tg =  20.88 t/s, tg_3s =  19.83 t/s
+[GIN] 2026/08/22 - 17:39:48 | 200 |      106.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  18018, tg =  20.87 t/s, tg_3s =  19.85 t/s
+slot print_timing: id  0 | task 864 | n_gen =  18078, tg =  20.87 t/s, tg_3s =  19.90 t/s
+[GIN] 2026/08/22 - 17:39:53 | 200 |      55.084µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  18138, tg =  20.87 t/s, tg_3s =  19.80 t/s
+[GIN] 2026/08/22 - 17:39:58 | 200 |      55.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  18198, tg =  20.86 t/s, tg_3s =  19.85 t/s
+slot print_timing: id  0 | task 864 | n_gen =  18258, tg =  20.86 t/s, tg_3s =  19.77 t/s
+[GIN] 2026/08/22 - 17:40:03 | 200 |      63.917µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  18318, tg =  20.86 t/s, tg_3s =  19.85 t/s
+slot print_timing: id  0 | task 864 | n_gen =  18378, tg =  20.85 t/s, tg_3s =  19.77 t/s
+[GIN] 2026/08/22 - 17:40:08 | 200 |      42.833µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  18438, tg =  20.85 t/s, tg_3s =  19.82 t/s
+[GIN] 2026/08/22 - 17:40:13 | 200 |      44.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  18498, tg =  20.84 t/s, tg_3s =  19.71 t/s
+slot print_timing: id  0 | task 864 | n_gen =  18558, tg =  20.84 t/s, tg_3s =  19.68 t/s
+[GIN] 2026/08/22 - 17:40:18 | 200 |      51.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  18617, tg =  20.84 t/s, tg_3s =  19.63 t/s
+slot print_timing: id  0 | task 864 | n_gen =  18677, tg =  20.83 t/s, tg_3s =  19.78 t/s
+[GIN] 2026/08/22 - 17:40:23 | 200 |      51.334µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  18737, tg =  20.83 t/s, tg_3s =  19.69 t/s
+[GIN] 2026/08/22 - 17:40:28 | 200 |      64.667µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  18797, tg =  20.83 t/s, tg_3s =  19.77 t/s
+slot print_timing: id  0 | task 864 | n_gen =  18857, tg =  20.82 t/s, tg_3s =  19.71 t/s
+[GIN] 2026/08/22 - 17:40:33 | 200 |        45.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  18917, tg =  20.82 t/s, tg_3s =  19.78 t/s
+slot print_timing: id  0 | task 864 | n_gen =  18977, tg =  20.81 t/s, tg_3s =  19.73 t/s
+[GIN] 2026/08/22 - 17:40:38 | 200 |      60.833µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  19036, tg =  20.81 t/s, tg_3s =  19.59 t/s
+[GIN] 2026/08/22 - 17:40:43 | 200 |      48.541µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  19096, tg =  20.81 t/s, tg_3s =  19.71 t/s
+slot print_timing: id  0 | task 864 | n_gen =  19155, tg =  20.80 t/s, tg_3s =  19.62 t/s
+[GIN] 2026/08/22 - 17:40:48 | 200 |      55.084µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  19215, tg =  20.80 t/s, tg_3s =  19.75 t/s
+slot print_timing: id  0 | task 864 | n_gen =  19275, tg =  20.80 t/s, tg_3s =  19.68 t/s
+[GIN] 2026/08/22 - 17:40:53 | 200 |      55.459µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  19335, tg =  20.79 t/s, tg_3s =  19.71 t/s
+[GIN] 2026/08/22 - 17:40:58 | 200 |      46.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  19394, tg =  20.79 t/s, tg_3s =  19.66 t/s
+slot print_timing: id  0 | task 864 | n_gen =  19454, tg =  20.79 t/s, tg_3s =  19.71 t/s
+[GIN] 2026/08/22 - 17:41:04 | 200 |      46.541µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  19513, tg =  20.78 t/s, tg_3s =  19.60 t/s
+slot print_timing: id  0 | task 864 | n_gen =  19573, tg =  20.78 t/s, tg_3s =  19.67 t/s
+[GIN] 2026/08/22 - 17:41:09 | 200 |      47.166µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  19632, tg =  20.77 t/s, tg_3s =  19.65 t/s
+[GIN] 2026/08/22 - 17:41:14 | 200 |          51µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  19692, tg =  20.77 t/s, tg_3s =  19.69 t/s
+slot print_timing: id  0 | task 864 | n_gen =  19751, tg =  20.77 t/s, tg_3s =  19.63 t/s
+[GIN] 2026/08/22 - 17:41:19 | 200 |      59.583µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  19811, tg =  20.76 t/s, tg_3s =  19.70 t/s
+slot print_timing: id  0 | task 864 | n_gen =  19871, tg =  20.76 t/s, tg_3s =  19.70 t/s
+[GIN] 2026/08/22 - 17:41:24 | 200 |      55.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  19930, tg =  20.76 t/s, tg_3s =  19.64 t/s
+[GIN] 2026/08/22 - 17:41:29 | 200 |      59.333µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  19990, tg =  20.75 t/s, tg_3s =  19.71 t/s
+slot print_timing: id  0 | task 864 | n_gen =  20049, tg =  20.75 t/s, tg_3s =  19.55 t/s
+[GIN] 2026/08/22 - 17:41:34 | 200 |      59.791µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  20108, tg =  20.75 t/s, tg_3s =  19.62 t/s
+slot print_timing: id  0 | task 864 | n_gen =  20167, tg =  20.74 t/s, tg_3s =  19.60 t/s
+[GIN] 2026/08/22 - 17:41:39 | 200 |      56.416µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  20226, tg =  20.74 t/s, tg_3s =  19.66 t/s
+slot print_timing: id  0 | task 864 | n_gen =  20285, tg =  20.74 t/s, tg_3s =  19.65 t/s
+[GIN] 2026/08/22 - 17:41:44 | 200 |      60.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  20345, tg =  20.73 t/s, tg_3s =  19.75 t/s
+[GIN] 2026/08/22 - 17:41:49 | 200 |          65µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  20405, tg =  20.73 t/s, tg_3s =  19.68 t/s
+slot print_timing: id  0 | task 864 | n_gen =  20465, tg =  20.73 t/s, tg_3s =  19.76 t/s
+[GIN] 2026/08/22 - 17:41:54 | 200 |      67.667µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  20525, tg =  20.72 t/s, tg_3s =  19.69 t/s
+slot print_timing: id  0 | task 864 | n_gen =  20585, tg =  20.72 t/s, tg_3s =  19.68 t/s
+[GIN] 2026/08/22 - 17:41:59 | 200 |      50.667µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  20644, tg =  20.72 t/s, tg_3s =  19.60 t/s
+[GIN] 2026/08/22 - 17:42:04 | 200 |      41.417µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  20704, tg =  20.71 t/s, tg_3s =  19.69 t/s
+slot print_timing: id  0 | task 864 | n_gen =  20764, tg =  20.71 t/s, tg_3s =  19.69 t/s
+[GIN] 2026/08/22 - 17:42:09 | 200 |         120µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  20823, tg =  20.71 t/s, tg_3s =  19.59 t/s
+slot print_timing: id  0 | task 864 | n_gen =  20882, tg =  20.70 t/s, tg_3s =  19.60 t/s
+[GIN] 2026/08/22 - 17:42:14 | 200 |      51.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  20941, tg =  20.70 t/s, tg_3s =  19.64 t/s
+[GIN] 2026/08/22 - 17:42:19 | 200 |       52.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  21001, tg =  20.70 t/s, tg_3s =  19.70 t/s
+slot print_timing: id  0 | task 864 | n_gen =  21060, tg =  20.69 t/s, tg_3s =  19.59 t/s
+[GIN] 2026/08/22 - 17:42:24 | 200 |      90.417µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  21119, tg =  20.69 t/s, tg_3s =  19.65 t/s
+slot print_timing: id  0 | task 864 | n_gen =  21178, tg =  20.69 t/s, tg_3s =  19.54 t/s
+[GIN] 2026/08/22 - 17:42:29 | 200 |     112.417µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  21237, tg =  20.69 t/s, tg_3s =  19.64 t/s
+[GIN] 2026/08/22 - 17:42:35 | 200 |      50.708µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  21296, tg =  20.68 t/s, tg_3s =  19.52 t/s
+slot print_timing: id  0 | task 864 | n_gen =  21355, tg =  20.68 t/s, tg_3s =  19.54 t/s
+[GIN] 2026/08/22 - 17:42:40 | 200 |      51.042µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  21414, tg =  20.67 t/s, tg_3s =  19.52 t/s
+slot print_timing: id  0 | task 864 | n_gen =  21473, tg =  20.67 t/s, tg_3s =  19.55 t/s
+[GIN] 2026/08/22 - 17:42:45 | 200 |      60.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  21532, tg =  20.67 t/s, tg_3s =  19.59 t/s
+[GIN] 2026/08/22 - 17:42:50 | 200 |      49.667µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  21591, tg =  20.67 t/s, tg_3s =  19.53 t/s
+slot print_timing: id  0 | task 864 | n_gen =  21650, tg =  20.66 t/s, tg_3s =  19.51 t/s
+[GIN] 2026/08/22 - 17:42:55 | 200 |      61.042µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  21709, tg =  20.66 t/s, tg_3s =  19.51 t/s
+slot print_timing: id  0 | task 864 | n_gen =  21768, tg =  20.66 t/s, tg_3s =  19.57 t/s
+[GIN] 2026/08/22 - 17:43:00 | 200 |      54.334µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  21827, tg =  20.65 t/s, tg_3s =  19.53 t/s
+[GIN] 2026/08/22 - 17:43:05 | 200 |      61.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  21886, tg =  20.65 t/s, tg_3s =  19.60 t/s
+slot print_timing: id  0 | task 864 | n_gen =  21945, tg =  20.65 t/s, tg_3s =  19.54 t/s
+[GIN] 2026/08/22 - 17:43:10 | 200 |      49.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  22004, tg =  20.64 t/s, tg_3s =  19.60 t/s
+slot print_timing: id  0 | task 864 | n_gen =  22063, tg =  20.64 t/s, tg_3s =  19.51 t/s
+[GIN] 2026/08/22 - 17:43:15 | 200 |          50µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  22122, tg =  20.64 t/s, tg_3s =  19.56 t/s
+[GIN] 2026/08/22 - 17:43:20 | 200 |      61.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  22181, tg =  20.63 t/s, tg_3s =  19.48 t/s
+slot print_timing: id  0 | task 864 | n_gen =  22240, tg =  20.63 t/s, tg_3s =  19.55 t/s
+[GIN] 2026/08/22 - 17:43:25 | 200 |      46.916µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  22299, tg =  20.63 t/s, tg_3s =  19.62 t/s
+slot print_timing: id  0 | task 864 | n_gen =  22358, tg =  20.62 t/s, tg_3s =  19.44 t/s
+[GIN] 2026/08/22 - 17:43:30 | 200 |      45.833µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  22417, tg =  20.62 t/s, tg_3s =  19.42 t/s
+[GIN] 2026/08/22 - 17:43:35 | 200 |      48.667µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  22476, tg =  20.62 t/s, tg_3s =  19.42 t/s
+slot print_timing: id  0 | task 864 | n_gen =  22535, tg =  20.61 t/s, tg_3s =  19.51 t/s
+[GIN] 2026/08/22 - 17:43:40 | 200 |        51.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  22594, tg =  20.61 t/s, tg_3s =  19.45 t/s
+slot print_timing: id  0 | task 864 | n_gen =  22653, tg =  20.61 t/s, tg_3s =  19.52 t/s
+[GIN] 2026/08/22 - 17:43:45 | 200 |      61.584µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  22712, tg =  20.61 t/s, tg_3s =  19.48 t/s
+[GIN] 2026/08/22 - 17:43:50 | 200 |      49.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  22771, tg =  20.60 t/s, tg_3s =  19.54 t/s
+slot print_timing: id  0 | task 864 | n_gen =  22830, tg =  20.60 t/s, tg_3s =  19.48 t/s
+[GIN] 2026/08/22 - 17:43:55 | 200 |      58.375µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  22889, tg =  20.60 t/s, tg_3s =  19.55 t/s
+slot print_timing: id  0 | task 864 | n_gen =  22948, tg =  20.59 t/s, tg_3s =  19.50 t/s
+[GIN] 2026/08/22 - 17:44:00 | 200 |      59.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  23007, tg =  20.59 t/s, tg_3s =  19.47 t/s
+[GIN] 2026/08/22 - 17:44:05 | 200 |      51.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  23066, tg =  20.59 t/s, tg_3s =  19.47 t/s
+slot print_timing: id  0 | task 864 | n_gen =  23125, tg =  20.58 t/s, tg_3s =  19.34 t/s
+[GIN] 2026/08/22 - 17:44:11 | 200 |      51.458µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  23184, tg =  20.58 t/s, tg_3s =  19.36 t/s
+slot print_timing: id  0 | task 864 | n_gen =  23243, tg =  20.58 t/s, tg_3s =  19.40 t/s
+[GIN] 2026/08/22 - 17:44:16 | 200 |      53.708µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  23302, tg =  20.57 t/s, tg_3s =  19.50 t/s
+[GIN] 2026/08/22 - 17:44:21 | 200 |      52.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  23361, tg =  20.57 t/s, tg_3s =  19.42 t/s
+slot print_timing: id  0 | task 864 | n_gen =  23420, tg =  20.57 t/s, tg_3s =  19.48 t/s
+[GIN] 2026/08/22 - 17:44:26 | 200 |      48.792µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  23479, tg =  20.57 t/s, tg_3s =  19.45 t/s
+slot print_timing: id  0 | task 864 | n_gen =  23538, tg =  20.56 t/s, tg_3s =  19.47 t/s
+[GIN] 2026/08/22 - 17:44:31 | 200 |      52.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  23597, tg =  20.56 t/s, tg_3s =  19.39 t/s
+[GIN] 2026/08/22 - 17:44:36 | 200 |      66.792µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  23656, tg =  20.56 t/s, tg_3s =  19.39 t/s
+slot print_timing: id  0 | task 864 | n_gen =  23715, tg =  20.55 t/s, tg_3s =  19.32 t/s
+[GIN] 2026/08/22 - 17:44:41 | 200 |      71.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  23774, tg =  20.55 t/s, tg_3s =  19.35 t/s
+slot print_timing: id  0 | task 864 | n_gen =  23833, tg =  20.55 t/s, tg_3s =  19.39 t/s
+[GIN] 2026/08/22 - 17:44:46 | 200 |      63.708µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  23892, tg =  20.54 t/s, tg_3s =  19.37 t/s
+[GIN] 2026/08/22 - 17:44:51 | 200 |       67.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  23951, tg =  20.54 t/s, tg_3s =  19.36 t/s
+slot print_timing: id  0 | task 864 | n_gen =  24010, tg =  20.54 t/s, tg_3s =  19.35 t/s
+[GIN] 2026/08/22 - 17:44:56 | 200 |      49.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  24069, tg =  20.54 t/s, tg_3s =  19.53 t/s
+slot print_timing: id  0 | task 864 | n_gen =  24128, tg =  20.53 t/s, tg_3s =  19.40 t/s
+[GIN] 2026/08/22 - 17:45:01 | 200 |      64.292µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  24187, tg =  20.53 t/s, tg_3s =  19.44 t/s
+[GIN] 2026/08/22 - 17:45:06 | 200 |      60.084µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  24246, tg =  20.53 t/s, tg_3s =  19.36 t/s
+slot print_timing: id  0 | task 864 | n_gen =  24305, tg =  20.52 t/s, tg_3s =  19.42 t/s
+[GIN] 2026/08/22 - 17:45:11 | 200 |      50.084µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  24364, tg =  20.52 t/s, tg_3s =  19.34 t/s
+slot print_timing: id  0 | task 864 | n_gen =  24423, tg =  20.52 t/s, tg_3s =  19.44 t/s
+[GIN] 2026/08/22 - 17:45:16 | 200 |      48.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  24482, tg =  20.52 t/s, tg_3s =  19.43 t/s
+[GIN] 2026/08/22 - 17:45:21 | 200 |      62.416µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  24541, tg =  20.51 t/s, tg_3s =  19.41 t/s
+slot print_timing: id  0 | task 864 | n_gen =  24600, tg =  20.51 t/s, tg_3s =  19.50 t/s
+[GIN] 2026/08/22 - 17:45:26 | 200 |      41.791µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  24659, tg =  20.51 t/s, tg_3s =  19.45 t/s
+slot print_timing: id  0 | task 864 | n_gen =  24718, tg =  20.50 t/s, tg_3s =  19.39 t/s
+[GIN] 2026/08/22 - 17:45:31 | 200 |      47.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  24777, tg =  20.50 t/s, tg_3s =  19.37 t/s
+[GIN] 2026/08/22 - 17:45:36 | 200 |      46.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  24836, tg =  20.50 t/s, tg_3s =  19.44 t/s
+slot print_timing: id  0 | task 864 | n_gen =  24895, tg =  20.50 t/s, tg_3s =  19.34 t/s
+[GIN] 2026/08/22 - 17:45:41 | 200 |      46.417µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  24954, tg =  20.49 t/s, tg_3s =  19.40 t/s
+slot print_timing: id  0 | task 864 | n_gen =  25013, tg =  20.49 t/s, tg_3s =  19.38 t/s
+[GIN] 2026/08/22 - 17:45:47 | 200 |      61.542µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  25072, tg =  20.49 t/s, tg_3s =  19.48 t/s
+[GIN] 2026/08/22 - 17:45:52 | 200 |      61.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  25130, tg =  20.48 t/s, tg_3s =  19.30 t/s
+slot print_timing: id  0 | task 864 | n_gen =  25189, tg =  20.48 t/s, tg_3s =  19.39 t/s
+[GIN] 2026/08/22 - 17:45:57 | 200 |     126.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  25248, tg =  20.48 t/s, tg_3s =  19.42 t/s
+slot print_timing: id  0 | task 864 | n_gen =  25306, tg =  20.48 t/s, tg_3s =  19.29 t/s
+[GIN] 2026/08/22 - 17:46:02 | 200 |      60.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  25365, tg =  20.47 t/s, tg_3s =  19.34 t/s
+[GIN] 2026/08/22 - 17:46:07 | 200 |        45.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  25424, tg =  20.47 t/s, tg_3s =  19.34 t/s
+slot print_timing: id  0 | task 864 | n_gen =  25482, tg =  20.47 t/s, tg_3s =  19.29 t/s
+[GIN] 2026/08/22 - 17:46:12 | 200 |        45.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  25540, tg =  20.47 t/s, tg_3s =  19.28 t/s
+slot print_timing: id  0 | task 864 | n_gen =  25598, tg =  20.46 t/s, tg_3s =  19.28 t/s
+[GIN] 2026/08/22 - 17:46:17 | 200 |      49.666µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  25656, tg =  20.46 t/s, tg_3s =  19.23 t/s
+[GIN] 2026/08/22 - 17:46:22 | 200 |      48.458µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  25715, tg =  20.46 t/s, tg_3s =  19.34 t/s
+slot print_timing: id  0 | task 864 | n_gen =  25773, tg =  20.45 t/s, tg_3s =  19.28 t/s
+[GIN] 2026/08/22 - 17:46:27 | 200 |      111.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  25831, tg =  20.45 t/s, tg_3s =  19.28 t/s
+slot print_timing: id  0 | task 864 | n_gen =  25889, tg =  20.45 t/s, tg_3s =  19.28 t/s
+[GIN] 2026/08/22 - 17:46:32 | 200 |      54.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  25947, tg =  20.45 t/s, tg_3s =  19.28 t/s
+[GIN] 2026/08/22 - 17:46:37 | 200 |      57.333µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  26005, tg =  20.44 t/s, tg_3s =  19.26 t/s
+slot print_timing: id  0 | task 864 | n_gen =  26063, tg =  20.44 t/s, tg_3s =  19.16 t/s
+[GIN] 2026/08/22 - 17:46:42 | 200 |      47.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  26121, tg =  20.44 t/s, tg_3s =  19.27 t/s
+slot print_timing: id  0 | task 864 | n_gen =  26179, tg =  20.43 t/s, tg_3s =  19.15 t/s
+[GIN] 2026/08/22 - 17:46:47 | 200 |      58.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  26237, tg =  20.43 t/s, tg_3s =  19.20 t/s
+[GIN] 2026/08/22 - 17:46:52 | 200 |      49.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  26295, tg =  20.43 t/s, tg_3s =  19.21 t/s
+slot print_timing: id  0 | task 864 | n_gen =  26353, tg =  20.43 t/s, tg_3s =  19.30 t/s
+[GIN] 2026/08/22 - 17:46:57 | 200 |      60.459µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  26411, tg =  20.42 t/s, tg_3s =  19.25 t/s
+slot print_timing: id  0 | task 864 | n_gen =  26469, tg =  20.42 t/s, tg_3s =  19.30 t/s
+[GIN] 2026/08/22 - 17:47:02 | 200 |      52.792µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  26527, tg =  20.42 t/s, tg_3s =  19.33 t/s
+[GIN] 2026/08/22 - 17:47:07 | 200 |     106.459µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  26585, tg =  20.42 t/s, tg_3s =  19.21 t/s
+slot print_timing: id  0 | task 864 | n_gen =  26643, tg =  20.41 t/s, tg_3s =  19.21 t/s
+[GIN] 2026/08/22 - 17:47:12 | 200 |      49.917µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  26701, tg =  20.41 t/s, tg_3s =  19.19 t/s
+slot print_timing: id  0 | task 864 | n_gen =  26759, tg =  20.41 t/s, tg_3s =  19.23 t/s
+[GIN] 2026/08/22 - 17:47:17 | 200 |      52.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  26817, tg =  20.40 t/s, tg_3s =  19.21 t/s
+[GIN] 2026/08/22 - 17:47:23 | 200 |      58.042µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  26875, tg =  20.40 t/s, tg_3s =  19.22 t/s
+slot print_timing: id  0 | task 864 | n_gen =  26933, tg =  20.40 t/s, tg_3s =  19.19 t/s
+[GIN] 2026/08/22 - 17:47:28 | 200 |       64.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  26991, tg =  20.40 t/s, tg_3s =  19.18 t/s
+slot print_timing: id  0 | task 864 | n_gen =  27049, tg =  20.39 t/s, tg_3s =  19.10 t/s
+[GIN] 2026/08/22 - 17:47:33 | 200 |      58.041µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  27107, tg =  20.39 t/s, tg_3s =  19.20 t/s
+[GIN] 2026/08/22 - 17:47:38 | 200 |     109.708µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  27165, tg =  20.39 t/s, tg_3s =  19.21 t/s
+slot print_timing: id  0 | task 864 | n_gen =  27223, tg =  20.38 t/s, tg_3s =  19.12 t/s
+[GIN] 2026/08/22 - 17:47:43 | 200 |      46.375µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  27281, tg =  20.38 t/s, tg_3s =  19.19 t/s
+slot print_timing: id  0 | task 864 | n_gen =  27339, tg =  20.38 t/s, tg_3s =  19.11 t/s
+[GIN] 2026/08/22 - 17:47:48 | 200 |      56.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  27397, tg =  20.38 t/s, tg_3s =  19.19 t/s
+[GIN] 2026/08/22 - 17:47:53 | 200 |      52.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  27455, tg =  20.37 t/s, tg_3s =  19.15 t/s
+slot print_timing: id  0 | task 864 | n_gen =  27513, tg =  20.37 t/s, tg_3s =  19.17 t/s
+[GIN] 2026/08/22 - 17:47:58 | 200 |      45.542µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  27571, tg =  20.37 t/s, tg_3s =  19.07 t/s
+slot print_timing: id  0 | task 864 | n_gen =  27629, tg =  20.36 t/s, tg_3s =  19.09 t/s
+[GIN] 2026/08/22 - 17:48:03 | 200 |      48.709µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  27687, tg =  20.36 t/s, tg_3s =  19.12 t/s
+[GIN] 2026/08/22 - 17:48:08 | 200 |      59.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  27745, tg =  20.36 t/s, tg_3s =  19.16 t/s
+slot print_timing: id  0 | task 864 | n_gen =  27803, tg =  20.36 t/s, tg_3s =  19.15 t/s
+[GIN] 2026/08/22 - 17:48:13 | 200 |        66.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  27861, tg =  20.35 t/s, tg_3s =  19.20 t/s
+slot print_timing: id  0 | task 864 | n_gen =  27919, tg =  20.35 t/s, tg_3s =  19.27 t/s
+[GIN] 2026/08/22 - 17:48:18 | 200 |      53.417µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  27977, tg =  20.35 t/s, tg_3s =  19.21 t/s
+[GIN] 2026/08/22 - 17:48:23 | 200 |     141.084µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  28035, tg =  20.35 t/s, tg_3s =  19.27 t/s
+slot print_timing: id  0 | task 864 | n_gen =  28093, tg =  20.34 t/s, tg_3s =  19.22 t/s
+[GIN] 2026/08/22 - 17:48:28 | 200 |      48.334µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  28151, tg =  20.34 t/s, tg_3s =  19.28 t/s
+slot print_timing: id  0 | task 864 | n_gen =  28209, tg =  20.34 t/s, tg_3s =  19.19 t/s
+[GIN] 2026/08/22 - 17:48:33 | 200 |      48.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  28267, tg =  20.34 t/s, tg_3s =  19.25 t/s
+[GIN] 2026/08/22 - 17:48:38 | 200 |      61.459µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  28325, tg =  20.33 t/s, tg_3s =  19.13 t/s
+slot print_timing: id  0 | task 864 | n_gen =  28383, tg =  20.33 t/s, tg_3s =  19.17 t/s
+[GIN] 2026/08/22 - 17:48:43 | 200 |      59.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  28441, tg =  20.33 t/s, tg_3s =  19.28 t/s
+slot print_timing: id  0 | task 864 | n_gen =  28499, tg =  20.33 t/s, tg_3s =  19.19 t/s
+[GIN] 2026/08/22 - 17:48:48 | 200 |      49.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  28557, tg =  20.33 t/s, tg_3s =  19.25 t/s
+[GIN] 2026/08/22 - 17:48:54 | 200 |      53.917µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  28615, tg =  20.32 t/s, tg_3s =  19.13 t/s
+slot print_timing: id  0 | task 864 | n_gen =  28673, tg =  20.32 t/s, tg_3s =  19.18 t/s
+[GIN] 2026/08/22 - 17:48:59 | 200 |      47.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  28731, tg =  20.32 t/s, tg_3s =  19.17 t/s
+slot print_timing: id  0 | task 864 | n_gen =  28789, tg =  20.32 t/s, tg_3s =  19.27 t/s
+[GIN] 2026/08/22 - 17:49:04 | 200 |      47.458µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  28847, tg =  20.31 t/s, tg_3s =  19.22 t/s
+[GIN] 2026/08/22 - 17:49:09 | 200 |      53.708µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  28905, tg =  20.31 t/s, tg_3s =  19.23 t/s
+slot print_timing: id  0 | task 864 | n_gen =  28963, tg =  20.31 t/s, tg_3s =  19.15 t/s
+[GIN] 2026/08/22 - 17:49:14 | 200 |      43.959µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  29021, tg =  20.31 t/s, tg_3s =  19.28 t/s
+slot print_timing: id  0 | task 864 | n_gen =  29079, tg =  20.30 t/s, tg_3s =  19.24 t/s
+[GIN] 2026/08/22 - 17:49:19 | 200 |      52.041µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  29137, tg =  20.30 t/s, tg_3s =  19.15 t/s
+slot print_timing: id  0 | task 864 | n_gen =  29195, tg =  20.30 t/s, tg_3s =  19.33 t/s
+[GIN] 2026/08/22 - 17:49:24 | 200 |      43.708µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  29253, tg =  20.30 t/s, tg_3s =  19.16 t/s
+[GIN] 2026/08/22 - 17:49:29 | 200 |      53.792µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  29311, tg =  20.29 t/s, tg_3s =  19.15 t/s
+slot print_timing: id  0 | task 864 | n_gen =  29368, tg =  20.29 t/s, tg_3s =  18.97 t/s
+[GIN] 2026/08/22 - 17:49:34 | 200 |        50.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  29426, tg =  20.29 t/s, tg_3s =  19.09 t/s
+slot print_timing: id  0 | task 864 | n_gen =  29483, tg =  20.29 t/s, tg_3s =  18.99 t/s
+[GIN] 2026/08/22 - 17:49:39 | 200 |      60.209µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  29541, tg =  20.28 t/s, tg_3s =  19.12 t/s
+[GIN] 2026/08/22 - 17:49:44 | 200 |      55.292µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  29599, tg =  20.28 t/s, tg_3s =  19.04 t/s
+slot print_timing: id  0 | task 864 | n_gen =  29657, tg =  20.28 t/s, tg_3s =  19.01 t/s
+[GIN] 2026/08/22 - 17:49:49 | 200 |      46.791µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  29715, tg =  20.28 t/s, tg_3s =  19.03 t/s
+slot print_timing: id  0 | task 864 | n_gen =  29772, tg =  20.27 t/s, tg_3s =  18.94 t/s
+[GIN] 2026/08/22 - 17:49:54 | 200 |      55.584µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  29830, tg =  20.27 t/s, tg_3s =  19.08 t/s
+[GIN] 2026/08/22 - 17:49:59 | 200 |      43.833µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  29887, tg =  20.27 t/s, tg_3s =  18.94 t/s
+slot print_timing: id  0 | task 864 | n_gen =  29944, tg =  20.27 t/s, tg_3s =  18.99 t/s
+[GIN] 2026/08/22 - 17:50:04 | 200 |      49.541µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  30002, tg =  20.26 t/s, tg_3s =  19.00 t/s
+slot print_timing: id  0 | task 864 | n_gen =  30060, tg =  20.26 t/s, tg_3s =  19.06 t/s
+[GIN] 2026/08/22 - 17:50:09 | 200 |       49.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  30118, tg =  20.26 t/s, tg_3s =  19.01 t/s
+[GIN] 2026/08/22 - 17:50:14 | 200 |      50.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  30176, tg =  20.26 t/s, tg_3s =  19.09 t/s
+slot print_timing: id  0 | task 864 | n_gen =  30234, tg =  20.25 t/s, tg_3s =  19.09 t/s
+[GIN] 2026/08/22 - 17:50:19 | 200 |      43.583µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  30291, tg =  20.25 t/s, tg_3s =  18.84 t/s
+slot print_timing: id  0 | task 864 | n_gen =  30348, tg =  20.25 t/s, tg_3s =  18.92 t/s
+[GIN] 2026/08/22 - 17:50:25 | 200 |      49.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  30405, tg =  20.25 t/s, tg_3s =  18.83 t/s
+[GIN] 2026/08/22 - 17:50:30 | 200 |      55.083µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  30462, tg =  20.24 t/s, tg_3s =  18.89 t/s
+slot print_timing: id  0 | task 864 | n_gen =  30519, tg =  20.24 t/s, tg_3s =  18.75 t/s
+[GIN] 2026/08/22 - 17:50:35 | 200 |      62.458µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  30576, tg =  20.24 t/s, tg_3s =  18.86 t/s
+slot print_timing: id  0 | task 864 | n_gen =  30633, tg =  20.23 t/s, tg_3s =  18.74 t/s
+[GIN] 2026/08/22 - 17:50:40 | 200 |      52.541µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  30690, tg =  20.23 t/s, tg_3s =  18.84 t/s
+[GIN] 2026/08/22 - 17:50:45 | 200 |        48.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  30747, tg =  20.23 t/s, tg_3s =  18.82 t/s
+slot print_timing: id  0 | task 864 | n_gen =  30804, tg =  20.23 t/s, tg_3s =  18.74 t/s
+[GIN] 2026/08/22 - 17:50:50 | 200 |      59.041µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  30861, tg =  20.22 t/s, tg_3s =  18.73 t/s
+slot print_timing: id  0 | task 864 | n_gen =  30918, tg =  20.22 t/s, tg_3s =  18.72 t/s
+[GIN] 2026/08/22 - 17:50:55 | 200 |       58.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  30975, tg =  20.22 t/s, tg_3s =  18.77 t/s
+[GIN] 2026/08/22 - 17:51:00 | 200 |       47.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  31032, tg =  20.21 t/s, tg_3s =  18.70 t/s
+slot print_timing: id  0 | task 864 | n_gen =  31089, tg =  20.21 t/s, tg_3s =  18.81 t/s
+[GIN] 2026/08/22 - 17:51:05 | 200 |       57.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  31145, tg =  20.21 t/s, tg_3s =  18.65 t/s
+slot print_timing: id  0 | task 864 | n_gen =  31202, tg =  20.20 t/s, tg_3s =  18.79 t/s
+[GIN] 2026/08/22 - 17:51:10 | 200 |      53.792µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  31259, tg =  20.20 t/s, tg_3s =  18.87 t/s
+[GIN] 2026/08/22 - 17:51:15 | 200 |      61.416µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  31315, tg =  20.20 t/s, tg_3s =  18.67 t/s
+slot print_timing: id  0 | task 864 | n_gen =  31372, tg =  20.20 t/s, tg_3s =  18.83 t/s
+[GIN] 2026/08/22 - 17:51:20 | 200 |      63.166µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  31429, tg =  20.19 t/s, tg_3s =  18.70 t/s
+slot print_timing: id  0 | task 864 | n_gen =  31486, tg =  20.19 t/s, tg_3s =  18.70 t/s
+[GIN] 2026/08/22 - 17:51:25 | 200 |      45.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  31543, tg =  20.19 t/s, tg_3s =  18.72 t/s
+[GIN] 2026/08/22 - 17:51:30 | 200 |      65.917µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  31600, tg =  20.18 t/s, tg_3s =  18.78 t/s
+slot print_timing: id  0 | task 864 | n_gen =  31657, tg =  20.18 t/s, tg_3s =  18.86 t/s
+[GIN] 2026/08/22 - 17:51:35 | 200 |          49µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  31714, tg =  20.18 t/s, tg_3s =  18.93 t/s
+slot print_timing: id  0 | task 864 | n_gen =  31771, tg =  20.18 t/s, tg_3s =  18.90 t/s
+[GIN] 2026/08/22 - 17:51:40 | 200 |      56.083µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  31827, tg =  20.17 t/s, tg_3s =  18.65 t/s
+[GIN] 2026/08/22 - 17:51:45 | 200 |      55.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  31884, tg =  20.17 t/s, tg_3s =  18.76 t/s
+slot print_timing: id  0 | task 864 | n_gen =  31941, tg =  20.17 t/s, tg_3s =  18.87 t/s
+[GIN] 2026/08/22 - 17:51:50 | 200 |      60.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 864 | n_gen =  31998, tg =  20.17 t/s, tg_3s =  18.81 t/s
+slot print_timing: id  0 | task 864 | prompt eval time =    1013.62 ms /   144 tokens (    7.04 ms per token,   142.06 tokens per second)
+slot print_timing: id  0 | task 864 |        eval time = 1586723.38 ms / 32000 tokens (   49.59 ms per token,    20.17 tokens per second)
+slot print_timing: id  0 | task 864 |       total time = 1587737.00 ms / 32144 tokens
+slot print_timing: id  0 | task 864 |    graphs reused =      32298
+slot      release: id  0 | task 864 | stop processing: n_tokens = 34525, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/08/22 - 17:51:52 | 200 |        26m27s |       127.0.0.1 | POST     "/v1/messages?beta=true"
+srv  server_strea: conv_id= (empty=1)
+srv    operator(): chat format: peg-native
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.984 (2523/2565) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.984 (> 0.100 thold), f_keep = 0.073
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 34525, total state size = 243.926 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.073, f_sim = 0.984
+srv          load:    - prompt with length    1025, lcp =       6, f_keep = 0.006, f_sim = 0.002
+srv          load:    - prompt with length   34525, lcp =    2523, f_keep = 0.073, f_sim = 0.984
+srv        update:  - cache state: 2 prompts, 352.786 MiB (limits: 8192.000 MiB, 262144 tokens, 825502 est)
+srv        update:    - prompt 0xa4391c970:    1025 tokens, checkpoints:  2,    57.796 MiB
+srv        update:    - prompt 0xa4391cab0:   34525 tokens, checkpoints:  3,   294.990 MiB
+srv  get_availabl: prompt cache update took 26.35 ms
+cmn  common_reaso: activated, budget=2147483647 tokens
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 32866 | processing task, is_child = 0
+slot   operator(): id  0 | task 32866 | new prompt, n_ctx_slot = 262144, n_keep = 4, task.n_tokens = 2565
+slot   operator(): id  0 | task 32866 | checking checkpoint with [2521, 2521] against 2523...
+slot   operator(): id  0 | task 32866 | restored context checkpoint (pos_min = 2521, pos_max = 2521, n_tokens = 2522, n_past = 2522, size = 17.021 MiB)
+slot   operator(): id  0 | task 32866 | cached n_tokens = 2522, memory_seq_rm [2522, end)
+slot create_check: id  0 | task 32866 | erasing context checkpoint too close to an earlier one (pos_min = 2381, pos_max = 2381, n_tokens = 2382, size = 17.021 MiB)
+slot create_check: id  0 | task 32866 | erasing context checkpoint too close to an earlier one (pos_min = 2521, pos_max = 2521, n_tokens = 2522, size = 17.021 MiB)
+slot create_check: id  0 | task 32866 | created context checkpoint 2 of 32 (pos_min = 2521, pos_max = 2521, n_tokens = 2522, size = 17.021 MiB)
+slot   operator(): id  0 | task 32866 | cached n_tokens = 2561, memory_seq_rm [2561, end)
+slot init_sampler: id  0 | task 32866 | init sampler, took 0.25 ms, tokens: text = 2565, total = 2565
+slot create_check: id  0 | task 32866 | created context checkpoint 3 of 32 (pos_min = 2560, pos_max = 2560, n_tokens = 2561, size = 17.021 MiB)
+[GIN] 2026/08/22 - 17:51:55 | 200 |     122.792µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =    100, tg =  22.51 t/s, tg_3s =  22.74 t/s
+slot print_timing: id  0 | task 32866 | n_gen =    167, tg =  22.40 t/s, tg_3s =  22.24 t/s
+[GIN] 2026/08/22 - 17:52:01 | 200 |      46.333µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =    234, tg =  22.37 t/s, tg_3s =  22.29 t/s
+[GIN] 2026/08/22 - 17:52:06 | 200 |      54.459µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =    301, tg =  22.34 t/s, tg_3s =  22.23 t/s
+slot print_timing: id  0 | task 32866 | n_gen =    368, tg =  22.32 t/s, tg_3s =  22.21 t/s
+[GIN] 2026/08/22 - 17:52:11 | 200 |      58.916µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =    435, tg =  22.28 t/s, tg_3s =  22.12 t/s
+slot print_timing: id  0 | task 32866 | n_gen =    502, tg =  22.27 t/s, tg_3s =  22.17 t/s
+[GIN] 2026/08/22 - 17:52:16 | 200 |      48.541µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =    569, tg =  22.24 t/s, tg_3s =  22.04 t/s
+[GIN] 2026/08/22 - 17:52:21 | 200 |      48.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =    636, tg =  22.22 t/s, tg_3s =  22.02 t/s
+slot print_timing: id  0 | task 32866 | n_gen =    703, tg =  22.21 t/s, tg_3s =  22.12 t/s
+[GIN] 2026/08/22 - 17:52:26 | 200 |      65.667µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =    770, tg =  22.20 t/s, tg_3s =  22.12 t/s
+slot print_timing: id  0 | task 32866 | n_gen =    837, tg =  22.20 t/s, tg_3s =  22.17 t/s
+[GIN] 2026/08/22 - 17:52:31 | 200 |      47.084µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =    904, tg =  22.19 t/s, tg_3s =  22.11 t/s
+[GIN] 2026/08/22 - 17:52:36 | 200 |     110.666µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =    971, tg =  22.19 t/s, tg_3s =  22.15 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   1038, tg =  22.18 t/s, tg_3s =  22.08 t/s
+[GIN] 2026/08/22 - 17:52:41 | 200 |      53.375µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   1105, tg =  22.18 t/s, tg_3s =  22.17 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   1172, tg =  22.18 t/s, tg_3s =  22.07 t/s
+[GIN] 2026/08/22 - 17:52:46 | 200 |      55.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   1239, tg =  22.17 t/s, tg_3s =  22.14 t/s
+[GIN] 2026/08/22 - 17:52:51 | 200 |      49.791µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   1306, tg =  22.16 t/s, tg_3s =  22.00 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   1372, tg =  22.16 t/s, tg_3s =  21.97 t/s
+[GIN] 2026/08/22 - 17:52:56 | 200 |      50.416µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   1438, tg =  22.14 t/s, tg_3s =  21.88 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   1505, tg =  22.14 t/s, tg_3s =  22.07 t/s
+[GIN] 2026/08/22 - 17:53:01 | 200 |       62.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   1571, tg =  22.13 t/s, tg_3s =  21.92 t/s
+[GIN] 2026/08/22 - 17:53:06 | 200 |      53.584µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   1637, tg =  22.12 t/s, tg_3s =  21.89 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   1703, tg =  22.11 t/s, tg_3s =  21.79 t/s
+[GIN] 2026/08/22 - 17:53:11 | 200 |      56.333µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   1769, tg =  22.10 t/s, tg_3s =  21.88 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   1835, tg =  22.09 t/s, tg_3s =  21.78 t/s
+[GIN] 2026/08/22 - 17:53:16 | 200 |      54.834µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   1901, tg =  22.08 t/s, tg_3s =  21.85 t/s
+[GIN] 2026/08/22 - 17:53:21 | 200 |      46.917µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   1967, tg =  22.07 t/s, tg_3s =  21.81 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   2033, tg =  22.06 t/s, tg_3s =  21.81 t/s
+[GIN] 2026/08/22 - 17:53:26 | 200 |          60µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   2099, tg =  22.05 t/s, tg_3s =  21.73 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   2165, tg =  22.04 t/s, tg_3s =  21.70 t/s
+[GIN] 2026/08/22 - 17:53:31 | 200 |      57.917µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   2231, tg =  22.03 t/s, tg_3s =  21.73 t/s
+[GIN] 2026/08/22 - 17:53:37 | 200 |      56.083µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   2297, tg =  22.03 t/s, tg_3s =  21.89 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   2363, tg =  22.02 t/s, tg_3s =  21.77 t/s
+[GIN] 2026/08/22 - 17:53:42 | 200 |      45.084µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   2429, tg =  22.01 t/s, tg_3s =  21.77 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   2495, tg =  22.01 t/s, tg_3s =  21.83 t/s
+[GIN] 2026/08/22 - 17:53:47 | 200 |      46.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   2561, tg =  22.00 t/s, tg_3s =  21.75 t/s
+[GIN] 2026/08/22 - 17:53:52 | 200 |        61.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   2627, tg =  21.99 t/s, tg_3s =  21.75 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   2693, tg =  21.99 t/s, tg_3s =  21.68 t/s
+[GIN] 2026/08/22 - 17:53:57 | 200 |      65.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   2759, tg =  21.98 t/s, tg_3s =  21.76 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   2825, tg =  21.97 t/s, tg_3s =  21.67 t/s
+[GIN] 2026/08/22 - 17:54:02 | 200 |      52.791µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   2891, tg =  21.97 t/s, tg_3s =  21.73 t/s
+[GIN] 2026/08/22 - 17:54:07 | 200 |      62.667µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   2956, tg =  21.96 t/s, tg_3s =  21.60 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   3022, tg =  21.96 t/s, tg_3s =  21.79 t/s
+[GIN] 2026/08/22 - 17:54:12 | 200 |     102.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   3087, tg =  21.95 t/s, tg_3s =  21.65 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   3153, tg =  21.94 t/s, tg_3s =  21.67 t/s
+[GIN] 2026/08/22 - 17:54:17 | 200 |      52.291µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   3218, tg =  21.94 t/s, tg_3s =  21.58 t/s
+[GIN] 2026/08/22 - 17:54:22 | 200 |      50.083µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   3284, tg =  21.93 t/s, tg_3s =  21.73 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   3349, tg =  21.93 t/s, tg_3s =  21.63 t/s
+[GIN] 2026/08/22 - 17:54:27 | 200 |      56.459µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   3415, tg =  21.92 t/s, tg_3s =  21.67 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   3480, tg =  21.92 t/s, tg_3s =  21.64 t/s
+[GIN] 2026/08/22 - 17:54:32 | 200 |      45.084µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   3546, tg =  21.91 t/s, tg_3s =  21.71 t/s
+[GIN] 2026/08/22 - 17:54:37 | 200 |      55.583µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   3611, tg =  21.91 t/s, tg_3s =  21.58 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   3676, tg =  21.90 t/s, tg_3s =  21.60 t/s
+[GIN] 2026/08/22 - 17:54:42 | 200 |      56.833µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   3741, tg =  21.89 t/s, tg_3s =  21.56 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   3806, tg =  21.89 t/s, tg_3s =  21.66 t/s
+[GIN] 2026/08/22 - 17:54:47 | 200 |       45.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   3871, tg =  21.88 t/s, tg_3s =  21.58 t/s
+[GIN] 2026/08/22 - 17:54:52 | 200 |      42.666µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   3936, tg =  21.88 t/s, tg_3s =  21.62 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   4001, tg =  21.88 t/s, tg_3s =  21.55 t/s
+[GIN] 2026/08/22 - 17:54:57 | 200 |      49.667µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   4066, tg =  21.87 t/s, tg_3s =  21.62 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   4131, tg =  21.87 t/s, tg_3s =  21.52 t/s
+[GIN] 2026/08/22 - 17:55:02 | 200 |      44.833µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   4196, tg =  21.86 t/s, tg_3s =  21.56 t/s
+[GIN] 2026/08/22 - 17:55:07 | 200 |      57.667µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   4261, tg =  21.86 t/s, tg_3s =  21.53 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   4326, tg =  21.85 t/s, tg_3s =  21.55 t/s
+[GIN] 2026/08/22 - 17:55:13 | 200 |      48.416µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   4391, tg =  21.85 t/s, tg_3s =  21.48 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   4456, tg =  21.84 t/s, tg_3s =  21.49 t/s
+[GIN] 2026/08/22 - 17:55:18 | 200 |       47.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   4521, tg =  21.83 t/s, tg_3s =  21.48 t/s
+[GIN] 2026/08/22 - 17:55:23 | 200 |      55.291µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   4586, tg =  21.83 t/s, tg_3s =  21.58 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   4651, tg =  21.83 t/s, tg_3s =  21.43 t/s
+[GIN] 2026/08/22 - 17:55:28 | 200 |      63.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   4716, tg =  21.82 t/s, tg_3s =  21.54 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   4781, tg =  21.82 t/s, tg_3s =  21.44 t/s
+[GIN] 2026/08/22 - 17:55:33 | 200 |       50.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   4846, tg =  21.81 t/s, tg_3s =  21.52 t/s
+[GIN] 2026/08/22 - 17:55:38 | 200 |      49.042µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   4911, tg =  21.81 t/s, tg_3s =  21.41 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   4976, tg =  21.80 t/s, tg_3s =  21.51 t/s
+[GIN] 2026/08/22 - 17:55:43 | 200 |      49.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   5041, tg =  21.80 t/s, tg_3s =  21.45 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   5106, tg =  21.79 t/s, tg_3s =  21.47 t/s
+[GIN] 2026/08/22 - 17:55:48 | 200 |      48.959µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   5171, tg =  21.79 t/s, tg_3s =  21.42 t/s
+[GIN] 2026/08/22 - 17:55:53 | 200 |      55.833µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   5236, tg =  21.78 t/s, tg_3s =  21.42 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   5301, tg =  21.78 t/s, tg_3s =  21.41 t/s
+[GIN] 2026/08/22 - 17:55:58 | 200 |      46.542µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   5366, tg =  21.78 t/s, tg_3s =  21.51 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   5431, tg =  21.77 t/s, tg_3s =  21.41 t/s
+[GIN] 2026/08/22 - 17:56:03 | 200 |      60.792µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   5496, tg =  21.77 t/s, tg_3s =  21.48 t/s
+[GIN] 2026/08/22 - 17:56:08 | 200 |      57.709µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   5561, tg =  21.76 t/s, tg_3s =  21.39 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   5626, tg =  21.76 t/s, tg_3s =  21.46 t/s
+[GIN] 2026/08/22 - 17:56:13 | 200 |      60.458µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   5690, tg =  21.75 t/s, tg_3s =  21.22 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   5754, tg =  21.75 t/s, tg_3s =  21.33 t/s
+[GIN] 2026/08/22 - 17:56:18 | 200 |      50.417µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   5818, tg =  21.74 t/s, tg_3s =  21.25 t/s
+[GIN] 2026/08/22 - 17:56:23 | 200 |      54.042µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   5882, tg =  21.74 t/s, tg_3s =  21.25 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   5946, tg =  21.73 t/s, tg_3s =  21.23 t/s
+[GIN] 2026/08/22 - 17:56:28 | 200 |      51.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   6010, tg =  21.73 t/s, tg_3s =  21.24 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   6074, tg =  21.72 t/s, tg_3s =  21.19 t/s
+[GIN] 2026/08/22 - 17:56:33 | 200 |      49.084µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   6138, tg =  21.72 t/s, tg_3s =  21.26 t/s
+[GIN] 2026/08/22 - 17:56:38 | 200 |      60.709µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   6202, tg =  21.71 t/s, tg_3s =  21.18 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   6266, tg =  21.71 t/s, tg_3s =  21.27 t/s
+[GIN] 2026/08/22 - 17:56:43 | 200 |      104.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   6330, tg =  21.70 t/s, tg_3s =  21.20 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   6394, tg =  21.70 t/s, tg_3s =  21.28 t/s
+[GIN] 2026/08/22 - 17:56:49 | 200 |      48.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   6458, tg =  21.69 t/s, tg_3s =  21.18 t/s
+[GIN] 2026/08/22 - 17:56:54 | 200 |      48.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   6522, tg =  21.69 t/s, tg_3s =  21.28 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   6586, tg =  21.68 t/s, tg_3s =  21.19 t/s
+[GIN] 2026/08/22 - 17:56:59 | 200 |      48.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   6650, tg =  21.68 t/s, tg_3s =  21.26 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   6714, tg =  21.67 t/s, tg_3s =  21.14 t/s
+[GIN] 2026/08/22 - 17:57:04 | 200 |      53.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   6778, tg =  21.67 t/s, tg_3s =  21.17 t/s
+[GIN] 2026/08/22 - 17:57:09 | 200 |      63.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   6842, tg =  21.66 t/s, tg_3s =  21.18 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   6906, tg =  21.66 t/s, tg_3s =  21.24 t/s
+[GIN] 2026/08/22 - 17:57:14 | 200 |       57.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   6970, tg =  21.65 t/s, tg_3s =  21.15 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   7034, tg =  21.65 t/s, tg_3s =  21.20 t/s
+[GIN] 2026/08/22 - 17:57:19 | 200 |      54.791µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   7098, tg =  21.65 t/s, tg_3s =  21.16 t/s
+[GIN] 2026/08/22 - 17:57:24 | 200 |      52.708µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   7162, tg =  21.64 t/s, tg_3s =  21.19 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   7226, tg =  21.64 t/s, tg_3s =  21.12 t/s
+[GIN] 2026/08/22 - 17:57:29 | 200 |       48.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   7290, tg =  21.63 t/s, tg_3s =  21.20 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   7354, tg =  21.63 t/s, tg_3s =  21.12 t/s
+[GIN] 2026/08/22 - 17:57:34 | 200 |      54.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   7418, tg =  21.63 t/s, tg_3s =  21.25 t/s
+[GIN] 2026/08/22 - 17:57:39 | 200 |     106.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   7482, tg =  21.62 t/s, tg_3s =  21.19 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   7546, tg =  21.62 t/s, tg_3s =  21.20 t/s
+[GIN] 2026/08/22 - 17:57:44 | 200 |      58.209µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   7610, tg =  21.61 t/s, tg_3s =  21.17 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   7674, tg =  21.61 t/s, tg_3s =  21.25 t/s
+[GIN] 2026/08/22 - 17:57:49 | 200 |      58.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   7738, tg =  21.61 t/s, tg_3s =  21.08 t/s
+[GIN] 2026/08/22 - 17:57:54 | 200 |      62.833µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   7802, tg =  21.60 t/s, tg_3s =  21.10 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   7866, tg =  21.60 t/s, tg_3s =  21.06 t/s
+[GIN] 2026/08/22 - 17:57:59 | 200 |      55.959µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   7930, tg =  21.59 t/s, tg_3s =  21.14 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   7993, tg =  21.59 t/s, tg_3s =  20.99 t/s
+[GIN] 2026/08/22 - 17:58:04 | 200 |      58.084µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   8057, tg =  21.59 t/s, tg_3s =  21.12 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   8121, tg =  21.58 t/s, tg_3s =  21.05 t/s
+[GIN] 2026/08/22 - 17:58:09 | 200 |       61.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   8185, tg =  21.58 t/s, tg_3s =  21.11 t/s
+[GIN] 2026/08/22 - 17:58:14 | 200 |        47.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   8249, tg =  21.57 t/s, tg_3s =  21.06 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   8313, tg =  21.57 t/s, tg_3s =  21.04 t/s
+[GIN] 2026/08/22 - 17:58:19 | 200 |      47.042µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   8377, tg =  21.56 t/s, tg_3s =  21.04 t/s
+[GIN] 2026/08/22 - 17:58:25 | 200 |      53.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   8441, tg =  21.56 t/s, tg_3s =  21.11 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   8504, tg =  21.56 t/s, tg_3s =  20.99 t/s
+[GIN] 2026/08/22 - 17:58:30 | 200 |      56.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   8568, tg =  21.55 t/s, tg_3s =  21.07 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   8632, tg =  21.55 t/s, tg_3s =  21.03 t/s
+[GIN] 2026/08/22 - 17:58:35 | 200 |     130.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   8696, tg =  21.55 t/s, tg_3s =  21.05 t/s
+[GIN] 2026/08/22 - 17:58:40 | 200 |      48.792µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   8759, tg =  21.54 t/s, tg_3s =  20.90 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   8823, tg =  21.54 t/s, tg_3s =  21.04 t/s
+[GIN] 2026/08/22 - 17:58:45 | 200 |      48.584µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   8886, tg =  21.53 t/s, tg_3s =  20.93 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   8949, tg =  21.53 t/s, tg_3s =  20.98 t/s
+[GIN] 2026/08/22 - 17:58:50 | 200 |      63.584µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   9012, tg =  21.52 t/s, tg_3s =  20.98 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   9076, tg =  21.52 t/s, tg_3s =  21.03 t/s
+[GIN] 2026/08/22 - 17:58:55 | 200 |     112.417µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   9139, tg =  21.52 t/s, tg_3s =  20.99 t/s
+[GIN] 2026/08/22 - 17:59:00 | 200 |      62.667µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   9202, tg =  21.51 t/s, tg_3s =  21.00 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   9265, tg =  21.51 t/s, tg_3s =  20.89 t/s
+[GIN] 2026/08/22 - 17:59:05 | 200 |     115.667µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   9329, tg =  21.51 t/s, tg_3s =  21.03 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   9392, tg =  21.50 t/s, tg_3s =  20.92 t/s
+[GIN] 2026/08/22 - 17:59:10 | 200 |      55.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   9455, tg =  21.50 t/s, tg_3s =  20.95 t/s
+[GIN] 2026/08/22 - 17:59:15 | 200 |      47.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   9518, tg =  21.49 t/s, tg_3s =  20.88 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   9581, tg =  21.49 t/s, tg_3s =  20.94 t/s
+[GIN] 2026/08/22 - 17:59:20 | 200 |      53.166µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   9644, tg =  21.49 t/s, tg_3s =  20.92 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   9707, tg =  21.48 t/s, tg_3s =  20.95 t/s
+[GIN] 2026/08/22 - 17:59:25 | 200 |      93.833µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   9770, tg =  21.48 t/s, tg_3s =  20.84 t/s
+[GIN] 2026/08/22 - 17:59:30 | 200 |      49.666µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   9833, tg =  21.47 t/s, tg_3s =  20.85 t/s
+slot print_timing: id  0 | task 32866 | n_gen =   9896, tg =  21.47 t/s, tg_3s =  20.77 t/s
+[GIN] 2026/08/22 - 17:59:35 | 200 |      48.458µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =   9959, tg =  21.47 t/s, tg_3s =  20.93 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  10022, tg =  21.46 t/s, tg_3s =  20.78 t/s
+[GIN] 2026/08/22 - 17:59:40 | 200 |      59.834µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  10085, tg =  21.46 t/s, tg_3s =  20.84 t/s
+[GIN] 2026/08/22 - 17:59:45 | 200 |      63.209µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  10148, tg =  21.45 t/s, tg_3s =  20.75 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  10211, tg =  21.45 t/s, tg_3s =  20.83 t/s
+[GIN] 2026/08/22 - 17:59:50 | 200 |      71.042µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  10274, tg =  21.44 t/s, tg_3s =  20.76 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  10337, tg =  21.44 t/s, tg_3s =  20.75 t/s
+[GIN] 2026/08/22 - 17:59:55 | 200 |      66.084µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  10400, tg =  21.44 t/s, tg_3s =  20.75 t/s
+[GIN] 2026/08/22 - 18:00:00 | 200 |      48.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  10463, tg =  21.43 t/s, tg_3s =  20.76 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  10526, tg =  21.43 t/s, tg_3s =  20.67 t/s
+[GIN] 2026/08/22 - 18:00:06 | 200 |      46.042µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  10589, tg =  21.42 t/s, tg_3s =  20.72 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  10651, tg =  21.42 t/s, tg_3s =  20.62 t/s
+[GIN] 2026/08/22 - 18:00:11 | 200 |      51.917µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  10714, tg =  21.41 t/s, tg_3s =  20.78 t/s
+[GIN] 2026/08/22 - 18:00:16 | 200 |      56.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  10776, tg =  21.41 t/s, tg_3s =  20.57 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  10838, tg =  21.40 t/s, tg_3s =  20.49 t/s
+[GIN] 2026/08/22 - 18:00:21 | 200 |      42.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  10900, tg =  21.40 t/s, tg_3s =  20.41 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  10962, tg =  21.39 t/s, tg_3s =  20.45 t/s
+[GIN] 2026/08/22 - 18:00:26 | 200 |     115.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  11024, tg =  21.39 t/s, tg_3s =  20.41 t/s
+[GIN] 2026/08/22 - 18:00:31 | 200 |     110.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  11086, tg =  21.38 t/s, tg_3s =  20.43 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  11148, tg =  21.38 t/s, tg_3s =  20.44 t/s
+[GIN] 2026/08/22 - 18:00:36 | 200 |      47.375µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  11210, tg =  21.37 t/s, tg_3s =  20.49 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  11272, tg =  21.36 t/s, tg_3s =  20.41 t/s
+[GIN] 2026/08/22 - 18:00:41 | 200 |      52.458µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  11334, tg =  21.36 t/s, tg_3s =  20.46 t/s
+[GIN] 2026/08/22 - 18:00:46 | 200 |      59.083µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  11396, tg =  21.35 t/s, tg_3s =  20.35 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  11458, tg =  21.35 t/s, tg_3s =  20.44 t/s
+[GIN] 2026/08/22 - 18:00:51 | 200 |      44.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  11520, tg =  21.34 t/s, tg_3s =  20.37 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  11582, tg =  21.34 t/s, tg_3s =  20.41 t/s
+[GIN] 2026/08/22 - 18:00:56 | 200 |      44.292µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  11644, tg =  21.33 t/s, tg_3s =  20.40 t/s
+[GIN] 2026/08/22 - 18:01:01 | 200 |      51.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  11706, tg =  21.33 t/s, tg_3s =  20.39 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  11768, tg =  21.32 t/s, tg_3s =  20.39 t/s
+[GIN] 2026/08/22 - 18:01:06 | 200 |      61.916µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  11829, tg =  21.32 t/s, tg_3s =  20.27 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  11891, tg =  21.31 t/s, tg_3s =  20.36 t/s
+[GIN] 2026/08/22 - 18:01:11 | 200 |      45.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  11952, tg =  21.31 t/s, tg_3s =  20.29 t/s
+[GIN] 2026/08/22 - 18:01:16 | 200 |      46.292µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  12014, tg =  21.30 t/s, tg_3s =  20.37 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  12076, tg =  21.30 t/s, tg_3s =  20.36 t/s
+[GIN] 2026/08/22 - 18:01:21 | 200 |      47.042µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  12138, tg =  21.29 t/s, tg_3s =  20.37 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  12199, tg =  21.29 t/s, tg_3s =  20.30 t/s
+[GIN] 2026/08/22 - 18:01:26 | 200 |       61.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  12261, tg =  21.28 t/s, tg_3s =  20.41 t/s
+[GIN] 2026/08/22 - 18:01:31 | 200 |      49.292µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  12322, tg =  21.28 t/s, tg_3s =  20.26 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  12383, tg =  21.27 t/s, tg_3s =  20.32 t/s
+[GIN] 2026/08/22 - 18:01:36 | 200 |     122.458µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  12444, tg =  21.27 t/s, tg_3s =  20.29 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  12506, tg =  21.26 t/s, tg_3s =  20.37 t/s
+[GIN] 2026/08/22 - 18:01:42 | 200 |        47.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  12567, tg =  21.26 t/s, tg_3s =  20.26 t/s
+[GIN] 2026/08/22 - 18:01:47 | 200 |      61.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  12628, tg =  21.25 t/s, tg_3s =  20.31 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  12689, tg =  21.25 t/s, tg_3s =  20.30 t/s
+[GIN] 2026/08/22 - 18:01:52 | 200 |      63.333µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  12751, tg =  21.24 t/s, tg_3s =  20.36 t/s
+cmn  common_reaso: deactivated (natural end)
+slot print_timing: id  0 | task 32866 | n_gen =  12812, tg =  21.24 t/s, tg_3s =  20.27 t/s
+[GIN] 2026/08/22 - 18:01:57 | 200 |      53.167µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  12874, tg =  21.23 t/s, tg_3s =  20.36 t/s
+[GIN] 2026/08/22 - 18:02:02 | 200 |      53.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  12935, tg =  21.23 t/s, tg_3s =  20.21 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  12996, tg =  21.22 t/s, tg_3s =  20.30 t/s
+[GIN] 2026/08/22 - 18:02:07 | 200 |      47.833µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  13057, tg =  21.22 t/s, tg_3s =  20.30 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  13118, tg =  21.21 t/s, tg_3s =  20.32 t/s
+[GIN] 2026/08/22 - 18:02:12 | 200 |      52.292µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  13180, tg =  21.21 t/s, tg_3s =  20.31 t/s
+[GIN] 2026/08/22 - 18:02:17 | 200 |      124.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  13242, tg =  21.21 t/s, tg_3s =  20.36 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  13304, tg =  21.20 t/s, tg_3s =  20.37 t/s
+[GIN] 2026/08/22 - 18:02:22 | 200 |      59.834µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  13365, tg =  21.20 t/s, tg_3s =  20.27 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  13426, tg =  21.19 t/s, tg_3s =  20.31 t/s
+[GIN] 2026/08/22 - 18:02:27 | 200 |      49.458µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  13487, tg =  21.19 t/s, tg_3s =  20.18 t/s
+[GIN] 2026/08/22 - 18:02:32 | 200 |      47.584µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  13548, tg =  21.18 t/s, tg_3s =  20.25 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  13609, tg =  21.18 t/s, tg_3s =  20.24 t/s
+[GIN] 2026/08/22 - 18:02:37 | 200 |      51.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  13670, tg =  21.18 t/s, tg_3s =  20.28 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  13731, tg =  21.17 t/s, tg_3s =  20.17 t/s
+[GIN] 2026/08/22 - 18:02:42 | 200 |      63.084µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  13793, tg =  21.17 t/s, tg_3s =  20.35 t/s
+[GIN] 2026/08/22 - 18:02:47 | 200 |      51.625µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  13854, tg =  21.16 t/s, tg_3s =  20.12 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  13915, tg =  21.16 t/s, tg_3s =  20.12 t/s
+[GIN] 2026/08/22 - 18:02:52 | 200 |      55.333µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  13976, tg =  21.15 t/s, tg_3s =  20.05 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  14037, tg =  21.15 t/s, tg_3s =  20.05 t/s
+[GIN] 2026/08/22 - 18:02:57 | 200 |      49.375µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  14098, tg =  21.14 t/s, tg_3s =  20.06 t/s
+[GIN] 2026/08/22 - 18:03:02 | 200 |      47.375µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  14159, tg =  21.14 t/s, tg_3s =  20.11 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  14220, tg =  21.13 t/s, tg_3s =  20.04 t/s
+[GIN] 2026/08/22 - 18:03:07 | 200 |      60.541µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  14281, tg =  21.13 t/s, tg_3s =  20.10 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  14342, tg =  21.12 t/s, tg_3s =  20.06 t/s
+[GIN] 2026/08/22 - 18:03:13 | 200 |     119.042µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  14403, tg =  21.12 t/s, tg_3s =  20.15 t/s
+[GIN] 2026/08/22 - 18:03:18 | 200 |       46.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  14464, tg =  21.11 t/s, tg_3s =  20.05 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  14525, tg =  21.11 t/s, tg_3s =  20.09 t/s
+[GIN] 2026/08/22 - 18:03:23 | 200 |       125.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  14586, tg =  21.10 t/s, tg_3s =  20.10 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  14646, tg =  21.10 t/s, tg_3s =  19.97 t/s
+[GIN] 2026/08/22 - 18:03:28 | 200 |     108.166µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  14707, tg =  21.10 t/s, tg_3s =  20.11 t/s
+[GIN] 2026/08/22 - 18:03:33 | 200 |      56.584µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  14768, tg =  21.09 t/s, tg_3s =  20.03 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  14829, tg =  21.09 t/s, tg_3s =  20.11 t/s
+[GIN] 2026/08/22 - 18:03:38 | 200 |      60.459µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  14889, tg =  21.08 t/s, tg_3s =  19.98 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  14950, tg =  21.08 t/s, tg_3s =  20.03 t/s
+[GIN] 2026/08/22 - 18:03:43 | 200 |      49.209µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  15010, tg =  21.07 t/s, tg_3s =  19.97 t/s
+[GIN] 2026/08/22 - 18:03:48 | 200 |        49.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  15071, tg =  21.07 t/s, tg_3s =  20.04 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  15131, tg =  21.06 t/s, tg_3s =  19.97 t/s
+[GIN] 2026/08/22 - 18:03:53 | 200 |      61.125µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  15192, tg =  21.06 t/s, tg_3s =  20.04 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  15252, tg =  21.05 t/s, tg_3s =  19.90 t/s
+[GIN] 2026/08/22 - 18:03:58 | 200 |      69.208µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  15313, tg =  21.05 t/s, tg_3s =  20.07 t/s
+[GIN] 2026/08/22 - 18:04:03 | 200 |      58.875µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  15373, tg =  21.05 t/s, tg_3s =  19.98 t/s
+slot print_timing: id  0 | task 32866 | n_gen =  15433, tg =  21.04 t/s, tg_3s =  19.97 t/s
+[GIN] 2026/08/22 - 18:04:08 | 200 |        53.5µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 32866 | n_gen =  15493, tg =  21.04 t/s, tg_3s =  19.93 t/s
+slot print_timing: id  0 | task 32866 | prompt eval time =     603.46 ms /    43 tokens (   14.03 ms per token,    71.26 tokens per second)
+slot print_timing: id  0 | task 32866 |        eval time =  738407.19 ms / 15533 tokens (   47.54 ms per token,    21.03 tokens per second)
+slot print_timing: id  0 | task 32866 |       total time =  739010.64 ms / 15576 tokens
+slot print_timing: id  0 | task 32866 |    graphs reused =      47570
+slot      release: id  0 | task 32866 | stop processing: n_tokens = 18097, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/08/22 - 18:04:11 | 200 |        12m19s |       127.0.0.1 | POST     "/v1/messages?beta=true"
+srv  server_strea: conv_id= (empty=1)
+srv    operator(): chat format: peg-native
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.481 (2565/5332) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.481 (> 0.100 thold), f_keep = 0.142
+srv  get_availabl: updating prompt cache
+srv   prompt_save:  - saving prompt with length 18097, total state size = 135.956 MiB (draft: 0.000 MiB)
+srv          load:  - looking for better prompt, base f_keep = 0.142, f_sim = 0.481
+srv          load:    - prompt with length    1025, lcp =       6, f_keep = 0.006, f_sim = 0.001
+srv          load:    - prompt with length   34525, lcp =    2523, f_keep = 0.073, f_sim = 0.473
+srv          load:    - prompt with length   18097, lcp =    2565, f_keep = 0.142, f_sim = 0.481
+srv        update:  - cache state: 3 prompts, 539.805 MiB (limits: 8192.000 MiB, 262144 tokens, 814138 est)
+srv        update:    - prompt 0xa4391c970:    1025 tokens, checkpoints:  2,    57.796 MiB
+srv        update:    - prompt 0xa4391cab0:   34525 tokens, checkpoints:  3,   294.990 MiB
+srv        update:    - prompt 0xa4391cbf0:   18097 tokens, checkpoints:  3,   187.020 MiB
+srv  get_availabl: prompt cache update took 17.77 ms
+cmn  common_reaso: activated, budget=2147483647 tokens
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 48401 | processing task, is_child = 0
+slot   operator(): id  0 | task 48401 | new prompt, n_ctx_slot = 262144, n_keep = 4, task.n_tokens = 5332
+slot   operator(): id  0 | task 48401 | checking checkpoint with [2560, 2560] against 2565...
+slot   operator(): id  0 | task 48401 | restored context checkpoint (pos_min = 2560, pos_max = 2560, n_tokens = 2561, n_past = 2561, size = 17.021 MiB)
+slot   operator(): id  0 | task 48401 | cached n_tokens = 2561, memory_seq_rm [2561, end)
+slot   operator(): id  0 | task 48401 | cached n_tokens = 3073, memory_seq_rm [3073, end)
+[GIN] 2026/08/22 - 18:04:13 | 200 |      50.583µs |       127.0.0.1 | GET      "/api/ps"
+slot   operator(): id  0 | task 48401 | cached n_tokens = 3585, memory_seq_rm [3585, end)
+slot print_timing: id  0 | task 48401 | prompt processing, n_tokens =   1536, progress = 0.77, t =   3.90 s / 394.16 tokens per second
+slot   operator(): id  0 | task 48401 | cached n_tokens = 4097, memory_seq_rm [4097, end)
+slot print_timing: id  0 | task 48401 | prompt processing, n_tokens =   2048, progress = 0.86, t =   5.91 s / 346.49 tokens per second
+slot   operator(): id  0 | task 48401 | cached n_tokens = 4609, memory_seq_rm [4609, end)
+[GIN] 2026/08/22 - 18:04:18 | 200 |      50.542µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 48401 | prompt processing, n_tokens =   2259, progress = 0.90, t =   7.99 s / 282.88 tokens per second
+slot   operator(): id  0 | task 48401 | cached n_tokens = 4820, memory_seq_rm [4820, end)
+slot create_check: id  0 | task 48401 | erasing context checkpoint too close to an earlier one (pos_min = 2521, pos_max = 2521, n_tokens = 2522, size = 17.021 MiB)
+slot create_check: id  0 | task 48401 | erasing context checkpoint too close to an earlier one (pos_min = 2560, pos_max = 2560, n_tokens = 2561, size = 17.021 MiB)
+slot create_check: id  0 | task 48401 | created context checkpoint 2 of 32 (pos_min = 4819, pos_max = 4819, n_tokens = 4820, size = 17.021 MiB)
+slot print_timing: id  0 | task 48401 | prompt processing, n_tokens =   2767, progress = 1.00, t =   9.14 s / 302.65 tokens per second
+slot   operator(): id  0 | task 48401 | cached n_tokens = 5328, memory_seq_rm [5328, end)
+slot init_sampler: id  0 | task 48401 | init sampler, took 0.51 ms, tokens: text = 5332, total = 5332
+slot create_check: id  0 | task 48401 | created context checkpoint 3 of 32 (pos_min = 5327, pos_max = 5327, n_tokens = 5328, size = 17.021 MiB)
+[GIN] 2026/08/22 - 18:04:23 | 200 |       54.25µs |       127.0.0.1 | GET      "/api/ps"
+cmn  common_reaso: deactivated (natural end)
+slot print_timing: id  0 | task 48401 | n_gen =    100, tg =  21.74 t/s, tg_3s =  21.96 t/s
+[GIN] 2026/08/22 - 18:04:28 | 200 |      48.583µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 48401 | n_gen =    166, tg =  21.73 t/s, tg_3s =  21.72 t/s
+[GIN] 2026/08/22 - 18:04:33 | 200 |      62.667µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 48401 | n_gen =    231, tg =  21.70 t/s, tg_3s =  21.60 t/s
+slot print_timing: id  0 | task 48401 | n_gen =    297, tg =  21.71 t/s, tg_3s =  21.74 t/s
+[GIN] 2026/08/22 - 18:04:38 | 200 |       59.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 48401 | n_gen =    362, tg =  21.70 t/s, tg_3s =  21.65 t/s
+slot print_timing: id  0 | task 48401 | n_gen =    428, tg =  21.70 t/s, tg_3s =  21.70 t/s
+[GIN] 2026/08/22 - 18:04:43 | 200 |       46.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 48401 | n_gen =    493, tg =  21.68 t/s, tg_3s =  21.59 t/s
+[GIN] 2026/08/22 - 18:04:49 | 200 |      57.083µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 48401 | n_gen =    558, tg =  21.68 t/s, tg_3s =  21.65 t/s
+slot print_timing: id  0 | task 48401 | n_gen =    624, tg =  21.68 t/s, tg_3s =  21.74 t/s
+[GIN] 2026/08/22 - 18:04:54 | 200 |     122.541µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 48401 | n_gen =    689, tg =  21.68 t/s, tg_3s =  21.61 t/s
+slot print_timing: id  0 | task 48401 | n_gen =    755, tg =  21.68 t/s, tg_3s =  21.68 t/s
+[GIN] 2026/08/22 - 18:04:59 | 200 |      58.666µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 48401 | n_gen =    820, tg =  21.67 t/s, tg_3s =  21.56 t/s
+[GIN] 2026/08/22 - 18:05:04 | 200 |      50.333µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 48401 | n_gen =    885, tg =  21.66 t/s, tg_3s =  21.61 t/s
+slot print_timing: id  0 | task 48401 | n_gen =    950, tg =  21.65 t/s, tg_3s =  21.48 t/s
+[GIN] 2026/08/22 - 18:05:09 | 200 |     133.291µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 48401 | n_gen =   1015, tg =  21.65 t/s, tg_3s =  21.57 t/s
+slot print_timing: id  0 | task 48401 | n_gen =   1080, tg =  21.64 t/s, tg_3s =  21.55 t/s
+[GIN] 2026/08/22 - 18:05:14 | 200 |      54.583µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 48401 | n_gen =   1145, tg =  21.64 t/s, tg_3s =  21.61 t/s
+[GIN] 2026/08/22 - 18:05:19 | 200 |      65.792µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 48401 | n_gen =   1210, tg =  21.63 t/s, tg_3s =  21.53 t/s
+slot print_timing: id  0 | task 48401 | n_gen =   1275, tg =  21.63 t/s, tg_3s =  21.58 t/s
+[GIN] 2026/08/22 - 18:05:24 | 200 |       48.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 48401 | n_gen =   1340, tg =  21.63 t/s, tg_3s =  21.53 t/s
+slot print_timing: id  0 | task 48401 | n_gen =   1405, tg =  21.62 t/s, tg_3s =  21.53 t/s
+[GIN] 2026/08/22 - 18:05:29 | 200 |       51.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 48401 | n_gen =   1470, tg =  21.61 t/s, tg_3s =  21.47 t/s
+[GIN] 2026/08/22 - 18:05:34 | 200 |      56.417µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 48401 | n_gen =   1535, tg =  21.61 t/s, tg_3s =  21.57 t/s
+slot print_timing: id  0 | task 48401 | prompt eval time =   11422.80 ms /  2771 tokens (    4.12 ms per token,   242.58 tokens per second)
+slot print_timing: id  0 | task 48401 |        eval time =   72507.56 ms /  1568 tokens (   46.27 ms per token,    21.61 tokens per second)
+slot print_timing: id  0 | task 48401 |       total time =   83930.36 ms /  4339 tokens
+slot print_timing: id  0 | task 48401 |    graphs reused =      49112
+slot      release: id  0 | task 48401 | stop processing: n_tokens = 6899, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/08/22 - 18:05:36 | 200 |         1m24s |       127.0.0.1 | POST     "/v1/messages?beta=true"
+srv  server_strea: conv_id= (empty=1)
+srv    operator(): chat format: peg-native
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.772 (5332/6904) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.772 (> 0.100 thold), f_keep = 0.773
+cmn  common_reaso: activated, budget=2147483647 tokens
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 49976 | processing task, is_child = 0
+slot   operator(): id  0 | task 49976 | new prompt, n_ctx_slot = 262144, n_keep = 4, task.n_tokens = 6904
+slot   operator(): id  0 | task 49976 | checking checkpoint with [5327, 5327] against 5332...
+slot   operator(): id  0 | task 49976 | restored context checkpoint (pos_min = 5327, pos_max = 5327, n_tokens = 5328, n_past = 5328, size = 17.021 MiB)
+slot   operator(): id  0 | task 49976 | cached n_tokens = 5328, memory_seq_rm [5328, end)
+slot   operator(): id  0 | task 49976 | cached n_tokens = 5840, memory_seq_rm [5840, end)
+slot   operator(): id  0 | task 49976 | cached n_tokens = 6352, memory_seq_rm [6352, end)
+[GIN] 2026/08/22 - 18:05:39 | 200 |      48.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 49976 | prompt processing, n_tokens =   1064, progress = 0.93, t =   4.52 s / 235.28 tokens per second
+slot   operator(): id  0 | task 49976 | cached n_tokens = 6392, memory_seq_rm [6392, end)
+slot create_check: id  0 | task 49976 | erasing context checkpoint too close to an earlier one (pos_min = 4819, pos_max = 4819, n_tokens = 4820, size = 17.021 MiB)
+slot create_check: id  0 | task 49976 | erasing context checkpoint too close to an earlier one (pos_min = 5327, pos_max = 5327, n_tokens = 5328, size = 17.021 MiB)
+slot create_check: id  0 | task 49976 | created context checkpoint 2 of 32 (pos_min = 6391, pos_max = 6391, n_tokens = 6392, size = 17.021 MiB)
+slot print_timing: id  0 | task 49976 | prompt processing, n_tokens =   1572, progress = 1.00, t =   5.07 s / 309.94 tokens per second
+slot   operator(): id  0 | task 49976 | cached n_tokens = 6900, memory_seq_rm [6900, end)
+slot init_sampler: id  0 | task 49976 | init sampler, took 0.66 ms, tokens: text = 6904, total = 6904
+slot create_check: id  0 | task 49976 | created context checkpoint 3 of 32 (pos_min = 6899, pos_max = 6899, n_tokens = 6900, size = 17.021 MiB)
+cmn  common_reaso: deactivated (natural end)
+[GIN] 2026/08/22 - 18:05:44 | 200 |       49.75µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 49976 | n_gen =    100, tg =  21.59 t/s, tg_3s =  21.81 t/s
+[GIN] 2026/08/22 - 18:05:49 | 200 |      61.291µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 49976 | n_gen =    165, tg =  21.56 t/s, tg_3s =  21.53 t/s
+slot print_timing: id  0 | task 49976 | n_gen =    230, tg =  21.56 t/s, tg_3s =  21.56 t/s
+[GIN] 2026/08/22 - 18:05:54 | 200 |      59.958µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 49976 | prompt eval time =    7525.68 ms /  1576 tokens (    4.78 ms per token,   209.42 tokens per second)
+slot print_timing: id  0 | task 49976 |        eval time =   12857.56 ms /   278 tokens (   46.42 ms per token,    21.54 tokens per second)
+slot print_timing: id  0 | task 49976 |       total time =   20383.24 ms /  1854 tokens
+slot print_timing: id  0 | task 49976 |    graphs reused =      49381
+slot      release: id  0 | task 49976 | stop processing: n_tokens = 7181, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/08/22 - 18:05:56 | 200 | 20.458419541s |       127.0.0.1 | POST     "/v1/messages?beta=true"
+srv  server_strea: conv_id= (empty=1)
+srv    operator(): chat format: peg-native
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.998 (7181/7194) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.998 (> 0.100 thold), f_keep = 1.000
+cmn  common_reaso: activated, budget=2147483647 tokens
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 50259 | processing task, is_child = 0
+slot   operator(): id  0 | task 50259 | new prompt, n_ctx_slot = 262144, n_keep = 4, task.n_tokens = 7194
+slot   operator(): id  0 | task 50259 | cached n_tokens = 7181, memory_seq_rm [7181, end)
+slot create_check: id  0 | task 50259 | erasing context checkpoint too close to an earlier one (pos_min = 6391, pos_max = 6391, n_tokens = 6392, size = 17.021 MiB)
+slot create_check: id  0 | task 50259 | erasing context checkpoint too close to an earlier one (pos_min = 6899, pos_max = 6899, n_tokens = 6900, size = 17.021 MiB)
+slot create_check: id  0 | task 50259 | created context checkpoint 2 of 32 (pos_min = 7180, pos_max = 7180, n_tokens = 7181, size = 17.021 MiB)
+slot   operator(): id  0 | task 50259 | cached n_tokens = 7190, memory_seq_rm [7190, end)
+slot init_sampler: id  0 | task 50259 | init sampler, took 0.72 ms, tokens: text = 7194, total = 7194
+slot create_check: id  0 | task 50259 | created context checkpoint 3 of 32 (pos_min = 7189, pos_max = 7189, n_tokens = 7190, size = 17.021 MiB)
+cmn  common_reaso: deactivated (natural end)
+[GIN] 2026/08/22 - 18:05:59 | 200 |       55.25µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 50259 | n_gen =    100, tg =  21.72 t/s, tg_3s =  21.94 t/s
+slot print_timing: id  0 | task 50259 | prompt eval time =     324.41 ms /    13 tokens (   24.95 ms per token,    40.07 tokens per second)
+slot print_timing: id  0 | task 50259 |        eval time =    6468.03 ms /   141 tokens (   46.20 ms per token,    21.64 tokens per second)
+slot print_timing: id  0 | task 50259 |       total time =    6792.43 ms /   154 tokens
+slot print_timing: id  0 | task 50259 |    graphs reused =      49518
+slot      release: id  0 | task 50259 | stop processing: n_tokens = 7334, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/08/22 - 18:06:03 | 200 |  6.872191083s |       127.0.0.1 | POST     "/v1/messages?beta=true"
+[GIN] 2026/08/22 - 18:06:04 | 200 |     194.333µs |       127.0.0.1 | GET      "/api/ps"
+srv  server_strea: conv_id= (empty=1)
+srv    operator(): chat format: peg-native
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.963 (7222/7500) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.963 (> 0.100 thold), f_keep = 0.985
+cmn  common_reaso: activated, budget=2147483647 tokens
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 50402 | processing task, is_child = 0
+slot   operator(): id  0 | task 50402 | new prompt, n_ctx_slot = 262144, n_keep = 4, task.n_tokens = 7500
+slot   operator(): id  0 | task 50402 | checking checkpoint with [7189, 7189] against 7222...
+slot   operator(): id  0 | task 50402 | restored context checkpoint (pos_min = 7189, pos_max = 7189, n_tokens = 7190, n_past = 7190, size = 17.021 MiB)
+slot   operator(): id  0 | task 50402 | cached n_tokens = 7190, memory_seq_rm [7190, end)
+slot create_check: id  0 | task 50402 | erasing context checkpoint too close to an earlier one (pos_min = 7180, pos_max = 7180, n_tokens = 7181, size = 17.021 MiB)
+slot create_check: id  0 | task 50402 | erasing context checkpoint too close to an earlier one (pos_min = 7189, pos_max = 7189, n_tokens = 7190, size = 17.021 MiB)
+slot create_check: id  0 | task 50402 | created context checkpoint 2 of 32 (pos_min = 7189, pos_max = 7189, n_tokens = 7190, size = 17.021 MiB)
+slot   operator(): id  0 | task 50402 | cached n_tokens = 7496, memory_seq_rm [7496, end)
+slot init_sampler: id  0 | task 50402 | init sampler, took 0.73 ms, tokens: text = 7500, total = 7500
+slot create_check: id  0 | task 50402 | created context checkpoint 3 of 32 (pos_min = 7495, pos_max = 7495, n_tokens = 7496, size = 17.021 MiB)
+[GIN] 2026/08/22 - 18:06:09 | 200 |      52.625µs |       127.0.0.1 | GET      "/api/ps"
+cmn  common_reaso: deactivated (natural end)
+slot print_timing: id  0 | task 50402 | n_gen =    100, tg =  21.67 t/s, tg_3s =  21.89 t/s
+[GIN] 2026/08/22 - 18:06:14 | 200 |      50.166µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 50402 | n_gen =    165, tg =  21.64 t/s, tg_3s =  21.61 t/s
+[GIN] 2026/08/22 - 18:06:19 | 200 |      57.292µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 50402 | n_gen =    230, tg =  21.60 t/s, tg_3s =  21.49 t/s
+slot print_timing: id  0 | task 50402 | prompt eval time =    1840.94 ms /   310 tokens (    5.94 ms per token,   168.39 tokens per second)
+slot print_timing: id  0 | task 50402 |        eval time =   13151.70 ms /   285 tokens (   46.31 ms per token,    21.59 tokens per second)
+slot print_timing: id  0 | task 50402 |       total time =   14992.64 ms /   595 tokens
+slot print_timing: id  0 | task 50402 |    graphs reused =      49796
+slot      release: id  0 | task 50402 | stop processing: n_tokens = 7784, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/08/22 - 18:06:22 | 200 |   15.0982545s |       127.0.0.1 | POST     "/v1/messages?beta=true"
+[GIN] 2026/08/22 - 18:06:25 | 200 |     171.833µs |       127.0.0.1 | GET      "/api/ps"
+srv  server_strea: conv_id= (empty=1)
+srv    operator(): chat format: peg-native
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.947 (7500/7918) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.947 (> 0.100 thold), f_keep = 0.964
+cmn  common_reaso: activated, budget=2147483647 tokens
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 50689 | processing task, is_child = 0
+slot   operator(): id  0 | task 50689 | new prompt, n_ctx_slot = 262144, n_keep = 4, task.n_tokens = 7918
+slot   operator(): id  0 | task 50689 | checking checkpoint with [7495, 7495] against 7500...
+slot   operator(): id  0 | task 50689 | restored context checkpoint (pos_min = 7495, pos_max = 7495, n_tokens = 7496, n_past = 7496, size = 17.021 MiB)
+slot   operator(): id  0 | task 50689 | cached n_tokens = 7496, memory_seq_rm [7496, end)
+slot create_check: id  0 | task 50689 | erasing context checkpoint too close to an earlier one (pos_min = 7189, pos_max = 7189, n_tokens = 7190, size = 17.021 MiB)
+slot create_check: id  0 | task 50689 | erasing context checkpoint too close to an earlier one (pos_min = 7495, pos_max = 7495, n_tokens = 7496, size = 17.021 MiB)
+slot create_check: id  0 | task 50689 | created context checkpoint 2 of 32 (pos_min = 7495, pos_max = 7495, n_tokens = 7496, size = 17.021 MiB)
+slot   operator(): id  0 | task 50689 | cached n_tokens = 7914, memory_seq_rm [7914, end)
+slot init_sampler: id  0 | task 50689 | init sampler, took 0.74 ms, tokens: text = 7918, total = 7918
+slot create_check: id  0 | task 50689 | created context checkpoint 3 of 32 (pos_min = 7913, pos_max = 7913, n_tokens = 7914, size = 17.021 MiB)
+[GIN] 2026/08/22 - 18:06:30 | 200 |      58.625µs |       127.0.0.1 | GET      "/api/ps"
+cmn  common_reaso: deactivated (natural end)
+slot print_timing: id  0 | task 50689 | n_gen =    100, tg =  21.54 t/s, tg_3s =  21.76 t/s
+[GIN] 2026/08/22 - 18:06:35 | 200 |      63.375µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 50689 | n_gen =    165, tg =  21.51 t/s, tg_3s =  21.45 t/s
+slot print_timing: id  0 | task 50689 | n_gen =    230, tg =  21.50 t/s, tg_3s =  21.49 t/s
+slot print_timing: id  0 | task 50689 | prompt eval time =    2269.00 ms /   422 tokens (    5.38 ms per token,   185.98 tokens per second)
+slot print_timing: id  0 | task 50689 |        eval time =   11350.65 ms /   245 tokens (   46.52 ms per token,    21.50 tokens per second)
+slot print_timing: id  0 | task 50689 |       total time =   13619.65 ms /   667 tokens
+slot print_timing: id  0 | task 50689 |    graphs reused =      50035
+slot      release: id  0 | task 50689 | stop processing: n_tokens = 8162, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/08/22 - 18:06:39 | 200 | 13.723353834s |       127.0.0.1 | POST     "/v1/messages?beta=true"
+[GIN] 2026/08/22 - 18:06:40 | 200 |     108.958µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:06:45 | 200 |     188.834µs |       127.0.0.1 | GET      "/api/ps"
+srv  server_strea: conv_id= (empty=1)
+srv    operator(): chat format: peg-native
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.955 (7918/8288) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.955 (> 0.100 thold), f_keep = 0.970
+cmn  common_reaso: activated, budget=2147483647 tokens
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 50936 | processing task, is_child = 0
+slot   operator(): id  0 | task 50936 | new prompt, n_ctx_slot = 262144, n_keep = 4, task.n_tokens = 8288
+slot   operator(): id  0 | task 50936 | checking checkpoint with [7913, 7913] against 7918...
+slot   operator(): id  0 | task 50936 | restored context checkpoint (pos_min = 7913, pos_max = 7913, n_tokens = 7914, n_past = 7914, size = 17.021 MiB)
+slot   operator(): id  0 | task 50936 | cached n_tokens = 7914, memory_seq_rm [7914, end)
+slot create_check: id  0 | task 50936 | erasing context checkpoint too close to an earlier one (pos_min = 7495, pos_max = 7495, n_tokens = 7496, size = 17.021 MiB)
+slot create_check: id  0 | task 50936 | erasing context checkpoint too close to an earlier one (pos_min = 7913, pos_max = 7913, n_tokens = 7914, size = 17.021 MiB)
+slot create_check: id  0 | task 50936 | created context checkpoint 2 of 32 (pos_min = 7913, pos_max = 7913, n_tokens = 7914, size = 17.021 MiB)
+slot   operator(): id  0 | task 50936 | cached n_tokens = 8284, memory_seq_rm [8284, end)
+slot init_sampler: id  0 | task 50936 | init sampler, took 0.78 ms, tokens: text = 8288, total = 8288
+slot create_check: id  0 | task 50936 | created context checkpoint 3 of 32 (pos_min = 8283, pos_max = 8283, n_tokens = 8284, size = 17.021 MiB)
+cmn  common_reaso: deactivated (natural end)
+[GIN] 2026/08/22 - 18:06:50 | 200 |      61.333µs |       127.0.0.1 | GET      "/api/ps"
+slot print_timing: id  0 | task 50936 | prompt eval time =    2128.03 ms /   374 tokens (    5.69 ms per token,   175.75 tokens per second)
+slot print_timing: id  0 | task 50936 |        eval time =    2297.84 ms /    50 tokens (   46.89 ms per token,    21.32 tokens per second)
+slot print_timing: id  0 | task 50936 |       total time =    4425.87 ms /   424 tokens
+slot print_timing: id  0 | task 50936 |    graphs reused =      50080
+slot      release: id  0 | task 50936 | stop processing: n_tokens = 8337, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/08/22 - 18:06:50 | 200 |  4.539993541s |       127.0.0.1 | POST     "/v1/messages?beta=true"
+srv    operator(): got exception: {"error":{"code":500,"message":"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj","type":"server_error"}}
+time=2026-08-22T18:06:52.000+08:00 level=ERROR source=routes.go:2962 msg="chat template prompt error" error="{\"error\":{\"code\":500,\"message\":\"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj\",\"type\":\"server_error\"}}"
+[GIN] 2026/08/22 - 18:06:52 | 500 |     70.2545ms |       127.0.0.1 | POST     "/v1/messages?beta=true"
+srv    operator(): got exception: {"error":{"code":500,"message":"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj","type":"server_error"}}
+time=2026-08-22T18:06:52.068+08:00 level=ERROR source=routes.go:2962 msg="chat template prompt error" error="{\"error\":{\"code\":500,\"message\":\"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj\",\"type\":\"server_error\"}}"
+[GIN] 2026/08/22 - 18:06:52 | 500 |   43.445208ms |       127.0.0.1 | POST     "/v1/messages?beta=true"
+srv    operator(): got exception: {"error":{"code":500,"message":"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj","type":"server_error"}}
+time=2026-08-22T18:06:52.751+08:00 level=ERROR source=routes.go:2962 msg="chat template prompt error" error="{\"error\":{\"code\":500,\"message\":\"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj\",\"type\":\"server_error\"}}"
+[GIN] 2026/08/22 - 18:06:52 | 500 |   72.722958ms |       127.0.0.1 | POST     "/v1/messages?beta=true"
+srv    operator(): got exception: {"error":{"code":500,"message":"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj","type":"server_error"}}
+time=2026-08-22T18:06:54.080+08:00 level=ERROR source=routes.go:2962 msg="chat template prompt error" error="{\"error\":{\"code\":500,\"message\":\"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj\",\"type\":\"server_error\"}}"
+[GIN] 2026/08/22 - 18:06:54 | 500 |   73.329959ms |       127.0.0.1 | POST     "/v1/messages?beta=true"
+[GIN] 2026/08/22 - 18:06:55 | 200 |     178.458µs |       127.0.0.1 | GET      "/api/ps"
+srv    operator(): got exception: {"error":{"code":500,"message":"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj","type":"server_error"}}
+time=2026-08-22T18:06:56.661+08:00 level=ERROR source=routes.go:2962 msg="chat template prompt error" error="{\"error\":{\"code\":500,\"message\":\"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj\",\"type\":\"server_error\"}}"
+[GIN] 2026/08/22 - 18:06:56 | 500 |   67.027084ms |       127.0.0.1 | POST     "/v1/messages?beta=true"
+[GIN] 2026/08/22 - 18:07:00 | 200 |     192.084µs |       127.0.0.1 | GET      "/api/ps"
+srv    operator(): got exception: {"error":{"code":500,"message":"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj","type":"server_error"}}
+time=2026-08-22T18:07:00.818+08:00 level=ERROR source=routes.go:2962 msg="chat template prompt error" error="{\"error\":{\"code\":500,\"message\":\"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj\",\"type\":\"server_error\"}}"
+[GIN] 2026/08/22 - 18:07:00 | 500 |   71.646875ms |       127.0.0.1 | POST     "/v1/messages?beta=true"
+[GIN] 2026/08/22 - 18:07:05 | 200 |     188.875µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:07:10 | 200 |     177.917µs |       127.0.0.1 | GET      "/api/ps"
+srv    operator(): got exception: {"error":{"code":500,"message":"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj","type":"server_error"}}
+time=2026-08-22T18:07:10.711+08:00 level=ERROR source=routes.go:2962 msg="chat template prompt error" error="{\"error\":{\"code\":500,\"message\":\"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj\",\"type\":\"server_error\"}}"
+[GIN] 2026/08/22 - 18:07:10 | 500 |   64.312917ms |       127.0.0.1 | POST     "/v1/messages?beta=true"
+[GIN] 2026/08/22 - 18:07:15 | 200 |     683.542µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:07:20 | 200 |     210.292µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:07:25 | 200 |     199.667µs |       127.0.0.1 | GET      "/api/ps"
+srv    operator(): got exception: {"error":{"code":500,"message":"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj","type":"server_error"}}
+time=2026-08-22T18:07:30.179+08:00 level=ERROR source=routes.go:2962 msg="chat template prompt error" error="{\"error\":{\"code\":500,\"message\":\"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj\",\"type\":\"server_error\"}}"
+[GIN] 2026/08/22 - 18:07:30 | 500 |   67.130834ms |       127.0.0.1 | POST     "/v1/messages?beta=true"
+[GIN] 2026/08/22 - 18:07:30 | 200 |     159.166µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:07:35 | 200 |     206.542µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:07:40 | 200 |     187.167µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:07:46 | 200 |     195.958µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:07:51 | 200 |     160.833µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:07:56 | 200 |     182.292µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:08:01 | 200 |      204.75µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:08:06 | 200 |     185.625µs |       127.0.0.1 | GET      "/api/ps"
+srv    operator(): got exception: {"error":{"code":500,"message":"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj","type":"server_error"}}
+time=2026-08-22T18:08:09.894+08:00 level=ERROR source=routes.go:2962 msg="chat template prompt error" error="{\"error\":{\"code\":500,\"message\":\"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj\",\"type\":\"server_error\"}}"
+[GIN] 2026/08/22 - 18:08:09 | 500 |   71.676875ms |       127.0.0.1 | POST     "/v1/messages?beta=true"
+[GIN] 2026/08/22 - 18:08:11 | 200 |     173.667µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:08:16 | 200 |     182.333µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:08:21 | 200 |     178.667µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:08:26 | 200 |     185.125µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:08:31 | 200 |     184.917µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:08:36 | 200 |     201.375µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:08:41 | 200 |      165.25µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:08:46 | 200 |     191.667µs |       127.0.0.1 | GET      "/api/ps"
+srv    operator(): got exception: {"error":{"code":500,"message":"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj","type":"server_error"}}
+time=2026-08-22T18:08:47.677+08:00 level=ERROR source=routes.go:2962 msg="chat template prompt error" error="{\"error\":{\"code\":500,\"message\":\"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj\",\"type\":\"server_error\"}}"
+[GIN] 2026/08/22 - 18:08:47 | 500 |   67.722542ms |       127.0.0.1 | POST     "/v1/messages?beta=true"
+[GIN] 2026/08/22 - 18:08:51 | 200 |     211.625µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:08:56 | 200 |     199.333µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:09:02 | 200 |         200µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:09:07 | 200 |      92.833µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:09:12 | 200 |     176.291µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:09:17 | 200 |     172.375µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:09:22 | 200 |     203.292µs |       127.0.0.1 | GET      "/api/ps"
+srv    operator(): got exception: {"error":{"code":500,"message":"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj","type":"server_error"}}
+time=2026-08-22T18:09:27.319+08:00 level=ERROR source=routes.go:2962 msg="chat template prompt error" error="{\"error\":{\"code\":500,\"message\":\"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj\",\"type\":\"server_error\"}}"
+[GIN] 2026/08/22 - 18:09:27 | 500 |   69.650042ms |       127.0.0.1 | POST     "/v1/messages?beta=true"
+[GIN] 2026/08/22 - 18:09:27 | 200 |      28.542µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:09:32 | 200 |     217.625µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:09:37 | 200 |     154.666µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:09:42 | 200 |     202.083µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:09:47 | 200 |     165.542µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:09:52 | 200 |      135.25µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:09:57 | 200 |     193.417µs |       127.0.0.1 | GET      "/api/ps"
+[GIN] 2026/08/22 - 18:10:02 | 200 |      245.25µs |       127.0.0.1 | GET      "/api/ps"
+srv    operator(): got exception: {"error":{"code":500,"message":"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj","type":"server_error"}}
+time=2026-08-22T18:10:03.705+08:00 level=ERROR source=routes.go:2962 msg="chat template prompt error" error="{\"error\":{\"code\":500,\"message\":\"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj\",\"type\":\"server_error\"}}"
+[GIN] 2026/08/22 - 18:10:03 | 500 |   72.546792ms |       127.0.0.1 | POST     "/v1/messages?beta=true"
+[GIN] 2026/08/22 - 18:10:07 | 200 |     189.959µs |       127.0.0.1 | GET      "/api/ps"

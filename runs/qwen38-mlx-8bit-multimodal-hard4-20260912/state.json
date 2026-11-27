@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "run_id": "qwen38-mlx-8bit-multimodal-hard4-20260912",
+  "status": "complete",
+  "current_case": null,
+  "completed_case_ids": [
+    "hard_image_invoice_reasoning",
+    "hard_multi_image_inventory_changes",
+    "hard_video_alert_code_binding",
+    "hard_video_crossing_occlusion"
+  ],
+  "updated_at": "2026-09-12T09:14:55.603890+00:00",
+  "completed_at": "2026-09-12T09:14:55.603872+00:00"
+}

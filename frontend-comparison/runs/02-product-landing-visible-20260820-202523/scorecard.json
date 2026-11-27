@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "production_build_passed": true,
+    "product_identity": true,
+    "responsive_layout": true,
+    "scroll_animation": true,
+    "color_switcher": true,
+    "product_highlights": true,
+    "purchase_area": true,
+    "navigation": true,
+    "interactive_control": true,
+    "desktop_screenshot": true,
+    "mobile_screenshot": true,
+    "no_blocking_console_error": true
+  },
+  "passed": 12,
+  "total": 12,
+  "functional_score_percent": 100.0,
+  "visual_score": 8.5,
+  "visual_score_note": "暗色紫粉渐变、清晰的首屏层级和自绘 SVG 产品图形成了完整的高级感；桌面与手机布局均成立。扣分点是产品渲染仍偏概念插画，且内容采用英文。"
+}

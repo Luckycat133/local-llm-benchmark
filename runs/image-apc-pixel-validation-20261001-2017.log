@@ -1,0 +1,11 @@
+{"case": "short", "wall_seconds": 43.78040950000286, "usage": {"prompt_tokens": 8066, "completion_tokens": 43, "total_tokens": 8109, "prompt_tokens_details": {"cached_tokens": 0}}, "answer": "READY", "passed": true}
+{"case": "short-conversation-cache", "wall_seconds": 5.2576528749923455, "usage": {"prompt_tokens": 8085, "completion_tokens": 34, "total_tokens": 8119, "prompt_tokens_details": {"cached_tokens": 8050}}, "answer": "READY", "passed": true}
+{"case": "image-cache-cold", "wall_seconds": 37.69476833300723, "usage": {"prompt_tokens": 8137, "completion_tokens": 55, "total_tokens": 8192, "prompt_tokens_details": {"cached_tokens": 0}}, "answer": "Red", "passed": true}
+{"case": "image-cache-append", "wall_seconds": 36.4978651249985, "usage": {"prompt_tokens": 8167, "completion_tokens": 40, "total_tokens": 8207, "prompt_tokens_details": {"cached_tokens": 0}}, "answer": "Red", "passed": false}
+Traceback (most recent call last):
+  File "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/bonsai_runtime_sanity.py", line 181, in <module>
+    
+  File "/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/bonsai_runtime_sanity.py", line 162, in main
+    handle.write(json.dumps(row, ensure_ascii=False) + '\n')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: runtime sanity failed

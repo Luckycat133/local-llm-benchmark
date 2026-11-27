@@ -1,0 +1,15 @@
+2026-08-28T00:01:52Z sanity start model=qwen3.8:27b-mtp-q8_0 digest=8a15828773037bdbb79b103ca20344c67a05251521b918a534c135ca76f1f04d
+2026-08-28T00:02:09Z aggregation resume start run=qwen38-mtp-q8-256k-20260827 mactop_pid=2259
+Run: /Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-256k-20260827
+
+[aggregation]
+  ✓ aggregation-253952: success (1826.3s)
+
+Complete: /Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-256k-20260827
+报告：/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-256k-20260827/REPORT.md
+视频笔记：/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-256k-20260827/VIDEO_NOTES.md
+图表：/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-256k-20260827/charts
+报告：/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827/REPORT.md
+视频笔记：/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827/VIDEO_NOTES.md
+图表：/Users/jack/deepseek-v4-benchmark/runs/qwen38-mtp-q8-20260827/charts
+2026-08-28T00:32:38Z aggregation resume complete run=qwen38-mtp-q8-256k-20260827

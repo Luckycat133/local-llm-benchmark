@@ -1,0 +1,13 @@
+
+> threejs-ocean-agent-benchmark@1.0.0 build
+> vite build
+
+vite v8.2.1 building client environment for production...
+[2Ktransforming...✓ 5 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                 0.43 kB │ gzip: 0.29 kB
+dist/assets/index-2BSV2j8S.css  0.12 kB │ gzip: 0.12 kB
+dist/assets/index-CayjqEJk.js   0.75 kB │ gzip: 0.44 kB
+
+✓ built in 158ms

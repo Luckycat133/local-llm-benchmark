@@ -1,0 +1,64 @@
+{
+  "status": "complete",
+  "pid": 10843,
+  "completed": [
+    {
+      "model": "q2",
+      "run": "q2-short-diagnosis-followup-20261002-1310-q2",
+      "state": {
+        "status": "complete",
+        "pid": 10844,
+        "completed": [
+          "count-thinking0",
+          "format-thinking0",
+          "arithmetic-thinking0"
+        ],
+        "scope": "short diagnostics only; not formal benchmark",
+        "current_case": null,
+        "worker_finished": true
+      },
+      "exit_code": 0
+    },
+    {
+      "model": "bonsai",
+      "run": "q2-short-diagnosis-followup-20261002-1310-bonsai",
+      "state": {
+        "status": "complete",
+        "pid": 10922,
+        "completed": [
+          "count-thinking1",
+          "format-thinking1",
+          "arithmetic-thinking1"
+        ],
+        "scope": "short diagnostics only; not formal benchmark",
+        "ollama_preflight": "URLError(ConnectionRefusedError(61, 'Connection refused'))",
+        "current_case": null,
+        "worker_finished": true
+      },
+      "exit_code": 0
+    },
+    {
+      "model": "q8",
+      "run": "q2-short-diagnosis-followup-20261002-1310-q8",
+      "state": {
+        "status": "complete",
+        "pid": 10997,
+        "completed": [
+          "count-thinking1",
+          "format-thinking1",
+          "arithmetic-thinking1"
+        ],
+        "scope": "short diagnostics only; not formal benchmark",
+        "ollama_preflight": "URLError(ConnectionRefusedError(61, 'Connection refused'))",
+        "current_case": null,
+        "worker_finished": true
+      },
+      "exit_code": 0
+    }
+  ],
+  "scope": "short diagnostics only; not formal benchmark",
+  "current_model": null,
+  "current_run": "q2-short-diagnosis-followup-20261002-1310-q8",
+  "child_pid": null,
+  "worker_finished": true
+}

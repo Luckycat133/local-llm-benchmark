@@ -1,0 +1,13 @@
+{
+  "completed_at": null,
+  "completed_case_ids": [],
+  "config_hash": "cd4ebdf5a0a36d054662e39a210d4c7c192fca5ee288dc75836089a4f135a9a7",
+  "created_at": "2026-08-11T03:54:13.104100+00:00",
+  "current_case": "input-memory-393216",
+  "current_phase": "input_memory_boundary",
+  "run_id": "boundary-384k-cold-retry2-20260811",
+  "run_mode": "input_memory_boundary",
+  "run_status": "in_progress",
+  "schema_version": 1,
+  "updated_at": "2026-08-11T03:54:13.105801+00:00"
+}

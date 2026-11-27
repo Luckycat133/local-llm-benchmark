@@ -1,0 +1,10 @@
+We need to respond to user: "Output exactly these three lines, with no other text:
+ROW 001 | RETAIN
+ROW 002 | RETAIN
+ROW 003 | RETAIN"
+Need final exactly three lines no other text. Done.
+</think>
+
+ROW 001 | RETAIN
+ROW 002 | RETAIN
+ROW 003 | RETAIN

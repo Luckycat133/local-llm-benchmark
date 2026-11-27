@@ -1,0 +1,40 @@
+### Browser `03-energy-dashboard-visible-20260820-211435` opened with pid 89466.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:4173');
+```
+### Page
+- Page URL: http://127.0.0.1:4173/
+- Page Title: ⚡ 能源监控仪表盘
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-08-20T13-33-30-726Z.yml)
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 1440, height: 900 });
+```
+### Result
+- [Screenshot of viewport](../../runs/03-energy-dashboard-visible-20260820-211435/desktop-1440x900.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../runs/03-energy-dashboard-visible-20260820-211435/desktop-1440x900.png
+await page.screenshot({
+  path: '../../runs/03-energy-dashboard-visible-20260820-211435/desktop-1440x900.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 390, height: 844 });
+```
+### Result
+- [Screenshot of viewport](../../runs/03-energy-dashboard-visible-20260820-211435/mobile-390x844.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ../../runs/03-energy-dashboard-visible-20260820-211435/mobile-390x844.png
+await page.screenshot({
+  path: '../../runs/03-energy-dashboard-visible-20260820-211435/mobile-390x844.png',
+  scale: 'css',
+  type: 'png'
+});
+```

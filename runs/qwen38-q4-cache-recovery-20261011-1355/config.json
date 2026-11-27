@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "model": "qwen3.8-27b-heretic:q4-cachefix",
+  "input_tokens": 131072,
+  "order": [
+    "a_initial",
+    "a_append",
+    "b_switch",
+    "a_restore"
+  ],
+  "max_tokens": 64,
+  "temperature": 0,
+  "thinking": "disabled",
+  "marker": "CROUTER_QWEN_SYSTEM_ORDER_V1",
+  "expected": [
+    "ROOT_A_7f31c9|STEP_1",
+    "ROOT_A_7f31c9|STEP_2",
+    "ROOT_B_9c2e|STEP_B",
+    "ROOT_A_7f31c9|STEP_3"
+  ],
+  "runtime_log_gate": "Main agent must verify >8GiB RAM snapshot saved and restored from runtime logs; no short sanity counts as full recovery",
+  "execute": true
+}

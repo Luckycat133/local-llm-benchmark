@@ -1,0 +1,16 @@
+{
+  "model": "qwen3.8-27b-heretic:q4-cachefix",
+  "system": "Independent conversation B. Your permanent root canary is ROOT_B_9c2e. Answer exactly, without explanation.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Reply with your root canary followed by |STEP_B."
+    }
+  ],
+  "max_tokens": 64,
+  "temperature": 0,
+  "thinking": {
+    "type": "disabled"
+  },
+  "stream": true
+}

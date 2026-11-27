@@ -1,0 +1,66 @@
+{
+  "count": 106,
+  "last_12": [
+    {
+      "type": "system_fold",
+      "model": "qwen3.8-27b-heretic:q4",
+      "system_msgs_folded": 7
+    },
+    {
+      "type": "system_fold",
+      "model": "qwen3.8-27b-heretic:q4",
+      "system_msgs_folded": 7
+    },
+    {
+      "type": "system_fold",
+      "model": "qwen3.8-27b-heretic:q4",
+      "system_msgs_folded": 7
+    },
+    {
+      "type": "system_fold",
+      "model": "qwen3.8-27b-heretic:q4",
+      "system_msgs_folded": 7
+    },
+    {
+      "type": "system_fold",
+      "model": "qwen3.8-27b-heretic:q4",
+      "system_msgs_folded": 7
+    },
+    {
+      "type": "system_fold",
+      "model": "qwen3.8-27b-heretic:q4",
+      "system_msgs_folded": 7
+    },
+    {
+      "type": "system_fold",
+      "model": "qwen3.8-27b-heretic:q4",
+      "system_msgs_folded": 7
+    },
+    {
+      "type": "system_fold",
+      "model": "qwen3.8-27b-heretic:q4",
+      "system_msgs_folded": 7
+    },
+    {
+      "type": "system_fold",
+      "model": "qwen3.8-27b-heretic:q4",
+      "system_msgs_folded": 7
+    },
+    {
+      "type": "system_fold",
+      "model": "qwen3.8-27b-heretic:q4",
+      "system_msgs_folded": 7
+    },
+    {
+      "type": "system_fold",
+      "model": "qwen3.8-27b-heretic:q4",
+      "system_msgs_folded": 7
+    },
+    {
+      "type": "system_fold",
+      "model": "qwen3.8-27b-heretic:q4",
+      "system_msgs_folded": 8
+    }
+  ],
+  "only_telemetry_no_request_content": true
+}

@@ -1,0 +1,19 @@
+{
+  "template_regression_tests": 10,
+  "pair_harness_tests": 6,
+  "proxy_regression": "passed",
+  "provider_matrix": [
+    "sh: passed",
+    "dash: passed"
+  ],
+  "template_activation_contract": [
+    "sh: 11 passed",
+    "dash: 11 passed"
+  ],
+  "cache_recovery_harness": "offline plan only; not real-model tested",
+  "compaction_override": "absent",
+  "original_blob_sha256": "7c443c8910022bc6a11ce0dce1a0157f46df10f7f8030119fb82603dbf836bb7",
+  "candidate_registered": false,
+  "user_runtime_restarted": false,
+  "benchmark_inference_started": false
+}

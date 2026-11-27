@@ -1,0 +1,51 @@
+{
+  "allocation": {
+    "max_success": 1048576,
+    "min_failure": null
+  },
+  "chars_per_token": 6.866722548197821,
+  "completed_at": null,
+  "completed_case_ids": [
+    "allocation-1048576",
+    "allocation-262144",
+    "allocation-327680",
+    "allocation-393216",
+    "allocation-458752",
+    "allocation-524288",
+    "allocation-655360",
+    "allocation-786432",
+    "allocation-917504",
+    "baseline-1024-r1",
+    "baseline-1024-r2",
+    "baseline-1024-r3",
+    "baseline-4096-r1",
+    "baseline-8192-r1",
+    "context-131072-s1",
+    "context-196608-s1",
+    "context-262144-s1",
+    "context-32768-s1",
+    "context-65536-s1",
+    "context-8192-s1",
+    "context-calibration",
+    "output-32768",
+    "output-65536",
+    "output-8192"
+  ],
+  "config_hash": "821d2f4213efc8a81192b9eb19419e610fed8fd77fb70024434b75ef76f64230",
+  "created_at": "2026-08-09T06:39:08.474842+00:00",
+  "current_case": null,
+  "current_phase": null,
+  "model_unload": {
+    "finished_at": "2026-08-09T12:14:22.263685+00:00",
+    "requested": true,
+    "unloaded": true
+  },
+  "run_id": "formal-20260809",
+  "run_mode": "formal",
+  "run_status": "stopped_by_user",
+  "schema_version": 1,
+  "stop_case_status": "success",
+  "stopped_after_case": "output-65536",
+  "stopped_at": "2026-08-09T12:14:22.264501+00:00",
+  "updated_at": "2026-08-09T12:14:20.786721+00:00"
+}
