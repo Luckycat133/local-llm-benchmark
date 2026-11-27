@@ -1,0 +1,57 @@
+Traceback (most recent call last):
+  File "/Users/jack/Documents/DevProjects/local-llm-benchmark/scripts/benchmark/run_mlx_speedbench_window.py", line 340, in main
+    was_darkbloom_loaded = pause_darkbloom(args.drain_timeout, deadline, events_path)
+  File "/Users/jack/Documents/DevProjects/local-llm-benchmark/scripts/benchmark/run_mlx_speedbench_window.py", line 83, in pause_darkbloom
+    text = _darkbloom_status_text()
+  File "/Users/jack/Documents/DevProjects/local-llm-benchmark/scripts/benchmark/run_mlx_speedbench_window.py", line 68, in _darkbloom_status_text
+    return _run_cmd([str(DARKBLOOM_BIN), "status"], timeout=15.0).stdout
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jack/Documents/DevProjects/local-llm-benchmark/scripts/benchmark/run_mlx_speedbench_window.py", line 62, in _run_cmd
+    return subprocess.run(argv, capture_output=True, text=True, timeout=timeout, check=False)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/subprocess.py", line 2154, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/Users/jack/.darkbloom/Darkbloom.app/Contents/MacOS/darkbloom', 'status']' timed out after 15.0 seconds
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jack/Documents/DevProjects/local-llm-benchmark/scripts/benchmark/run_mlx_speedbench_window.py", line 382, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/jack/Documents/DevProjects/local-llm-benchmark/scripts/benchmark/run_mlx_speedbench_window.py", line 375, in main
+    resume_darkbloom(events_path)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/jack/Documents/DevProjects/local-llm-benchmark/scripts/benchmark/run_mlx_speedbench_window.py", line 113, in resume_darkbloom
+    status = _darkbloom_status_text()
+  File "/Users/jack/Documents/DevProjects/local-llm-benchmark/scripts/benchmark/run_mlx_speedbench_window.py", line 68, in _darkbloom_status_text
+    return _run_cmd([str(DARKBLOOM_BIN), "status"], timeout=15.0).stdout
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jack/Documents/DevProjects/local-llm-benchmark/scripts/benchmark/run_mlx_speedbench_window.py", line 62, in _run_cmd
+    return subprocess.run(argv, capture_output=True, text=True, timeout=timeout, check=False)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/subprocess.py", line 2154, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jack/.local/share/uv/python/cpython-3.14.8-macos-aarch64-none/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/Users/jack/.darkbloom/Darkbloom.app/Contents/MacOS/darkbloom', 'status']' timed out after 15.0 seconds

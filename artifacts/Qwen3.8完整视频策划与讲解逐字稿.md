@@ -8,7 +8,7 @@
 > 
 > **定位风格**：延续【硬核极客工坊】一贯的真实、不装逼、敢说真话、敢晒翻车现场的极客口语风格；对齐 DeepSeek V4 Flash 与 Gemini 4 Argon 视频的叙事节奏与人设特色。  
 > **成片预估时长**：14–16 分钟。  
-> **配套物料**：离线动态交互看板 [`artifacts/qwen38-dashboard/index.html`](file:///Users/jack/Documents/projects/local-llm-benchmark/artifacts/qwen38-dashboard/index.html)。
+> **配套物料**：离线动态交互看板 [`artifacts/qwen38-dashboard/index.html`](./artifacts/qwen38-dashboard/index.html)。
 
 ---
 
@@ -18,7 +18,7 @@
 
 - **画面**：
   - 镜头开场拍工作台：左边是 192GB 内存的 Mac Studio（M2 Ultra），右边是放在桌角的新款 Mac mini（M5 Pro 64GB）。
-  - 切屏特写：在浏览器全屏打开本地动态交互看板 [`qwen38-dashboard/index.html`](file:///Users/jack/Documents/projects/local-llm-benchmark/artifacts/qwen38-dashboard/index.html)，鼠标流畅拖动折线与柱状图；紧接着顺滑切入模型自主写的 3D WebGL 页面（如“水滴之城”的实时雨滴光影，或“梦境星球”的引力波粒子追踪）。
+  - 切屏特写：在浏览器全屏打开本地动态交互看板 [`qwen38-dashboard/index.html`](./artifacts/qwen38-dashboard/index.html)，鼠标流畅拖动折线与柱状图；紧接着顺滑切入模型自主写的 3D WebGL 页面（如“水滴之城”的实时雨滴光影，或“梦境星球”的引力波粒子追踪）。
   - 调出上期 DeepSeek 视频片尾自己说“接下来我肯定会去测千问 3.8 27B”的弹幕截图，以及评论区“up 期待你测千问”的热评。
 - **口播台词**：
   > “Hello 大家好，我是幸喵。
@@ -44,8 +44,8 @@
 ### 【01:35 - 04:10】02｜四阶量化横评与“智商退化”翻车现场
 
 - **画面**：
-  - 切入看板第一标签页：[`输入处理吞吐 (Prefill Speed)`](file:///Users/jack/Documents/projects/local-llm-benchmark/artifacts/qwen38-dashboard/index.html) 与 [`输出生成速度 (Decode Speed)`](file:///Users/jack/Documents/projects/local-llm-benchmark/artifacts/qwen38-dashboard/index.html)。
-  - 切入 [`输出完整性与短题诊断分析`](file:///Users/jack/Documents/projects/local-llm-benchmark/artifacts/qwen38-dashboard/index.html) 的双轴对比图。
+  - 切入看板第一标签页：[`输入处理吞吐 (Prefill Speed)`](./artifacts/qwen38-dashboard/index.html) 与 [`输出生成速度 (Decode Speed)`](./artifacts/qwen38-dashboard/index.html)。
+  - 切入 [`输出完整性与短题诊断分析`](./artifacts/qwen38-dashboard/index.html) 的双轴对比图。
   - 特写终端里 Q2 跑出来的真实报错、缺行和算术翻车截图。
 - **口播台词**：
   > “想在本地跑 27B，所有人面对的第一道坎就是：我该下哪种量化版本？
@@ -72,8 +72,8 @@
 ### 【04:10 - 06:40】03｜推测解码反转：MTP 为什么变慢？谁才是真加速？
 
 - **画面**：
-  - 切入看板图表 [`MTP 多词预测状态矩阵`](file:///Users/jack/Documents/projects/local-llm-benchmark/artifacts/qwen38-dashboard/index.html) 与 [`MTP 开关成对对比`](file:///Users/jack/Documents/projects/local-llm-benchmark/artifacts/qwen38-dashboard/index.html)。
-  - 对比展示 [`DFlash 跨量化生成速度`](file:///Users/jack/Documents/projects/local-llm-benchmark/artifacts/qwen38-dashboard/index.html) 与 [`DFlash 草稿接受效率`](file:///Users/jack/Documents/projects/local-llm-benchmark/artifacts/qwen38-dashboard/index.html)。
+  - 切入看板图表 [`MTP 多词预测状态矩阵`](./artifacts/qwen38-dashboard/index.html) 与 [`MTP 开关成对对比`](./artifacts/qwen38-dashboard/index.html)。
+  - 对比展示 [`DFlash 跨量化生成速度`](./artifacts/qwen38-dashboard/index.html) 与 [`DFlash 草稿接受效率`](./artifacts/qwen38-dashboard/index.html)。
 - **口播台词**：
   > “上期 DeepSeek 视频里，我测过官方的 DSpark 推测解码，当时在 M2 Ultra 上只提升了 2.7%，几乎没收益。这次测 Qwen，大家最关心的就是它的 MTP（多 Token 预测）到底灵不灵。
   > 
@@ -100,9 +100,9 @@
 ### 【06:40 - 09:25】04｜256K 超长上下文的谎言与救星：KV Cache 奇迹
 
 - **画面**：
-  - 切入看板第二标签页：[`Mac mini M5 Pro 256K 超长上下文衰减与 KV Cache 加速`](file:///Users/jack/Documents/projects/local-llm-benchmark/artifacts/qwen38-dashboard/index.html)。
+  - 切入看板第二标签页：[`Mac mini M5 Pro 256K 超长上下文衰减与 KV Cache 加速`](./artifacts/qwen38-dashboard/index.html)。
   - 分屏展示 macOS 活动监视器 / 终端 mactop 截图：Wired Memory 飙到 51.3GB 占满整机；展示第一轮冷启动 28 分钟与第二轮 4 秒响应的计时器对比。
-  - 切入 [`64K-128K 上下文 YaRN 机制表现`](file:///Users/jack/Documents/projects/local-llm-benchmark/artifacts/qwen38-dashboard/index.html)。
+  - 切入 [`64K-128K 上下文 YaRN 机制表现`](./artifacts/qwen38-dashboard/index.html)。
 - **口播台词**：
   > “上期 DeepSeek 视频里，我测过 256K 冷启动首字等了一百分钟，评论区有观众留言说：‘看到等一百分钟，我默默关掉了本地部署的念头。’
   > 
@@ -130,7 +130,7 @@
 ### 【09:25 - 11:20】05｜硬件分立实测：Mac mini 凭什么在 Prefill 上反超 Mac Studio？
 
 - **画面**：
-  - 切入看板第二标签页：[`Mac Studio vs Mac mini Prefill 吞吐跨上下文对比`](file:///Users/jack/Documents/projects/local-llm-benchmark/artifacts/qwen38-dashboard/index.html) 与 [`Decode 生成速度随长度衰减曲线`](file:///Users/jack/Documents/projects/local-llm-benchmark/artifacts/qwen38-dashboard/index.html)。
+  - 切入看板第二标签页：[`Mac Studio vs Mac mini Prefill 吞吐跨上下文对比`](./artifacts/qwen38-dashboard/index.html) 与 [`Decode 生成速度随长度衰减曲线`](./artifacts/qwen38-dashboard/index.html)。
   - 展示两台机器的硬件参数卡片（M2 Ultra: 192GB / 800GB/s vs M5 Pro: 64GB / 307GB/s）。
 - **口播台词**：
   > “这次评测里还有一个非常有意思的硬件现象：新款中端机对战老款旗舰工作站。
@@ -156,7 +156,7 @@
 ### 【11:20 - 12:55】06｜多模态与视频理解：澄清真实的评测口径
 
 - **画面**：
-  - 切入看板第三标签页：[`多模态视觉基准测试表现`](file:///Users/jack/Documents/projects/local-llm-benchmark/artifacts/qwen38-dashboard/index.html) 与 [`原生视频理解基准表现`](file:///Users/jack/Documents/projects/local-llm-benchmark/artifacts/qwen38-dashboard/index.html)。
+  - 切入看板第三标签页：[`多模态视觉基准测试表现`](./artifacts/qwen38-dashboard/index.html) 与 [`原生视频理解基准表现`](./artifacts/qwen38-dashboard/index.html)。
   - 展示多模态答题卡原题截图与模型回答的差异（发票微小文字漏检处红框标出）。
 - **口播台词**：
   > “除了代码，Qwen 3.8 的另一个主打特性是原生多模态支持。这里我必须跟大家交代清楚**真实的测试口径**，坚决不当吹鼓手。
@@ -176,7 +176,7 @@
 ### 【12:55 - 14:45】07｜前端 Agent 7 大真实项目：成果与翻车现场
 
 - **画面**：
-  - 切入看板第四标签页：[`前端开发 Agent 7 大真实项目成果展`](file:///Users/jack/Documents/projects/local-llm-benchmark/artifacts/qwen38-dashboard/index.html)。
+  - 切入看板第四标签页：[`前端开发 Agent 7 大真实项目成果展`](./artifacts/qwen38-dashboard/index.html)。
   - 录屏逐一展示浏览器中流畅运行的 7 款项目：
     1. “梦境星球”（鼠标拖动 3D 星云与粒子追踪）；
     2. “AURA 耳机”（3D 结构爆炸图、配色定制器与购物车状态机）；

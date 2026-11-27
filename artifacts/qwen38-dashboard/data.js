@@ -73,7 +73,7 @@ window.QWEN_DATA = {
             "tokens_per_second": 17.336228159106987
           }
         ],
-        "response": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-speed-remainder-default-metal-20261002-1407/raw/8192.response.txt",
+        "response": "runs/bonsai-speed-remainder-default-metal-20261002-1407/raw/8192.response.txt",
         "display_model": "Bonsai",
         "run_id": "bonsai-speed-remainder-default-metal-20261002-1407",
         "source_line": 2,
@@ -178,7 +178,7 @@ window.QWEN_DATA = {
             "tokens_per_second": 14.712790100831812
           }
         ],
-        "response": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-speed-remainder-default-metal-20261002-1407/raw/32768.response.txt",
+        "response": "runs/bonsai-speed-remainder-default-metal-20261002-1407/raw/32768.response.txt",
         "display_model": "Bonsai",
         "run_id": "bonsai-speed-remainder-default-metal-20261002-1407",
         "source_line": 4,
@@ -311,7 +311,7 @@ window.QWEN_DATA = {
             "tokens_per_second": 22.623440694906268
           }
         ],
-        "response": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-speed-remainder-default-metal-20261002-1407/raw/65536.response.txt",
+        "response": "runs/bonsai-speed-remainder-default-metal-20261002-1407/raw/65536.response.txt",
         "display_model": "Bonsai",
         "run_id": "bonsai-speed-remainder-default-metal-20261002-1407",
         "source_line": 6,
@@ -396,7 +396,7 @@ window.QWEN_DATA = {
             "tokens_per_second": 31.948371431722347
           }
         ],
-        "response": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-speed-remainder-16k-20261002-1518/raw/16384.response.txt",
+        "response": "runs/bonsai-speed-remainder-16k-20261002-1518/raw/16384.response.txt",
         "display_model": "Bonsai",
         "run_id": "bonsai-speed-remainder-16k-20261002-1518",
         "source_line": 2,
@@ -673,7 +673,7 @@ window.QWEN_DATA = {
             "tokens_per_second": 34.10342122270056
           }
         ],
-        "response": "/Users/Shared/projects/local-llm-benchmark/runs/q2-speed-remainder-default-metal-20261002-1407/raw/8192.response.txt",
+        "response": "runs/q2-speed-remainder-default-metal-20261002-1407/raw/8192.response.txt",
         "display_model": "Q2",
         "run_id": "q2-speed-remainder-default-metal-20261002-1407",
         "source_line": 2,
@@ -1060,7 +1060,7 @@ window.QWEN_DATA = {
             "tokens_per_second": 29.688618289043863
           }
         ],
-        "response": "/Users/Shared/projects/local-llm-benchmark/runs/q2-speed-remainder-default-metal-20261002-1407/raw/32768.response.txt",
+        "response": "runs/q2-speed-remainder-default-metal-20261002-1407/raw/32768.response.txt",
         "display_model": "Q2",
         "run_id": "q2-speed-remainder-default-metal-20261002-1407",
         "source_line": 4,
@@ -1139,7 +1139,7 @@ window.QWEN_DATA = {
             "tokens_per_second": 26.372795882302004
           }
         ],
-        "response": "/Users/Shared/projects/local-llm-benchmark/runs/q2-speed-remainder-default-metal-20261002-1407/raw/65536.response.txt",
+        "response": "runs/q2-speed-remainder-default-metal-20261002-1407/raw/65536.response.txt",
         "display_model": "Q2",
         "run_id": "q2-speed-remainder-default-metal-20261002-1407",
         "source_line": 6,
@@ -1322,7 +1322,7 @@ window.QWEN_DATA = {
             "tokens_per_second": 31.340356021534138
           }
         ],
-        "response": "/Users/Shared/projects/local-llm-benchmark/runs/q2-speed-remainder-16k-20261002-1518/raw/16384.response.txt",
+        "response": "runs/q2-speed-remainder-16k-20261002-1518/raw/16384.response.txt",
         "display_model": "Q2",
         "run_id": "q2-speed-remainder-16k-20261002-1518",
         "source_line": 2,
@@ -3534,7 +3534,7 @@ window.QWEN_DATA = {
             "tokens_per_second": 17.336228159106987
           }
         ],
-        "response": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-speed-remainder-default-metal-20261002-1407/raw/8192.response.txt",
+        "response": "runs/bonsai-speed-remainder-default-metal-20261002-1407/raw/8192.response.txt",
         "display_model": "Bonsai",
         "run_id": "bonsai-speed-remainder-default-metal-20261002-1407",
         "source_line": 2,
@@ -3639,7 +3639,7 @@ window.QWEN_DATA = {
             "tokens_per_second": 14.712790100831812
           }
         ],
-        "response": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-speed-remainder-default-metal-20261002-1407/raw/32768.response.txt",
+        "response": "runs/bonsai-speed-remainder-default-metal-20261002-1407/raw/32768.response.txt",
         "display_model": "Bonsai",
         "run_id": "bonsai-speed-remainder-default-metal-20261002-1407",
         "source_line": 4,
@@ -3772,7 +3772,7 @@ window.QWEN_DATA = {
             "tokens_per_second": 22.623440694906268
           }
         ],
-        "response": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-speed-remainder-default-metal-20261002-1407/raw/65536.response.txt",
+        "response": "runs/bonsai-speed-remainder-default-metal-20261002-1407/raw/65536.response.txt",
         "display_model": "Bonsai",
         "run_id": "bonsai-speed-remainder-default-metal-20261002-1407",
         "source_line": 6,
@@ -3857,7 +3857,7 @@ window.QWEN_DATA = {
             "tokens_per_second": 31.948371431722347
           }
         ],
-        "response": "/Users/Shared/projects/local-llm-benchmark/runs/bonsai-speed-remainder-16k-20261002-1518/raw/16384.response.txt",
+        "response": "runs/bonsai-speed-remainder-16k-20261002-1518/raw/16384.response.txt",
         "display_model": "Bonsai",
         "run_id": "bonsai-speed-remainder-16k-20261002-1518",
         "source_line": 2,
@@ -4134,7 +4134,7 @@ window.QWEN_DATA = {
             "tokens_per_second": 34.10342122270056
           }
         ],
-        "response": "/Users/Shared/projects/local-llm-benchmark/runs/q2-speed-remainder-default-metal-20261002-1407/raw/8192.response.txt",
+        "response": "runs/q2-speed-remainder-default-metal-20261002-1407/raw/8192.response.txt",
         "display_model": "Q2",
         "run_id": "q2-speed-remainder-default-metal-20261002-1407",
         "source_line": 2,
@@ -4521,7 +4521,7 @@ window.QWEN_DATA = {
             "tokens_per_second": 29.688618289043863
           }
         ],
-        "response": "/Users/Shared/projects/local-llm-benchmark/runs/q2-speed-remainder-default-metal-20261002-1407/raw/32768.response.txt",
+        "response": "runs/q2-speed-remainder-default-metal-20261002-1407/raw/32768.response.txt",
         "display_model": "Q2",
         "run_id": "q2-speed-remainder-default-metal-20261002-1407",
         "source_line": 4,
@@ -4600,7 +4600,7 @@ window.QWEN_DATA = {
             "tokens_per_second": 26.372795882302004
           }
         ],
-        "response": "/Users/Shared/projects/local-llm-benchmark/runs/q2-speed-remainder-default-metal-20261002-1407/raw/65536.response.txt",
+        "response": "runs/q2-speed-remainder-default-metal-20261002-1407/raw/65536.response.txt",
         "display_model": "Q2",
         "run_id": "q2-speed-remainder-default-metal-20261002-1407",
         "source_line": 6,
@@ -4783,7 +4783,7 @@ window.QWEN_DATA = {
             "tokens_per_second": 31.340356021534138
           }
         ],
-        "response": "/Users/Shared/projects/local-llm-benchmark/runs/q2-speed-remainder-16k-20261002-1518/raw/16384.response.txt",
+        "response": "runs/q2-speed-remainder-16k-20261002-1518/raw/16384.response.txt",
         "display_model": "Q2",
         "run_id": "q2-speed-remainder-16k-20261002-1518",
         "source_line": 2,

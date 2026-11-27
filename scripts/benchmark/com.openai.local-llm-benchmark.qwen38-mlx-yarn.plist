@@ -7,11 +7,11 @@
 	<key>ProgramArguments</key>
 	<array>
 		<string>~/.local/share/uv/tools/mlx-lm/bin/python</string>
-		<string>/Users/Shared/projects/local-llm-benchmark/scripts/benchmark/mlx_yarn_queue.py</string>
+		<string>__BENCHMARK_ROOT__/scripts/benchmark/mlx_yarn_queue.py</string>
 		<string>run</string>
 	</array>
 	<key>WorkingDirectory</key>
-	<string>/Users/Shared/projects/local-llm-benchmark</string>
+	<string>__BENCHMARK_ROOT__</string>
 	<key>RunAtLoad</key>
 	<true/>
 	<key>KeepAlive</key>
@@ -19,8 +19,8 @@
 	<key>ProcessType</key>
 	<string>Interactive</string>
 	<key>StandardOutPath</key>
-	<string>/Users/Shared/projects/local-llm-benchmark/runs/_qwen38-mlx-yarn/queue.log</string>
+	<string>__BENCHMARK_ROOT__/runs/_qwen38-mlx-yarn/queue.log</string>
 	<key>StandardErrorPath</key>
-	<string>/Users/Shared/projects/local-llm-benchmark/runs/_qwen38-mlx-yarn/queue.log</string>
+	<string>__BENCHMARK_ROOT__/runs/_qwen38-mlx-yarn/queue.log</string>
 </dict>
 </plist>

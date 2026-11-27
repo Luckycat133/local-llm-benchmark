@@ -66,3 +66,11 @@ These produce different times. Report the one actually tested. For prompt-cache 
 ## Speculative decoding
 
 Compare OFF and ON with identical prompts, output caps, seeds, batch/concurrency, and temperature. Capture drafter identity/quantization, acceptance rate, main/draft KV residency, CPU offload, Prefill, Decode, and output equality. A marketed maximum is a technical upper bound, not an expected gain on every device.
+
+## SPEED-Bench v1.1 suite
+
+- **Data preparation (`scripts/benchmark/prepare_speedbench.py`)**: Store resolved JSONL splits and `.hf_cache` under repo-local `data/speed-bench/` (gitignored), preserving `~/.cache/huggingface/token` via `HF_TOKEN_PATH` when present without writing caches globally. Skip unauthenticated gated sources (such as `cais/hle`), record skipped IDs in `meta.json`, and backfill per-category quotas from remaining public sources.
+- **Unified backends (`scripts/benchmark/speedbench.py`)**:
+  - Ollama (`/api/chat`): poll `~/.ollama/logs/server.log` over a short retry window (`log_wait_seconds`) after `done=true` to avoid losing `speculative decode stats` due to buffered log flushes.
+  - `llama-server` / `mlx_vlm.server` (`/v1/chat/completions`): pass `stream_options.include_usage=true`, merge non-null `timings` keys across chunks so `StreamingTimings` does not clobber `GenerationTimings`, and record `timing_source` when falling back to `predicted_per_second` or stream timestamps.
+- **4-arm OFF/ON pairing (`scripts/benchmark/ollama_dflash_pair.py --dataset speedbench`)**: Pass `--server-pid` whenever verifying `llama-server` arms so preflight records process `--spec-type` verification in `raw/{arm}.preflight.json`.

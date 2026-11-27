@@ -1,7 +1,7 @@
 #!/bin/zsh
 set -euo pipefail
 
-ROOT=/Users/Shared/projects/local-llm-benchmark
+ROOT=${BENCHMARK_ROOT:-${0:A:h:h:h}}
 RUN_ID=qwen38-mlx-8bit-multimodal-20260911
 PLIST=${HOME}/Library/LaunchAgents/local.mlx-qwen38.plist
 DOMAIN="gui/$(id -u)"

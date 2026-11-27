@@ -9,6 +9,7 @@
 __pycache__/
 *.pyc
 node_modules/
+data/
 *.gguf
 *.safetensors
 *.mp4
@@ -20,3 +21,5 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+frontend-comparison/runs-cloud-20261119/

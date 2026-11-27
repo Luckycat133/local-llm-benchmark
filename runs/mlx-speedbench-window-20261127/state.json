@@ -1,0 +1,5 @@
+{
+  "status": "error",
+  "error": "TimeoutExpired: Command '['/Users/jack/.darkbloom/Darkbloom.app/Contents/MacOS/darkbloom', 'status']' timed out after 15.0 seconds",
+  "finished_at": "2026-11-27T10:00:28.321520+08:00"
+}

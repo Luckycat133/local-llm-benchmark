@@ -3,7 +3,7 @@
   "suite_name": "Qwen3.8-27B MLX 8-bit multimodal hard four-point benchmark",
   "run_id": "qwen38-mlx-8bit-multimodal-hard4-20260912",
   "asset_manifest": "runs/qwen38-multimodal-assets-hard-v2-20260912/manifest.json",
-  "base_url": "http://10.211.55.2:18080",
+  "base_url": "http://127.0.0.1:18080",
   "model": "qwen3.8-27b",
   "temperature": 0.0,
   "max_tokens": 256,

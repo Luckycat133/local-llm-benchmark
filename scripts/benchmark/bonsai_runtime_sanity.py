@@ -12,7 +12,7 @@ from pathlib import Path
 from agent_profile_check import agent_environment, load_profile
 
 ROOT = Path(__file__).resolve().parents[2]
-PACK = Path.home() / '.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local')
+PACK = Path.home() / '.cache/huggingface/hub/models--ternary-bonsai-2-27b/snapshots/local'
 
 
 def main():

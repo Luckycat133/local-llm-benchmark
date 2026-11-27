@@ -170,7 +170,7 @@ Bonsai16K复测已完成：`runs/bonsai-speed-16k-repeat-20261002-1538/`，输�
 ## 公共复现入口
 
 ```bash
-cd /Users/Shared/projects/local-llm-benchmark
+cd ./local-llm-benchmark
 python3 scripts/benchmark/benchmark.py doctor
 python3 scripts/benchmark/benchmark.py plan
 ```

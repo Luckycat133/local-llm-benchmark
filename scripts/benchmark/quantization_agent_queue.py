@@ -28,7 +28,7 @@ from agent_profile_check import ROOT, PROFILES, agent_environment, load_profile,
 TASKS = ['05-mechanical-life-museum', '07-droplet-city', '08-dreaming-planet']
 FRONTEND = ROOT / 'frontend-comparison'
 TOOLS = FRONTEND / 'scripts/tools'
-ADAPTER = Path('/Users/Shared/projects/crouter/lib/anthropic-openai-proxy.mjs')
+ADAPTER = Path(os.environ.get('CROUTER_ADAPTER_PATH', str(ROOT.parent / 'crouter/lib/anthropic-openai-proxy.mjs')))
 
 
 def sha(path):

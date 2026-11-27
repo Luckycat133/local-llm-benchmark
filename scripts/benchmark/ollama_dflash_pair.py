@@ -18,11 +18,26 @@ from pathlib import Path
 import shlex
 import statistics
 import subprocess
+import sys
 import threading
 import tempfile
 import time
 import urllib.parse
 import urllib.request
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from speedbench import (  # noqa: E402
+    DEFAULT_OLLAMA_LOG,
+    QUICK_DEFAULTS,
+    SPEEDBENCH_CONFIGS,
+    aggregate_speedbench_metrics,
+    load_speedbench_requests,
+    stream_llama_server_chat_turn,
+    stream_ollama_chat_turn,
+)
 
 ARMS = ("off_1", "on_1", "on_2", "off_2")
 
@@ -87,12 +102,14 @@ def verify_argv(argv, args):
         raise ValueError("PID model path differs from the specified existing weight")
     kind = flag(argv, "--spec-type") or "none"
     is_on = args.arm.startswith("on")
-    if (is_on and kind != "draft-dflash") or (not is_on and kind != "none"):
+    expected_spec = getattr(args, "spec_kind", "draft-dflash")
+    if (is_on and kind != expected_spec) or (not is_on and kind != "none"):
         raise ValueError("Server speculative mode does not match this arm")
     if is_on:
-        draft = flag(argv, "--spec-draft-model", "-md", "--model-draft")
-        if not draft or Path(draft).resolve() != args.draft_file.resolve():
-            raise ValueError("Draft model path differs")
+        if expected_spec == "draft-dflash":
+            draft = flag(argv, "--spec-draft-model", "-md", "--model-draft")
+            if not draft or Path(draft).resolve() != args.draft_file.resolve():
+                raise ValueError("Draft model path differs")
         if flag(argv, "--spec-draft-n-max") != str(args.draft_tokens):
             raise ValueError("Draft token count differs")
 
@@ -226,7 +243,218 @@ def summarize(rows, target_prompt_tokens=8192):
     return result
 
 
+def summarize_speedbench_pair(rows):
+    """Aggregate SPEED-Bench 4-arm OFF/ON speculative decoding comparison."""
+    by_arm = {r["arm"]: r for r in rows if r.get("event") == "speedbench_arm_scored"}
+    if set(by_arm) != set(ARMS):
+        return {"status": "incomplete", "completed_arms": list(by_arm)}
+    off_arms = [by_arm[a] for a in ("off_1", "off_2")]
+    on_arms = [by_arm[a] for a in ("on_1", "on_2")]
+    off_tps = statistics.median(a["decode_tok_s"] for a in off_arms)
+    on_tps = statistics.median(a["decode_tok_s"] for a in on_arms)
+    off_wall = statistics.median(a["wall_seconds"] for a in off_arms)
+    on_wall = statistics.median(a["wall_seconds"] for a in on_arms)
+    on_al = statistics.median(a["average_al"] for a in on_arms)
+    on_accept = statistics.median(a["average_draft_acceptance"] for a in on_arms)
+    gates = {
+        "all_arms_completed": all(a.get("completed_requests", 0) > 0 for a in by_arm.values()),
+        "equal_request_counts": len({a.get("completed_requests") for a in by_arm.values()}) == 1,
+        "off_no_drafting": all(a.get("average_draft_acceptance", 0.0) == 0.0 for a in off_arms),
+        "on_drafting_observed": all(a.get("average_al", 1.0) > 1.0 or a.get("average_draft_acceptance", 0.0) > 0.0 for a in on_arms),
+    }
+    categories = {}
+    all_cats = set()
+    for a in by_arm.values():
+        all_cats.update((a.get("category_al") or {}).keys())
+    for cat in sorted(all_cats):
+        cat_off = [a["category_decode_tok_s"][cat] for a in off_arms if cat in (a.get("category_decode_tok_s") or {}) and a["category_decode_tok_s"][cat]]
+        cat_on = [a["category_decode_tok_s"][cat] for a in on_arms if cat in (a.get("category_decode_tok_s") or {}) and a["category_decode_tok_s"][cat]]
+        cat_al = [a["category_al"][cat] for a in on_arms if cat in (a.get("category_al") or {})]
+        categories[cat] = {
+            "off_decode_tok_s": statistics.median(cat_off) if cat_off else None,
+            "on_decode_tok_s": statistics.median(cat_on) if cat_on else None,
+            "decode_speedup": (statistics.median(cat_on) / statistics.median(cat_off)) if (cat_off and cat_on and statistics.median(cat_off) > 0) else None,
+            "on_al": statistics.median(cat_al) if cat_al else None,
+        }
+    return {
+        "status": "complete",
+        "dataset": "nvidia/SPEED-Bench",
+        "gates": gates,
+        "comparison_valid": all(gates.values()),
+        "off_decode_tok_s": off_tps,
+        "on_decode_tok_s": on_tps,
+        "decode_speedup": (on_tps / off_tps) if off_tps > 0 else None,
+        "end_to_end_speedup": (off_wall / on_wall) if on_wall > 0 else None,
+        "on_average_al": on_al,
+        "on_draft_acceptance": on_accept,
+        "categories": categories,
+    }
+
+
+def _verify_speedbench_server(args):
+    server_pid = getattr(args, "server_pid", None)
+    if server_pid is None:
+        return {"process_verified": False, "verified_spec_type": None}
+    parsed = urllib.parse.urlparse(args.base_url)
+    if parsed.hostname not in ("127.0.0.1", "localhost") or parsed.scheme != "http":
+        raise ValueError("Only a local HTTP server is supported when verifying --server-pid")
+    pids = command(["lsof", "-t", "-iTCP:" + str(parsed.port), "-sTCP:LISTEN"]).splitlines()
+    if set(pids) != {str(server_pid)}:
+        raise ValueError("Endpoint listener is not exactly --server-pid")
+    argv = shlex.split(command(["ps", "-p", str(server_pid), "-o", "command="]))
+    backend = getattr(args, "backend", "llama-server")
+    if backend == "llama-server":
+        kind = flag(argv, "--spec-type") or "none"
+        is_on = args.arm.startswith("on")
+        expected_spec = getattr(args, "spec_kind", "draft-dflash")
+        if (is_on and kind != expected_spec) or (not is_on and kind != "none"):
+            raise ValueError("Server speculative mode does not match this arm")
+        return {"process_verified": True, "server_pid": server_pid, "verified_spec_type": kind}
+    return {"process_verified": True, "server_pid": server_pid, "verified_spec_type": "ollama-process"}
+
+
+def _run_speedbench_arm(args):
+    sb_cfg = getattr(args, "speedbench_config", "qualitative")
+    num_samples = getattr(args, "num_samples", None)
+    if getattr(args, "quick", False) and num_samples is None:
+        num_samples = QUICK_DEFAULTS.get(sb_cfg, 12)
+    backend = getattr(args, "backend", "llama-server")
+    model = getattr(args, "model", "default")
+    if args.plan:
+        print(json.dumps({
+            "mode": "offline_plan",
+            "dataset": "nvidia/SPEED-Bench",
+            "speedbench_config": sb_cfg,
+            "num_samples": num_samples,
+            "quick": bool(getattr(args, "quick", False)),
+            "backend": backend,
+            "model": model,
+            "order": ARMS,
+            "spec_kind": getattr(args, "spec_kind", "draft-dflash"),
+            "output_limit": args.output_tokens,
+            "seed": args.seed,
+            "network_requests": 0,
+        }, indent=2))
+        return
+    if not args.run_dir or not args.arm or not args.base_url:
+        raise ValueError("SPEED-Bench execution requires --run-dir, --arm, and --base-url")
+    requests = load_speedbench_requests(
+        getattr(args, "speedbench_path", None) or sb_cfg,
+        data_dir=getattr(args, "data_dir", None),
+        num_samples=num_samples,
+    )
+    run_dir = args.run_dir
+    config = {
+        "dataset": "nvidia/SPEED-Bench",
+        "speedbench_config": sb_cfg,
+        "num_samples": num_samples,
+        "backend": backend,
+        "model": model,
+        "order": list(ARMS),
+        "output_tokens": args.output_tokens,
+        "seed": args.seed,
+        "spec_kind": getattr(args, "spec_kind", "draft-dflash"),
+        "schema_version": 2,
+    }
+    if run_dir.exists():
+        if not args.resume:
+            raise ValueError("Existing run requires --resume; no historical files overwritten")
+        if json.loads((run_dir / "config.json").read_text()) != config:
+            raise ValueError("Resume config changed")
+    elif args.resume:
+        raise ValueError("Cannot resume missing run")
+    rows = [json.loads(x) for x in (run_dir / "results.jsonl").read_text().splitlines()] if (run_dir / "results.jsonl").exists() else []
+    completed = [r["arm"] for r in rows if r.get("event") == "speedbench_arm_scored"]
+    if len(completed) == 4 or completed != list(ARMS[:len(completed)]) or args.arm != ARMS[len(completed)]:
+        raise ValueError("Arm must be the next uncompleted OFF,ON,ON,OFF arm")
+    arm = args.arm
+    preflight_info = _verify_speedbench_server(args)
+    if not run_dir.exists():
+        run_dir.mkdir(parents=True)
+        (run_dir / "raw").mkdir()
+        atomic(run_dir / "config.json", config)
+    atomic(run_dir / "raw" / f"{arm}.preflight.json", preflight_info)
+    atomic(run_dir / "state.json", {"status": "started", "arm": arm, "time": now()})
+    append(run_dir / "results.jsonl", {"event": "started", "arm": arm, "time": now()})
+    arm_rows = []
+    arm_jsonl = run_dir / "raw" / f"{arm}.speedbench.jsonl"
+    try:
+        for req in requests:
+            messages = []
+            turn_metrics = []
+            for turn_idx, prompt_text in enumerate(req["turns"]):
+                messages.append({"role": "user", "content": prompt_text})
+                if backend == "ollama":
+                    tm = stream_ollama_chat_turn(
+                        args.base_url, model, messages,
+                        max_tokens=args.output_tokens, temperature=0.0, top_p=1.0, top_k=1, min_p=0.0,
+                        repeat_penalty=1.0, seed=args.seed, keep_alive="5m", ollama_log=DEFAULT_OLLAMA_LOG,
+                    )
+                else:
+                    tm = stream_llama_server_chat_turn(
+                        args.base_url, model, messages,
+                        max_tokens=args.output_tokens, temperature=0.0, top_p=1.0, top_k=1, min_p=0.0,
+                        repeat_penalty=1.0, seed=args.seed, cache_prompt=(turn_idx > 0),
+                    )
+                messages.append({"role": "assistant", "content": tm["content"]})
+                turn_metrics.append({k: v for k, v in tm.items() if k != "token_times"})
+            total_prompt = sum(t["prompt_tokens"] for t in turn_metrics)
+            total_out = sum(t["output_tokens"] for t in turn_metrics)
+            total_pre_s = sum(t["prefill_seconds"] for t in turn_metrics)
+            total_dec_s = sum(t["decode_seconds"] for t in turn_metrics)
+            total_wall_s = sum(t["wall_seconds"] for t in turn_metrics)
+            item = {
+                "event": "request_end", "status": "ok", "time": now(),
+                "question_id": req["question_id"], "category": req["category"],
+                "prompt_tokens": total_prompt, "output_tokens": total_out,
+                "prefill_seconds": total_pre_s, "decode_seconds": total_dec_s,
+                "prefill_tok_s": (total_prompt / total_pre_s) if total_pre_s > 0 else None,
+                "decode_tok_s": (total_out / total_dec_s) if total_dec_s > 0 else None,
+                "ttft_seconds": turn_metrics[0]["ttft_seconds"], "wall_seconds": total_wall_s,
+                "acceptance_length": statistics.mean(t["acceptance_length"] for t in turn_metrics),
+                "draft_acceptance_rate": statistics.mean(t["draft_acceptance_rate"] for t in turn_metrics),
+            }
+            append(arm_jsonl, item)
+            arm_rows.append(item)
+        agg = aggregate_speedbench_metrics(arm_rows)
+        atomic(run_dir / "raw" / f"{arm}.timing.json", agg["timing"])
+        atomic(run_dir / "raw" / f"{arm}.acceptance_rate.json", agg["acceptance_rate"])
+        atomic(run_dir / "raw" / f"{arm}.specbench.json", agg["specbench"])
+        cat_tps = {c: v.get("avg_decode_tok_s") for c, v in agg["specbench"].get("Category_Breakdown", {}).items()}
+        total_dec_s = sum(r.get("decode_seconds", 0.0) for r in arm_rows)
+        decode_tok_s = (
+            (sum(r.get("output_tokens", 0) for r in arm_rows) / total_dec_s)
+            if total_dec_s > 0
+            else (agg["timing"].get("Output TPS") or 0.0)
+        )
+        arm_summary = {
+            "event": "speedbench_arm_scored", "arm": arm, "time": now(),
+            "completed_requests": agg["specbench"].get("completed_requests", 0),
+            "decode_tok_s": decode_tok_s,
+            "output_tps": agg["timing"].get("Output TPS") or 0.0,
+            "wall_seconds": sum(r["wall_seconds"] for r in arm_rows),
+            "average_al": agg["acceptance_rate"].get("Average_AL", 1.0),
+            "average_draft_acceptance": agg["acceptance_rate"].get("Average_Draft_Acceptance", 0.0),
+            "category_al": agg["acceptance_rate"].get("Category_AL", {}),
+            "category_decode_tok_s": cat_tps,
+            "process_verified": preflight_info["process_verified"],
+            "verified_spec_type": preflight_info["verified_spec_type"],
+        }
+        append(run_dir / "results.jsonl", arm_summary)
+        rows.append(arm_summary)
+        summary = summarize_speedbench_pair(rows)
+        atomic(run_dir / "scorecard.json", summary)
+        atomic(run_dir / "state.json", {"status": "complete" if len(completed) == 3 else "between_arms", "last_arm": arm, "time": now()})
+        print(json.dumps({"arm": arm_summary, "summary": summary}, indent=2))
+    except BaseException as exc:
+        append(run_dir / "results.jsonl", {"event": "unresolved_attempt", "arm": arm, "error_type": type(exc).__name__, "time": now()})
+        atomic(run_dir / "state.json", {"status": "needs_reconciliation", "arm": arm, "error_type": type(exc).__name__, "time": now()})
+        raise
+
+
 def run(args):
+    if getattr(args, "dataset", "prompt") == "speedbench":
+        return _run_speedbench_arm(args)
     if not 0 < args.target_prompt_tokens <= 262144 - args.output_tokens:
         raise ValueError("Target prompt tokens must fit the 262144 context with the output limit")
     if args.plan:
@@ -334,9 +562,19 @@ def main():
         p.add_argument("--" + name)
     p.add_argument("--draft-tokens", type=int, default=5)
     p.add_argument("--seed", type=int, default=20261011)
-    p.add_argument("--output-tokens", type=int, choices=(256, 512), default=512)
+    p.add_argument("--output-tokens", type=int, choices=(256, 512, 1024), default=512)
     p.add_argument("--target-prompt-tokens", type=int, default=8192,
                    help="Actual input token target; scoring allows +/-5%% (default: 8192)")
+    p.add_argument("--dataset", choices=("prompt", "speedbench"), default="prompt",
+                   help="Use 'speedbench' for multi-domain/entropy NVIDIA SPEED-Bench OFF/ON pairing")
+    p.add_argument("--speedbench-config", choices=SPEEDBENCH_CONFIGS, default="qualitative")
+    p.add_argument("--speedbench-path", type=Path, default=None)
+    p.add_argument("--data-dir", type=Path, default=None)
+    p.add_argument("--quick", action="store_true")
+    p.add_argument("--num-samples", type=int, default=None)
+    p.add_argument("--backend", choices=("llama-server", "ollama"), default="llama-server")
+    p.add_argument("--model", default="default")
+    p.add_argument("--spec-kind", choices=("draft-dflash", "draft-mtp"), default="draft-dflash")
     args = p.parse_args()
     if args.plan:
         run(args)

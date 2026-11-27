@@ -7,6 +7,13 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-11-26
+
+### Changed
+
+- Refactored `scripts/benchmark/bonsai_speed.py`, `scripts/benchmark/q4_optiq_speed.py`, `scripts/benchmark/ollama_dflash_pair.py`, and `scripts/benchmark/quantization_speed_queue.py` onto a unified NVIDIA SPEED-Bench v1.1 runner (`scripts/benchmark/speedbench.py`) and dataset preparer (`scripts/benchmark/prepare_speedbench.py`) supporting Ollama (`/api/chat` + speculative log polling), PrismML/llama.cpp `llama-server`, and `mlx_vlm.server` (`/v1/chat/completions` `GenerationTimings`), with `--quick` stratified sampling, category-quota backfill across public splits, and canonical `timing.json` / `acceptance_rate.json` / `specbench.json` outputs.
+- Added `tests/test_speedbench.py`, extended `tests/test_ollama_dflash_pair.py`, ignored `data/` in `.gitignore`, and updated `scripts/README_CN.md`.
+
 ## [0.4.1] - 2026-11-13
 
 ### Fixed

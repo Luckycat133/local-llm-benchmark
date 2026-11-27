@@ -8,7 +8,7 @@
 4. `SCRIPT_FULL_CN.md`：与 23 页演示一一对应的自然口语逐字稿。
 5. `interactive-dashboard/index.html`：完整中文互动数据报告，包含动态图表与 Preview / 云端 / 0731 三栏成品对比。
 6. `package/deepseek-v4-benchmark-data-20260825.tar.gz`：当前数据、网页、截图、脚本和报告合集，不含视频。
-7. DeepSeek 旧视频素材未重复复制到本仓库；本机归档位于 `/Users/jack/deepseek-v4-benchmark/artifacts/video-materials/`（约 1.3 GB），索引为该目录下的 `VIDEO_INDEX_CN.md`。
+7. DeepSeek 旧视频素材未重复复制到本仓库；大体积视频归档单独存放于离线素材目录（约 1.3 GB），索引为 `VIDEO_INDEX_CN.md`。
 8. 旧归档中的 `1080p/` 是可直接导入剪辑软件的视频；`stills/` 是本地 Preview、云端 Flash、0731 Q8 的桌面和手机截图。
 10. `deepseek-v4-evaluation-20260821/charts/`：6 张可直接使用的图表。
 11. `deepseek-v4-evaluation-20260821/report/video_notes.md`：视频结构与 B-roll 清单。

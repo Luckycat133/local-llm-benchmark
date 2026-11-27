@@ -1,0 +1,2 @@
+{"event": "window_started", "deadline": "2026-11-27T11:58:00+08:00", "time": "2026-11-27T10:00:05.242447+08:00"}
+{"event": "window_error", "error": "TimeoutExpired: Command '['/Users/jack/.darkbloom/Darkbloom.app/Contents/MacOS/darkbloom', 'status']' timed out after 15.0 seconds", "time": "2026-11-27T10:00:28.320657+08:00"}

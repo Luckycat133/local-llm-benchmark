@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "suite_name": "Qwen3.8-27B MLX 8-bit four-point context-decay benchmark",
-  "api_host": "10.211.55.2",
+  "api_host": "127.0.0.1",
   "api_port": 18080,
   "model_path": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit",
   "server_pid": 21881,

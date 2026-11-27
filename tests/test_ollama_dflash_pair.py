@@ -118,6 +118,73 @@ class PairTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "changed"):
                     pair.run(args)
 
+    def test_verify_argv_supports_draft_mtp(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            args = argparse.Namespace(model_file=Path(tmp) / "bonsai.gguf", draft_file=None, draft_tokens=1, arm="on_1", spec_kind="draft-mtp")
+            argv = ["llama-server", "-m", str(args.model_file), "-b", "2048", "-ub", "2048", "-np", "1", "-c", "262144", "--spec-type", "draft-mtp", "--spec-draft-n-max", "1"]
+            pair.verify_argv(argv, args)
+
+    def test_speedbench_plan_and_four_arm_pair(self):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            pair.run(argparse.Namespace(
+                dataset="speedbench", plan=True, speedbench_config="qualitative",
+                quick=True, num_samples=None, backend="llama-server", model="Ternary-Bonsai-2.5-27B-PQ2_0-mtp",
+                spec_kind="draft-mtp", output_tokens=512, seed=42,
+            ))
+        plan_obj = json.loads(out.getvalue())
+        self.assertEqual(plan_obj["dataset"], "nvidia/SPEED-Bench")
+        self.assertEqual(plan_obj["network_requests"], 0)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sb_path = root / "sb.jsonl"
+            sb_path.write_text(
+                json.dumps({"question_id": "q1", "category": "coding", "turns": ["hello"]}) + "\n"
+                + json.dumps({"question_id": "q2", "category": "math", "turns": ["world"]}) + "\n",
+                encoding="utf-8",
+            )
+            args = argparse.Namespace(
+                dataset="speedbench", plan=False, run_dir=root / "sb-run", arm="off_1",
+                base_url="http://127.0.0.1:8080", speedbench_config="qualitative",
+                speedbench_path=sb_path, data_dir=None, quick=False, num_samples=None,
+                backend="llama-server", model="Ternary-Bonsai-2.5-27B-PQ2_0-mtp",
+                spec_kind="draft-mtp", output_tokens=512, seed=42, resume=False,
+            )
+
+            def _fake_chat(base_url, model, messages, **kwargs):
+                on = args.arm.startswith("on")
+                return {
+                    "content": "ok", "thinking": "", "finish_reason": "stop",
+                    "prompt_tokens": 100, "output_tokens": 50, "cached_tokens": 0,
+                    "load_seconds": 0.0, "prefill_seconds": 0.5,
+                    "decode_seconds": 1.0 if on else 2.0,
+                    "prefill_tok_s": 200.0, "decode_tok_s": 50.0 if on else 25.0,
+                    "ttft_seconds": 0.5, "wall_seconds": 1.5 if on else 2.5,
+                    "token_times": [0.0, 0.5, 1.5 if on else 2.5],
+                    "acceptance_length": 1.8 if on else 1.0,
+                    "draft_acceptance_rate": 0.6 if on else 0.0,
+                }
+
+            with patch.object(pair, "stream_llama_server_chat_turn", side_effect=_fake_chat), contextlib.redirect_stdout(io.StringIO()):
+                for arm in pair.ARMS:
+                    args.arm = arm
+                    args.resume = arm != "off_1"
+                    pair.run(args)
+            scorecard = json.loads((args.run_dir / "scorecard.json").read_text())
+            self.assertTrue(scorecard["comparison_valid"])
+            self.assertAlmostEqual(scorecard["decode_speedup"], 2.0)
+            self.assertAlmostEqual(scorecard["on_average_al"], 1.8)
+
+    def test_verify_speedbench_server_checks_pid_and_spec_type(self):
+        ns = argparse.Namespace(base_url="http://127.0.0.1:8080", server_pid=1234, backend="llama-server", arm="on_1", spec_kind="draft-mtp")
+        with patch.object(pair, "command", side_effect=["1234", "llama-server --port 8080 --spec-type draft-mtp"]):
+            proof = pair._verify_speedbench_server(ns)
+            self.assertTrue(proof["process_verified"])
+            self.assertEqual(proof["verified_spec_type"], "draft-mtp")
+        with patch.object(pair, "command", side_effect=["1234", "llama-server --port 8080 --spec-type none"]):
+            with self.assertRaisesRegex(ValueError, "speculative mode"):
+                pair._verify_speedbench_server(ns)
+
 
 if __name__ == "__main__":
     unittest.main()

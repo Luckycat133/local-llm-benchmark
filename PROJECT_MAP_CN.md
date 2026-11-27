@@ -17,7 +17,7 @@
 local-llm-benchmark/
 ├── README.md                     # 使用说明与运行规范
 ├── DATA_INDEX_CN.md              # 评测与量化对比数据索引
-├── scripts/benchmark/            # 评测执行、边界、Agent、功耗和报告脚本
+├── scripts/benchmark/            # 评测执行（含 SPEED-Bench v1.1 测速套件）、边界、Agent、功耗和报告脚本
 ├── configs/                      # 评测配置与量化配置
 ├── artifacts/                    # 评测报告、图表、标准化数据与前端成品
 │   ├── DeepSeek-V4-Flash-评测数据与复现/

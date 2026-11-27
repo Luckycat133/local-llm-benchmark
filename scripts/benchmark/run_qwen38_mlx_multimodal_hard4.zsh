@@ -1,7 +1,7 @@
 #!/bin/zsh
 set -euo pipefail
 
-ROOT=/Users/Shared/projects/local-llm-benchmark
+ROOT=${BENCHMARK_ROOT:-${0:A:h:h:h}}
 RUN_ID=qwen38-mlx-8bit-multimodal-hard4-20260912
 
 cd "$ROOT"

@@ -77,7 +77,7 @@ curl() {
     *) die 'Unexpected endpoint; would contact another runtime' ;;
   esac
 }
-ROOT_DIR=/Users/Shared/projects/crouter
+ROOT_DIR="${CROUTER_ROOT:-$(cd .. && pwd)/crouter}"
 . "$ROOT_DIR/providers/ollama.sh"
 _main_model=qwen3.8-27b
 eval "$PRE_START"

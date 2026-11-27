@@ -27,6 +27,29 @@ python3 scripts/report/update_qwen38_q8_manifest.py
 
 评测运行时脚本集中在 `scripts/benchmark/`；`runs/` 里的历史命令和复现流程统一从这里调用。
 
+## SPEED-Bench v1.1 统一测速套件
+
+已按 NVIDIA `SPEED-Bench` v1.1 协议重构核心测速脚本（`speedbench.py`、`prepare_speedbench.py`、`bonsai_speed.py`、`q4_optiq_speed.py`、`ollama_dflash_pair.py`、`quantization_speed_queue.py`），统一支持 **Ollama**（`/api/chat` + `server.log` speculative stats，覆盖 `qwen3.8*` 与 `inkling-2-mini:latest`）、**PrismML / llama.cpp `llama-server`** 以及 **`mlx_vlm.server`**（`/v1/chat/completions` SSE `timings`）：
+
+```bash
+# 1. 准备数据集（存入仓库 data/speed-bench/，已配置 gitignore）
+python3 scripts/benchmark/prepare_speedbench.py --config qualitative --num-samples 44
+
+# 2. Ollama 模型测速（如 inkling-2-mini:latest / qwen3.8-abliterated:27b-dflash）
+python3 scripts/benchmark/q4_optiq_speed.py --run-id inkling-sb-qual --model inkling-2-mini:latest --config qualitative --quick
+
+# 3. Bonsai 2.5 llama-server 测速（需先在 Bonsai-demo 启动服务）
+python3 scripts/benchmark/bonsai_speed.py --run-id bonsai25-sb-8k --config throughput_8k --quick
+
+# 4. 四臂 OFF/ON 配对 SPEED-Bench 测试（可带 --server-pid 校验证据）
+python3 scripts/benchmark/ollama_dflash_pair.py --dataset speedbench --plan
+
+# 5. 串行队列调度计划检查（离线无副作用）
+python3 scripts/benchmark/quantization_speed_queue.py --plan --config throughput_8k
+```
+
+输出统一写入 `runs/<run-id>/`：`configuration.json`、`timing.json`、`acceptance_rate.json`、`specbench.json`、`specbench_responses.jsonl`、`summary.csv` 与 `REPORT_CN.md`。
+
 ## Qwen3.8 MLX 多模态紧凑测试
 
 `qwen38_mlx_multimodal_eval.py` 使用本地 `mlx-vlm 0.6.8`，加载同一份

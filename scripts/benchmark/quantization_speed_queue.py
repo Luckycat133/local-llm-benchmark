@@ -13,20 +13,49 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def main():
-    parser = argparse.ArgumentParser()
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run-id')
     parser.add_argument('--resume', action='store_true')
-    parser.add_argument('--models', nargs='+', choices=['bonsai','q2','q4','q8'], default=['bonsai','q2','q4','q8'])
-    parser.add_argument('--targets', nargs='+', type=int, choices=[8192,16384,32768,65536])
+    parser.add_argument('--models', nargs='+', choices=['bonsai', 'q2', 'q4', 'q8', 'inkling'], default=['bonsai', 'q4', 'q8', 'inkling'])
+    parser.add_argument('--config', default='throughput_8k',
+                        choices=['qualitative', 'throughput_1k', 'throughput_2k', 'throughput_8k', 'throughput_16k', 'throughput_32k', 'throughput_100k'])
+    parser.add_argument('--quick', action='store_true', default=True, help='Use stratified quick subset (default: true)')
+    parser.add_argument('--full', dest='quick', action='store_false', help='Run full prepared split instead of --quick')
+    parser.add_argument('--num-samples', type=int, default=None)
     parser.add_argument('--render-after', action='store_true', help='Audit and refresh static charts after each child')
     parser.add_argument('--after-queue', help='Wait for this exact queue to finish; no second model job')
-    args = parser.parse_args()
+    parser.add_argument('--plan', action='store_true', help='Print offline execution plan without creating files or calling servers')
+    args = parser.parse_args(argv)
     stamp = dt.datetime.now(ZoneInfo('Asia/Shanghai')).strftime('%Y%m%d-%H%M%S')
     if args.run_id:
         if Path(args.run_id).name != args.run_id:
             parser.error('invalid run id')
         stamp = args.run_id.removeprefix('quantization-speed-queue-')
+    shared = ['--config', args.config]
+    if args.quick:
+        shared.append('--quick')
+    if args.num_samples is not None:
+        shared.extend(['--num-samples', str(args.num_samples)])
+    cases = [
+        ('bonsai', ROOT / '.venv/bin/python', 'bonsai_speed.py', ['--backend', 'llama-server', '--model', 'Ternary-Bonsai-2.5-27B-PQ2_0-mtp', *shared]),
+        ('q2', ROOT / '.venv/bin/python', 'bonsai_speed.py', ['--backend', 'llama-server', '--model', 'Ternary-Bonsai-2-27B-PQ2_0', *shared]),
+        ('q4', ROOT / '.venv/bin/python', 'q4_optiq_speed.py', ['--backend', 'ollama', '--model', 'qwen3.8-abliterated:27b-dflash', *shared]),
+        ('q8', ROOT / '.venv/bin/python', 'q4_optiq_speed.py', ['--backend', 'ollama', '--model', 'qwen3.8:27b-q8', *shared]),
+        ('inkling', ROOT / '.venv/bin/python', 'q4_optiq_speed.py', ['--backend', 'ollama', '--model', 'inkling-2-mini:latest', *shared]),
+    ]
+    if args.plan:
+        planned = [
+            {
+                'model': name,
+                'run_id': f'{name}-speed-{stamp}',
+                'command': [str(python), str(ROOT / 'scripts/benchmark' / script), '--run-id', f'{name}-speed-{stamp}', *options],
+            }
+            for name, python, script, options in cases
+            if name in args.models
+        ]
+        print(json.dumps({'mode': 'offline_plan', 'config': args.config, 'quick': args.quick, 'cases': planned, 'network_requests': 0}, ensure_ascii=False, indent=2))
+        return 0
     root = ROOT / 'runs' / ('quantization-speed-queue-' + stamp)
     if args.resume:
         if not args.run_id:
@@ -46,17 +75,14 @@ def main():
         root.mkdir(exist_ok=False)
         state = {'status':'running', 'pid':os.getpid(), 'completed':[], 'failures':[],
                  'models': args.models,
-                 'targets': args.targets, 'after_queue': args.after_queue,
+                 'config': args.config, 'quick': args.quick, 'num_samples': args.num_samples,
+                 'after_queue': args.after_queue,
                  'render_after': args.render_after,
-                 'scope':'remaining fixed speed only; Agent and multimodal paused'}
+                 'scope':'remaining SPEED-Bench serial queue; one active model job at a time'}
     def save():
         tmp = root / 'state.tmp'
         tmp.write_text(json.dumps(state,ensure_ascii=False,indent=2))
         tmp.replace(root / 'state.json')
-    cases = [('bonsai',ROOT/'.venv/bin/python','bonsai_speed.py',['--model','bonsai','--targets','32768']),
-             ('q2',ROOT/'.venv/bin/python','bonsai_speed.py',['--model','q2','--targets','8192','32768']),
-             ('q4',ROOT/'.venv-optiq/bin/python','q4_optiq_speed.py',['--targets','32768']),
-             ('q8',ROOT/'.venv-optiq/bin/python','q4_optiq_speed.py',['--model','q8','--targets','8192','32768','--include-mtp-pair'])]
     save()
     print(str(root),flush=True)
     dependency = state.get('after_queue')
@@ -82,8 +108,6 @@ def main():
     for name, python, script, options in cases:
         if name not in state.get('models', args.models):
             continue
-        if state.get('targets'):
-            options = ([] if name == 'q4' else ['--model',name]) + ['--targets', *map(str,state['targets'])]
         finished_names = {x['model'] for x in state['completed']+state['failures']}
         if name in finished_names:
             continue
@@ -92,8 +116,8 @@ def main():
             state.update(status='paused_schedule',next_model=name)
             save()
             return
-        run_id = f'{name}-speed-remainder-{stamp}'
-        cmd = [str(python),str(ROOT/'scripts/benchmark'/script),'--run-id',run_id,'--allow-darkbloom',*options]
+        run_id = f'{name}-speed-{stamp}'
+        cmd = [str(python),str(ROOT/'scripts/benchmark'/script),'--run-id',run_id,*options]
         state.update(current_model=name,current_run=run_id)
         save()
         print('START '+run_id,flush=True)

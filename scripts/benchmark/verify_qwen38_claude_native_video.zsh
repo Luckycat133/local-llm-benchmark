@@ -1,7 +1,7 @@
 #!/bin/zsh
 set -euo pipefail
 
-ROOT=/Users/Shared/projects/local-llm-benchmark
+ROOT=${BENCHMARK_ROOT:-${0:A:h:h:h}}
 RUN_DIR="$ROOT/runs/qwen38-mlx-8bit-multimodal-20260911/claude-code-native-video-e2e"
 VIDEO="$RUN_DIR/red-green-blue.mp4"
 EVIDENCE="$RUN_DIR/native-video-call.json"
