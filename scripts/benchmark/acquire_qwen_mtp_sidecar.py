@@ -2,6 +2,7 @@
 """Acquire only the pinned MTP sidecar; never modify Q8 weights/config."""
 import hashlib
 import json
+import os
 import shutil
 import struct
 import subprocess
@@ -12,8 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REPO = 'mlx-community/Qwen3.8-27B-OptiQ-4bit'
 REVISION = 'a97e1450285cb818b0572a3515f0fc59b8cd7228'
-CACHE = Path('/Volumes/Models/HuggingFace/hub')
-Q8 = Path('/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit')
+MODEL_HF_ROOT = Path(os.environ.get('MODEL_HF_ROOT', str(Path.home() / '.cache' / 'huggingface')))
+CACHE = Path(os.environ.get('MODEL_HF_CACHE', str(MODEL_HF_ROOT / 'hub')))
+Q8 = Path(os.environ.get('QWEN38_Q8_MODEL_PATH', str(MODEL_HF_ROOT / 'mlx-community/Qwen3.8-27B-8bit')))
 EVIDENCE = ROOT / 'runs/qwen-q8-mtp-acquisition-20261001'
 
 

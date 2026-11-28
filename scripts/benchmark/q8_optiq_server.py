@@ -5,12 +5,17 @@ import hashlib
 import importlib.metadata
 import inspect
 import json
+import os
 from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-APPROVED_BASE = Path('/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit')
-APPROVED_DONOR = Path('/Volumes/Models/HuggingFace/hub/models--mlx-community--Qwen3.8-27B-OptiQ-4bit/snapshots/a97e1450285cb818b0572a3515f0fc59b8cd7228/optiq/mtp.safetensors')
+MODEL_HF_ROOT = Path(os.environ.get('MODEL_HF_ROOT', str(Path.home() / '.cache' / 'huggingface')))
+APPROVED_BASE = Path(os.environ.get('QWEN38_Q8_MODEL_PATH', str(MODEL_HF_ROOT / 'mlx-community/Qwen3.8-27B-8bit')))
+APPROVED_DONOR = Path(os.environ.get(
+    'QWEN38_MTP_DONOR_PATH',
+    str(MODEL_HF_ROOT / 'hub/models--mlx-community--Qwen3.8-27B-OptiQ-4bit/snapshots/a97e1450285cb818b0572a3515f0fc59b8cd7228/optiq/mtp.safetensors'),
+))
 DONOR_SHA256 = 'e3054bcb1b6fa35f482f6cca7cb3032ba9aa31a3cfb4d1e358d5ebb20b78d0f8'
 DONOR_BYTES = 314300461
 ARCH_KEYS = ('hidden_size', 'intermediate_size', 'num_hidden_layers', 'num_attention_heads',

@@ -12,6 +12,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -51,8 +52,8 @@ def _has_hf_deps() -> bool:
 
 
 def _reexec_with_uvx(argv: list[str], hf_home: Path) -> int:
-    uvx = Path("/Users/jack/.local/bin/uvx")
-    uvx_bin = str(uvx) if uvx.exists() else "uvx"
+    uvx = Path.home() / ".local" / "bin" / "uvx"
+    uvx_bin = shutil.which("uvx") or (str(uvx) if uvx.exists() else "uvx")
     env = os.environ.copy()
     env["HF_HOME"] = str(hf_home)
     default_token = Path.home() / ".cache" / "huggingface" / "token"

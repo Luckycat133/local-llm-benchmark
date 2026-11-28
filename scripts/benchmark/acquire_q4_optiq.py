@@ -10,7 +10,8 @@ from huggingface_hub import HfApi, snapshot_download
 
 REPO = 'mlx-community/Qwen3.8-27B-OptiQ-4bit'
 REVISION = 'a97e1450285cb818b0572a3515f0fc59b8cd7228'
-CACHE = '/Volumes/Models/HuggingFace/hub'
+MODEL_HF_ROOT = Path(os.environ.get('MODEL_HF_ROOT', str(Path.home() / '.cache' / 'huggingface')))
+CACHE = os.environ.get('MODEL_HF_CACHE', str(MODEL_HF_ROOT / 'hub'))
 ROOT = Path(__file__).resolve().parents[2]
 
 

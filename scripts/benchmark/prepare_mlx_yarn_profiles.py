@@ -9,7 +9,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = Path("/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit")
+MODEL_HF_ROOT = Path(os.environ.get("MODEL_HF_ROOT", str(Path.home() / ".cache" / "huggingface")))
+SOURCE = Path(os.environ.get("QWEN38_Q8_MODEL_PATH", str(MODEL_HF_ROOT / "mlx-community/Qwen3.8-27B-8bit")))
 PROFILE_ROOT = ROOT / "runs" / "_qwen38-mlx-yarn" / "profiles"
 
 

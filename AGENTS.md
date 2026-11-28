@@ -5,7 +5,7 @@
 ## 工作规则
 
 - 一次只允许一个 Ollama / llama-server / mlx_vlm 大模型任务，启动前检查精确进程和 `ollama ps`；在“不要加载模型”或仅改脚本/配置阶段，发现前序遗留的 `Forever` 空闲模型应先 `ollama stop` 清理。
-- 外置盘 `/Volumes/ACSIS/Model Library/` 仅存放模型权重与大模型缓存；SPEED-Bench 等评测数据集与专用 `.hf_cache` 放入仓库 `data/`（已 gitignore），不在外置盘新建数据集目录。
+- 外置模型库目录（`$MODEL_LIBRARY_ROOT` / `$MODEL_HF_ROOT`）仅存放模型权重与大模型缓存；SPEED-Bench 等评测数据集与专用 `.hf_cache` 放入仓库 `data/`（已 gitignore），不在模型库目录新建数据集目录。
 - 重构 `scripts/benchmark/` 核心测速 CLI 参数后，须检索并同步更新队列/驱动调用方（如 `quantization_speed_queue.py`）的传参。
 - 不自动下载、替换或删除模型；先核对模型名称和 digest。
 - 新实验使用新 run-id；恢复实验必须使用原 run-id 与 `--resume`，不得覆盖 `results.jsonl`。

@@ -23,3 +23,4 @@ data/
 !.env.example
 
 frontend-comparison/runs-cloud-20261119/
+runs/

@@ -31,7 +31,8 @@ restore_server() {
 }
 trap restore_server EXIT INT TERM
 
-server_pattern='/mlx_(lm|vlm)\.server --model /Volumes/Models/HuggingFace/mlx-community/Qwen3\.8-27B-8bit'
+MODEL_HF_ROOT=${MODEL_HF_ROOT:-${HOME}/.cache/huggingface}
+server_pattern="/mlx_(lm|vlm)\\.server --model .*Qwen3\\.8-27B-8bit"
 for _ in {1..30}; do
   if ! pgrep -f "$server_pattern" >/dev/null; then
     break

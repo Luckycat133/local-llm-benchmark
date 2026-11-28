@@ -4,7 +4,7 @@
   "api_host": "127.0.0.1",
   "api_port": 18080,
   "model_path": "runs/_qwen38-mlx-yarn/profiles/yarn4",
-  "server_default_model_path": "/Volumes/Models/HuggingFace/mlx-community/Qwen3.8-27B-8bit",
+  "server_default_model_path": "${MODEL_HF_ROOT}/mlx-community/Qwen3.8-27B-8bit",
   "server_pid": 19562,
   "model_context_limit": 1048576,
   "output_tokens": 2048,

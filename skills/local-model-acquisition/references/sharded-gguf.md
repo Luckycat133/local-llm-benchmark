@@ -28,7 +28,7 @@ Do not infer this from the final model size alone.
 Use task-specific variables rather than repurposing system variables:
 
 ```bash
-export MODEL_HF_ROOT=/Volumes/Models/HuggingFace
+export MODEL_HF_ROOT=/path/to/huggingface-models
 hf download ORG/REPOSITORY \
   --revision REVISION \
   --include 'QUANT_DIRECTORY/*' \
