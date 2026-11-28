@@ -7,6 +7,23 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-11-28
+
+### Added
+
+- Unified config-driven MLX / Ollama tuning runner (`scripts/benchmark/tune_mlx_model.py`) backed by `configs/mlx_speedbench_profiles.json` (schema v2), replacing per-model tuning scripts so new models only require a JSON profile entry.
+- Extended `tests/test_speedbench.py` with offline plan and custom-profile coverage for `tune_mlx_model.py`, `run_mlx_speedbench_window.py`, native Ollama Modelfile sampler preservation, and `mlx_vlm.server` streaming timings merge.
+
+### Changed
+
+- Upgraded `scripts/benchmark/speedbench.py`, `scripts/benchmark/bonsai_speed.py`, and `scripts/benchmark/q4_optiq_speed.py` with `--presence-penalty`, `--num-batch`, `--reasoning-effort`, `16384` default output budget for thinking models, and Modelfile-preserving `None` sampling defaults.
+- Generalized `scripts/benchmark/run_mlx_speedbench_window.py` to read model profiles and stages dynamically from `configs/mlx_speedbench_profiles.json` and dispatch splits directly through `speedbench.py`.
+- Removed hardcoded personal paths (`/Users/...`, `/Volumes/...`) across `AGENTS.md`, `configs/`, `scripts/benchmark/`, and `skills/`, parameterizing them via `MODEL_LIBRARY_ROOT`, `MODEL_HF_ROOT`, `BONSAI_DEMO_DIR`, and `Path.home()`, and ignored local `runs/` artifacts in `.gitignore`.
+
+### Removed
+
+- Removed redundant model-specific tuning scripts (`scripts/benchmark/tune_bonsai25_mlx.py` and `scripts/benchmark/tune_inkling2_mlx.py`).
+
 ## [0.4.2] - 2026-11-26
 
 ### Changed

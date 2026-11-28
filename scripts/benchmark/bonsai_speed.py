@@ -85,13 +85,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--num-samples", type=int, default=None)
     parser.add_argument("--categories", nargs="+", default=None)
     parser.add_argument("--max-turns", type=int, default=None)
-    parser.add_argument("--output-tokens", type=int, default=1024)
-    # Official Bonsai 2.5 thinking-mode defaults (Bonsai-demo/scripts/start_llama_server.sh)
+    parser.add_argument("--output-tokens", type=int, default=16384)
+    # Bonsai 2.5 27B thinking-mode defaults (Bonsai-demo/README.md model card: min_p=0.0, generous output)
     parser.add_argument("--temperature", type=float, default=1.0)
     parser.add_argument("--top-p", type=float, default=0.95)
     parser.add_argument("--top-k", type=int, default=20)
     parser.add_argument("--min-p", type=float, default=0.0)
     parser.add_argument("--repeat-penalty", type=float, default=1.0)
+    parser.add_argument("--presence-penalty", type=float, default=0.0)
+    parser.add_argument("--reasoning-effort", default="medium", help="Reasoning effort sent to chat template (default: medium per Bonsai AGENTS.md)")
     parser.add_argument("--seed", type=int, default=380027)
     parser.add_argument("--warm-kv", action="store_true")
     parser.add_argument("--api-key", default=None)
@@ -120,6 +122,8 @@ def main(argv: list[str] | None = None) -> int:
         top_k=args.top_k,
         min_p=args.min_p,
         repeat_penalty=args.repeat_penalty,
+        presence_penalty=args.presence_penalty,
+        reasoning_effort=args.reasoning_effort,
         seed=args.seed,
         cold_kv=not args.warm_kv,
         api_key=args.api_key,

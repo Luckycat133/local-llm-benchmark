@@ -324,13 +324,15 @@ def stream_ollama_chat_turn(
     messages: list[dict[str, str]],
     *,
     max_tokens: int,
-    temperature: float,
-    top_p: float,
-    top_k: int,
-    min_p: float,
-    repeat_penalty: float,
-    seed: int,
+    temperature: float | None = None,
+    top_p: float | None = None,
+    top_k: int | None = None,
+    min_p: float | None = None,
+    repeat_penalty: float | None = None,
+    seed: int = 380027,
+    presence_penalty: float | None = None,
     num_ctx: int | None = None,
+    num_batch: int | None = None,
     keep_alive: str | int = "5m",
     ollama_log: Path = DEFAULT_OLLAMA_LOG,
     log_wait_seconds: float = 0.25,
@@ -339,15 +341,21 @@ def stream_ollama_chat_turn(
     """Execute one streaming ``/api/chat`` turn and parse Ollama timings + spec stats."""
     options: dict[str, Any] = {
         "num_predict": max_tokens,
+        "seed": seed,
+    }
+    optional_options = {
         "temperature": temperature,
         "top_p": top_p,
         "top_k": top_k,
         "min_p": min_p,
         "repeat_penalty": repeat_penalty,
-        "seed": seed,
+        "presence_penalty": presence_penalty,
+        "num_ctx": num_ctx,
+        "num_batch": num_batch,
     }
-    if num_ctx is not None:
-        options["num_ctx"] = num_ctx
+    for key, value in optional_options.items():
+        if value is not None:
+            options[key] = value
     payload = {
         "model": model,
         "messages": messages,
@@ -448,12 +456,14 @@ def stream_llama_server_chat_turn(
     messages: list[dict[str, str]],
     *,
     max_tokens: int,
-    temperature: float,
-    top_p: float,
-    top_k: int,
-    min_p: float,
-    repeat_penalty: float,
-    seed: int,
+    temperature: float | None = None,
+    top_p: float | None = None,
+    top_k: int | None = None,
+    min_p: float | None = None,
+    repeat_penalty: float | None = None,
+    seed: int = 380027,
+    presence_penalty: float | None = None,
+    reasoning_effort: str | None = None,
     cache_prompt: bool = False,
     api_key: str | None = None,
     clock: Any = time.monotonic,
@@ -465,15 +475,25 @@ def stream_llama_server_chat_turn(
         "stream": True,
         "stream_options": {"include_usage": True},
         "max_tokens": max_tokens,
-        "temperature": temperature,
-        "top_p": top_p,
-        "top_k": top_k,
-        "min_p": min_p,
-        "repeat_penalty": repeat_penalty,
         "seed": seed,
         "cache_prompt": cache_prompt,
         "timings_per_token": True,
     }
+    if temperature is not None:
+        payload["temperature"] = temperature
+    if top_p is not None:
+        payload["top_p"] = top_p
+    if top_k is not None:
+        payload["top_k"] = top_k
+    if min_p is not None:
+        payload["min_p"] = min_p
+    if repeat_penalty is not None:
+        payload["repeat_penalty"] = repeat_penalty
+        payload["repetition_penalty"] = repeat_penalty
+    if presence_penalty is not None:
+        payload["presence_penalty"] = presence_penalty
+    if reasoning_effort is not None:
+        payload["reasoning_effort"] = reasoning_effort
     headers = {"Content-Type": "application/json"}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
@@ -708,14 +728,17 @@ def run_speedbench_suite(
     quick: bool = False,
     categories: list[str] | None = None,
     max_turns: int | None = None,
-    output_tokens: int = 1024,
-    temperature: float = 0.7,
-    top_p: float = 0.95,
-    top_k: int = 20,
-    min_p: float = 0.05,
-    repeat_penalty: float = 1.12,
+    output_tokens: int = 16384,
+    temperature: float | None = None,
+    top_p: float | None = None,
+    top_k: int | None = None,
+    min_p: float | None = None,
+    repeat_penalty: float | None = None,
+    presence_penalty: float | None = None,
+    reasoning_effort: str | None = None,
     seed: int = 380027,
     num_ctx: int | None = None,
+    num_batch: int | None = None,
     cold_kv: bool = True,
     keep_alive: str | int = "5m",
     api_key: str | None = None,
@@ -731,6 +754,28 @@ def run_speedbench_suite(
     if quick and effective_samples is None:
         effective_samples = QUICK_DEFAULTS.get(config_name, 12)
 
+    sampling_snapshot: dict[str, Any] = {
+        "max_tokens": output_tokens,
+        "seed": seed,
+    }
+    overrides = {
+        "temperature": temperature,
+        "top_p": top_p,
+        "top_k": top_k,
+        "min_p": min_p,
+        "repeat_penalty": repeat_penalty,
+        "presence_penalty": presence_penalty,
+    }
+    has_sampler_override = False
+    for k, v in overrides.items():
+        if v is not None:
+            sampling_snapshot[k] = v
+            has_sampler_override = True
+    if not has_sampler_override:
+        sampling_snapshot["use_model_defaults"] = True
+    if reasoning_effort is not None:
+        sampling_snapshot["reasoning_effort"] = reasoning_effort
+
     config_snapshot = {
         "schema": "speedbench/v1.1",
         "backend": backend,
@@ -742,16 +787,9 @@ def run_speedbench_suite(
         "quick": quick,
         "categories": categories,
         "max_turns": max_turns,
-        "sampling": {
-            "max_tokens": output_tokens,
-            "temperature": temperature,
-            "top_p": top_p,
-            "top_k": top_k,
-            "min_p": min_p,
-            "repeat_penalty": repeat_penalty,
-            "seed": seed,
-        },
+        "sampling": sampling_snapshot,
         "num_ctx": num_ctx,
+        "num_batch": num_batch,
         "cold_kv": cold_kv,
         "platform": platform.platform(),
         "machine": platform.machine(),
@@ -856,7 +894,9 @@ def run_speedbench_suite(
                         min_p=min_p,
                         repeat_penalty=repeat_penalty,
                         seed=seed,
+                        presence_penalty=presence_penalty,
                         num_ctx=num_ctx,
+                        num_batch=num_batch,
                         keep_alive=keep_alive,
                         ollama_log=ollama_log,
                     )
@@ -872,6 +912,8 @@ def run_speedbench_suite(
                         min_p=min_p,
                         repeat_penalty=repeat_penalty,
                         seed=seed,
+                        presence_penalty=presence_penalty,
+                        reasoning_effort=reasoning_effort,
                         cache_prompt=(not cold_kv) or (turn_idx > 0),
                         api_key=api_key,
                     )
@@ -980,14 +1022,17 @@ def build_common_parser(description: str) -> argparse.ArgumentParser:
     parser.add_argument("--num-samples", type=int, default=None, help="Explicit stratified sample count")
     parser.add_argument("--categories", nargs="+", default=None, help="Filter specific SPEED-Bench categories")
     parser.add_argument("--max-turns", type=int, default=None, help="Cap turns per multi-turn conversation")
-    parser.add_argument("--output-tokens", type=int, default=1024)
-    parser.add_argument("--temperature", type=float, default=0.7)
-    parser.add_argument("--top-p", type=float, default=0.95)
-    parser.add_argument("--top-k", type=int, default=20)
-    parser.add_argument("--min-p", type=float, default=0.05)
-    parser.add_argument("--repeat-penalty", type=float, default=1.12)
+    parser.add_argument("--output-tokens", type=int, default=16384)
+    parser.add_argument("--temperature", type=float, default=None)
+    parser.add_argument("--top-p", type=float, default=None)
+    parser.add_argument("--top-k", type=int, default=None)
+    parser.add_argument("--min-p", type=float, default=None)
+    parser.add_argument("--repeat-penalty", type=float, default=None)
+    parser.add_argument("--presence-penalty", type=float, default=None)
+    parser.add_argument("--reasoning-effort", default=None)
     parser.add_argument("--seed", type=int, default=380027)
     parser.add_argument("--num-ctx", type=int, default=None)
+    parser.add_argument("--num-batch", type=int, default=None)
     parser.add_argument("--warm-kv", action="store_true", help="Allow cross-request prefix reuse (default: cold KV)")
     parser.add_argument("--keep-alive", default="5m")
     parser.add_argument("--api-key", default=None)
@@ -1018,8 +1063,11 @@ def main(argv: list[str] | None = None) -> int:
         top_k=args.top_k,
         min_p=args.min_p,
         repeat_penalty=args.repeat_penalty,
+        presence_penalty=args.presence_penalty,
+        reasoning_effort=args.reasoning_effort,
         seed=args.seed,
         num_ctx=args.num_ctx,
+        num_batch=args.num_batch,
         cold_kv=not args.warm_kv,
         keep_alive=args.keep_alive,
         api_key=args.api_key,

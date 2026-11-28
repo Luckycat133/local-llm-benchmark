@@ -32,15 +32,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--num-samples", type=int, default=None)
     parser.add_argument("--categories", nargs="+", default=None)
     parser.add_argument("--max-turns", type=int, default=None)
-    parser.add_argument("--output-tokens", type=int, default=1024)
-    # Qwen3.8 / Inkling-2-Mini tuned defaults (matching Modelfile.abliterated & Modelfile.inkling2)
-    parser.add_argument("--temperature", type=float, default=0.7)
-    parser.add_argument("--top-p", type=float, default=0.95)
-    parser.add_argument("--top-k", type=int, default=20)
-    parser.add_argument("--min-p", type=float, default=0.05)
-    parser.add_argument("--repeat-penalty", type=float, default=1.12)
+    parser.add_argument("--output-tokens", type=int, default=16384)
+    # Leave sampler flags None by default so each Ollama/llama-server model uses its own tuned Modelfile/profile.
+    parser.add_argument("--temperature", type=float, default=None)
+    parser.add_argument("--top-p", type=float, default=None)
+    parser.add_argument("--top-k", type=int, default=None)
+    parser.add_argument("--min-p", type=float, default=None)
+    parser.add_argument("--repeat-penalty", type=float, default=None)
+    parser.add_argument("--presence-penalty", type=float, default=None)
     parser.add_argument("--seed", type=int, default=380027)
     parser.add_argument("--num-ctx", type=int, default=None)
+    parser.add_argument("--num-batch", type=int, default=None)
     parser.add_argument("--warm-kv", action="store_true")
     parser.add_argument("--keep-alive", default="5m")
     parser.add_argument("--api-key", default=None)
@@ -69,8 +71,10 @@ def main(argv: list[str] | None = None) -> int:
         top_k=args.top_k,
         min_p=args.min_p,
         repeat_penalty=args.repeat_penalty,
+        presence_penalty=args.presence_penalty,
         seed=args.seed,
         num_ctx=args.num_ctx,
+        num_batch=args.num_batch,
         cold_kv=not args.warm_kv,
         keep_alive=args.keep_alive,
         api_key=args.api_key,

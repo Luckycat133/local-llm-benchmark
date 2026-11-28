@@ -1,0 +1,168 @@
+{
+  "schema_version": 2,
+  "updated_at": "2026-11-28",
+  "purpose": "Config-driven MLX SPEED-Bench & parameter tuning profiles. Add a new model entry here without writing per-model Python scripts.",
+  "env_defaults": {
+    "MODEL_LIBRARY_ROOT": "~/.cache/local-llm-models",
+    "MODEL_HF_ROOT": "~/.cache/huggingface",
+    "BONSAI_DEMO_DIR": "../Bonsai-demo"
+  },
+  "default_stages": [
+    {
+      "stage": "core",
+      "splits": [
+        {"config": "qualitative", "num_samples": 22, "output_tokens": 16384},
+        {"config": "throughput_1k", "num_samples": 9, "output_tokens": 1024},
+        {"config": "throughput_8k", "num_samples": 9, "output_tokens": 1024}
+      ]
+    },
+    {
+      "stage": "extended",
+      "splits": [
+        {"config": "throughput_2k", "num_samples": 9, "output_tokens": 1024},
+        {"config": "throughput_16k", "num_samples": 9, "output_tokens": 1024},
+        {"config": "throughput_32k", "num_samples": 9, "output_tokens": 1024},
+        {"config": "throughput_100k", "num_samples": 6, "output_tokens": 1024}
+      ]
+    }
+  ],
+  "models": {
+    "inkling-2-mini-mlx": {
+      "display_name": "inkling-2-mini:latest",
+      "model": "inkling-2-mini:latest",
+      "backend": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "architecture": "inkling2_loop (24 layers, 3x middle loop passes, 4 global + 20 SWA layers)",
+      "context_tokens": 1048576,
+      "keep_alive": "5m",
+      "output_policy": {
+        "qualitative": 16384,
+        "throughput": 1024
+      },
+      "mtp": {
+        "enabled": true,
+        "architecture": "Inkling2ForConditionalGenerationMTP (3 layers, markov_head_type=rnn_hidden)",
+        "native_block_size": 8,
+        "default_draft_num_predict": 7
+      },
+      "native_sampler": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0,
+        "frequency_penalty": 0.0,
+        "repeat_last_n": 64
+      },
+      "ollama_runtime_defaults": {
+        "num_ctx": 1048576,
+        "num_batch": 1024,
+        "draft_num_predict": 7
+      },
+      "ollama_modelfile": {
+        "template": "{{ .Prompt }}",
+        "renderer": "inkling2",
+        "parser": "inkling2",
+        "apply_modelfile_path": "~/.local/share/llm-server/Modelfile.inkling2"
+      },
+      "ollama_daemon_env": {
+        "OLLAMA_NUM_PARALLEL": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KEEP_ALIVE": "30m",
+        "LLAMA_ARG_CACHE_RAM": "8192",
+        "LLAMA_ARG_CACHE_PROMPT": "1",
+        "LLAMA_ARG_CACHE_IDLE_SLOTS": "1"
+      },
+      "tuning_sweep": {
+        "qual_samples": 8,
+        "mtp_param": "draft_num_predict",
+        "draft_num_predict_candidates": [3, 5, 7],
+        "num_batch_candidates": [512, 1024, 2048],
+        "long_context_splits": [
+          {"config": "throughput_32k", "num_samples": 2},
+          {"config": "throughput_100k", "num_samples": 1}
+        ],
+        "cache_probe": "ollama_prefix",
+        "apply_on_window_tune": true,
+        "sampler_candidates": [
+          {"name": "official_native", "temperature": 1.0, "top_p": 1.0, "top_k": 0, "min_p": 0.0, "repeat_penalty": 1.0, "presence_penalty": 0.0},
+          {"name": "topk20", "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "repeat_penalty": 1.0, "presence_penalty": 0.0},
+          {"name": "antiloop_pres01", "temperature": 1.0, "top_p": 1.0, "top_k": 0, "min_p": 0.0, "repeat_penalty": 1.0, "presence_penalty": 0.1},
+          {"name": "antiloop_rep105", "temperature": 1.0, "top_p": 1.0, "top_k": 0, "min_p": 0.0, "repeat_penalty": 1.05, "presence_penalty": 0.0}
+        ]
+      }
+    },
+    "bonsai-2.5-27b-mlx": {
+      "display_name": "Ternary-Bonsai-2.5-27B-mlx-2bit",
+      "model": "${MODEL_LIBRARY_ROOT}/bonsai-2.5/Ternary-Bonsai-2.5-27B-mlx-2bit",
+      "backend": "llama-server",
+      "server_flavor": "mlx_vlm.server",
+      "base_url": "http://127.0.0.1:8081",
+      "architecture": "prism_hadamard_qwen35 (2-bit ternary Hadamard MLX)",
+      "context_tokens": 262144,
+      "reasoning_effort_default": "medium",
+      "output_policy": {
+        "qualitative": 16384,
+        "throughput": 1024
+      },
+      "mtp": {
+        "enabled": true,
+        "architecture": "Qwen3_5MTPDraftModel (qwen3_5_mtp 4-bit group32)",
+        "sidecar_path": "${MODEL_LIBRARY_ROOT}/bonsai-2.5/Ternary-Bonsai-2.5-27B-mlx-2bit/mtp-qwen35",
+        "draft_kind": "mtp",
+        "default_block_size": 2
+      },
+      "native_sampler": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0
+      },
+      "server_launch": {
+        "command": ["/bin/sh", "${BONSAI_DEMO_DIR}/scripts/start_mlx_server.sh"],
+        "cwd": "${BONSAI_DEMO_DIR}",
+        "port": 8081,
+        "env": {
+          "BONSAI_MODEL": "27B",
+          "BONSAI_FAMILY": "bonsai25",
+          "APC_EXACT_CACHE_ENTRIES": "2",
+          "APC_TEXT_EMBED_HASH_FIX": "1",
+          "MLX_VLM_TOKEN_QUEUE_TIMEOUT": "0"
+        },
+        "cold_kv_env": {
+          "APC_ENABLED": "0"
+        },
+        "warm_kv_env": {
+          "APC_ENABLED": "1"
+        },
+        "draft_cli_args": ["--draft-model", "{sidecar_path}", "--draft-kind", "{draft_kind}"],
+        "draft_env_keys": {
+          "model": "MLX_VLM_DRAFT_MODEL",
+          "kind": "MLX_VLM_DRAFT_KIND",
+          "block_size": "MLX_VLM_DRAFT_BLOCK_SIZE"
+        }
+      },
+      "tuning_sweep": {
+        "qual_samples": 6,
+        "qual_categories": ["coding", "math", "reasoning", "writing", "rag", "stem"],
+        "mtp_param": "block_size",
+        "block_size_candidates": [0, 2, 3, 4],
+        "long_context_splits": [
+          {"config": "throughput_32k", "num_samples": 1}
+        ],
+        "cache_probe": "apc",
+        "apply_on_window_tune": false,
+        "sampler_candidates": [
+          {"name": "official_minp0", "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "repeat_penalty": 1.0, "presence_penalty": 0.0},
+          {"name": "bonsai2_minp005", "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.05, "repeat_penalty": 1.0, "presence_penalty": 0.0},
+          {"name": "antiloop_pres01", "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "repeat_penalty": 1.0, "presence_penalty": 0.1},
+          {"name": "antiloop_rep105", "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "repeat_penalty": 1.05, "presence_penalty": 0.0}
+        ]
+      }
+    }
+  }
+}

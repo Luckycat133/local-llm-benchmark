@@ -297,9 +297,17 @@ class SpeedBenchTests(unittest.TestCase):
                 self.assertEqual(resumed["specbench"]["completed_requests"], 2)
 
     def test_refactored_clis_plan_are_offline(self):
-        for script in ("prepare_speedbench.py", "speedbench.py", "bonsai_speed.py", "q4_optiq_speed.py", "quantization_speed_queue.py"):
+        for script in (
+            "prepare_speedbench.py",
+            "speedbench.py",
+            "bonsai_speed.py",
+            "q4_optiq_speed.py",
+            "quantization_speed_queue.py",
+            "tune_mlx_model.py",
+            "run_mlx_speedbench_window.py",
+        ):
             args = [sys.executable, str(BENCH_DIR / script), "--plan"]
-            if script not in ("prepare_speedbench.py", "quantization_speed_queue.py"):
+            if script not in ("prepare_speedbench.py", "quantization_speed_queue.py", "run_mlx_speedbench_window.py", "tune_mlx_model.py"):
                 args += ["--run-id", "offline-plan-check"]
             proc = subprocess.run(args, capture_output=True, text=True, check=True)
             data = json.loads(proc.stdout)
@@ -309,6 +317,120 @@ class SpeedBenchTests(unittest.TestCase):
                 joined = " ".join(" ".join(c["command"]) for c in data["cases"])
                 self.assertIn("--config", joined)
                 self.assertNotIn("--targets", joined)
+            elif script == "bonsai_speed.py":
+                samp = data["configuration"]["sampling"]
+                self.assertEqual(samp["max_tokens"], 16384)
+                self.assertEqual(samp["temperature"], 1.0)
+                self.assertEqual(samp["top_p"], 0.95)
+                self.assertEqual(samp["top_k"], 20)
+                self.assertEqual(samp["min_p"], 0.0)
+                self.assertEqual(samp["repeat_penalty"], 1.0)
+                self.assertEqual(samp["reasoning_effort"], "medium")
+            elif script == "q4_optiq_speed.py":
+                samp = data["configuration"]["sampling"]
+                self.assertTrue(samp.get("use_model_defaults"))
+                self.assertEqual(samp["max_tokens"], 16384)
+                self.assertNotIn("min_p", samp)
+            elif script == "tune_mlx_model.py":
+                self.assertEqual(data["profile"], "inkling-2-mini-mlx")
+                self.assertEqual(data["context_tokens"], 1048576)
+                self.assertTrue(data["prefix_cache_probe"])
+            elif script == "run_mlx_speedbench_window.py":
+                by_name = {m["name"]: m for m in data["models_mlx_only"]}
+                self.assertEqual(by_name["inkling-2-mini:latest"]["context_tokens"], 1048576)
+                self.assertEqual(by_name["inkling-2-mini:latest"]["tuning_script"], "tune_mlx_model.py")
+                self.assertEqual(by_name["Ternary-Bonsai-2.5-27B-mlx-2bit"]["context_tokens"], 262144)
+                self.assertEqual(by_name["Ternary-Bonsai-2.5-27B-mlx-2bit"]["reasoning_effort"], "medium")
+                self.assertEqual(by_name["Ternary-Bonsai-2.5-27B-mlx-2bit"]["native_sampler"]["min_p"], 0.0)
+
+    def test_unified_tuner_supports_any_profile_without_code_changes(self):
+        proc = subprocess.run(
+            [sys.executable, str(BENCH_DIR / "tune_mlx_model.py"), "--profile", "bonsai-2.5-27b-mlx", "--plan"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        data = json.loads(proc.stdout)
+        self.assertEqual(data["mode"], "offline_plan")
+        self.assertEqual(data["profile"], "bonsai-2.5-27b-mlx")
+        self.assertEqual(data["context_tokens"], 262144)
+        self.assertEqual(data["reasoning_effort"], "medium")
+        self.assertEqual(data["network_requests"], 0)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            custom_profiles = Path(tmp) / "profiles.json"
+            custom_profiles.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 2,
+                        "default_stages": [{"stage": "core", "splits": [{"config": "qualitative", "num_samples": 4, "output_tokens": 4096}]}],
+                        "models": {
+                            "custom-demo-model": {
+                                "display_name": "custom-demo:latest",
+                                "model": "custom-demo:latest",
+                                "backend": "ollama",
+                                "base_url": "http://127.0.0.1:11434",
+                                "context_tokens": 131072,
+                                "native_sampler": {"temperature": 0.7, "top_p": 0.9, "top_k": 40, "min_p": 0.0, "repeat_penalty": 1.0, "presence_penalty": 0.0},
+                                "tuning_sweep": {"draft_num_predict_candidates": [3, 5], "num_batch_candidates": [512, 1024]},
+                            }
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            p_tune = subprocess.run(
+                [sys.executable, str(BENCH_DIR / "tune_mlx_model.py"), "--profiles-file", str(custom_profiles), "--profile", "custom-demo-model", "--plan"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            p_win = subprocess.run(
+                [sys.executable, str(BENCH_DIR / "run_mlx_speedbench_window.py"), "--profiles-file", str(custom_profiles), "--plan"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertEqual(json.loads(p_tune.stdout)["model"], "custom-demo:latest")
+            self.assertEqual(json.loads(p_win.stdout)["models_mlx_only"][0]["profile"], "custom-demo-model")
+
+    def test_ollama_stream_preserves_modelfile_when_sampling_unset(self):
+        captured_payloads = []
+        chunk = json.dumps(
+            {
+                "message": {"content": "ok"},
+                "done": True,
+                "done_reason": "stop",
+                "prompt_eval_count": 20,
+                "prompt_eval_duration": 1_000_000_000,
+                "eval_count": 10,
+                "eval_duration": 500_000_000,
+            }
+        ).encode() + b"\n"
+
+        class _Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+        def fake_urlopen(req, timeout=None):
+            captured_payloads.append(json.loads(req.data.decode("utf-8")))
+            return _Resp(chunk)
+
+        with patch.object(speedbench.urllib.request, "urlopen", side_effect=fake_urlopen):
+            res = speedbench.stream_ollama_chat_turn(
+                "http://127.0.0.1:11434",
+                "inkling-2-mini:latest",
+                [{"role": "user", "content": "hi"}],
+                max_tokens=16384,
+                num_ctx=1048576,
+                clock=_FakeClock(),
+            )
+        self.assertEqual(res["content"], "ok")
+        opts = captured_payloads[0]["options"]
+        self.assertEqual(opts, {"num_predict": 16384, "seed": 380027, "num_ctx": 1048576})
 
     def test_mlx_vlm_chunk_timings_merge_and_fallback(self):
         # First chunk carries StreamingTimings; usage chunk carries predicted_per_second without predicted_ms.
