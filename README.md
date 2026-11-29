@@ -1,11 +1,14 @@
 # 本地大模型评测项目 (local-llm-benchmark)
 
+当前版本：**0.4.4**（见 [`VERSION`](VERSION)）。
+
 这里集中保存 Apple Silicon 平台（Mac Studio / Mac mini）本地运行大模型（Qwen3.8-27B 与 DeepSeek-V4-Flash）及其多量化版本的评测代码、原始数据、整理后图表、前端 Agent 成品与项目级评测 skills。
 
 ## 从哪里开始
 
 - 查看项目地图：[`PROJECT_MAP_CN.md`](PROJECT_MAP_CN.md)
 - 查看数据总入口：[`DATA_INDEX_CN.md`](DATA_INDEX_CN.md)
+- 采集 Splash 日常请求性能：[`docs/splash-observed-speed.md`](docs/splash-observed-speed.md)
 - 查看版本变更记录：[`CHANGELOG.md`](CHANGELOG.md)
 - 查看 Qwen3.8 互动数据看板（20 组 ECharts 图表 + 7 个前端原型）：[`artifacts/qwen38-dashboard/index.html`](artifacts/qwen38-dashboard/index.html)
 - 查看 Qwen3.8 视频策划与讲解逐字稿：[`artifacts/Qwen3.8完整视频策划与讲解逐字稿.md`](artifacts/Qwen3.8完整视频策划与讲解逐字稿.md)
@@ -45,3 +48,9 @@ local-llm-benchmark/
 3. 一次只运行一个本地大模型任务，运行期间不要改配置文件。
 4. 结论以 `results.jsonl`、`state.json`、独立评分和资源日志为准，不以模型自述为准。
 5. 当前数据入口与硬件分立说明以 [`DATA_INDEX_CN.md`](DATA_INDEX_CN.md) 为准。
+
+## Splash 日常请求性能
+
+`collect_agent_speed.py --runtime splash` 沿用本项目逐请求性能口径，读取 crouter 管理的 Splash 实例状态和指标日志。它采集实际输入／输出、前缀缓存、Prefill、服务端 TTFT、Decode、输出速度变化与资源样本；不会启动推理、修改模型参数或停止正在使用的模型。
+
+记录按模型与服务实例隔离，保留缺失字段及指标来源。日常 Agent 观察和固定提示词测速分别保存，实际用法、输出与指标边界见 [Splash 采集说明](docs/splash-observed-speed.md)。显式提供 `--mactop-bin` 可附加实际功率与温度采样；`--resume` 恢复同一 run，`--stop` 只停止已核实的观察器及其自有采样进程。原有 MLX 日志采集入口保持兼容。

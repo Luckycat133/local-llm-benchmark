@@ -7,6 +7,17 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-11-29
+
+### Added
+
+- Add passive Splash request-performance collection through the existing `collect_agent_speed.py` entry point, preserving the MLX collector's default behavior. Observe crouter-managed local instances without generation requests or model lifecycle changes.
+- Add per-instance request records, observed output-speed windows, resource samples and reproducible configuration/provenance snapshots, using Local LLM Bench timing and completion conventions. Keep unavailable measurements null with their availability reason.
+- Add explicit `--resume` and verified observer-only `--stop` controls, plus opt-in `--mactop-bin` sampling for actual power and Celsius temperature using an owned process and temporary HOME without sudo or user configuration changes.
+- Document the distinction between native request timing, rounded console rates, cumulative runtime counters and fixed-workload benchmark results.
+- Add `VERSION` aligned with the existing pre-1.0 release history.
+
+
 ## [0.4.3] - 2026-11-28
 
 ### Added

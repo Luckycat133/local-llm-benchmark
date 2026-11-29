@@ -1,3 +1,11 @@
+## 2026-11-29：Splash 日常请求性能采集
+
+新增 [Splash 采集说明](docs/splash-observed-speed.md)，通过现有 `collect_agent_speed.py --runtime splash` 观察 crouter 管理的服务实例。新增数据保存在独立的 `runs/<run-id>/`，按实例保留来源、配置快照、请求终态和资源样本；旧速度结果与历史原始日志保持原样。
+
+当前日常观察入口为 `runs/splash-observed-20261129-live/`；`speed-data/Agent逐请求速度.csv` 提供逐请求视图，`speed-data/decode-progress.csv` 保留观测窗口，`observer.json` 与 `speed-data/metadata.json` 记录实际运行状态和数量。此目录持续更新，不把本文中的文字当作终态验收。
+
+这类数据标记为 `agent_observed`。它用于分析实际工作负载的输入／输出、缓存、服务端等待和生成速度，不自动成为固定输入同题速度对照或任务质量成绩。具体采集状态、记录数量及缺失指标以各 run 的状态和元数据为准。
+
 # Qwen3.8 本地大模型评测与量化对比数据索引
 
 2026-11-08 Qwen3.8-27B 硬件分立评测（Mac Studio vs Mac mini M5 Pro）与超长上下文补充集：鉴于历史基准由 Mac Studio（M2 Ultra 192GB，Batch 256）产出，而本次生产实测基于 Mac mini（M5 Pro 64GB，Batch 512），为避免硬件架构混淆，正式拆分为两份独立数据集与对应对比图表，历史跑分保持不变。

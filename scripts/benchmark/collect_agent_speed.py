@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Read-only MLX Agent log collector; no model requests or runtime changes."""
+"""Read-only MLX/Splash Agent metrics collector; no model requests or runtime changes."""
 import argparse
 import csv
 import json
 import hashlib
 import re
 import time
+import os
+import signal
+import subprocess
+import threading
+import tempfile
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -216,15 +221,166 @@ def collect(control, output):
     return state['status'], metadata
 
 
+def _observer_stamp(pid):
+    try:
+        return subprocess.check_output(['ps', '-p', str(pid), '-o', 'lstart='],
+            text=True, stderr=subprocess.DEVNULL,
+            env={**os.environ, 'LC_ALL': 'C', 'LANG': 'C'}).strip() or None
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def _observer_json(path, data):
+    name = None
+    try:
+        with tempfile.NamedTemporaryFile('w', dir=path.parent, prefix='.observer-',
+                                         delete=False, encoding='utf-8') as handle:
+            name = Path(handle.name)
+            json.dump(data, handle, ensure_ascii=False, indent=2)
+        name.replace(path)
+    finally:
+        if name is not None and name.exists():
+            name.unlink()
+
+
+def _stop_splash_observer(run):
+    path = run / 'observer.json'
+    if not path.exists():
+        return {'status': 'not_running', 'run_id': run.name}
+    owner = json.loads(path.read_text())
+    pid = owner.get('pid')
+    if (owner.get('runtime') != 'splash' or not isinstance(pid, int) or isinstance(pid, bool) or pid <= 1
+            or not isinstance(owner.get('process_started_at'), str)
+            or not owner['process_started_at']
+            or owner.get('run_id') != run.name
+            or _observer_stamp(pid) != owner.get('process_started_at')):
+        return {'status': 'not_running', 'run_id': run.name}
+    try:
+        command = subprocess.check_output(['ps', '-ww', '-p', str(pid), '-o', 'command='],
+                                         text=True, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.CalledProcessError):
+        return {'status': 'not_running', 'run_id': run.name}
+    if ('collect_agent_speed.py' not in command
+            or not re.search(r'--runtime(?:=|\s+)splash(?:\s|$)', command)
+            or not re.search(r'--run-id(?:=|\s+)' + re.escape(run.name) + r'(?:\s|$)', command)):
+        raise RuntimeError('recorded process is not the expected Splash observer; left untouched')
+    try:
+        os.kill(pid, signal.SIGTERM)
+    except ProcessLookupError:
+        return {'status': 'not_running', 'run_id': run.name}
+    deadline = time.monotonic() + 15
+    while time.monotonic() < deadline:
+        if _observer_stamp(pid) != owner['process_started_at']:
+            return {'status': 'stopped', 'run_id': run.name}
+        try:
+            state = subprocess.check_output(['ps', '-p', str(pid), '-o', 'stat='],
+                text=True, stderr=subprocess.DEVNULL).strip()
+        except (OSError, subprocess.CalledProcessError):
+            state = ''
+        if not state or state.startswith('Z'):
+            return {'status': 'stopped', 'run_id': run.name}
+        time.sleep(0.1)
+    return {'status': 'stopping', 'run_id': run.name, 'pid': pid}
+
+
+def _run_splash(args, parser):
+    import fcntl
+    try:
+        from splash_speed_metrics import SplashCollector
+        from splash_resources import sample_resources, hardware_snapshot, MactopFeed
+    except ModuleNotFoundError:
+        from scripts.benchmark.splash_speed_metrics import SplashCollector
+        from scripts.benchmark.splash_resources import sample_resources, hardware_snapshot, MactopFeed
+    run = args.run_root / args.run_id
+    if args.stop:
+        print(json.dumps(_stop_splash_observer(run), ensure_ascii=False))
+        return
+    if args.output is None:
+        parser.error('--output is required when collecting')
+    if run.exists() and any(run.iterdir()) and not args.resume:
+        parser.error('run directory already exists; use --resume with its original run-id')
+    run.mkdir(parents=True, exist_ok=True, mode=0o700)
+    with (run / 'observer.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            parser.error('this run already has an active observer')
+        stop = threading.Event()
+        previous = {}
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            previous[sig] = signal.signal(sig, lambda *_: stop.set())
+        owner = {'runtime': 'splash', 'run_id': args.run_id, 'pid': os.getpid(),
+                 'process_started_at': _observer_stamp(os.getpid()), 'status': 'running'}
+        _observer_json(run / 'observer.json', owner)
+        collector = None
+        feed = None
+        terminal = 'failed'
+        try:
+            if args.mactop_bin:
+                feed = MactopFeed(args.mactop_bin, interval=min(args.interval, 2)).start()
+            def resources(pid, status):
+                return sample_resources(pid, status, mactop_sample=feed.latest() if feed else None)
+            collector = SplashCollector(args.splash_state_dir, run, args.output,
+                resource_sampler=resources, hardware_snapshot=hardware_snapshot(),
+                runtime_version=args.splash_version)
+            while not stop.is_set():
+                _, metadata = collector.collect_once()
+                print(json.dumps(metadata, ensure_ascii=False), flush=True)
+                if not args.watch:
+                    terminal = 'complete'
+                    break
+                stop.wait(args.interval)
+            if stop.is_set():
+                terminal = 'stopped'
+        finally:
+            try:
+                if collector is not None:
+                    final = collector.finalize(status=terminal)
+                    print(json.dumps(final, ensure_ascii=False), flush=True)
+            finally:
+                try:
+                    if feed is not None:
+                        feed.stop()
+                finally:
+                    owner.update(status=terminal, ended_at=datetime.now().astimezone().isoformat())
+                    _observer_json(run / 'observer.json', owner)
+                    for sig, handler in previous.items():
+                        signal.signal(sig, handler)
+                    fcntl.flock(lock, fcntl.LOCK_UN)
+
+
+
 def main():
     parser = argparse.ArgumentParser()
+    release = ROOT / 'VERSION'
+    parser.add_argument('--version', action='version', version=release.read_text().strip() if release.exists() else 'unknown')
+    parser.add_argument('--runtime', choices=['mlx', 'splash'], default='mlx')
     parser.add_argument('--run-id', required=True)
-    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--output', type=Path)
     parser.add_argument('--watch', action='store_true')
-    parser.add_argument('--interval', type=float, default=60)
+    parser.add_argument('--interval', type=float)
+    parser.add_argument('--run-root', type=Path, default=ROOT / 'runs')
+    parser.add_argument('--splash-state-dir', type=Path, default=Path(os.environ.get('XDG_STATE_HOME', Path.home() / '.local/state')) / 'crouter/splash')
+    parser.add_argument('--splash-version')
+    parser.add_argument('--mactop-bin', type=Path, help='opt-in owned read-only mactop power/temperature feed (Splash only)')
+    parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--stop', action='store_true')
     args = parser.parse_args()
     if Path(args.run_id).name != args.run_id or args.run_id in {'.', '..'}:
         parser.error('run-id must be a directory name')
+    if args.runtime == 'splash':
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,127}', args.run_id):
+            parser.error('Splash run-id must use letters, numbers, dots, underscores or hyphens')
+        args.interval = 2 if args.interval is None else args.interval
+        if not 0.5 <= args.interval <= 3600:
+            parser.error('Splash interval must be between 0.5 and 3600 seconds')
+        _run_splash(args, parser)
+        return
+    if args.stop or args.resume or args.mactop_bin or args.run_root != ROOT / 'runs':
+        parser.error('--stop, --resume and --run-root apply only to Splash')
+    if args.output is None:
+        parser.error('--output is required')
+    args.interval = 60 if args.interval is None else args.interval
     if args.interval < 10:
         parser.error('interval must be at least 10 seconds')
     while True:

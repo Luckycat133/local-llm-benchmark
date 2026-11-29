@@ -4,6 +4,8 @@
 
 - `README.md`：项目总入口与运行原则。
 - `DATA_INDEX_CN.md`：Qwen3.8 全维度评测与多量化对比数据索引。
+- `docs/splash-observed-speed.md`：Splash 日常请求的被动采集、输出文件与指标口径。
+- `scripts/benchmark/collect_agent_speed.py`：原有 MLX 日志采集与 Splash 自然请求观察的统一入口。
 - `configs/benchmark_config.json`：当前主评测配置。
 - `artifacts/DeepSeek-V4-Flash-评测数据与复现/`：DeepSeek-V4-Flash 本地能力边界评测、脱敏数据、图表与复现包。
 - `artifacts/Qwen3.8-Q8完整评测/`：Q8 单模型完整评测图表、7 个前端单文件成品、视频时序理解及完整测试数据。
