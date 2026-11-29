@@ -4,16 +4,27 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import shutil
 import subprocess
+import sys
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+
+
+if __package__:
+    from . import benchmark_io
+else:
+    directory = str(Path(__file__).resolve().parent)
+    if directory not in sys.path:
+        sys.path.insert(0, directory)
+    import benchmark_io
+
+sha256 = benchmark_io.file_sha256
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -46,14 +57,6 @@ def font(size: int, bold: bool = False, mono: bool = False) -> ImageFont.FreeTyp
 def centered(draw: ImageDraw.ImageDraw, xy: tuple[int, int], text: str, text_font, fill: str) -> None:
     box = draw.textbbox((0, 0), text, font=text_font)
     draw.text((xy[0] - (box[2] - box[0]) / 2, xy[1] - (box[3] - box[1]) / 2), text, font=text_font, fill=fill)
-
-
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def save(image: Image.Image, path: Path) -> None:

@@ -29,9 +29,10 @@ from pathlib import Path
 from typing import Any, Callable, Iterable
 
 try:
-    from scripts.benchmark import benchmark_io
+    from scripts.benchmark import benchmark_io, benchmark_memory
 except ModuleNotFoundError:  # Direct invocation outside the repository root.
     import benchmark_io
+    import benchmark_memory
 
 read_json = benchmark_io.read_json
 atomic_json = benchmark_io.atomic_json
@@ -141,22 +142,15 @@ def write_gzip(path: Path, text: str) -> dict[str, Any]:
 
 
 def parse_swap_gib() -> float | None:
-    result = run_command(["sysctl", "vm.swapusage"])
-    return benchmark_io.swap_used_gib(result.get("stdout", ""))
+    return benchmark_memory.swap_gib(run_command)
 
 
 def memory_pressure_level() -> int | None:
-    result = run_command(["sysctl", "-n", "kern.memorystatus_vm_pressure_level"])
-    try:
-        return int(result.get("stdout", ""))
-    except ValueError:
-        return None
+    return benchmark_memory.pressure_level(run_command)
 
 
 def memory_free_percent() -> float | None:
-    result = run_command(["memory_pressure", "-Q"], timeout=15)
-    match = re.search(r"free percentage:\s*([0-9.]+)%", result.get("stdout", ""))
-    return float(match.group(1)) if match else None
+    return benchmark_memory.free_percent(run_command)
 
 
 def disk_snapshot(path: Path) -> dict[str, float]:

@@ -7,8 +7,10 @@ import os
 import re
 import subprocess
 import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, TextIO
 
 
 def read_json(path: Path) -> Any:
@@ -16,15 +18,33 @@ def read_json(path: Path) -> Any:
         return json.load(handle)
 
 
-def atomic_json(path: Path, value: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
+@contextmanager
+def _atomic_text(path: Path) -> Iterator[TextIO]:
     with tempfile.TemporaryDirectory(dir=path.parent, prefix=".benchmark-") as staging:
         temp = Path(staging) / path.name
         with temp.open("w", encoding="utf-8") as handle:
-            json.dump(value, handle, ensure_ascii=False, indent=2, sort_keys=True)
+            yield handle
             handle.flush()
             os.fsync(handle.fileno())
         os.replace(temp, path)
+
+
+def atomic_json(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with _atomic_text(path) as handle:
+        json.dump(value, handle, ensure_ascii=False, indent=2, sort_keys=True)
+
+
+def write_multimodal_json(path: Path, value: Any) -> None:
+    """Preserve insertion order and the final newline used in multimodal run evidence."""
+    with _atomic_text(path) as handle:
+        json.dump(value, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+
+
+def append_multimodal_event(path: Path, value: dict[str, Any]) -> None:
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(value, ensure_ascii=False) + "\n")
 
 
 def append_jsonl(path: Path, value: dict[str, Any]) -> None:

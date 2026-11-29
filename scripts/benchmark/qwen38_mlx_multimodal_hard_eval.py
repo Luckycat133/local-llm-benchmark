@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import platform
 import re
@@ -19,6 +18,20 @@ from pathlib import Path
 from typing import Any
 
 
+if __package__:
+    from . import benchmark_io
+else:
+    # The temporal scorer also loads this file by absolute path.
+    directory = str(Path(__file__).resolve().parent)
+    if directory not in sys.path:
+        sys.path.insert(0, directory)
+    import benchmark_io
+
+sha256 = benchmark_io.file_sha256
+atomic_json = benchmark_io.write_multimodal_json
+append_event = benchmark_io.append_multimodal_event
+
+
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "configs" / "qwen38_mlx_multimodal_hard4.json"
 SERVER_LOG = Path.home() / ".local/state/mlx-qwen38/server.err.log"
@@ -26,26 +39,6 @@ SERVER_LOG = Path.home() / ".local/state/mlx-qwen38/server.err.log"
 
 def now() -> str:
     return datetime.now(timezone.utc).isoformat()
-
-
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def atomic_json(path: Path, value: Any) -> None:
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temporary.replace(path)
-
-
-def append_event(path: Path, value: dict[str, Any]) -> None:
-    with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(value, ensure_ascii=False) + "\n")
-        handle.flush()
 
 
 def get_json(url: str, timeout: int = 10) -> dict[str, Any]:

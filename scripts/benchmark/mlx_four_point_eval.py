@@ -30,9 +30,10 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from scripts.benchmark import benchmark_io
+    from scripts.benchmark import benchmark_io, benchmark_memory
 except ModuleNotFoundError:  # Direct invocation outside the repository root.
     import benchmark_io
+    import benchmark_memory
 
 read_json = benchmark_io.read_json
 atomic_json = benchmark_io.atomic_json
@@ -84,22 +85,15 @@ def write_gzip(path: Path, text: str) -> dict[str, Any]:
 
 
 def parse_swap_gib() -> float | None:
-    result = command(["sysctl", "vm.swapusage"])
-    return benchmark_io.swap_used_gib(result.get("stdout", ""))
+    return benchmark_memory.swap_gib(command)
 
 
 def memory_free_percent() -> float | None:
-    result = command(["memory_pressure", "-Q"], timeout=15)
-    match = re.search(r"free percentage:\s*([0-9.]+)%", result.get("stdout", ""))
-    return float(match.group(1)) if match else None
+    return benchmark_memory.free_percent(command)
 
 
 def pressure_level() -> int | None:
-    result = command(["sysctl", "-n", "kern.memorystatus_vm_pressure_level"])
-    try:
-        return int(result.get("stdout", ""))
-    except ValueError:
-        return None
+    return benchmark_memory.pressure_level(command)
 
 
 def rss_gib(pid: int) -> float | None:
