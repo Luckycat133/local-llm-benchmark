@@ -3,7 +3,6 @@
 import datetime as dt
 import argparse
 import gc
-import hashlib
 import importlib.metadata
 import json
 import os
@@ -14,6 +13,7 @@ from zoneinfo import ZoneInfo
 
 import mlx.core as mx
 from mlx_vlm.generate import stream_generate
+from benchmark_io import file_sha256 as digest
 import yarn_context_eval as quality
 from mlx_four_point_eval import ResourceSampler, MactopRecorder, system_sample
 
@@ -28,14 +28,6 @@ from vision_artifact import load_vl_model
 
 def event(kind, **fields):
     quality.append_jsonl(RUN / 'results.jsonl', {'event': kind, 'timestamp': quality.utc_now(), **fields})
-
-
-def digest(path):
-    h = hashlib.sha256()
-    with path.open('rb') as f:
-        for chunk in iter(lambda: f.read(8 * 1024 * 1024), b''):
-            h.update(chunk)
-    return h.hexdigest()
 
 
 def main():

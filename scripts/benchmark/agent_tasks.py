@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import shlex
@@ -14,6 +13,7 @@ import time
 from pathlib import Path
 from typing import Any
 
+from benchmark_io import file_sha256 as sha256_file
 from benchmark import ROOT, append_jsonl, atomic_json, generate_filler, utc_now
 
 
@@ -114,14 +114,6 @@ def extract_transcript_metrics(stdout: str) -> dict[str, Any]:
         "failed_tool_results": failed_tool_results,
         "tool_names": tool_names,
     }
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def file_manifest(root: Path) -> dict[str, str]:

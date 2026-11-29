@@ -7,6 +7,11 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-11-29
+
+- Concurrent runner state writes now publish complete JSON from separate staging paths. A failed serialization preserves the last completed state.
+- The default pytest run collects the maintained suite under `tests/`. Archived benchmark workspaces and grading fixtures retain their own test entrypoints.
+
 ## [0.4.4] - 2026-11-29
 
 - Preserve MLX float32 attention results by dispatching those inputs to the native operator. The query-slicing optimization continues to apply to supported half-precision inputs.

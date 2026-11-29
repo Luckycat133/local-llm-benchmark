@@ -16,7 +16,7 @@
 - 查看 Qwen3.8 不同量化对比：[`artifacts/Qwen3.8量化对比/`](artifacts/Qwen3.8量化对比/)
 - 查看前端 Agent 对比：[`frontend-comparison/docs/FRONTEND_RESULTS_CN.md`](frontend-comparison/docs/FRONTEND_RESULTS_CN.md)
 - 查看评测脚本说明：[`scripts/README_CN.md`](scripts/README_CN.md)
-- 查看项目级 skills 与路由：[`skills/README_CN.md`](skills/README_CN.md) · [`.agents/SKILLS.md`](.agents/SKILLS.md)
+- 查看项目级 skills 与路由：[项目 Skill 路由](.agents/SKILLS.md)
 
 ## 目录约定
 
@@ -47,3 +47,5 @@ local-llm-benchmark/
 3. 一次只运行一个本地大模型任务，运行期间不要改配置文件。
 4. 结论以 `results.jsonl`、`state.json`、独立评分和资源日志为准，不以模型自述为准。
 5. 当前数据入口与硬件分立说明以 [`DATA_INDEX_CN.md`](DATA_INDEX_CN.md) 为准。
+
+在仓库根目录运行 `python -m pytest` 验证维护中的评测工具。crouter 集成测试默认查找同级的 `crouter/`，独立工作树可用 `CROUTER_ROOT` 指向其检出路径。历史 run 和评分夹具中的测试由各自的复现流程调用。

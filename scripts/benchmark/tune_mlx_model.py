@@ -103,6 +103,46 @@ def has_repetition_loop(text: str, window: int = 32) -> bool:
     return False
 
 
+def _qualitative_row(request: dict[str, Any], turn: dict[str, Any], *, draft: bool = False) -> dict[str, Any]:
+    fields = ("output_tokens", "decode_tok_s", "acceptance_length", "finish_reason")
+    if draft:
+        fields = ("output_tokens", "decode_tok_s", "prefill_tok_s", "acceptance_length",
+                  "draft_acceptance_rate", "finish_reason")
+    return {
+        "question_id": request["question_id"],
+        "category": request["category"],
+        **{field: turn[field] for field in fields},
+        "loop": has_repetition_loop(turn["content"]),
+    }
+
+
+def _speed_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    decode_rates = [row["decode_tok_s"] for row in rows if row["decode_tok_s"]]
+    return {
+        "avg_decode_tok_s": round(statistics.mean(decode_rates), 2) if decode_rates else None,
+        "avg_al": round(statistics.mean(row["acceptance_length"] for row in rows), 4),
+    }
+
+
+def _draft_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    return {
+        **_speed_summary(rows),
+        "avg_draft_accept": round(statistics.mean(row["draft_acceptance_rate"] for row in rows), 4),
+        "rows": rows,
+    }
+
+
+def _sampler_summary(profile: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any]:
+    return {
+        "profile": profile["name"],
+        "params": profile,
+        "natural_stops": sum(1 for row in rows if row["finish_reason"] == "stop"),
+        "loops": sum(1 for row in rows if row["loop"]),
+        **_speed_summary(rows),
+        "rows": rows,
+    }
+
+
 def pick_best_sampler(sampler_results: list[dict[str, Any]]) -> dict[str, Any]:
     clean = [s for s in sampler_results if s["loops"] == 0]
     return max(
@@ -357,26 +397,12 @@ def _tune_ollama_profile(
                     keep_alive="1m",
                     ollama_log=DEFAULT_OLLAMA_LOG,
                 )
-                rows.append({
-                    "question_id": req["question_id"],
-                    "category": req["category"],
-                    "output_tokens": tm["output_tokens"],
-                    "decode_tok_s": tm["decode_tok_s"],
-                    "prefill_tok_s": tm["prefill_tok_s"],
-                    "acceptance_length": tm["acceptance_length"],
-                    "draft_acceptance_rate": tm["draft_acceptance_rate"],
-                    "finish_reason": tm["finish_reason"],
-                    "loop": has_repetition_loop(tm["content"]),
-                })
+                rows.append(_qualitative_row(req, tm, draft=True))
         finally:
             _remove_ollama_tag(tag)
-        dec_rates = [r["decode_tok_s"] for r in rows if r["decode_tok_s"]]
         mtp_results.append({
             "draft_num_predict": d,
-            "avg_decode_tok_s": round(statistics.mean(dec_rates), 2) if dec_rates else None,
-            "avg_al": round(statistics.mean(r["acceptance_length"] for r in rows), 4),
-            "avg_draft_accept": round(statistics.mean(r["draft_acceptance_rate"] for r in rows), 4),
-            "rows": rows,
+            **_draft_summary(rows),
         })
 
     valid_mtp = [m for m in mtp_results if m["avg_decode_tok_s"] is not None]
@@ -467,25 +493,8 @@ def _tune_ollama_profile(
                     keep_alive="5m",
                     ollama_log=DEFAULT_OLLAMA_LOG,
                 )
-                rows.append({
-                    "question_id": req["question_id"],
-                    "category": req["category"],
-                    "output_tokens": tm["output_tokens"],
-                    "decode_tok_s": tm["decode_tok_s"],
-                    "acceptance_length": tm["acceptance_length"],
-                    "finish_reason": tm["finish_reason"],
-                    "loop": has_repetition_loop(tm["content"]),
-                })
-            dec_rates = [r["decode_tok_s"] for r in rows if r["decode_tok_s"]]
-            sampler_results.append({
-                "profile": sp["name"],
-                "params": sp,
-                "natural_stops": sum(1 for r in rows if r["finish_reason"] == "stop"),
-                "loops": sum(1 for r in rows if r["loop"]),
-                "avg_decode_tok_s": round(statistics.mean(dec_rates), 2) if dec_rates else None,
-                "avg_al": round(statistics.mean(r["acceptance_length"] for r in rows), 4),
-                "rows": rows,
-            })
+                rows.append(_qualitative_row(req, tm))
+            sampler_results.append(_sampler_summary(sp, rows))
 
         if sweep.get("cache_probe") == "ollama_prefix":
             sys_doc = long_reqs[0][1]["turns"][0][:12000] if long_reqs else ("Reference context line.\n" * 600)
@@ -607,25 +616,11 @@ def _tune_managed_server_profile(
                     reasoning_effort=reasoning_effort,
                     cache_prompt=False,
                 )
-                rows.append({
-                    "question_id": req["question_id"],
-                    "category": req["category"],
-                    "output_tokens": tm["output_tokens"],
-                    "decode_tok_s": tm["decode_tok_s"],
-                    "prefill_tok_s": tm["prefill_tok_s"],
-                    "acceptance_length": tm["acceptance_length"],
-                    "draft_acceptance_rate": tm["draft_acceptance_rate"],
-                    "finish_reason": tm["finish_reason"],
-                    "loop": has_repetition_loop(tm["content"]),
-                })
-            dec_rates = [r["decode_tok_s"] for r in rows if r["decode_tok_s"]]
+                rows.append(_qualitative_row(req, tm, draft=True))
             mtp_results.append({
                 "profile": prof["name"],
                 "block_size": prof["block_size"],
-                "avg_decode_tok_s": round(statistics.mean(dec_rates), 2) if dec_rates else None,
-                "avg_al": round(statistics.mean(r["acceptance_length"] for r in rows), 4),
-                "avg_draft_accept": round(statistics.mean(r["draft_acceptance_rate"] for r in rows), 4),
-                "rows": rows,
+                **_draft_summary(rows),
             })
         finally:
             _stop_managed_server(proc)
@@ -659,25 +654,8 @@ def _tune_managed_server_profile(
                     reasoning_effort=reasoning_effort,
                     cache_prompt=False,
                 )
-                rows.append({
-                    "question_id": req["question_id"],
-                    "category": req["category"],
-                    "output_tokens": tm["output_tokens"],
-                    "decode_tok_s": tm["decode_tok_s"],
-                    "acceptance_length": tm["acceptance_length"],
-                    "finish_reason": tm["finish_reason"],
-                    "loop": has_repetition_loop(tm["content"]),
-                })
-            dec_rates = [r["decode_tok_s"] for r in rows if r["decode_tok_s"]]
-            sampler_results.append({
-                "profile": sp["name"],
-                "params": sp,
-                "natural_stops": sum(1 for r in rows if r["finish_reason"] == "stop"),
-                "loops": sum(1 for r in rows if r["loop"]),
-                "avg_decode_tok_s": round(statistics.mean(dec_rates), 2) if dec_rates else None,
-                "avg_al": round(statistics.mean(r["acceptance_length"] for r in rows), 4),
-                "rows": rows,
-            })
+                rows.append(_qualitative_row(req, tm))
+            sampler_results.append(_sampler_summary(sp, rows))
     finally:
         _stop_managed_server(proc)
         time.sleep(2.0)

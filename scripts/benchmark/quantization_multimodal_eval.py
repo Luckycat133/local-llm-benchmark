@@ -15,6 +15,7 @@ import time
 import urllib.request
 import urllib.error
 
+from benchmark_io import file_sha256 as digest
 from agent_profile_check import ROOT, request_settings, load_profile
 
 MANIFEST = ROOT / 'runs/qwen38-multimodal-assets-hard-v2-20260912/manifest.json'
@@ -23,14 +24,6 @@ PROMPTS = {
     CASES[0]: '按图中完整规则判断哪些产线达标，并给出每条达标产线用于判断的有效产量和返工率。只返回JSON，格式为{"qualified":[{"line":...,"effective_output":...,"rework_rate":...}]}。不得遗漏脚注条件。',
     CASES[1]: '下列图片按视频时间顺序排列，每张图前标有时间戳。跟踪红色圆和蓝色方块，即使中途被灰色闸门遮挡。只返回JSON，格式为{"red":{"start":...,"end":...,"direction":...},"blue":{"start":...,"end":...,"direction":...}}。',
 }
-
-
-def digest(path):
-    h = hashlib.sha256()
-    with path.open('rb') as f:
-        for chunk in iter(lambda: f.read(8 * 1024 * 1024), b''):
-            h.update(chunk)
-    return h.hexdigest()
 
 
 def score(case, text):

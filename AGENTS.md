@@ -18,17 +18,7 @@
 
 ## Skills 路由
 
-- 下载、断点续传、合并、校验、导入：`skills/local-model-acquisition/`
-- 本地性能、边界、长上下文、Agent 评测：`skills/local-llm-benchmark/`
-- 对账、清洗、计算、制图、打包：`skills/benchmark-data-curation/`
-- 官方资料与社区设备数据：`skills/model-community-research/`
-- 中文视频讲解页、PPT、图表与脚本：`skills/benchmark-video-deck/`
-- HTTP 工具调用、流式终态、图片/视频与缓存身份：`skills/benchmark-runtime-contracts/`
-- MLX/Bonsai 缓存续写变慢、KV 复制与恢复判定：`skills/mlx-cache-diagnostics/`
-- Darkbloom 接单、模型需求、驻留与收益证据、暂停恢复和采集器：`skills/darkbloom-serving-audit/`
-- Python 环境、依赖新增与锁文件变更：`skills/managing-python-dependencies/`
-
-执行相关任务时必须先完整阅读对应 `SKILL.md`。
+按[项目 Skill 路由](.agents/SKILLS.md)选择并完整阅读对应的 `SKILL.md`。
 
 ## 项目接续钩子（2026-10-03）
 

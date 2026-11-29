@@ -1,27 +1,15 @@
-# Curated Project Skill Routing
+# 项目 Skill 路由
 
-This repository keeps task-specific Skills in skills with links from .agents/.codex/.claude. Codex and Claude entry directories point to the same project-owned copies where links are present.
+按任务选择并完整阅读对应的 `SKILL.md`。正文维护在 `skills/`，`.agents/skills/`、`.claude/skills/` 与 `.codex/skills/` 的发现入口均链接到这些目录。
 
-This table lists the project-owned Skills linked from `.agents/skills/`, `.claude/skills/`, and `.codex/skills/`.
-
-Load only the Skill whose trigger matches the current task. A Skill may be reused by several projects, and this project may use several Skills. Existing repository instructions and the user's current request take priority over a Skill.
-
-| Skill | Use here for |
+| Skill | 用途 |
 |---|---|
-| `local-llm-benchmark` | Benchmark execution |
-| `local-model-acquisition` | Model artifact acquisition and verification |
-| `benchmark-data-curation` | Evidence normalization and scorecards |
-| `model-community-research` | Current release and community evidence research |
-| `benchmark-video-deck` | Video-ready benchmark presentation |
-| `benchmark-runtime-contracts` | Real HTTP tool-calling, streaming termination, image/video input, and cache identity contract verification for runtime admission or protocol regressions |
-| `darkbloom-serving-audit` | Inspecting Darkbloom provider serving, per-model demand, concurrency, residency costs, earnings evidence, and requested pause/resume or collector behavior |
-| `mlx-cache-diagnostics` | Diagnosing MLX or Bonsai cached-continuation slowdowns, KV allocation/copy behavior, and prefix-cache correctness for cache regressions and resume readiness |
-| `managing-python-dependencies` | Python environment and dependency changes |
-
-## Maintenance rules
-
-- Keep domain and implementation Skills in the project instead of the global Codex Skill directory.
-- Preserve project-specific Skills as the source of truth; do not replace them with an archived global copy.
-- Prefer links for IDE-specific discovery so Codex and Claude read the same maintained content.
-- Add or expand a Skill only when it captures repeatable project knowledge that is not already clear from code or repository documentation.
-- For small changes, run focused checks first and expand testing only when failures, risk, or new scope justify it.
+| [local-model-acquisition](../skills/local-model-acquisition/SKILL.md) | Hugging Face 下载、断点续传、分片合并、哈希校验与 Ollama 导入 |
+| [local-llm-benchmark](../skills/local-llm-benchmark/SKILL.md) | 性能、上下文、长输出、内存边界、功耗、Coding Agent 与恢复执行 |
+| [benchmark-data-curation](../skills/benchmark-data-curation/SKILL.md) | 原始数据对账、状态分类、公式复算、图表、报告与可分享数据包 |
+| [benchmark-runtime-contracts](../skills/benchmark-runtime-contracts/SKILL.md) | HTTP 工具调用、流式终态、图片与视频输入、缓存身份和运行时回归验证 |
+| [darkbloom-serving-audit](../skills/darkbloom-serving-audit/SKILL.md) | Darkbloom 接单、模型需求、并发与驻留开销、收益证据、暂停恢复及采集器 |
+| [mlx-cache-diagnostics](../skills/mlx-cache-diagnostics/SKILL.md) | MLX 和 Bonsai 缓存续写、KV 分配和复制、前缀复用正确性及恢复条件 |
+| [model-community-research](../skills/model-community-research/SKILL.md) | 官方版本、推理后端、社区硬件数据和来源分级 |
+| [benchmark-video-deck](../skills/benchmark-video-deck/SKILL.md) | 将证据制作成中文视频讲解页、PPT、视觉图表和提词材料 |
+| [managing-python-dependencies](../skills/managing-python-dependencies/SKILL.md) | Python 虚拟环境与依赖清单维护 |

@@ -29,6 +29,16 @@ import traceback
 from pathlib import Path
 from typing import Any
 
+try:
+    from scripts.benchmark import benchmark_io
+except ModuleNotFoundError:  # Direct invocation outside the repository root.
+    import benchmark_io
+
+read_json = benchmark_io.read_json
+atomic_json = benchmark_io.atomic_json
+append_jsonl = benchmark_io.append_jsonl
+command = benchmark_io.run_command
+
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "configs" / "qwen38_mlx_8bit_four_point.json"
@@ -55,29 +65,6 @@ def utc_now() -> str:
     return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
-def read_json(path: Path) -> Any:
-    with path.open(encoding="utf-8") as handle:
-        return json.load(handle)
-
-
-def atomic_json(path: Path, value: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temp = path.with_suffix(path.suffix + ".tmp")
-    with temp.open("w", encoding="utf-8") as handle:
-        json.dump(value, handle, ensure_ascii=False, indent=2, sort_keys=True)
-        handle.flush()
-        os.fsync(handle.fileno())
-    os.replace(temp, path)
-
-
-def append_jsonl(path: Path, value: dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n")
-        handle.flush()
-        os.fsync(handle.fileno())
-
-
 def stable_hash(value: Any) -> str:
     payload = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
     return hashlib.sha256(payload).hexdigest()
@@ -96,26 +83,9 @@ def write_gzip(path: Path, text: str) -> dict[str, Any]:
     }
 
 
-def command(command: list[str], timeout: int = 30) -> dict[str, Any]:
-    try:
-        result = subprocess.run(command, text=True, capture_output=True, timeout=timeout, check=False)
-        return {
-            "command": command,
-            "returncode": result.returncode,
-            "stdout": result.stdout.strip(),
-            "stderr": result.stderr.strip(),
-        }
-    except Exception as exc:
-        return {"command": command, "error": f"{type(exc).__name__}: {exc}"}
-
-
 def parse_swap_gib() -> float | None:
     result = command(["sysctl", "vm.swapusage"])
-    match = re.search(r"used\s*=\s*([0-9.]+)([MG])", result.get("stdout", ""))
-    if not match:
-        return None
-    value = float(match.group(1))
-    return value if match.group(2) == "G" else value / 1024
+    return benchmark_io.swap_used_gib(result.get("stdout", ""))
 
 
 def memory_free_percent() -> float | None:
