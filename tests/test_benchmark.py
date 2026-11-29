@@ -4,6 +4,7 @@ import tempfile
 import unittest
 import sys
 from pathlib import Path
+from unittest.mock import patch
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "scripts" / "benchmark"))
@@ -120,6 +121,31 @@ class BenchmarkUnitTests(unittest.TestCase):
                 benchmark.terminal_case_ids(path, retry_failed=True),
                 {"ok", "skip", "safety"},
             )
+
+    def test_allocation_resume_reuses_successful_refinement(self):
+        with tempfile.TemporaryDirectory() as directory:
+            paths = benchmark.RunPaths(Path(directory))
+            for case_id, value, status in (
+                ("allocation-4", 4, "success"),
+                ("allocation-12", 12, "failed"),
+                ("allocation-refine-8", 8, "success"),
+                ("allocation-refine-10", 10, "failed"),
+            ):
+                benchmark.append_jsonl(paths.results, {
+                    "event": "case_end", "phase": "allocation", "case_id": case_id,
+                    "parameters": {"requested_num_ctx": value}, "status": status,
+                })
+            original = paths.results.read_bytes()
+            config = benchmark.read_json(benchmark.CONFIG_PATH)
+            config.update(allocation_candidates=[4, 12], allocation_refine_coarse=4, allocation_refine_fine=2)
+            with patch.object(benchmark.signal, "signal"):
+                runner = benchmark.BenchmarkRunner(config, paths, dry_run=False, smoke=False, capture_screen=False)
+            with patch.object(runner, "recover_if_needed"), patch.object(
+                benchmark.ResourceMonitor, "start", side_effect=AssertionError("all candidates already completed")
+            ):
+                runner.phase_allocation()
+            self.assertEqual(runner.state["allocation"], {"max_success": 8, "min_failure": 10})
+            self.assertEqual(paths.results.read_bytes(), original)
 
     def test_extracts_last_json_after_reasoning_trace(self):
         text = (

@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from benchmark_io import has_case_event
 from benchmark import (
     aggregation_question,
     append_jsonl,
@@ -66,16 +67,7 @@ def terminal_trial(paths: Any, case_id: str) -> dict[str, Any] | None:
 
 
 def first_chunk_seen(results: Path, case_id: str) -> bool:
-    if not results.exists():
-        return False
-    for line in results.read_text(encoding="utf-8").splitlines():
-        try:
-            row = json.loads(line)
-        except json.JSONDecodeError:
-            continue
-        if row.get("event") == "input_first_chunk" and row.get("case_id") == case_id:
-            return True
-    return False
+    return has_case_event(results, case_id, "input_first_chunk")
 
 
 def input_stage_succeeded(

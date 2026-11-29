@@ -1,6 +1,8 @@
 """Shared, standard-library-only evidence I/O for benchmark runners."""
 from __future__ import annotations
 
+import datetime as dt
+import gzip
 import hashlib
 import json
 import os
@@ -8,14 +10,52 @@ import re
 import subprocess
 import tempfile
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from pathlib import Path
 from typing import Any, TextIO
+
+
+def utc_now() -> str:
+    return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
 def read_json(path: Path) -> Any:
     with path.open(encoding="utf-8") as handle:
         return json.load(handle)
+
+
+def iter_json_lines(path: Path) -> Iterator[Any]:
+    if not path.exists():
+        return
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            if line.strip():
+                with suppress(json.JSONDecodeError):
+                    yield json.loads(line)
+
+
+def read_jsonl(path: Path) -> list[Any]:
+    return list(iter_json_lines(path))
+
+
+def has_case_event(results: Path, case_id: str, event: str) -> bool:
+    return any(
+        row.get("event") == event and row.get("case_id") == case_id
+        for row in iter_json_lines(results)
+    )
+
+
+def write_gzip(path: Path, text: str) -> dict[str, Any]:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = text.encode("utf-8")
+    with gzip.open(path, "wb", compresslevel=6) as handle:
+        handle.write(payload)
+    return {
+        "path": str(path),
+        "sha256": hashlib.sha256(payload).hexdigest(),
+        "bytes": len(payload),
+        "compressed_bytes": path.stat().st_size,
+    }
 
 
 @contextmanager

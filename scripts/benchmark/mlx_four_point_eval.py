@@ -11,8 +11,6 @@ from __future__ import annotations
 
 import argparse
 import contextlib
-import datetime as dt
-import gzip
 import hashlib
 import http.client
 import json
@@ -35,6 +33,8 @@ except ModuleNotFoundError:  # Direct invocation outside the repository root.
     import benchmark_io
     import benchmark_memory
 
+utc_now = benchmark_io.utc_now
+write_gzip = benchmark_io.write_gzip
 read_json = benchmark_io.read_json
 atomic_json = benchmark_io.atomic_json
 append_jsonl = benchmark_io.append_jsonl
@@ -62,26 +62,9 @@ class Interrupted(SuiteError):
     pass
 
 
-def utc_now() -> str:
-    return dt.datetime.now(dt.timezone.utc).isoformat()
-
-
 def stable_hash(value: Any) -> str:
     payload = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
     return hashlib.sha256(payload).hexdigest()
-
-
-def write_gzip(path: Path, text: str) -> dict[str, Any]:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    payload = text.encode()
-    with gzip.open(path, "wb", compresslevel=6) as handle:
-        handle.write(payload)
-    return {
-        "path": str(path),
-        "sha256": hashlib.sha256(payload).hexdigest(),
-        "bytes": len(payload),
-        "compressed_bytes": path.stat().st_size,
-    }
 
 
 def parse_swap_gib() -> float | None:

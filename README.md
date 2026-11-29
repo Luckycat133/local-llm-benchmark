@@ -8,6 +8,7 @@
 - 查看数据总入口：[`DATA_INDEX_CN.md`](DATA_INDEX_CN.md)
 - 长 KV 分块注意力优化适用于半精度输入。float32 使用 MLX 原生运算，以保持与参考路径相同的数值结果。
 - 要严格核验历史多模态样本，可把 `LOCAL_LLM_MULTIMODAL_FIXTURE_ROOT` 指向含原始 `manifest.json` 和 `media/` 的目录，再运行 `tests/test_quantization_multimodal_preflight.py`。设置该变量后，缺失视频也会报错。
+- 上下文分配测试中断后，用原 run-id 和 `--resume` 继续。粗测和细测均按已保存的成功或失败结果选择下一个候选值。
 - 查看版本变更记录：[`CHANGELOG.md`](CHANGELOG.md)
 - 查看 Qwen3.8 互动数据看板（20 组 ECharts 图表 + 7 个前端原型）：[`artifacts/qwen38-dashboard/index.html`](artifacts/qwen38-dashboard/index.html)
 - 查看 Qwen3.8 视频策划与讲解逐字稿：[`artifacts/Qwen3.8完整视频策划与讲解逐字稿.md`](artifacts/Qwen3.8完整视频策划与讲解逐字稿.md)

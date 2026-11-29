@@ -7,6 +7,10 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ## [Unreleased]
 
+## [0.4.6] - 2026-11-29
+
+- Resuming allocation refinement now uses the recorded result of each completed probe to choose the next context size.
+
 ## [0.4.5] - 2026-11-29
 
 - Concurrent runner state writes now publish complete JSON from separate staging paths. A failed serialization preserves the last completed state.

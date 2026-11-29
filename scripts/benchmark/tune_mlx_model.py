@@ -327,7 +327,7 @@ def _start_managed_server(
     raise TimeoutError(f"managed server on {base_url} failed readiness")
 
 
-def _stop_managed_server(proc: subprocess.Popen[Any] | None) -> None:
+def stop_process_group(proc: subprocess.Popen[Any] | None) -> None:
     if proc is None or proc.poll() is not None:
         return
     try:
@@ -623,7 +623,7 @@ def _tune_managed_server_profile(
                 **_draft_summary(rows),
             })
         finally:
-            _stop_managed_server(proc)
+            stop_process_group(proc)
             time.sleep(2.0)
 
     valid_mtp = [m for m in mtp_results if m["avg_decode_tok_s"] is not None]
@@ -657,7 +657,7 @@ def _tune_managed_server_profile(
                 rows.append(_qualitative_row(req, tm))
             sampler_results.append(_sampler_summary(sp, rows))
     finally:
-        _stop_managed_server(proc)
+        stop_process_group(proc)
         time.sleep(2.0)
 
     best_sampler = pick_best_sampler(sampler_results)
@@ -709,7 +709,7 @@ def _tune_managed_server_profile(
                 "warm_ttft_seconds": warm["ttft_seconds"],
             }
         finally:
-            _stop_managed_server(proc)
+            stop_process_group(proc)
             time.sleep(2.0)
 
     resolved_model = resolve_template_str(str(profile["model"]), env_defaults)

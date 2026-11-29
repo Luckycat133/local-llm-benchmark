@@ -11,7 +11,6 @@ import argparse
 import contextlib
 import dataclasses
 import datetime as dt
-import gzip
 import hashlib
 import http.client
 import json
@@ -26,7 +25,7 @@ import threading
 import time
 import traceback
 from pathlib import Path
-from typing import Any, Callable, Iterable
+from typing import Any, Callable
 
 try:
     from scripts.benchmark import benchmark_io, benchmark_memory
@@ -34,6 +33,9 @@ except ModuleNotFoundError:  # Direct invocation outside the repository root.
     import benchmark_io
     import benchmark_memory
 
+utc_now = benchmark_io.utc_now
+write_gzip = benchmark_io.write_gzip
+iter_jsonl = benchmark_io.read_jsonl
 read_json = benchmark_io.read_json
 atomic_json = benchmark_io.atomic_json
 append_jsonl = benchmark_io.append_jsonl
@@ -111,10 +113,6 @@ class TeeWriter:
         return any(getattr(stream, "isatty", lambda: False)() for stream in self.streams)
 
 
-def utc_now() -> str:
-    return dt.datetime.now(dt.timezone.utc).isoformat()
-
-
 def local_run_id() -> str:
     return dt.datetime.now().astimezone().strftime("%Y%m%d-%H%M%S")
 
@@ -126,19 +124,6 @@ def sha256_bytes(value: bytes) -> str:
 def stable_hash(value: Any) -> str:
     payload = json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
     return sha256_bytes(payload)
-
-
-def write_gzip(path: Path, text: str) -> dict[str, Any]:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    payload = text.encode("utf-8")
-    with gzip.open(path, "wb", compresslevel=6) as handle:
-        handle.write(payload)
-    return {
-        "path": str(path),
-        "sha256": sha256_bytes(payload),
-        "bytes": len(payload),
-        "compressed_bytes": path.stat().st_size,
-    }
 
 
 def parse_swap_gib() -> float | None:
@@ -255,6 +240,16 @@ class OllamaClient:
         chunk_count = 0
         window_started = started
         window_chunks = 0
+
+        def record_window(now: float) -> None:
+            duration = now - window_started
+            windows.append({
+                "chunk_start": chunk_count - window_chunks,
+                "chunk_end": chunk_count,
+                "seconds": duration,
+                "chunks_per_second": window_chunks / max(duration, 1e-9),
+            })
+
         self._set_current(connection)
         try:
             connection.request(
@@ -291,15 +286,7 @@ class OllamaClient:
                 if on_chunk is not None:
                     on_chunk(event, now - started)
                 if window_chunks >= 256:
-                    windows.append(
-                        {
-                            "chunk_start": chunk_count - window_chunks,
-                            "chunk_end": chunk_count,
-                            "seconds": now - window_started,
-                            "chunks_per_second": window_chunks
-                            / max(now - window_started, 1e-9),
-                        }
-                    )
+                    record_window(now)
                     window_chunks = 0
                     window_started = now
                 if event.get("done"):
@@ -307,15 +294,7 @@ class OllamaClient:
                     break
             if window_chunks:
                 now = time.monotonic()
-                windows.append(
-                    {
-                        "chunk_start": chunk_count - window_chunks,
-                        "chunk_end": chunk_count,
-                        "seconds": now - window_started,
-                        "chunks_per_second": window_chunks
-                        / max(now - window_started, 1e-9),
-                    }
-                )
+                record_window(now)
             if not final.get("done"):
                 raise BenchmarkError("Ollama stream ended without a terminal done event")
             final["client_wall_seconds"] = time.monotonic() - started
@@ -452,18 +431,6 @@ class ResourceMonitor:
 
 def safe_name(value: str) -> str:
     return re.sub(r"[^A-Za-z0-9_.-]+", "_", value)
-
-
-def iter_jsonl(path: Path) -> Iterable[dict[str, Any]]:
-    if not path.exists():
-        return []
-    rows: list[dict[str, Any]] = []
-    with path.open(encoding="utf-8") as handle:
-        for line in handle:
-            if line.strip():
-                with contextlib.suppress(json.JSONDecodeError):
-                    rows.append(json.loads(line))
-    return rows
 
 
 def terminal_case_ids(path: Path, retry_failed: bool = False) -> set[str]:
@@ -801,6 +768,23 @@ class BenchmarkRunner:
 
                 self._case("baseline", case_id, {"output_cap": cap}, action)
 
+    def _allocation_case(
+        self, case_id: str, value: int, **parameters: int
+    ) -> dict[str, Any] | None:
+        def action(monitor: ResourceMonitor) -> dict[str, Any]:
+            self.unload()
+            result = self.generate(case_id, ".", value, 1, False, monitor)
+            observed = self.allocated_context()
+            result["observed_num_ctx"] = observed
+            if observed != value:
+                raise BenchmarkError(
+                    f"requested num_ctx={value}, Ollama reports {observed}"
+                )
+            return result
+
+        row = self._case("allocation", case_id, {"requested_num_ctx": value, **parameters}, action)
+        return find_case(self.paths.results, case_id) if row is None else row
+
     def phase_allocation(self) -> None:
         candidates = [32768] if self.smoke else list(self.config["allocation_candidates"])
         successes: list[int] = []
@@ -808,21 +792,7 @@ class BenchmarkRunner:
         for value in candidates:
             case_id = f"allocation-{value}"
 
-            def action(monitor: ResourceMonitor, value: int = value, case_id: str = case_id) -> dict[str, Any]:
-                self.unload()
-                result = self.generate(case_id, ".", value, 1, False, monitor)
-                observed = self.allocated_context()
-                result["observed_num_ctx"] = observed
-                if observed != value:
-                    raise BenchmarkError(
-                        f"requested num_ctx={value}, Ollama reports {observed}"
-                    )
-                return result
-
-            row = self._case("allocation", case_id, {"requested_num_ctx": value}, action)
-            if row is None:
-                existing = find_case(self.paths.results, case_id)
-                row = existing
+            row = self._allocation_case(case_id, value)
             if row and row.get("status") == "success":
                 successes.append(value)
             else:
@@ -842,20 +812,7 @@ class BenchmarkRunner:
                     value = max(low + step, min(high - step, value))
                     case_id = f"allocation-refine-{value}"
 
-                    def action(monitor: ResourceMonitor, value: int = value, case_id: str = case_id) -> dict[str, Any]:
-                        self.unload()
-                        result = self.generate(case_id, ".", value, 1, False, monitor)
-                        observed = self.allocated_context()
-                        result["observed_num_ctx"] = observed
-                        if observed != value:
-                            raise BenchmarkError(
-                                f"requested num_ctx={value}, Ollama reports {observed}"
-                            )
-                        return result
-
-                    row = self._case(
-                        "allocation", case_id, {"requested_num_ctx": value, "refine_step": step}, action
-                    )
+                    row = self._allocation_case(case_id, value, refine_step=step)
                     if row and row.get("status") == "success":
                         low = value
                     else:

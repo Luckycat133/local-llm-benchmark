@@ -26,11 +26,13 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from speedbench import append_jsonl as _append_event
 from tune_mlx_model import (  # noqa: E402
     DEFAULT_PROFILES_PATH,
     build_runtime_path,
     load_profiles_registry,
     resolve_template_str,
+    stop_process_group,
 )
 
 TZ = ZoneInfo("Asia/Shanghai")
@@ -50,13 +52,6 @@ def _now() -> dt.datetime:
 
 def _uid_domain() -> str:
     return f"gui/{os.getuid()}"
-
-
-def _append_event(path: Path, payload: dict[str, Any]) -> None:
-    with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(payload, ensure_ascii=False) + "\n")
-        handle.flush()
-        os.fsync(handle.fileno())
 
 
 def _write_state(path: Path, payload: dict[str, Any]) -> None:
@@ -136,23 +131,6 @@ def resume_darkbloom(events_path: Path) -> None:
     )
 
 
-def _terminate_pgrp(proc: subprocess.Popen[Any] | None) -> None:
-    if proc is None or proc.poll() is not None:
-        return
-    try:
-        os.killpg(proc.pid, signal.SIGTERM)
-    except ProcessLookupError:
-        return
-    try:
-        proc.wait(timeout=15)
-    except subprocess.TimeoutExpired:
-        try:
-            os.killpg(proc.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        proc.wait(timeout=10)
-
-
 def _unload_ollama(model: str) -> None:
     _run_cmd(["ollama", "stop", model], timeout=30.0)
 
@@ -196,7 +174,7 @@ def _run_bounded_command(
             if deadline is not None and _now() >= deadline:
                 handle.write(f"\n=== DEADLINE REACHED ({deadline.isoformat()}), STOPPING CHILD ===\n")
                 handle.flush()
-                _terminate_pgrp(proc)
+                stop_process_group(proc)
                 return proc.returncode, True
             sleep_s = 2.0 if deadline is None else min(2.0, max(0.2, (deadline - _now()).total_seconds()))
             time.sleep(sleep_s)
@@ -451,7 +429,7 @@ def _run_stage_for_profile(
     finally:
         if backend == "ollama":
             _unload_ollama(resolved_model)
-        _terminate_pgrp(managed_proc)
+        stop_process_group(managed_proc)
         if srv_log is not None:
             srv_log.close()
     return False

@@ -11,26 +11,14 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
+try:
+    from scripts.benchmark.benchmark_io import read_json, read_jsonl as rows
+except ModuleNotFoundError:  # Direct script invocation.
+    from benchmark_io import read_json, read_jsonl as rows
+
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 RUNS = ROOT / "runs"
-
-
-def read_json(path: Path) -> Any:
-    with path.open(encoding="utf-8") as handle:
-        return json.load(handle)
-
-
-def rows(path: Path) -> list[dict[str, Any]]:
-    values: list[dict[str, Any]] = []
-    if not path.exists():
-        return values
-    with path.open(encoding="utf-8") as handle:
-        for line in handle:
-            if line.strip():
-                with contextlib.suppress(json.JSONDecodeError):
-                    values.append(json.loads(line))
-    return values
 
 
 def choose_run(run_id: str | None) -> Path:

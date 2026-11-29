@@ -42,6 +42,8 @@ except ModuleNotFoundError:  # Direct invocation outside the repository root.
     import benchmark_io
     import benchmark_memory
 
+utc_now = benchmark_io.utc_now
+write_gzip = benchmark_io.write_gzip
 read_json = benchmark_io.read_json
 atomic_json = benchmark_io.atomic_json
 append_jsonl = benchmark_io.append_jsonl
@@ -92,27 +94,12 @@ class Interrupted(SuiteError):
     pass
 
 
-def utc_now() -> str:
-    return dt.datetime.now(dt.timezone.utc).isoformat()
-
-
 def local_run_id() -> str:
     return dt.datetime.now().astimezone().strftime("qwen38-yarn-%Y%m%d-%H%M%S")
 
 
 def iter_jsonl(path: Path) -> Iterable[dict[str, Any]]:
-    if not path.exists():
-        return []
-    rows: list[dict[str, Any]] = []
-    with path.open(encoding="utf-8") as handle:
-        for line in handle:
-            if not line.strip():
-                continue
-            with contextlib.suppress(json.JSONDecodeError):
-                value = json.loads(line)
-                if isinstance(value, dict):
-                    rows.append(value)
-    return rows
+    return [row for row in benchmark_io.iter_json_lines(path) if isinstance(row, dict)]
 
 
 def stable_hash(value: Any) -> str:
@@ -122,19 +109,6 @@ def stable_hash(value: Any) -> str:
 
 def sha256_text(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
-
-
-def write_gzip(path: Path, text: str) -> dict[str, Any]:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    payload = text.encode("utf-8")
-    with gzip.open(path, "wb", compresslevel=6) as handle:
-        handle.write(payload)
-    return {
-        "path": str(path),
-        "sha256": hashlib.sha256(payload).hexdigest(),
-        "bytes": len(payload),
-        "compressed_bytes": path.stat().st_size,
-    }
 
 
 def read_gzip(path: Path) -> str:
@@ -1311,6 +1285,17 @@ class SuiteRunner:
                 f"{self.config['output_cap']}"
             )
 
+        case_metadata = {
+            "case_id": case_id,
+            "profile": profile_name,
+            "profile_label": profile["label"],
+            "context_size": profile["context_size"],
+            "rope_scaling": profile["rope_scaling"],
+            "rope_factor": profile["rope_factor"],
+            "target_prompt_tokens": target,
+            "planned_prompt_tokens": actual_planned,
+            "output_cap": self.config["output_cap"],
+        }
         start_epoch = time.time()
         append_jsonl(
             self.results_path,
@@ -1318,15 +1303,7 @@ class SuiteRunner:
                 "event": "case_start",
                 "timestamp": utc_now(),
                 "started_epoch": start_epoch,
-                "case_id": case_id,
-                "profile": profile_name,
-                "profile_label": profile["label"],
-                "context_size": profile["context_size"],
-                "rope_scaling": profile["rope_scaling"],
-                "rope_factor": profile["rope_factor"],
-                "target_prompt_tokens": target,
-                "planned_prompt_tokens": actual_planned,
-                "output_cap": self.config["output_cap"],
+                **case_metadata,
                 "prompt_sha256": prompt_meta["sha256"],
             },
         )
@@ -1407,15 +1384,7 @@ class SuiteRunner:
                 "timestamp": utc_now(),
                 "started_epoch": start_epoch,
                 "ended_epoch": end_epoch,
-                "case_id": case_id,
-                "profile": profile_name,
-                "profile_label": profile["label"],
-                "context_size": profile["context_size"],
-                "rope_scaling": profile["rope_scaling"],
-                "rope_factor": profile["rope_factor"],
-                "target_prompt_tokens": target,
-                "planned_prompt_tokens": actual_planned,
-                "output_cap": self.config["output_cap"],
+                **case_metadata,
                 "status": status,
                 "resources": resources,
                 **result,

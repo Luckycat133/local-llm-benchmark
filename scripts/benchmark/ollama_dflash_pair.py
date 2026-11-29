@@ -162,6 +162,13 @@ def resource_snapshot(pid):
     return result
 
 
+def record_stream(response, raw):
+    for line in response:
+        raw.write(line)
+        raw.flush()
+        yield line
+
+
 def parse_stream(lines, started, clock=time.monotonic):
     content, tokens, terminal, first = [], [], None, None
     for raw in lines:
@@ -519,12 +526,7 @@ def run(args):
     try:
         req = urllib.request.Request(args.base_url + "/completion", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=None) as response, (run_dir / "raw" / (arm + ".sse")).open("xb") as raw:
-            def lines():
-                for line in response:
-                    raw.write(line)
-                    raw.flush()
-                    yield line
-            output, tokens, terminal, ttft = parse_stream(lines(), started)
+            output, tokens, terminal, ttft = parse_stream(record_stream(response, raw), started)
         row = {"event": "independently_scored", "arm": arm, "time": now(), "terminal": True,
                "wall_seconds": time.monotonic()-started, "ttft_seconds": ttft,
                "score": score_output(output, args.expected_file.read_text()),

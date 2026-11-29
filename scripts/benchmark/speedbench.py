@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import datetime as dt
 import hashlib
 import json
 import math
@@ -31,6 +30,11 @@ import urllib.request
 from collections import deque
 from pathlib import Path
 from typing import Any
+
+try:
+    from scripts.benchmark.benchmark_io import utc_now
+except ModuleNotFoundError:  # Direct script invocation.
+    from benchmark_io import utc_now
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL_DATA_DIR = ROOT / "data" / "speed-bench"
@@ -62,10 +66,6 @@ SPEC_LOG_RE = re.compile(
     r"iterations=(\d+)\s+drafted=(\d+)\s+accepted=(\d+)\s+"
     r"acceptance=([0-9.]+)\s+avg_draft=([0-9.]+)\s+max_draft=(\d+)\s+avg_accepted=([0-9.]+)"
 )
-
-
-def utc_now() -> str:
-    return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
 def atomic_write_json(path: Path, payload: Any) -> None:

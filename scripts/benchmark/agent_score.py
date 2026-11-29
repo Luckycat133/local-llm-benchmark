@@ -11,14 +11,15 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+try:
+    from scripts.benchmark.benchmark_io import utc_now
+except ModuleNotFoundError:  # Direct script invocation.
+    from benchmark_io import utc_now
+
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 RUNS = ROOT / "runs"
 FIXTURE = ROOT / "fixtures" / "codebase"
-
-
-def utc_now() -> str:
-    return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
 def choose_run(run_id: str | None) -> Path:

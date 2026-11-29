@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from benchmark_io import has_case_event
 from benchmark import (
     BenchmarkError,
     BenchmarkRunner,
@@ -81,16 +82,7 @@ def question(canary: str, unlimited: bool) -> str:
 
 
 def first_chunk_seen(results: Path, case_id: str) -> bool:
-    if not results.exists():
-        return False
-    for line in results.read_text(encoding="utf-8").splitlines():
-        try:
-            row = json.loads(line)
-        except json.JSONDecodeError:
-            continue
-        if row.get("event") == "warm_first_chunk" and row.get("case_id") == case_id:
-            return True
-    return False
+    return has_case_event(results, case_id, "warm_first_chunk")
 
 
 def rebuild_bracket(results: Path) -> tuple[int, int]:

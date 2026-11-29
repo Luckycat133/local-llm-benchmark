@@ -17,6 +17,11 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+try:
+    from scripts.benchmark.benchmark_io import read_json, utc_now
+except ModuleNotFoundError:  # Direct script invocation.
+    from benchmark_io import read_json, utc_now
+
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTROL = ROOT / "runs" / "_qwen38-mlx-yarn"
@@ -32,15 +37,6 @@ STAGES = [
     ("yarn2", ROOT / "configs" / "qwen38_mlx_yarn2_decay.json", "qwen38-mlx-8bit-yarn2-decay-20260906", 9 * 1800),
     ("yarn4", ROOT / "configs" / "qwen38_mlx_yarn4_1m.json", "qwen38-mlx-8bit-yarn4-1m-20260906", 8 * 3600),
 ]
-
-
-def utc_now() -> str:
-    return dt.datetime.now(dt.timezone.utc).isoformat()
-
-
-def read_json(path: Path) -> dict[str, Any]:
-    with path.open(encoding="utf-8") as handle:
-        return json.load(handle)
 
 
 def daylight_window(now: dt.datetime, required_seconds: int) -> dict[str, Any]:

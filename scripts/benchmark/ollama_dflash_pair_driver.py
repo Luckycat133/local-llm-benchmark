@@ -154,12 +154,7 @@ def warmup(args, run_dir, server, identity, arm):
     started = time.monotonic()
     req = urllib.request.Request(hargs.base_url + "/completion", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=None) as response, prefix.with_suffix(".sse").open("xb") as raw:
-        def lines():
-            for line in response:
-                raw.write(line)
-                raw.flush()
-                yield line
-        content, tokens, terminal, ttft = pair.parse_stream(lines(), started)
+        content, tokens, terminal, ttft = pair.parse_stream(pair.record_stream(response, raw), started)
     measured = pair.metrics(terminal)
     passed = content.strip() == "WARMUP_READY" and terminal.get("stop_type") in ("eos", "word") and measured["cached_tokens"] == 0
     result = {"scope": "64-token-cap startup sanity only, excluded from paired results", "passed": passed,
