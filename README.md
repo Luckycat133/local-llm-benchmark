@@ -41,6 +41,27 @@ local-llm-benchmark/
 └── legacy/                   # 早期探索脚本与历史数据
 ```
 
+## 当前依赖环境（0.4.7）
+
+完整 VLM/报表环境使用 Apple Silicon、macOS 26 与 Python 3.12+；当前已锁定的 NumPy 2.5.3、SciPy 1.18.1 已要求 Python 3.12。使用独立虚拟环境安装：
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip check
+```
+
+`requirements-security.txt` 集中维护两个环境共用的安全修复版本。VLM 0.6.8 需要 Transformers >=5.14，OptiQ 0.5.19 需要 <5.13，不能装入同一环境。OptiQ 的独立离线测试环境按 CI 的约束安装：
+
+```sh
+python3.12 -m venv .venv-optiq
+.venv-optiq/bin/python -m pip install -c requirements-security.txt \
+  'pytest==9.2.0' 'mlx==0.32.2' 'mlx-lm==0.31.3' 'mlx-optiq==0.5.19'
+.venv-optiq/bin/python -m pip check
+```
+
+上述命令只安装软件依赖，不下载模型或恢复实验。历史 `runs/`、`artifacts/`、`frontend-comparison/` 和复现目录内的环境记录保持原值；安全更新不能反写历史成绩或用重生成的视频替换缺失原件。
+
 ## 运行原则
 
 1. 先执行 `python3 scripts/benchmark/benchmark.py doctor`，确认模型、服务和磁盘状态。

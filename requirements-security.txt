@@ -1,0 +1,6 @@
+# Shared security pins for the separately installed VLM and OptiQ environments.
+anyio==4.14.2
+certifi==2026.10.18
+filelock==4.2.1
+pillow==13.0.0
+urllib3==2.8.0

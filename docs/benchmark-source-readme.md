@@ -18,7 +18,7 @@
 ## 环境
 
 - macOS
-- Python 3.9 或更高版本
+- 当前完整依赖环境：Python 3.12 或更高版本（NumPy 2.5.3 与 SciPy 1.18.1 的既有要求）；独立 VLM/OptiQ 安装方式见[项目 README](../README.md#当前依赖环境047)。
 - Ollama 运行在 `127.0.0.1:11434`
 - 默认模型：`deepseek-v4-flash:q8`
 

@@ -7,6 +7,13 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ## [Unreleased]
 
+## [0.4.7] - 2026-11-29
+
+- Update the maintained environments' AnyIO, certifi, filelock, Pillow and urllib3 security pins through one shared requirements file.
+- Resolve the existing Click/Hugging Face Hub constraint conflict so the complete current VLM requirements can be installed together.
+- Verify the complete VLM dependency set in CI, keep OptiQ in its separate environment, and check dependency consistency in both jobs.
+- Document Python 3.12+ for the current full dependency set, as already required by its NumPy and SciPy pins. Historical evidence and reproduction requirements remain unchanged.
+
 ## [0.4.6] - 2026-11-29
 
 - Resuming allocation refinement now uses the recorded result of each completed probe to choose the next context size.
