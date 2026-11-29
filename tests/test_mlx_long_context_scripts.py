@@ -101,7 +101,7 @@ class MLXLongContextScriptTests(unittest.TestCase):
                 self.runner.stop(run_id)
             self.assertIsNone(sleeper.poll())
 
-    def test_planned_matrices_and_profiles(self):
+    def test_planned_matrices(self):
         expected = {
             "configs/qwen38_mlx_8bit_four_point.json": [
                 1024,
@@ -119,16 +119,38 @@ class MLXLongContextScriptTests(unittest.TestCase):
             rows = self.runner.expanded_cases(config)
             self.assertEqual([row["target_prompt_tokens"] for row in rows], targets)
 
-        for name, maximum, factor in (
-            ("yarn2", 524288, 2.0),
-            ("yarn4", 1048576, 4.0),
-        ):
-            profile = ROOT / "runs/_qwen38-mlx-yarn/profiles" / name
-            config = json.loads((profile / "config.json").read_text())["text_config"]
-            self.assertEqual(config["max_position_embeddings"], maximum)
-            self.assertEqual(config["rope_parameters"]["type"], "yarn")
-            self.assertEqual(config["rope_parameters"]["factor"], factor)
-            self.assertTrue((profile / "model.safetensors.index.json").is_symlink())
+    def test_builds_yarn_profiles_from_existing_shards(self):
+        builder = load_module("yarn_profiles", "scripts/benchmark/prepare_mlx_yarn_profiles.py")
+        with tempfile.TemporaryDirectory() as raw:
+            source = Path(raw) / "model"
+            source.mkdir()
+            builder.SOURCE = source
+            builder.PROFILE_ROOT = Path(raw) / "profiles"
+            base = {"text_config": {"max_position_embeddings": 262144, "rope_parameters": {"rope_theta": 12345}}}
+            tokenizer = {"model_max_length": 262144}
+            (source / "config.json").write_text(json.dumps(base))
+            (source / "tokenizer_config.json").write_text(json.dumps(tokenizer))
+            shards = {"layer.a": "part-1.safetensors", "layer.b": "part-2.safetensors"}
+            index_name = "model.safetensors.index.json"
+            (source / index_name).write_text(json.dumps({"weight_map": shards}))
+            for name in shards.values():
+                (source / name).write_bytes(b"synthetic shard")
+
+            for name, maximum, factor in (("yarn2", 524288, 2.0), ("yarn4", 1048576, 4.0)):
+                with self.subTest(profile=name):
+                    profile = builder.build(name, factor, maximum)
+                    text = json.loads((profile / "config.json").read_text())["text_config"]
+                    self.assertEqual(text["max_position_embeddings"], maximum)
+                    self.assertEqual(text["rope_parameters"]["type"], "yarn")
+                    self.assertEqual(text["rope_parameters"]["factor"], factor)
+                    self.assertEqual(text["rope_parameters"]["rope_theta"], 12345)
+                    self.assertEqual(json.loads((profile / "tokenizer_config.json").read_text())["model_max_length"], maximum)
+                    for filename in (index_name, *shards.values()):
+                        link = profile / filename
+                        self.assertTrue(link.is_symlink(), filename)
+                        self.assertTrue(link.samefile(source / filename), filename)
+            self.assertEqual(json.loads((source / "config.json").read_text()), base)
+            self.assertEqual(json.loads((source / "tokenizer_config.json").read_text()), tokenizer)
 
     def test_queue_completes_stages_and_fails_closed(self):
         queue = load_module(

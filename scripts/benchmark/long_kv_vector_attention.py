@@ -1,4 +1,4 @@
-"""Long-KV Qwen full attention via MLX's existing short-query vector kernels.
+"""Long-KV Qwen attention via MLX short-query kernels for FP16 and BF16.
 
 No context truncation, KV mutation, precision conversion, or vision-tower patch.
 Runtime workaround, not an upstream recommended performance configuration.
@@ -20,6 +20,11 @@ def make_attention(original, threshold=61440, query_step=4):
         q_length, k_length = queries.shape[-2], keys.shape[-2]
         if k_length < q_length:
             raise ValueError('long KV attention requires K >= Q')
+        # On M5 Pro, MLX 0.32.2's float32 prefill and vector kernels differ
+        # by ~2e-3 on the same inputs. Keep native prefill semantics for
+        # float32, including mixed dtypes that MLX promotes to float32.
+        if mx.result_type(queries, keys, values) == mx.float32:
+            return original(queries, keys, values, cache=cache, scale=scale, mask=mask, sinks=sinks)
         group = queries.shape[-3] // keys.shape[-3]
         step = min(query_step, max(1, 32 // group))
         causal = isinstance(mask, str) and mask == 'causal'

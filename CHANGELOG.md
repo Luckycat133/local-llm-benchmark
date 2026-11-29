@@ -7,6 +7,11 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-11-29
+
+- Preserve MLX float32 attention results by dispatching those inputs to the native operator. The query-slicing optimization continues to apply to supported half-precision inputs.
+- Separate offline scoring and historical summaries from the benchmark runner. SPEED-Bench sampling now drops exhausted categories from the round-robin queue.
+
 ## [0.4.3] - 2026-11-28
 
 ### Added

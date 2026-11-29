@@ -28,6 +28,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import deque
 from pathlib import Path
 from typing import Any
 
@@ -122,15 +123,14 @@ def stratified_select(records: list[dict[str, Any]], limit: int | None) -> list[
         buckets.setdefault(str(row.get("category") or "default"), []).append(row)
     if len(buckets) <= 1:
         return list(records[:limit])
-    lists = list(buckets.values())
+    active = deque(iter(items) for items in buckets.values())
     selected: list[dict[str, Any]] = []
-    max_len = max(len(items) for items in lists)
-    for idx in range(max_len):
-        for items in lists:
-            if idx < len(items):
-                selected.append(items[idx])
-                if len(selected) == limit:
-                    return selected
+    while active and len(selected) < limit:
+        category = active.popleft()
+        record = next(category, None)
+        if record is not None:
+            selected.append(record)
+            active.append(category)
     return selected
 
 

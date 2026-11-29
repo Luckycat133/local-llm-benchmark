@@ -80,6 +80,7 @@ curl() {
 ROOT_DIR="${CROUTER_ROOT:-$(cd .. && pwd)/crouter}"
 . "$ROOT_DIR/providers/ollama.sh"
 _main_model=qwen3.8-27b
+if [ -n "${MODEL_SETUP:-}" ]; then "$MODEL_SETUP" "$_main_model"; fi
 eval "$PRE_START"
 [ "$BASE_URL" = http://127.0.0.1:11436 ]
 [ -z "$POST_STOP" ] || :
