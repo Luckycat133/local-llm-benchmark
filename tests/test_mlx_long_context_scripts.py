@@ -1,6 +1,8 @@
 import importlib.util
 import datetime as dt
 import json
+import signal
+from unittest.mock import patch
 import subprocess
 import tempfile
 import threading
@@ -156,7 +158,14 @@ class MLXLongContextScriptTests(unittest.TestCase):
         queue = load_module(
             f"mlx_queue_{id(self)}", "scripts/benchmark/mlx_yarn_queue.py"
         )
-        with tempfile.TemporaryDirectory() as raw:
+        class Daytime(dt.datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return cls(2026, 9, 7, 9, tzinfo=queue.LOCAL_TIMEZONE).astimezone(tz)
+
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            self.addCleanup(signal.signal, sig, signal.getsignal(sig))
+        with tempfile.TemporaryDirectory() as raw, patch.object(queue.dt, "datetime", Daytime):
             temp = Path(raw)
             queue.ROOT = temp
             queue.CONTROL = temp / "control"

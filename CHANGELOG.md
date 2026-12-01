@@ -7,6 +7,17 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ## [Unreleased]
 
+## [0.4.8] - 2026-12-02
+
+- Capture the Agent stream once and let its display renderer tail that evidence
+  independently. A stalled preview no longer blocks the Agent or truncates raw
+  output; after Agent completion, preview cleanup is bounded and preserves the
+  Agent exit status. Normal previews receive the full stream.
+- Make the synthetic queue integration test use a fixed daytime clock and restore
+  its signal handlers; overnight CI no longer waits for the real morning window.
+- Share the active/draining evidence-write path and close its selector and pipe.
+  No model task timeout, run-id, scoring input or historical evidence was changed.
+
 ## [0.4.7] - 2026-11-29
 
 - Update the maintained environments' AnyIO, certifi, filelock, Pillow and urllib3 security pins through one shared requirements file.

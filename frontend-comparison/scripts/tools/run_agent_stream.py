@@ -15,8 +15,52 @@ import selectors
 import signal
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
+
+
+class RendererPreview:
+    """Tail captured evidence separately, so preview backpressure cannot block it."""
+
+    def __init__(self, process: subprocess.Popen, stream_path: Path):
+        self.process = process
+        self.finished = threading.Event()
+        self.thread = threading.Thread(target=self._render, args=(stream_path,), daemon=True)
+        self.thread.start()
+
+    def _render(self, stream_path: Path) -> None:
+        try:
+            with stream_path.open("rb") as source:
+                while True:
+                    # Check completion before reading: the writer may append and
+                    # finish between an EOF read and the next event check.
+                    finished = self.finished.is_set()
+                    chunk = source.read(65536)
+                    if chunk:
+                        self.process.stdin.write(chunk)
+                        self.process.stdin.flush()
+                    elif finished:
+                        break
+                    else:
+                        self.finished.wait(0.025)
+        except (BrokenPipeError, OSError):
+            pass
+        finally:
+            try:
+                self.process.stdin.close()
+            except BrokenPipeError:
+                pass
+
+    def close(self) -> None:
+        self.finished.set()
+        self.thread.join(timeout=1)
+        if self.thread.is_alive():
+            print("renderer stalled; complete output remains in the raw stream", file=sys.stderr)
+            try:
+                self.process.terminate()
+            except ProcessLookupError:
+                pass
 
 
 def main() -> int:
@@ -55,6 +99,12 @@ def main() -> int:
     selector.register(agent.stdout, selectors.EVENT_READ)
     args.stream.parent.mkdir(parents=True, exist_ok=True)
     with args.stream.open("wb") as evidence:
+        preview = RendererPreview(renderer, args.stream)
+
+        def record(chunk: bytes) -> None:
+            evidence.write(chunk)
+            evidence.flush()
+
         while True:
             # Only bound cleanup after an explicit stop, never Agent task time.
             if stopping_at is not None and time.monotonic() - stopping_at > 8:
@@ -67,13 +117,7 @@ def main() -> int:
                 if not chunk:
                     selector.unregister(agent.stdout)
                     break
-                evidence.write(chunk)
-                evidence.flush()
-                try:
-                    renderer.stdin.write(chunk)
-                    renderer.stdin.flush()
-                except BrokenPipeError:
-                    pass
+                record(chunk)
             if agent.poll() is not None:
                 # Drain bytes already present, but never wait on stdout inherited
                 # by an orphaned tool process after the crouter parent has exited.
@@ -87,28 +131,26 @@ def main() -> int:
                         if not chunk:
                             selector.unregister(agent.stdout)
                             continue
-                        evidence.write(chunk)
-                        evidence.flush()
-                        try:
-                            renderer.stdin.write(chunk)
-                            renderer.stdin.flush()
-                        except BrokenPipeError:
-                            pass
+                        record(chunk)
                 break
 
     try:
         os.killpg(agent.pid, signal.SIGTERM)
     except ProcessLookupError:
         pass
-    try:
-        renderer.stdin.close()
-    except BrokenPipeError:
-        pass
+    selector.close()
+    agent.stdout.close()
+    preview.close()
     try:
         renderer.wait(timeout=5)
     except subprocess.TimeoutExpired:
         renderer.terminate()
-        renderer.wait(timeout=5)
+        try:
+            renderer.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            renderer.kill()
+            renderer.wait(timeout=5)
+    preview.thread.join(timeout=1)
     return 128 + stop_signal if stopping else int(agent.returncode or 0)
 
 

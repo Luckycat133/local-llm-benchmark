@@ -1,4 +1,5 @@
 import subprocess
+import signal
 import os
 import shlex
 import sys
@@ -93,3 +94,42 @@ class AgentStopTests(unittest.TestCase):
                 if process.poll() is None:
                     process.kill()
                     process.wait()
+
+
+class RendererBackpressureTests(unittest.TestCase):
+    def run_pipeline(self, renderer_body, timeout=8):
+        with tempfile.TemporaryDirectory() as directory:
+            run = Path(directory)
+            renderer = run / 'renderer.py'
+            renderer.write_text(renderer_body)
+            agent = run / 'agent.py'
+            agent.write_text('import os,sys\nfrom pathlib import Path\n'
+                             + 'Path(' + repr(str(run / 'agent.pid')) + ').write_text(str(os.getpid()))\n'
+                             + 'sys.stdout.buffer.write(b"x" * (2 * 1024 * 1024))\nsys.exit(7)\n')
+            command = [sys.executable, str(ROOT / 'frontend-comparison/scripts/tools/run_agent_stream.py'),
+                       '--stream', str(run / 'stream'), '--renderer', str(renderer), '--', sys.executable, str(agent)]
+            process = subprocess.Popen(command, start_new_session=True, stderr=subprocess.PIPE)
+            try:
+                _, errors = process.communicate(timeout=timeout)
+                self.assertEqual(process.returncode, 7, errors.decode())
+                self.assertEqual((run / 'stream').read_bytes(), b'x' * (2 * 1024 * 1024))
+                return errors.decode(), (run / 'rendered').read_bytes() if (run / 'rendered').exists() else None
+            finally:
+                if process.poll() is None:
+                    # Only the fixture-owned groups, whose IDs were created above.
+                    if (run / 'agent.pid').exists():
+                        try: os.killpg(int((run / 'agent.pid').read_text()), signal.SIGKILL)
+                        except ProcessLookupError: pass
+                    os.killpg(process.pid, signal.SIGKILL)
+                    process.communicate(timeout=5)
+
+    def test_stalled_renderer_cannot_block_evidence_or_agent_completion(self):
+        errors, _ = self.run_pipeline('import time\ntime.sleep(100)\n')
+        self.assertIn('renderer', errors)
+
+    def test_normal_renderer_receives_the_complete_stream(self):
+        errors, rendered = self.run_pipeline(
+            'import sys\nfrom pathlib import Path\n'
+            'Path(__file__).with_name("rendered").write_bytes(sys.stdin.buffer.read())\n')
+        self.assertEqual(errors, '')
+        self.assertEqual(rendered, b'x' * (2 * 1024 * 1024))
