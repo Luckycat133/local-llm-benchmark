@@ -26,6 +26,7 @@ class RendererPreview:
     def __init__(self, process: subprocess.Popen, stream_path: Path):
         self.process = process
         self.finished = threading.Event()
+        self.last_progress = time.monotonic()
         self.thread = threading.Thread(target=self._render, args=(stream_path,), daemon=True)
         self.thread.start()
 
@@ -40,6 +41,7 @@ class RendererPreview:
                     if chunk:
                         self.process.stdin.write(chunk)
                         self.process.stdin.flush()
+                        self.last_progress = time.monotonic()
                     elif finished:
                         break
                     else:
@@ -54,7 +56,12 @@ class RendererPreview:
 
     def close(self) -> None:
         self.finished.set()
-        self.thread.join(timeout=1)
+        deadline = time.monotonic() + 5
+        while self.thread.is_alive():
+            self.thread.join(timeout=0.1)
+            deadline = max(deadline, self.last_progress + 5)
+            if time.monotonic() >= deadline:
+                break
         if self.thread.is_alive():
             print("renderer stalled; complete output remains in the raw stream", file=sys.stderr)
             try:

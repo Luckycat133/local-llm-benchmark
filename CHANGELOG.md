@@ -7,6 +7,12 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ## [Unreleased]
 
+## [0.4.9] - 2026-12-02
+
+- Give preview startup and draining a five-second inactivity window, refreshed
+  after each successful write. Slow but progressing renderers are no longer
+  truncated by a fixed one-second completion deadline on CI runners.
+
 ## [0.4.8] - 2026-12-02
 
 - Capture the Agent stream once and let its display renderer tail that evidence

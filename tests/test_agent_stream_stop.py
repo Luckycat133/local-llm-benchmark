@@ -97,7 +97,7 @@ class AgentStopTests(unittest.TestCase):
 
 
 class RendererBackpressureTests(unittest.TestCase):
-    def run_pipeline(self, renderer_body, timeout=8):
+    def run_pipeline(self, renderer_body, timeout=15):
         with tempfile.TemporaryDirectory() as directory:
             run = Path(directory)
             renderer = run / 'renderer.py'
@@ -130,6 +130,14 @@ class RendererBackpressureTests(unittest.TestCase):
     def test_normal_renderer_receives_the_complete_stream(self):
         errors, rendered = self.run_pipeline(
             'import sys\nfrom pathlib import Path\n'
+            'Path(__file__).with_name("rendered").write_bytes(sys.stdin.buffer.read())\n')
+        self.assertEqual(errors, '')
+        self.assertEqual(rendered, b'x' * (2 * 1024 * 1024))
+
+    def test_slow_starting_renderer_is_not_mistaken_for_a_stall(self):
+        errors, rendered = self.run_pipeline(
+            'import sys,time\nfrom pathlib import Path\n'
+            'time.sleep(2)\n'
             'Path(__file__).with_name("rendered").write_bytes(sys.stdin.buffer.read())\n')
         self.assertEqual(errors, '')
         self.assertEqual(rendered, b'x' * (2 * 1024 * 1024))

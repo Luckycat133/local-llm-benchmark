@@ -72,3 +72,5 @@ python3.12 -m venv .venv-optiq
 5. 当前数据入口与硬件分立说明以 [`DATA_INDEX_CN.md`](DATA_INDEX_CN.md) 为准。
 
 在仓库根目录运行 `python -m pytest` 验证维护中的评测工具。crouter 集成测试默认查找同级的 `crouter/`，独立工作树可用 `CROUTER_ROOT` 指向其检出路径。历史 run 和评分夹具中的测试由各自的复现流程调用。
+
+预览渲染在 Agent 结束后按连续 5 秒无写入进展判断卡死；仍在读取的慢速预览可以继续排空，原始流始终单独保存。
