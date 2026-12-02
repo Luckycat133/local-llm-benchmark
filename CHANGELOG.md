@@ -7,6 +7,10 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ## [Unreleased]
 
+## [0.4.10] - 2026-12-02
+
+- Validate the raw evidence output before starting an Agent. Unify process/pipe/signal cleanup for normal exit, renderer startup failure and disk-write failure; reap owned child processes without imposing an Agent task deadline.
+
 ## [0.4.9] - 2026-12-02
 
 - Give preview startup and draining a five-second inactivity window, refreshed

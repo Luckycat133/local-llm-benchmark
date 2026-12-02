@@ -80,11 +80,11 @@ def main() -> int:
     if not command:
         parser.error("missing command after --")
 
-    agent = subprocess.Popen(command, stdout=subprocess.PIPE, start_new_session=True)
-    assert agent.stdout is not None
-    renderer = subprocess.Popen([sys.executable, str(args.renderer)], stdin=subprocess.PIPE)
-    assert renderer.stdin is not None
-
+    agent = None
+    renderer = None
+    preview = None
+    selector = selectors.DefaultSelector()
+    previous_handlers = {}
     stopping = False
     stopping_at = None
     stop_signal = signal.SIGTERM
@@ -99,65 +99,89 @@ def main() -> int:
         except ProcessLookupError:
             pass
 
-    signal.signal(signal.SIGINT, forward_signal)
-    signal.signal(signal.SIGTERM, forward_signal)
+    try:
+        # Evidence must be writable before any Agent work is started.
+        args.stream.parent.mkdir(parents=True, exist_ok=True)
+        with args.stream.open("wb") as evidence:
+            agent = subprocess.Popen(command, stdout=subprocess.PIPE, start_new_session=True)
+            assert agent.stdout is not None
+            for signum in (signal.SIGINT, signal.SIGTERM):
+                previous_handlers[signum] = signal.signal(signum, forward_signal)
+            renderer = subprocess.Popen([sys.executable, str(args.renderer)], stdin=subprocess.PIPE)
+            assert renderer.stdin is not None
+            selector.register(agent.stdout, selectors.EVENT_READ)
+            preview = RendererPreview(renderer, args.stream)
 
-    selector = selectors.DefaultSelector()
-    selector.register(agent.stdout, selectors.EVENT_READ)
-    args.stream.parent.mkdir(parents=True, exist_ok=True)
-    with args.stream.open("wb") as evidence:
-        preview = RendererPreview(renderer, args.stream)
+            def record(chunk: bytes) -> None:
+                evidence.write(chunk)
+                evidence.flush()
 
-        def record(chunk: bytes) -> None:
-            evidence.write(chunk)
-            evidence.flush()
-
-        while True:
-            # Only bound cleanup after an explicit stop, never Agent task time.
-            if stopping_at is not None and time.monotonic() - stopping_at > 8:
-                try:
-                    os.killpg(agent.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-            for key, _ in selector.select(timeout=0.25):
-                chunk = os.read(key.fd, 65536)
-                if not chunk:
-                    selector.unregister(agent.stdout)
-                    break
-                record(chunk)
-            if agent.poll() is not None:
-                # Drain bytes already present, but never wait on stdout inherited
-                # by an orphaned tool process after the crouter parent has exited.
-                drain_until = time.monotonic() + 1.0
-                while selector.get_map() and time.monotonic() < drain_until:
-                    ready = selector.select(timeout=0.05)
-                    if not ready:
+            while True:
+                # Only bound cleanup after an explicit stop, never Agent task time.
+                if stopping_at is not None and time.monotonic() - stopping_at > 8:
+                    try:
+                        os.killpg(agent.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                for key, _ in selector.select(timeout=0.25):
+                    chunk = os.read(key.fd, 65536)
+                    if not chunk:
+                        selector.unregister(agent.stdout)
                         break
-                    for key, _ in ready:
-                        chunk = os.read(key.fd, 65536)
-                        if not chunk:
-                            selector.unregister(agent.stdout)
-                            continue
-                        record(chunk)
-                break
-
-    try:
-        os.killpg(agent.pid, signal.SIGTERM)
-    except ProcessLookupError:
-        pass
-    selector.close()
-    agent.stdout.close()
-    preview.close()
-    try:
-        renderer.wait(timeout=5)
-    except subprocess.TimeoutExpired:
-        renderer.terminate()
-        try:
-            renderer.wait(timeout=5)
-        except subprocess.TimeoutExpired:
-            renderer.kill()
-            renderer.wait(timeout=5)
-    preview.thread.join(timeout=1)
+                    record(chunk)
+                if agent.poll() is not None:
+                    # Drain bytes already present, but never wait on stdout inherited
+                    # by an orphaned tool process after the crouter parent has exited.
+                    drain_until = time.monotonic() + 1.0
+                    while selector.get_map() and time.monotonic() < drain_until:
+                        ready = selector.select(timeout=0.05)
+                        if not ready:
+                            break
+                        for key, _ in ready:
+                            chunk = os.read(key.fd, 65536)
+                            if not chunk:
+                                selector.unregister(agent.stdout)
+                                continue
+                            record(chunk)
+                    break
+    finally:
+        # This also owns partial startup and failed evidence writes. Never leave
+        # private Agent descendants running when the harness can no longer record.
+        if agent is not None:
+            try:
+                os.killpg(agent.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            try:
+                agent.wait(timeout=8)
+            except subprocess.TimeoutExpired:
+                pass
+            try:
+                os.killpg(agent.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            agent.wait()
+            if agent.stdout is not None:
+                agent.stdout.close()
+        selector.close()
+        if renderer is not None:
+            if preview is not None:
+                preview.close()
+            elif renderer.stdin is not None:
+                renderer.stdin.close()
+            try:
+                renderer.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                renderer.terminate()
+                try:
+                    renderer.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    renderer.kill()
+                    renderer.wait(timeout=5)
+            if preview is not None:
+                preview.thread.join(timeout=1)
+        for signum, handler in previous_handlers.items():
+            signal.signal(signum, handler)
     return 128 + stop_signal if stopping else int(agent.returncode or 0)
 
 

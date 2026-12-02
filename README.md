@@ -2,6 +2,8 @@
 
 这里集中保存 Apple Silicon 平台（Mac Studio / Mac mini）本地运行大模型（Qwen3.8-27B 与 DeepSeek-V4-Flash）及其多量化版本的评测代码、原始数据、整理后图表、前端 Agent 成品与项目级评测 skills。
 
+0.4.10 的 Agent 流采集先确认原始证据可写，初始化或写盘失败会回收本次子进程；正常任务仍不设总时限。
+
 ## 从哪里开始
 
 - 查看项目地图：[`PROJECT_MAP_CN.md`](PROJECT_MAP_CN.md)
