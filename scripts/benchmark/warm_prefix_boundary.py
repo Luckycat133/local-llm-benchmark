@@ -8,8 +8,30 @@ import json
 from pathlib import Path
 from typing import Any
 
-from benchmark_io import has_case_event
-from benchmark import (
+if __package__:
+    from .benchmark_io import atomic_text, has_case_event
+    from .benchmark import (
+        BenchmarkError,
+        BenchmarkRunner,
+        CONFIG_PATH,
+        ROOT,
+        ResourceMonitor,
+        append_jsonl,
+        atomic_json,
+        create_or_resume_run,
+        find_case,
+        generate_filler,
+        insert_at_positions,
+        long_output_prompt,
+        output_integrity,
+        read_json,
+        round_down,
+        score_aggregation,
+        utc_now,
+    )
+else:
+    from benchmark_io import atomic_text, has_case_event
+    from benchmark import (
     BenchmarkError,
     BenchmarkRunner,
     CONFIG_PATH,
@@ -133,7 +155,7 @@ def write_report(run: Path, state: dict[str, Any]) -> None:
 {json.dumps(state, ensure_ascii=False, indent=2)}
 ```
 """
-    (run / "WARM_PREFIX_BOUNDARY.md").write_text(text, encoding="utf-8")
+    atomic_text(run / "WARM_PREFIX_BOUNDARY.md", text)
 
 
 def main() -> int:

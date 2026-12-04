@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import signal
@@ -12,16 +13,30 @@ import time
 from pathlib import Path
 from typing import Any
 
-from benchmark import (
-    ROOT,
-    append_jsonl,
-    atomic_json,
-    memory_free_percent,
-    memory_pressure_level,
-    parse_swap_gib,
-    read_json,
-    utc_now,
-)
+if __package__:
+    from .benchmark_io import has_case_event
+    from .benchmark import (
+        ROOT,
+        append_jsonl,
+        atomic_json,
+        memory_free_percent,
+        memory_pressure_level,
+        parse_swap_gib,
+        read_json,
+        utc_now,
+    )
+else:
+    from benchmark_io import has_case_event
+    from benchmark import (
+        ROOT,
+        append_jsonl,
+        atomic_json,
+        memory_free_percent,
+        memory_pressure_level,
+        parse_swap_gib,
+        read_json,
+        utc_now,
+    )
 
 
 def process_exists(pid: int) -> bool:
@@ -30,32 +45,28 @@ def process_exists(pid: int) -> bool:
         return True
     except ProcessLookupError:
         return False
+    except PermissionError:
+        return True
 
 
 def event_exists(results: Path, event: str, case_id: str) -> bool:
-    if not results.exists():
-        return False
-    for line in results.read_text(encoding="utf-8").splitlines():
-        try:
-            row = json.loads(line)
-        except json.JSONDecodeError:
-            continue
-        if row.get("event") == event and row.get("case_id") == case_id:
-            return True
-    return False
+    return has_case_event(results, case_id, event)
 
 
 def stop_case(
     run: Path, pid: int, case_id: str, model: str, reason: str, sample: dict[str, Any]
 ) -> None:
     if process_exists(pid):
-        os.kill(pid, signal.SIGINT)
+        with contextlib.suppress(ProcessLookupError):
+            os.kill(pid, signal.SIGINT)
         deadline = time.monotonic() + 10
         while process_exists(pid) and time.monotonic() < deadline:
             time.sleep(0.25)
     if process_exists(pid):
-        os.kill(pid, signal.SIGSTOP)
-        os.kill(pid, signal.SIGKILL)
+        with contextlib.suppress(ProcessLookupError):
+            os.kill(pid, signal.SIGSTOP)
+        with contextlib.suppress(ProcessLookupError):
+            os.kill(pid, signal.SIGKILL)
     subprocess.run(["ollama", "stop", model], check=False, capture_output=True)
     now = utc_now()
     results = run / "results.jsonl"

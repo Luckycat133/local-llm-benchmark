@@ -7,6 +7,17 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ## [Unreleased]
 
+### Changed
+
+- Extracted shared benchmark runtime layers (`mlx_profile_runner.py`, `benchmark_telemetry.py`, `speedbench_backends.py`, `benchmark_prompts.py`), decomposed `benchmark.py` (`ollama_client.py`, `benchmark_phases_scaling.py`, `benchmark_phases_tasks.py`), `speedbench.py` (`speedbench_metrics.py`), `report.py` (`report_charts.py`), `yarn_context_eval.py` (`yarn_composite.py`, `yarn_llama_client.py`, `yarn_report.py`), DFlash evaluators/scorers (`dflash_common.py`), Matplotlib report builders (`scripts/report/chart_theme.py`), and the Qwen3.8 ECharts dashboard (`artifacts/qwen38-dashboard/chart-theme.js` + dynamic `app.js` bindings).
+- Unified mutable run state, CSV, and Markdown persistence onto `benchmark_io` staging-directory atomic writes (`os.fsync` + `os.replace`) across `speedbench.py`, `report.py`, `yarn_report.py`, `prepare_speedbench.py`, `quantization_speed_queue.py`, `quantization_agent_queue.py`, `input_memory_boundary.py`, `warm_prefix_boundary.py`, and DFlash harnesses.
+
+### Fixed
+
+- Added missing `os` import in `q4_optiq_server.py` (`LONG_KV_VECTOR_ATTENTION` check), fixed `speedbench.resource_snapshot()` argument bug with integer PID validation in `benchmark_memory.raw_resource_snapshot()`, and eliminated `yarn_context_eval.py self-test` temporary artifact pollution under `tests/`.
+- Fixed Qwen3.8 dashboard `chart-q8-speed` context-length sorting (`[8K, 16K, 32K, 64K]`) and replaced hardcoded diagnostic/MTP/hardware series arrays with live `window.QWEN_DATA` bindings.
+- Hardened `frontend_lock.py` (`EPERM` live-PID detection, empty/prefix session-ID boundary matching, `.locks/` and `runs/_queue/` session path resolution, inode verification), `ollama_dflash_pair_driver.OwnedServer` (`stdout` FD closure and blank `ps` argv tolerance), `quantization_speed_queue.py` (child process-group reaping on interrupt), Modelfile whitespace path quoting, and `ProcessLookupError` signal races in `boundary_guard.py` / `stop_after_case.py`.
+
 ## [0.4.10] - 2026-12-02
 
 - Validate the raw evidence output before starting an Agent. Unify process/pipe/signal cleanup for normal exit, renderer startup failure and disk-write failure; reap owned child processes without imposing an Agent task deadline.

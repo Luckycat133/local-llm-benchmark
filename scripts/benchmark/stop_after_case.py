@@ -12,7 +12,10 @@ import subprocess
 import time
 from pathlib import Path
 
-from benchmark import OllamaClient, append_jsonl, atomic_json, read_json, utc_now
+if __package__:
+    from .benchmark import OllamaClient, append_jsonl, atomic_json, read_json, utc_now
+else:
+    from benchmark import OllamaClient, append_jsonl, atomic_json, read_json, utc_now
 
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -82,9 +85,11 @@ def unload_model(config: dict) -> dict:
 def stop_benchmark(pid: int, run_id: str) -> None:
     command = process_command(pid)
     if command and run_id in command and "benchmark.py" in command:
-        os.kill(pid, signal.SIGSTOP)
+        with contextlib.suppress(ProcessLookupError):
+            os.kill(pid, signal.SIGSTOP)
         time.sleep(0.5)
-        os.kill(pid, signal.SIGKILL)
+        with contextlib.suppress(ProcessLookupError):
+            os.kill(pid, signal.SIGKILL)
     elif command:
         raise SystemExit(
             f"refusing to stop pid {pid}; unexpected command: {command}"

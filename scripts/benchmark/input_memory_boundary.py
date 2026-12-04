@@ -15,8 +15,30 @@ import json
 from pathlib import Path
 from typing import Any
 
-from benchmark_io import has_case_event
-from benchmark import (
+if __package__:
+    from .benchmark_io import atomic_text, has_case_event
+    from .benchmark import (
+        aggregation_question,
+        append_jsonl,
+        BenchmarkError,
+        BenchmarkRunner,
+        CONFIG_PATH,
+        ROOT,
+        ResourceMonitor,
+        create_or_resume_run,
+        find_case,
+        embed_aggregation_records,
+        generate_filler,
+        long_output_prompt,
+        output_integrity,
+        read_json,
+        round_down,
+        score_aggregation,
+        utc_now,
+    )
+else:
+    from benchmark_io import atomic_text, has_case_event
+    from benchmark import (
     aggregation_question,
     append_jsonl,
     BenchmarkError,
@@ -129,7 +151,7 @@ def write_boundary_report(paths: Any, boundary: dict[str, Any]) -> None:
 {json.dumps(boundary, ensure_ascii=False, indent=2)}
 ```
 """
-    (paths.root / "INPUT_MEMORY_BOUNDARY.md").write_text(text, encoding="utf-8")
+    atomic_text(paths.root / "INPUT_MEMORY_BOUNDARY.md", text)
 
 
 def boundary_midpoint(low: int, high: int, resolution: int) -> int:

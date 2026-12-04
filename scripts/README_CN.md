@@ -25,7 +25,14 @@ python3 scripts/report/update_qwen38_q8_manifest.py
 
 具体证据边界和校验命令见两个交付目录中的`数据与复现/复现说明.md`。旧互动页面的九个 Demo 和23页演示仍由本节上方原脚本维护，与Qwen3.8的7个正式前端成品不是同一套产物。
 
-评测运行时脚本集中在 `scripts/benchmark/`；`runs/` 里的历史命令和复现流程统一从这里调用。
+评测运行时脚本集中在 `scripts/benchmark/`；`runs/` 里的历史命令和复现流程统一从这里调用。公共底座按职责分层：
+
+- `benchmark_io.py` / `benchmark_memory.py` / `benchmark_telemetry.py`：原子落盘（独立暂存目录 + `fsync` + `os.replace`）、macOS 内存/Swap 探针、后台资源与 `mactop` 功耗采样。
+- `mlx_profile_runner.py` / `benchmark_prompts.py`：模型配置模板展开、Ollama Modelfile 渲染、子进程组无泄漏启停与确定性评测提示词生成。
+- `ollama_client.py` / `benchmark_phases_scaling.py` / `benchmark_phases_tasks.py` / `report_charts.py`：`benchmark.py` 与 `report.py` 拆出的客户端、上下文缩放、任务评测与图表绘制模块。
+- `speedbench_backends.py` / `speedbench_metrics.py`：SPEED-Bench 三后端流式客户端与分层抽样/汇总报表模块。
+- `yarn_composite.py` / `yarn_llama_client.py` / `yarn_report.py`：YaRN 综合题构造/独立评分、`llama-server` 生命周期控制与对比汇总模块。
+- `dflash_common.py` / `scripts/report/chart_theme.py`：DFlash2 / MTP 投机解码配对评分公共层与 Matplotlib 报告图表公共主题层。
 
 ## SPEED-Bench v1.1 统一测速套件
 
