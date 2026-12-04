@@ -10,7 +10,6 @@ strictly offline and does not create a run. No third-party dependencies.
 from __future__ import annotations
 import argparse
 import datetime
-import fcntl
 import hashlib
 import json
 import os
@@ -30,7 +29,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from benchmark_io import append_jsonl, atomic_json, atomic_text, file_sha256  # noqa: E402
-from dflash_common import summarize_llama_dflash_arms, summarize_speedbench_dflash_arms  # noqa: E402
+from dflash_common import acquire_nonblocking_flock, summarize_llama_dflash_arms, summarize_speedbench_dflash_arms  # noqa: E402
 from speedbench import (  # noqa: E402
     DEFAULT_OLLAMA_LOG,
     QUICK_DEFAULTS,
@@ -511,7 +510,7 @@ def main():
         # Serialize all harness invocations without creating/removing user process locks.
         lock_path = Path(tempfile.gettempdir()) / "ollama-dflash-pair-harness.lock"
         with lock_path.open("a") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            acquire_nonblocking_flock(lock)
             run(args)
 
 

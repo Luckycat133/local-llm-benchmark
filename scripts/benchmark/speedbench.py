@@ -85,7 +85,7 @@ def check_backend_ready(
 
 
 def resource_snapshot() -> dict[str, Any]:
-    return benchmark_memory.raw_resource_snapshot(run_command)
+    return benchmark_memory.raw_resource_snapshot()
 
 
 def stream_ollama_chat_turn(

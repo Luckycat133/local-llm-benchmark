@@ -7,7 +7,7 @@ Never pauses/resumes/unloads user processes or registers any model.
 """
 from __future__ import annotations
 import argparse
-import fcntl
+import contextlib
 import json
 import os
 from pathlib import Path
@@ -21,7 +21,12 @@ import time
 import urllib.request
 import urllib.error
 
-import ollama_dflash_pair as pair
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from dflash_common import acquire_nonblocking_flock  # noqa: E402
+import ollama_dflash_pair as pair  # noqa: E402
 
 
 def safe(value):
@@ -33,7 +38,10 @@ def guard(args, owned_pid=None):
     if pair.http(args.ollama_url, "/api/ps").get("models"):
         raise ValueError("Ollama still has resident models; driver will not unload them")
     for line in pair.command(["ps", "-axo", "pid=,args="]).splitlines():
-        pid, text = line.strip().split(None, 1)
+        parts = line.strip().split(None, 1)
+        if len(parts) < 2:
+            continue
+        pid, text = parts
         try:
             argv = shlex.split(text)
         except ValueError:
@@ -69,6 +77,8 @@ class OwnedServer:
         directory.mkdir()
         argv = server_argv(args, mode)
         pair.atomic(directory / "argv.json", {"argv": [safe(v) for v in argv], "mode": mode, "time": pair.now()})
+        self.log_thread = None
+        self.resource_thread = None
         self.proc = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
         try:
             pair.atomic(directory / "process.json", {"pid": self.proc.pid, "mode": mode, "started_at": pair.now()})
@@ -87,14 +97,7 @@ class OwnedServer:
             self.resource_thread.start()
         except BaseException:
             # Constructor failures must not orphan a model we already launched.
-            self.stop_sampling.set()
-            if self.proc.poll() is None:
-                self.proc.terminate()
-                try:
-                    self.proc.wait(timeout=60)
-                except subprocess.TimeoutExpired:
-                    self.proc.kill()
-                    self.proc.wait(timeout=30)
+            self._shutdown_process_and_streams()
             raise
 
     def ready(self):
@@ -115,18 +118,29 @@ class OwnedServer:
             time.sleep(1)
         raise TimeoutError("Owned server startup timed out; no automatic retry")
 
-    def close(self):
-        # Popen retains exact ownership; never look up and signal arbitrary PIDs.
+    def _shutdown_process_and_streams(self):
         if self.proc.poll() is None:
-            self.proc.terminate()
+            with contextlib.suppress(ProcessLookupError):
+                self.proc.terminate()
             try:
                 self.proc.wait(timeout=60)
             except subprocess.TimeoutExpired:
-                self.proc.kill()
-                self.proc.wait(timeout=30)
+                with contextlib.suppress(ProcessLookupError):
+                    self.proc.kill()
+                with contextlib.suppress(subprocess.TimeoutExpired):
+                    self.proc.wait(timeout=30)
         self.stop_sampling.set()
-        self.resource_thread.join(timeout=10)
-        self.log_thread.join(timeout=10)
+        if self.resource_thread is not None and self.resource_thread.is_alive():
+            self.resource_thread.join(timeout=10)
+        if self.log_thread is not None and self.log_thread.is_alive():
+            self.log_thread.join(timeout=10)
+        if self.proc.stdout is not None:
+            with contextlib.suppress(OSError, ValueError):
+                self.proc.stdout.close()
+
+    def close(self):
+        # Popen retains exact ownership; never look up and signal arbitrary PIDs.
+        self._shutdown_process_and_streams()
         pair.atomic(self.directory / "exit.json", {"pid": self.proc.pid, "returncode": self.proc.returncode, "time": pair.now()})
 
 
@@ -273,7 +287,7 @@ def main():
     signal.signal(signal.SIGTERM, interrupted)
     lock_path = Path(tempfile.gettempdir()) / "ollama-dflash-pair-harness.lock"
     with lock_path.open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        acquire_nonblocking_flock(lock)
         run(args)
 
 

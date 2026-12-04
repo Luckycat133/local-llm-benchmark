@@ -65,6 +65,8 @@ def disk_snapshot(path: Path, *, rounded: bool = True) -> dict[str, float]:
 
 
 def raw_resource_snapshot(pid: int | None = None, *, timestamp: str | None = None) -> dict[str, Any]:
+    if pid is not None and (isinstance(pid, bool) or not isinstance(pid, int)):
+        raise TypeError(f"pid must be int | None, got {type(pid).__name__}")
     snap: dict[str, Any] = {"time": timestamp or utc_now()}
     commands: list[tuple[str, list[str]]] = [
         ("vm_stat", ["vm_stat"]),

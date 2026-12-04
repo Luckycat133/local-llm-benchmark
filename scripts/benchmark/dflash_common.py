@@ -233,3 +233,12 @@ def write_exclusive_json(path: Path, payload: Any) -> None:
         handle.write("\n")
         handle.flush()
         os.fsync(handle.fileno())
+
+
+def acquire_nonblocking_flock(handle: Any) -> None:
+    """Acquire an exclusive non-blocking file lock on POSIX; no-op fallback if fcntl is unavailable."""
+    try:
+        import fcntl
+    except ImportError:
+        return
+    fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
