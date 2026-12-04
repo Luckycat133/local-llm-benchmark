@@ -50,10 +50,11 @@ def http_get_json(
     headers: dict[str, str] | None = None,
     timeout: float = 10.0,
     *,
-    urlopen_fn: Callable[..., Any] = urllib.request.urlopen,
+    urlopen_fn: Callable[..., Any] | None = None,
 ) -> Any:
     req = urllib.request.Request(url, headers=headers or {})
-    with urlopen_fn(req, timeout=timeout) as resp:
+    active_urlopen = urlopen_fn or urllib.request.urlopen
+    with active_urlopen(req, timeout=timeout) as resp:
         return json.load(resp)
 
 
@@ -131,7 +132,7 @@ def stream_ollama_chat_turn(
     ollama_log: Path = DEFAULT_OLLAMA_LOG,
     log_wait_seconds: float = 0.25,
     clock: Any = time.monotonic,
-    urlopen_fn: Callable[..., Any] = urllib.request.urlopen,
+    urlopen_fn: Callable[..., Any] | None = None,
 ) -> dict[str, Any]:
     """Execute one streaming ``/api/chat`` turn and parse Ollama timings + spec stats."""
     options: dict[str, Any] = {
@@ -172,7 +173,8 @@ def stream_ollama_chat_turn(
     token_times: list[float] = [started]
     terminal: dict[str, Any] | None = None
 
-    with urlopen_fn(req, timeout=None) as resp:
+    active_urlopen = urlopen_fn or urllib.request.urlopen
+    with active_urlopen(req, timeout=None) as resp:
         for raw_line in resp:
             text = raw_line.decode("utf-8", errors="replace").strip()
             if not text:
@@ -262,7 +264,7 @@ def stream_llama_server_chat_turn(
     cache_prompt: bool = False,
     api_key: str | None = None,
     clock: Any = time.monotonic,
-    urlopen_fn: Callable[..., Any] = urllib.request.urlopen,
+    urlopen_fn: Callable[..., Any] | None = None,
 ) -> dict[str, Any]:
     """Execute one streaming OpenAI ``/v1/chat/completions`` turn on llama-server / MLX-VLM."""
     payload: dict[str, Any] = {
@@ -308,7 +310,8 @@ def stream_llama_server_chat_turn(
     timings: dict[str, Any] = {}
     usage: dict[str, Any] = {}
 
-    with urlopen_fn(req, timeout=None) as resp:
+    active_urlopen = urlopen_fn or urllib.request.urlopen
+    with active_urlopen(req, timeout=None) as resp:
         for raw_line in resp:
             line = raw_line.decode("utf-8", errors="replace").strip()
             if not line or line.startswith(":") or line.startswith("event:"):

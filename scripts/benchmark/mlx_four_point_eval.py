@@ -28,10 +28,12 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from scripts.benchmark import benchmark_io, benchmark_memory
+    from scripts.benchmark import benchmark_io, benchmark_memory, benchmark_prompts, benchmark_telemetry
 except ModuleNotFoundError:  # Direct invocation outside the repository root.
     import benchmark_io
     import benchmark_memory
+    import benchmark_prompts
+    import benchmark_telemetry
 
 utc_now = benchmark_io.utc_now
 write_gzip = benchmark_io.write_gzip
@@ -39,19 +41,16 @@ read_json = benchmark_io.read_json
 atomic_json = benchmark_io.atomic_json
 append_jsonl = benchmark_io.append_jsonl
 command = benchmark_io.run_command
-
+stable_hash = benchmark_io.stable_hash
+FILLER_WORDS = benchmark_prompts.FILLER_WORDS
+ResourceSampler = benchmark_telemetry.ResourceSampler
+MactopRecorder = benchmark_telemetry.MactopRecorder
+rolling_windows = benchmark_telemetry.rolling_windows
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "configs" / "qwen38_mlx_8bit_four_point.json"
 RUNS_DIR = ROOT / "runs"
 CONTROL_DIR = RUNS_DIR / "_qwen38-mlx-four-point"
-FILLER_WORDS = (
-    "system config analysis module process implementation runtime interface "
-    "protocol benchmark validation review deployment optimization compilation "
-    "debugging monitoring logging tracing routing balancing scaling distribution "
-    "scheduler storage transaction request response worker queue service database "
-    "network memory context token cache inference output input security migration"
-).split()
 
 
 class SuiteError(RuntimeError):
@@ -60,11 +59,6 @@ class SuiteError(RuntimeError):
 
 class Interrupted(SuiteError):
     pass
-
-
-def stable_hash(value: Any) -> str:
-    payload = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
-    return hashlib.sha256(payload).hexdigest()
 
 
 def parse_swap_gib() -> float | None:
@@ -80,116 +74,11 @@ def pressure_level() -> int | None:
 
 
 def rss_gib(pid: int) -> float | None:
-    result = command(["ps", "-p", str(pid), "-o", "rss="])
-    try:
-        return int(result.get("stdout", "")) / 1024**2
-    except ValueError:
-        return None
+    return benchmark_memory.process_rss_gib(command, pid)
 
 
 def system_sample(server_pid: int) -> dict[str, Any]:
-    return {
-        "timestamp": utc_now(),
-        "server_pid": server_pid,
-        "server_rss_gib": rss_gib(server_pid),
-        "swap_used_gib": parse_swap_gib(),
-        "memory_free_percent": memory_free_percent(),
-        "memory_pressure_level": pressure_level(),
-    }
-
-
-class ResourceSampler:
-    def __init__(self, path: Path, server_pid: int, interval: int, grace: int, abort: Any):
-        self.path = path
-        self.server_pid = server_pid
-        self.interval = max(5, interval)
-        self.grace = grace
-        self.abort = abort
-        self.stop_event = threading.Event()
-        self.safety_event = threading.Event()
-        self.reason: str | None = None
-        self.samples: list[dict[str, Any]] = []
-        self.thread: threading.Thread | None = None
-        self.critical_since: float | None = None
-
-    def start(self) -> "ResourceSampler":
-        self.thread = threading.Thread(target=self._run, daemon=True)
-        self.thread.start()
-        return self
-
-    def _run(self) -> None:
-        while not self.stop_event.is_set():
-            sample = system_sample(self.server_pid)
-            self.samples.append(sample)
-            append_jsonl(self.path, sample)
-            level = sample.get("memory_pressure_level")
-            if level is not None and level >= 4:
-                self.critical_since = self.critical_since or time.monotonic()
-                if time.monotonic() - self.critical_since >= self.grace:
-                    self.reason = f"memory pressure remained critical for {self.grace}s"
-                    self.safety_event.set()
-                    self.abort()
-                    return
-            else:
-                self.critical_since = None
-            self.stop_event.wait(self.interval)
-
-    def stop(self) -> dict[str, Any]:
-        self.stop_event.set()
-        if self.thread:
-            self.thread.join(timeout=15)
-        sample = system_sample(self.server_pid)
-        self.samples.append(sample)
-        append_jsonl(self.path, sample)
-        values = lambda key: [x[key] for x in self.samples if x.get(key) is not None]
-        return {
-            "sample_count": len(self.samples),
-            "server_rss_peak_gib": max(values("server_rss_gib"), default=None),
-            "swap_start_gib": values("swap_used_gib")[0] if values("swap_used_gib") else None,
-            "swap_peak_gib": max(values("swap_used_gib"), default=None),
-            "memory_free_min_percent": min(values("memory_free_percent"), default=None),
-            "pressure_peak": max(values("memory_pressure_level"), default=None),
-            "safety_reason": self.reason,
-        }
-
-
-class MactopRecorder:
-    def __init__(self, run_dir: Path):
-        self.path = run_dir / "raw" / "mactop.json"
-        self.error_path = run_dir / "raw" / "mactop.stderr.log"
-        self.state_dir = run_dir / "raw" / "mactop-state"
-        self.process: subprocess.Popen[Any] | None = None
-        self.stdout: Any = None
-        self.stderr: Any = None
-
-    def start(self) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.state_dir.mkdir(parents=True, exist_ok=True)
-        executable = command(["sh", "-lc", "command -v mactop"]).get("stdout")
-        if not executable:
-            return
-        environment = os.environ.copy()
-        environment["XDG_STATE_HOME"] = str(self.state_dir)
-        self.stdout = self.path.open("ab")
-        self.stderr = self.error_path.open("ab")
-        self.process = subprocess.Popen(
-            [executable, "--headless", "--format", "json", "--count", "0", "-i", "1000"],
-            stdout=self.stdout,
-            stderr=self.stderr,
-            env=environment,
-        )
-
-    def stop(self) -> None:
-        if self.process and self.process.poll() is None:
-            self.process.send_signal(signal.SIGINT)
-            with contextlib.suppress(subprocess.TimeoutExpired):
-                self.process.wait(timeout=20)
-            if self.process.poll() is None:
-                self.process.terminate()
-        if self.stdout:
-            self.stdout.close()
-        if self.stderr:
-            self.stderr.close()
+    return benchmark_telemetry.system_process_sample(server_pid, command_fn=command)
 
 
 class MLXClient:
@@ -375,26 +264,6 @@ class MLXClient:
                 self.response_socket = None
             connection.close()
 
-
-def rolling_windows(token_times: list[float], output_tokens: int, size: int) -> list[dict[str, Any]]:
-    if len(token_times) < 2 or output_tokens < 2:
-        return []
-    # mlx-lm currently emits one SSE delta per generated token. Scale window
-    # token counts if a future server version batches deltas.
-    scale = output_tokens / len(token_times)
-    rows: list[dict[str, Any]] = []
-    for start in range(0, len(token_times) - 1, size):
-        end = min(start + size, len(token_times) - 1)
-        seconds = token_times[end] - token_times[start]
-        tokens = (end - start) * scale
-        if seconds > 0 and tokens > 0:
-            rows.append({
-                "output_token_start": round(start * scale),
-                "output_token_end": round(end * scale),
-                "seconds": seconds,
-                "decode_tok_s": tokens / seconds,
-            })
-    return rows
 
 
 def load_tokenizer(model_path: str) -> Any:
