@@ -18,6 +18,9 @@ from mlx_vlm.prompt_utils import apply_chat_template
 from mlx_vlm.speculative.common import speculative_stats_snapshot
 from mlx_vlm.speculative.drafters import load_drafter
 
+from benchmark_io import append_jsonl, atomic_json
+from dflash_common import compute_draft_delta
+
 
 DEFAULT_PROMPT = (
     "Write a detailed technical explanation of how an operating system schedules "
@@ -48,8 +51,7 @@ class EvidenceLog:
 
     def write(self, event: str, **payload: Any) -> None:
         record = {"timestamp": now(), "event": event, **payload}
-        with self.path.open("a", encoding="utf-8") as handle:
-            handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+        append_jsonl(self.path, record)
         print(json.dumps(record, ensure_ascii=False), flush=True)
 
 
@@ -95,20 +97,7 @@ def run_arm(
     if final is None:
         raise RuntimeError(f"{name} yielded no GenerationResult")
     draft_after = speculative_stats_snapshot(drafter) if drafter is not None else None
-    draft_stats = None
-    if draft_before is not None and draft_after is not None:
-        rounds = int(draft_after[0] - draft_before[0])
-        accepted = float(draft_after[1] - draft_before[1])
-        drafted = int(draft_after[2] - draft_before[2])
-        draft_stats = {
-            "rounds": rounds,
-            "accepted": accepted,
-            "drafted": drafted,
-            "acceptance_rate": accepted / drafted if drafted else 0.0,
-            "completion_tokens_per_round": (
-                final.generation_tokens / rounds if rounds else 0.0
-            ),
-        }
+    draft_stats = compute_draft_delta(draft_before, draft_after, int(final.generation_tokens))
     result = {
         "arm": name,
         "terminal": True,
@@ -230,7 +219,7 @@ def main() -> int:
         },
         "arms": arms,
     }
-    raw_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+    atomic_json(raw_path, payload)
     log.write("run_complete", raw_results=str(raw_path))
     return 0
 

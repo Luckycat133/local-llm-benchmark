@@ -20,33 +20,16 @@ from mlx_vlm.speculative.common import speculative_stats_snapshot
 from mlx_vlm.speculative.drafters import load_drafter
 
 from bonsai_speed import prepare_prompt
-from mlx_four_point_eval import MactopRecorder, ResourceSampler
+from benchmark_io import append_jsonl, atomic_json, atomic_text, sha256_text
+from benchmark_telemetry import MactopRecorder, ResourceSampler
+from dflash_common import EXPECTED_RETAIN_ROWS, compute_draft_delta, parse_retain_rows
 
 
 def now() -> str:
     return datetime.now().astimezone().isoformat(timespec="seconds")
 
 
-def atomic_json(path: Path, value: Any) -> None:
-    temp = path.with_suffix(path.suffix + ".tmp")
-    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
-    os.replace(temp, path)
-
-
-def append_jsonl(path: Path, value: dict[str, Any]) -> None:
-    with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(value, ensure_ascii=False) + "\n")
-        handle.flush()
-        os.fsync(handle.fileno())
-
-
-def parse_rows(text: str) -> list[str]:
-    body = text.split("</think>")[-1]
-    return [
-        line.split("<|")[0].strip()
-        for line in body.splitlines()
-        if line.strip().startswith("ROW ")
-    ]
+parse_rows = parse_retain_rows
 
 
 def run_arm(
@@ -127,25 +110,12 @@ def run_arm(
         raise RuntimeError(f"{target}-{arm} missing terminal result")
     text = "".join(pieces)
     response_path = run_dir / "raw" / f"{target}-{arm}.response.txt"
-    response_path.write_text(text)
+    atomic_text(response_path, text)
     tokens_path = run_dir / "raw" / f"{target}-{arm}.tokens.json"
     atomic_json(tokens_path, {"token_ids": [int(x) for x in final.token_ids or []]})
     draft_after = speculative_stats_snapshot(drafter) if drafter is not None else None
-    draft_stats = None
-    if draft_before is not None and draft_after is not None:
-        rounds = int(draft_after[0] - draft_before[0])
-        accepted = float(draft_after[1] - draft_before[1])
-        drafted = int(draft_after[2] - draft_before[2])
-        draft_stats = {
-            "rounds": rounds,
-            "accepted": accepted,
-            "drafted": drafted,
-            "acceptance_rate": accepted / drafted if drafted else 0.0,
-            "completion_tokens_per_round": (
-                final.generation_tokens / rounds if rounds else 0.0
-            ),
-        }
-    expected = [f"ROW {index:03d} | RETAIN" for index in range(1, 129)]
+    draft_stats = compute_draft_delta(draft_before, draft_after, int(final.generation_tokens))
+    expected = list(EXPECTED_RETAIN_ROWS)
     actual = parse_rows(text)
     return {
         "event": "case_end",
@@ -252,7 +222,7 @@ def main() -> int:
         for target in args.targets:
             prompt, counted = prepare_prompt(processor.tokenizer, target)
             prompt_path = run_dir / "raw" / f"{target}.prompt.txt"
-            prompt_path.write_text(prompt)
+            atomic_text(prompt_path, prompt)
             if not target - 2 <= counted <= target:
                 raise RuntimeError(f"prompt target mismatch: {counted} vs {target}")
             prompt_record = {
@@ -260,7 +230,7 @@ def main() -> int:
                 "time": now(),
                 "target": target,
                 "tokenizer_tokens": counted,
-                "sha256": hashlib.sha256(prompt.encode()).hexdigest(),
+                "sha256": sha256_text(prompt),
             }
             append_jsonl(results_path, prompt_record)
             for arm, draft in orders[target]:

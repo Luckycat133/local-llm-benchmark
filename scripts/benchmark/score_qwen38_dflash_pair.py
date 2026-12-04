@@ -8,13 +8,18 @@ import json
 import statistics
 from pathlib import Path
 
+try:
+    from scripts.benchmark import benchmark_io
+except ModuleNotFoundError:
+    import benchmark_io  # type: ignore[no-redef]
+
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("raw_results")
     parser.add_argument("score_output")
     args = parser.parse_args()
-    data = json.loads(Path(args.raw_results).read_text())
+    data = benchmark_io.read_json(Path(args.raw_results))
     by_name = {arm["arm"]: arm for arm in data.get("arms", [])}
     required = ("ar_1", "ar_2", "dflash_1", "dflash_2")
     checks = {
@@ -29,8 +34,7 @@ def main() -> int:
                 "all_arms_terminal": all(arm.get("terminal") for arm in arms),
                 "all_have_actual_tokens": all(
                     arm.get("generation_tokens", 0) > 0
-                    and len(arm.get("token_ids", []))
-                    == arm.get("generation_tokens")
+                    and len(arm.get("token_ids", [])) == arm.get("generation_tokens")
                     for arm in arms
                 ),
                 "greedy_token_parity": all(
@@ -53,10 +57,7 @@ def main() -> int:
             [by_name["ar_1"]["generation_tps"], by_name["ar_2"]["generation_tps"]]
         )
         dflash_tps = statistics.median(
-            [
-                by_name["dflash_1"]["generation_tps"],
-                by_name["dflash_2"]["generation_tps"],
-            ]
+            [by_name["dflash_1"]["generation_tps"], by_name["dflash_2"]["generation_tps"]]
         )
         metrics = {
             "ar_decode_tps_median": ar_tps,
@@ -79,9 +80,7 @@ def main() -> int:
         metrics = {}
     passed = all(checks.values())
     score = {"passed": passed, "checks": checks, "metrics": metrics}
-    Path(args.score_output).write_text(
-        json.dumps(score, ensure_ascii=False, indent=2) + "\n"
-    )
+    benchmark_io.atomic_json(Path(args.score_output), score)
     print(json.dumps(score, ensure_ascii=False, indent=2))
     return 0 if passed else 1
 

@@ -18,16 +18,12 @@ import mlx.core as mx
 from mlx_vlm.speculative.drafters import load_drafter
 
 from bonsai_speed import prepare_prompt
-from mlx_four_point_eval import MactopRecorder
-from qwen38_dflash_long_context import append_jsonl, atomic_json, now, run_arm
+from benchmark_io import append_jsonl, atomic_json, atomic_text, file_sha256, sha256_text
+from benchmark_telemetry import MactopRecorder
+from qwen38_dflash_long_context import now, run_arm
 
 
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for block in iter(lambda: handle.read(8 * 1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
+sha256 = file_sha256
 
 
 def package_version(name: str) -> str | None:
@@ -154,7 +150,7 @@ def main() -> int:
             append_jsonl(results_path, row)
 
         prompt, counted = prepare_prompt(processor.tokenizer, args.target)
-        (run_dir / "raw" / f"{args.target}.prompt.txt").write_text(prompt)
+        atomic_text(run_dir / "raw" / f"{args.target}.prompt.txt", prompt)
         append_jsonl(
             results_path,
             {
@@ -162,7 +158,7 @@ def main() -> int:
                 "time": now(),
                 "target": args.target,
                 "tokenizer_tokens": counted,
-                "sha256": hashlib.sha256(prompt.encode()).hexdigest(),
+                "sha256": sha256_text(prompt),
             },
         )
         for arm, draft in (("ar", None), ("dflash", drafter)):

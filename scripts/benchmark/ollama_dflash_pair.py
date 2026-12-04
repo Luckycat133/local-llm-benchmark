@@ -29,6 +29,8 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from benchmark_io import append_jsonl, atomic_json, atomic_text, file_sha256  # noqa: E402
+from dflash_common import summarize_llama_dflash_arms, summarize_speedbench_dflash_arms  # noqa: E402
 from speedbench import (  # noqa: E402
     DEFAULT_OLLAMA_LOG,
     QUICK_DEFAULTS,
@@ -47,24 +49,15 @@ def now():
 
 
 def sha(path):
-    h = hashlib.sha256()
-    with Path(path).open("rb") as f:
-        for block in iter(lambda: f.read(8 * 1024 * 1024), b""):
-            h.update(block)
-    return h.hexdigest()
+    return file_sha256(Path(path))
 
 
 def atomic(path, obj):
-    temp = path.with_suffix(path.suffix + ".tmp")
-    temp.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
-    os.replace(temp, path)
+    atomic_json(Path(path), obj)
 
 
 def append(path, obj):
-    with path.open("a") as f:
-        f.write(json.dumps(obj, ensure_ascii=False) + "\n")
-        f.flush()
-        os.fsync(f.fileno())
+    append_jsonl(Path(path), obj)
 
 
 def command(argv):
@@ -225,77 +218,11 @@ def metrics(terminal):
 
 
 def summarize(rows, target_prompt_tokens=8192):
-    by_arm = {r["arm"]: r for r in rows if r.get("event") == "independently_scored"}
-    if set(by_arm) != set(ARMS):
-        return {"status": "incomplete", "completed_arms": list(by_arm)}
-    arms = list(by_arm.values())
-    gates = {"cold_kv": all(r["cached_tokens"] == 0 for r in arms),
-             "actual_target_input": all(target_prompt_tokens * 0.95 <= (r["actual_prompt_tokens"] or 0) <= target_prompt_tokens * 1.05 for r in arms),
-             "equal_input_tokens": len({r["actual_prompt_tokens"] for r in arms}) == 1,
-             "equal_output_tokens": len({r["actual_output_tokens"] for r in arms}) == 1,
-             "streamed_first_output": all(r["ttft_seconds"] is not None for r in arms),
-             "natural_terminal": all(r["stop_type"] in ("eos", "word") for r in arms),
-             "all_independent_scores_pass": all(r["score"]["passed"] for r in arms),
-             "output_parity": len({r["output_sha256"] for r in arms}) == 1,
-             "actual_tokens_and_timings": all(r["actual_output_tokens"] and r["decode_tok_s"] and r["prefill_tok_s"] for r in arms),
-             "off_no_drafting": all(by_arm[a]["draft_n"] == 0 for a in ("off_1", "off_2")),
-             "on_drafting_observed": all(by_arm[a]["draft_n"] > 0 and by_arm[a]["draft_n_accepted"] > 0 for a in ("on_1", "on_2"))}
-    result = {"status": "complete", "target_prompt_tokens": target_prompt_tokens, "gates": gates, "comparison_valid": all(gates.values()),
-              "scope": "Greedy fixed-prompt compatibility/speed diagnostic, not official quality benchmark"}
-    if all(gates.values()):
-        off = statistics.median(by_arm[a]["decode_tok_s"] for a in ("off_1", "off_2"))
-        on = statistics.median(by_arm[a]["decode_tok_s"] for a in ("on_1", "on_2"))
-        result.update(decode_speedup=on/off, off_decode_tok_s=off, on_decode_tok_s=on,
-                      end_to_end_speedup=statistics.median(by_arm[a]["wall_seconds"] for a in ("off_1", "off_2"))/statistics.median(by_arm[a]["wall_seconds"] for a in ("on_1", "on_2")))
-    return result
+    return summarize_llama_dflash_arms(rows, target_prompt_tokens=target_prompt_tokens, arms_order=ARMS)
 
 
 def summarize_speedbench_pair(rows):
-    """Aggregate SPEED-Bench 4-arm OFF/ON speculative decoding comparison."""
-    by_arm = {r["arm"]: r for r in rows if r.get("event") == "speedbench_arm_scored"}
-    if set(by_arm) != set(ARMS):
-        return {"status": "incomplete", "completed_arms": list(by_arm)}
-    off_arms = [by_arm[a] for a in ("off_1", "off_2")]
-    on_arms = [by_arm[a] for a in ("on_1", "on_2")]
-    off_tps = statistics.median(a["decode_tok_s"] for a in off_arms)
-    on_tps = statistics.median(a["decode_tok_s"] for a in on_arms)
-    off_wall = statistics.median(a["wall_seconds"] for a in off_arms)
-    on_wall = statistics.median(a["wall_seconds"] for a in on_arms)
-    on_al = statistics.median(a["average_al"] for a in on_arms)
-    on_accept = statistics.median(a["average_draft_acceptance"] for a in on_arms)
-    gates = {
-        "all_arms_completed": all(a.get("completed_requests", 0) > 0 for a in by_arm.values()),
-        "equal_request_counts": len({a.get("completed_requests") for a in by_arm.values()}) == 1,
-        "off_no_drafting": all(a.get("average_draft_acceptance", 0.0) == 0.0 for a in off_arms),
-        "on_drafting_observed": all(a.get("average_al", 1.0) > 1.0 or a.get("average_draft_acceptance", 0.0) > 0.0 for a in on_arms),
-    }
-    categories = {}
-    all_cats = set()
-    for a in by_arm.values():
-        all_cats.update((a.get("category_al") or {}).keys())
-    for cat in sorted(all_cats):
-        cat_off = [a["category_decode_tok_s"][cat] for a in off_arms if cat in (a.get("category_decode_tok_s") or {}) and a["category_decode_tok_s"][cat]]
-        cat_on = [a["category_decode_tok_s"][cat] for a in on_arms if cat in (a.get("category_decode_tok_s") or {}) and a["category_decode_tok_s"][cat]]
-        cat_al = [a["category_al"][cat] for a in on_arms if cat in (a.get("category_al") or {})]
-        categories[cat] = {
-            "off_decode_tok_s": statistics.median(cat_off) if cat_off else None,
-            "on_decode_tok_s": statistics.median(cat_on) if cat_on else None,
-            "decode_speedup": (statistics.median(cat_on) / statistics.median(cat_off)) if (cat_off and cat_on and statistics.median(cat_off) > 0) else None,
-            "on_al": statistics.median(cat_al) if cat_al else None,
-        }
-    return {
-        "status": "complete",
-        "dataset": "nvidia/SPEED-Bench",
-        "gates": gates,
-        "comparison_valid": all(gates.values()),
-        "off_decode_tok_s": off_tps,
-        "on_decode_tok_s": on_tps,
-        "decode_speedup": (on_tps / off_tps) if off_tps > 0 else None,
-        "end_to_end_speedup": (off_wall / on_wall) if on_wall > 0 else None,
-        "on_average_al": on_al,
-        "on_draft_acceptance": on_accept,
-        "categories": categories,
-    }
+    return summarize_speedbench_dflash_arms(rows, arms_order=ARMS)
 
 
 def _verify_speedbench_server(args):
@@ -533,7 +460,7 @@ def run(args):
                "output_sha256": hashlib.sha256(output.encode()).hexdigest(), **metrics(terminal)}
         atomic(run_dir / "raw" / (arm + ".terminal.json"), terminal)
         atomic(run_dir / "raw" / (arm + ".tokens.json"), tokens)
-        (run_dir / "raw" / (arm + ".output.txt")).write_text(output)
+        atomic_text(run_dir / "raw" / (arm + ".output.txt"), output)
         append(run_dir / "results.jsonl", row)
         rows.append(row)
         summary = summarize(rows, args.target_prompt_tokens)
