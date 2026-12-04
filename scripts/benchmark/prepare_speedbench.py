@@ -15,8 +15,15 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from benchmark_io import atomic_write_json  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL_DATA_DIR = ROOT / "data" / "speed-bench"
@@ -156,7 +163,6 @@ def _resolve_single_config(config_name: str, output_dir: Path, limit: int | None
     split_dir = output_dir / config_name
     split_dir.mkdir(parents=True, exist_ok=True)
     jsonl_path = split_dir / "test.jsonl"
-    tmp_path = split_dir / "test.jsonl.tmp"
 
     resolved_count = 0
     seen_source_rows = 0
@@ -169,64 +175,67 @@ def _resolve_single_config(config_name: str, output_dir: Path, limit: int | None
     cursors = {cat: 0 for cat in buckets}
     active_cats = list(buckets.keys())
 
-    with tmp_path.open("w", encoding="utf-8") as handle:
-        while active_cats and (limit is None or resolved_count < limit):
-            next_active: list[str] = []
-            for cat in active_cats:
-                if limit is not None and resolved_count >= limit:
-                    break
-                indices = buckets[cat]
-                resolved_this_round = False
-                while cursors[cat] < len(indices):
-                    row_idx = indices[cursors[cat]]
-                    cursors[cat] += 1
-                    seen_source_rows += 1
-                    row = dict(dataset[row_idx])
-                    turns = row.get("turns") or []
-                    needs_fetch = any(isinstance(t, str) and t.startswith(TURNS_PLACEHOLDER) for t in turns)
-                    if needs_fetch:
-                        try:
-                            row = resolver._fetch_all_turns_data(row, config_name)
-                        except Exception as exc:
+    with tempfile.TemporaryDirectory(dir=split_dir, prefix=".speedbench-") as staging:
+        tmp_path = Path(staging) / "test.jsonl"
+        with tmp_path.open("w", encoding="utf-8") as handle:
+            while active_cats and (limit is None or resolved_count < limit):
+                next_active: list[str] = []
+                for cat in active_cats:
+                    if limit is not None and resolved_count >= limit:
+                        break
+                    indices = buckets[cat]
+                    resolved_this_round = False
+                    while cursors[cat] < len(indices):
+                        row_idx = indices[cursors[cat]]
+                        cursors[cat] += 1
+                        seen_source_rows += 1
+                        row = dict(dataset[row_idx])
+                        turns = row.get("turns") or []
+                        needs_fetch = any(isinstance(t, str) and t.startswith(TURNS_PLACEHOLDER) for t in turns)
+                        if needs_fetch:
+                            try:
+                                row = resolver._fetch_all_turns_data(row, config_name)
+                            except Exception as exc:
+                                skipped_gated.append(
+                                    {
+                                        "question_id": str(row.get("question_id", "")),
+                                        "category": str(row.get("category", "")),
+                                        "source": str(row.get("source", "")),
+                                        "reason": f"{type(exc).__name__}: {exc}",
+                                    }
+                                )
+                                continue
+                        if any(isinstance(t, str) and t.startswith(TURNS_PLACEHOLDER) for t in (row.get("turns") or [])):
                             skipped_gated.append(
                                 {
                                     "question_id": str(row.get("question_id", "")),
                                     "category": str(row.get("category", "")),
                                     "source": str(row.get("source", "")),
-                                    "reason": f"{type(exc).__name__}: {exc}",
+                                    "reason": "placeholder remained after resolution",
                                 }
                             )
                             continue
-                    if any(isinstance(t, str) and t.startswith(TURNS_PLACEHOLDER) for t in (row.get("turns") or [])):
-                        skipped_gated.append(
-                            {
-                                "question_id": str(row.get("question_id", "")),
-                                "category": str(row.get("category", "")),
-                                "source": str(row.get("source", "")),
-                                "reason": "placeholder remained after resolution",
-                            }
-                        )
-                        continue
-                    record = {
-                        "question_id": str(row["question_id"]),
-                        "category": str(row["category"]),
-                        "sub_category": str(row.get("sub_category") or ""),
-                        "turns": list(row["turns"]),
-                        "source": str(row.get("source") or ""),
-                        "src_id": str(row.get("src_id") or ""),
-                        "difficulty": str(row.get("difficulty") or ""),
-                        "multiturn": bool(row.get("multiturn", len(row["turns"]) > 1)),
-                    }
-                    handle.write(json.dumps(record, ensure_ascii=False) + "\n")
-                    resolved_count += 1
-                    categories[record["category"]] = categories.get(record["category"], 0) + 1
-                    resolved_this_round = True
-                    break
-                if resolved_this_round and cursors[cat] < len(indices):
-                    next_active.append(cat)
-            active_cats = next_active
-
-    os.replace(tmp_path, jsonl_path)
+                        record = {
+                            "question_id": str(row["question_id"]),
+                            "category": str(row["category"]),
+                            "sub_category": str(row.get("sub_category") or ""),
+                            "turns": list(row["turns"]),
+                            "source": str(row.get("source") or ""),
+                            "src_id": str(row.get("src_id") or ""),
+                            "difficulty": str(row.get("difficulty") or ""),
+                            "multiturn": bool(row.get("multiturn", len(row["turns"]) > 1)),
+                        }
+                        handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+                        resolved_count += 1
+                        categories[record["category"]] = categories.get(record["category"], 0) + 1
+                        resolved_this_round = True
+                        break
+                    if resolved_this_round and cursors[cat] < len(indices):
+                        next_active.append(cat)
+                active_cats = next_active
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp_path, jsonl_path)
     meta = {
         "dataset": "nvidia/SPEED-Bench",
         "revision": "v1.1",
@@ -240,9 +249,7 @@ def _resolve_single_config(config_name: str, output_dir: Path, limit: int | None
         "jsonl_path": str(jsonl_path),
     }
     meta_path = split_dir / "meta.json"
-    meta_tmp = split_dir / "meta.json.tmp"
-    meta_tmp.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    os.replace(meta_tmp, meta_path)
+    atomic_write_json(meta_path, meta)
     return meta
 
 

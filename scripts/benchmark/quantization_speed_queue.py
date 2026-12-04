@@ -10,7 +10,12 @@ import sys
 import time
 from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parents[2]
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from benchmark_io import append_multimodal_event, atomic_write_json  # noqa: E402
+from mlx_profile_runner import ROOT, stop_process_group  # noqa: E402
 
 
 def main(argv=None):
@@ -63,9 +68,11 @@ def main(argv=None):
         state = json.loads((root/'state.json').read_text())
         old_pid = state['pid']
         try:
-            os.kill(old_pid,0)
+            os.kill(old_pid, 0)
         except ProcessLookupError:
             pass
+        except PermissionError as exc:
+            raise RuntimeError('queue holder still alive; refuse duplicate') from exc
         else:
             raise RuntimeError('queue holder still alive; refuse duplicate')
         if state['status'] != 'paused_schedule':
@@ -80,9 +87,7 @@ def main(argv=None):
                  'render_after': args.render_after,
                  'scope':'remaining SPEED-Bench serial queue; one active model job at a time'}
     def save():
-        tmp = root / 'state.tmp'
-        tmp.write_text(json.dumps(state,ensure_ascii=False,indent=2))
-        tmp.replace(root / 'state.json')
+        atomic_write_json(root / 'state.json', state)
     save()
     print(str(root),flush=True)
     dependency = state.get('after_queue')
@@ -122,15 +127,20 @@ def main(argv=None):
         save()
         print('START '+run_id,flush=True)
         with (root/(name+'.log')).open('x') as log:
-            child = subprocess.Popen(cmd,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT)
+            child = subprocess.Popen(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
             state['child_pid'] = child.pid
             save()
-            code = child.wait()  # No wall-clock timeout.
+            try:
+                code = child.wait()  # No wall-clock timeout.
+            except BaseException:
+                stop_process_group(child)
+                state.update(status='interrupted', child_pid=None)
+                save()
+                raise
         target = ROOT/'runs'/run_id/'state.json'
         result = json.loads(target.read_text()) if target.exists() else {'status':'no_state'}
         entry = {'model':name,'run':run_id,'exit_code':code,'state':result}
-        with (root/'results.jsonl').open('a') as f:
-            f.write(json.dumps(entry,ensure_ascii=False)+'\n')
+        append_multimodal_event(root/'results.jsonl', entry)
         state['completed' if code == 0 and result['status'] == 'complete' else 'failures'].append(entry)
         state.update(child_pid=None)
         save()

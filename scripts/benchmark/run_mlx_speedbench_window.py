@@ -50,7 +50,8 @@ def _now() -> dt.datetime:
 
 
 def _uid_domain() -> str:
-    return f"gui/{os.getuid()}"
+    uid = os.getuid() if hasattr(os, "getuid") else 0
+    return f"gui/{uid}"
 
 
 def _run_cmd(argv: list[str], timeout: float = 60.0) -> subprocess.CompletedProcess[str]:

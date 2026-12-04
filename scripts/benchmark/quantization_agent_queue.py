@@ -5,6 +5,7 @@ The queue owns its server, recording relay and explicit-model Anthropic adapter.
 Build success is a milestone, not independent interaction or visual acceptance.
 """
 import argparse
+import contextlib
 import hashlib
 import http.server
 import json
@@ -23,7 +24,12 @@ import uuid
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from agent_profile_check import ROOT, PROFILES, agent_environment, load_profile, request_settings, server_plan
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from agent_profile_check import ROOT, PROFILES, agent_environment, load_profile, request_settings, server_plan  # noqa: E402
+from benchmark_io import append_multimodal_event, atomic_write_json  # noqa: E402
 
 TASKS = ['05-mechanical-life-museum', '07-droplet-city', '08-dreaming-planet']
 FRONTEND = ROOT / 'frontend-comparison'
@@ -382,10 +388,9 @@ def main():
         state = {'status': 'starting', 'completed': [], 'pid': os.getpid()}
     def update(**values):
         state.update(values, pid=os.getpid(), updated_at=datetime.now(ZoneInfo('Asia/Shanghai')).isoformat())
-        tmp = run / 'state.tmp'; tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2)); tmp.replace(run / 'state.json')
+        atomic_write_json(run / 'state.json', state)
     def event(value):
-        with (run / 'results.jsonl').open('a') as f:
-            f.write(json.dumps(value, ensure_ascii=False) + '\n')
+        append_multimodal_event(run / 'results.jsonl', value)
         print(json.dumps(value, ensure_ascii=False), flush=True)
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
     update()
@@ -485,9 +490,11 @@ def main():
     finally:
         update(worker_finished=True)
         owner = lock / 'owner.txt'
-        if owner.exists() and owner.read_text().startswith(f'pid={os.getpid()} '):
-            owner.unlink()
-            lock.rmdir()
+        if owner.exists() and owner.read_text(encoding='utf-8').startswith(f'pid={os.getpid()} '):
+            for meta_name in ('run.id', 'owner.txt'):
+                (lock / meta_name).unlink(missing_ok=True)
+            with contextlib.suppress(OSError):
+                lock.rmdir()
 
 
 if __name__ == '__main__':

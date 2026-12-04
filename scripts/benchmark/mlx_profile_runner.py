@@ -12,7 +12,13 @@ import urllib.error
 import urllib.request
 from collections.abc import Callable
 from pathlib import Path
+import contextlib
 from typing import Any
+
+if __package__:
+    from . import benchmark_io
+else:
+    import benchmark_io
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PROFILES_PATH = ROOT / "configs" / "mlx_speedbench_profiles.json"
@@ -31,7 +37,7 @@ def build_runtime_path(existing: str | None = None) -> str:
         "/sbin",
     ]
     current = os.environ.get("PATH", "") if existing is None else existing
-    return ":".join(entries + ([current] if current else []))
+    return os.pathsep.join(entries + ([current] if current else []))
 
 
 def runtime_env(base_env: dict[str, str] | None = None) -> dict[str, str]:
@@ -109,7 +115,12 @@ def render_modelfile(
     modelfile_cfg: dict[str, Any] | None = None,
 ) -> str:
     mf = modelfile_cfg or {}
-    lines = [f"FROM {base_model}"]
+    quoted_base = (
+        json.dumps(base_model)
+        if any(ch.isspace() for ch in base_model) and not (base_model.startswith('"') and base_model.endswith('"'))
+        else base_model
+    )
+    lines = [f"FROM {quoted_base}"]
     if mf.get("template"):
         lines.append(f"TEMPLATE {mf['template']}")
     if mf.get("renderer"):
@@ -195,7 +206,8 @@ def apply_to_ollama(
     if mf_out:
         target = Path(resolve_template_str(str(mf_out), env_defaults))
         if target.parent.exists():
-            target.write_text(
+            benchmark_io.atomic_text(
+                target,
                 render_modelfile(
                     base_model,
                     num_ctx=num_ctx,
@@ -204,7 +216,6 @@ def apply_to_ollama(
                     sampler=sampler,
                     modelfile_cfg=modelfile_cfg,
                 ),
-                encoding="utf-8",
             )
 
 
@@ -217,18 +228,24 @@ def stop_process_group(
     if proc is None or proc.poll() is not None:
         return
     try:
-        os.killpg(proc.pid, signal.SIGTERM)
+        if hasattr(os, "killpg"):
+            os.killpg(proc.pid, signal.SIGTERM)
+        else:
+            proc.terminate()
     except ProcessLookupError:
-        proc.poll()
+        with contextlib.suppress(subprocess.TimeoutExpired):
+            proc.wait(timeout=1.0)
         return
     try:
         proc.wait(timeout=term_timeout)
     except subprocess.TimeoutExpired:
-        try:
-            os.killpg(proc.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        proc.wait(timeout=kill_timeout)
+        with contextlib.suppress(ProcessLookupError):
+            if hasattr(os, "killpg"):
+                os.killpg(proc.pid, signal.SIGKILL)
+            else:
+                proc.kill()
+        with contextlib.suppress(subprocess.TimeoutExpired):
+            proc.wait(timeout=kill_timeout)
 
 
 def build_managed_server_spec(
