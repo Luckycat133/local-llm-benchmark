@@ -13,6 +13,15 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch, Rectangle
 
+REPORT_DIR = Path(__file__).resolve().parent
+if str(REPORT_DIR) not in sys.path:
+    sys.path.insert(0, str(REPORT_DIR))
+import chart_theme  # noqa: E402
+BENCH_DIR = Path(__file__).resolve().parents[1] / 'benchmark'
+if str(BENCH_DIR) not in sys.path:
+    sys.path.insert(0, str(BENCH_DIR))
+import dflash_common  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT_ROOT = ROOT / 'artifacts/Qwen3.8量化对比'
 OUT = OUT_ROOT / '图表'
@@ -75,9 +84,8 @@ def normalize():
                     continue
                 target = row['actual_prompt_tokens']
                 name = f'{target}-mtp0' if 'mtp_depth' in row else str(target)
-                body = read(run / 'raw' / f'{name}.response.txt').split('</think>')[-1]
-                rows = [s.split('<|')[0].strip() for s in body.splitlines() if s.strip().startswith('ROW ')]
-                passed = rows == [f'ROW {i:03d} | RETAIN' for i in range(1, 129)]
+                rows = dflash_common.parse_retain_rows(read(run / 'raw' / f'{name}.response.txt'))
+                passed = rows == list(dflash_common.EXPECTED_RETAIN_ROWS)
                 assert passed == row['output_integrity']
                 assert row['finish_reason'] == 'stop'
                 assert abs(row['prefill_tok_s'] - target / row['prefill_seconds']) < 1e-6
@@ -96,25 +104,22 @@ def normalize():
 
 
 def style():
-    plt.rcParams.update({'font.family': 'Arial Unicode MS', 'axes.unicode_minus': False,
-                        'font.size': 17, 'text.color': '#282138', 'axes.labelcolor': '#50465e',
-                        'xtick.color': '#50465e', 'ytick.color': '#50465e',
-                        'figure.facecolor': 'white', 'axes.facecolor': 'white',
-                        'hatch.linewidth': .9, 'svg.fonttype': 'none'})
+    chart_theme.configure_cjk_style({
+        'font.size': 17, 'text.color': '#282138', 'axes.labelcolor': '#50465e',
+        'xtick.color': '#50465e', 'ytick.color': '#50465e',
+        'figure.facecolor': 'white', 'axes.facecolor': 'white',
+        'hatch.linewidth': .9, 'svg.fonttype': 'none',
+    })
 
 
 def frame(title, subtitle):
-    fig = plt.figure(figsize=(16, 9), dpi=120)
-    fig.text(.065, .935, title, fontsize=31, fontweight='bold')
-    fig.text(.065, .88, subtitle, fontsize=16, color='#756983')
-    fig.text(.935, .939, 'Qwen3.8 · 27B', ha='right', fontsize=17, color='#8057ce')
-    return fig
+    return chart_theme.make_widescreen_frame(
+        title, subtitle, badge_text='Qwen3.8 · 27B', badge_color='#8057ce', title_y=0.935, subtitle_y=0.88
+    )
 
 
 def save(fig, name, destination=OUT):
-    destination.mkdir(parents=True, exist_ok=True)
-    fig.savefig(destination / name, dpi=180, facecolor='white')
-    plt.close(fig)
+    chart_theme.save_figure(fig, destination / name, facecolor='white', dpi=180)
 
 
 def bars(data, key, title, unit, name):

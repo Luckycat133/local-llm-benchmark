@@ -8,13 +8,18 @@ import json
 import statistics
 from collections import defaultdict
 from pathlib import Path
+import sys
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib import font_manager
 from matplotlib.patches import FancyBboxPatch, Rectangle
+
+REPORT_DIR = Path(__file__).resolve().parent
+if str(REPORT_DIR) not in sys.path:
+    sys.path.insert(0, str(REPORT_DIR))
+import chart_theme  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -39,12 +44,7 @@ GRAY = "#B8B0C2"
 
 
 def configure_style() -> None:
-    candidates = ["PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", "Noto Sans CJK SC"]
-    installed = {font.name for font in font_manager.fontManager.ttflist}
-    family = next((name for name in candidates if name in installed), "DejaVu Sans")
-    plt.rcParams.update({
-        "font.family": family,
-        "axes.unicode_minus": False,
+    chart_theme.configure_cjk_style({
         "figure.facecolor": "white",
         "axes.facecolor": "white",
         "axes.labelcolor": MUTED,
@@ -56,49 +56,30 @@ def configure_style() -> None:
 
 
 def read_csv(name: str) -> list[dict[str, str]]:
-    path = DATA / name
-    assert path.exists(), path
-    with path.open(encoding="utf-8-sig") as handle:
-        return list(csv.DictReader(handle))
+    return chart_theme.read_utf8_csv(DATA / name)
 
 
 def frame(title: str, subtitle: str) -> plt.Figure:
-    fig = plt.figure(figsize=(16, 9), dpi=120)
-    fig.text(0.065, 0.94, title, fontsize=31, fontweight="bold")
-    fig.text(0.065, 0.887, subtitle, fontsize=16, color=MUTED)
-    fig.text(0.935, 0.94, "Qwen3.8 · 27B Q8", ha="right", fontsize=17, color=PURPLE)
-    return fig
+    return chart_theme.make_widescreen_frame(
+        title, subtitle, badge_text="Qwen3.8 · 27B Q8", badge_color=PURPLE, subtitle_color=MUTED
+    )
 
 
 def footer(fig: plt.Figure, text: str) -> None:
-    fig.text(0.065, 0.043, text, fontsize=11.5, color=MUTED)
+    chart_theme.draw_footer(fig, text, color=MUTED)
 
 
 def save(fig: plt.Figure, name: str) -> None:
-    CHARTS.mkdir(parents=True, exist_ok=True)
-    fig.savefig(CHARTS / name, dpi=180, facecolor="white")
-    plt.close(fig)
+    chart_theme.save_figure(fig, CHARTS / name, facecolor="white", dpi=180)
 
 
 def clean_axis(ax: plt.Axes, grid_axis: str = "y") -> None:
-    ax.grid(axis=grid_axis, color=GRID, linewidth=0.8)
-    ax.set_axisbelow(True)
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.spines[["left", "bottom"]].set_color(GRID)
+    chart_theme.clean_axis(ax, GRID, grid_axis=grid_axis)
 
 
 def pill(fig: plt.Figure, x: float, y: float, width: float, title: str, value: str,
          note: str = "", color: str = PURPLE_DARK, fill: str = LAVENDER_2) -> None:
-    box = FancyBboxPatch(
-        (x, y), width, 0.105,
-        boxstyle="round,pad=0.012,rounding_size=0.012",
-        transform=fig.transFigure, facecolor=fill, edgecolor="#D8CBEA", linewidth=1.2,
-    )
-    fig.add_artist(box)
-    fig.text(x + 0.018, y + 0.073, title, fontsize=11.5, color=MUTED)
-    fig.text(x + 0.018, y + 0.029, value, fontsize=22, fontweight="bold", color=color)
-    if note:
-        fig.text(x + width - 0.018, y + 0.033, note, fontsize=10.5, color=MUTED, ha="right")
+    chart_theme.draw_pill(fig, x, y, width, title, value, note=note, color=color, fill=fill, muted=MUTED)
 
 
 def native_context_points() -> list[dict[str, float]]:

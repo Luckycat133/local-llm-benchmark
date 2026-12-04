@@ -8,13 +8,17 @@ import json
 import statistics
 from collections import defaultdict
 from pathlib import Path
+import sys
 from typing import Any
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib import font_manager
+REPORT_DIR = Path(__file__).resolve().parent
+if str(REPORT_DIR) not in sys.path:
+    sys.path.insert(0, str(REPORT_DIR))
+import chart_theme  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -52,12 +56,7 @@ RED = "#ff6b6b"
 
 
 def configure_style() -> None:
-    candidates = ["PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", "Noto Sans CJK SC"]
-    installed = {font.name for font in font_manager.fontManager.ttflist}
-    family = next((name for name in candidates if name in installed), "DejaVu Sans")
-    plt.rcParams.update({
-        "font.family": family,
-        "axes.unicode_minus": False,
+    chart_theme.configure_cjk_style({
         "figure.facecolor": BG,
         "axes.facecolor": PANEL,
         "axes.edgecolor": GRID,
@@ -108,12 +107,7 @@ def load_terminal_rows(profile: str, run_dir: Path) -> list[dict[str, Any]]:
 
 
 def write_csv(rows: list[dict[str, Any]]) -> None:
-    DATA.mkdir(parents=True, exist_ok=True)
-    path = DATA / "Q8基础跑分数据.csv"
-    with path.open("w", newline="", encoding="utf-8-sig") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
+    chart_theme.write_utf8_csv(DATA / "Q8基础跑分数据.csv", rows)
 
 
 def aggregate(rows: list[dict[str, Any]], profile: str) -> dict[int, dict[str, float]]:
@@ -151,13 +145,11 @@ def setup_figure(title: str, subtitle: str, cols: int = 1) -> tuple[Any, Any]:
 
 
 def footer(fig: Any, text: str) -> None:
-    fig.text(0.09, 0.055, text, color=MUTED, fontsize=8.5, ha="left")
+    chart_theme.draw_footer(fig, text, x=0.09, y=0.055, color=MUTED, fontsize=8.5)
 
 
 def save(fig: Any, name: str) -> None:
-    CHARTS.mkdir(parents=True, exist_ok=True)
-    fig.savefig(CHARTS / CHART_OUTPUT_NAMES[name], facecolor=BG)
-    plt.close(fig)
+    chart_theme.save_figure(fig, CHARTS / CHART_OUTPUT_NAMES[name], facecolor=BG, dpi=None)
 
 
 def chart_native_decay(native: dict[int, dict[str, float]]) -> None:
