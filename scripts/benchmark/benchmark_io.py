@@ -1,6 +1,7 @@
 """Shared, standard-library-only evidence I/O for benchmark runners."""
 from __future__ import annotations
 
+import csv
 import datetime as dt
 import gzip
 import hashlib
@@ -9,7 +10,7 @@ import os
 import re
 import subprocess
 import tempfile
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from contextlib import contextmanager, suppress
 from pathlib import Path
 from typing import Any, TextIO
@@ -58,8 +59,14 @@ def write_gzip(path: Path, text: str) -> dict[str, Any]:
     }
 
 
+def read_gzip(path: Path) -> str:
+    with gzip.open(path, "rt", encoding="utf-8") as handle:
+        return handle.read()
+
+
 @contextmanager
 def _atomic_text(path: Path) -> Iterator[TextIO]:
+    path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=path.parent, prefix=".benchmark-") as staging:
         temp = Path(staging) / path.name
         with temp.open("w", encoding="utf-8") as handle:
@@ -69,22 +76,49 @@ def _atomic_text(path: Path) -> Iterator[TextIO]:
         os.replace(temp, path)
 
 
+def atomic_text(path: Path, content: str) -> None:
+    with _atomic_text(path) as handle:
+        handle.write(content)
+
+
+def atomic_csv(
+    path: Path,
+    fieldnames: list[str],
+    rows: Iterable[dict[str, Any]],
+) -> None:
+    with _atomic_text(path) as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=fieldnames,
+            extrasaction="ignore",
+            lineterminator="\n",
+        )
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(row)
+
+
 def atomic_json(path: Path, value: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
     with _atomic_text(path) as handle:
         json.dump(value, handle, ensure_ascii=False, indent=2, sort_keys=True)
 
 
 def write_multimodal_json(path: Path, value: Any) -> None:
-    """Preserve insertion order and the final newline used in multimodal run evidence."""
+    """Preserve insertion order and the final newline used in run evidence."""
     with _atomic_text(path) as handle:
         json.dump(value, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
 
 
+atomic_write_json = write_multimodal_json
+
+
 def append_multimodal_event(path: Path, value: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(value, ensure_ascii=False) + "\n")
+        handle.flush()
+        os.fsync(handle.fileno())
 
 
 def append_jsonl(path: Path, value: dict[str, Any]) -> None:
@@ -129,3 +163,12 @@ def file_sha256(path: Path) -> str:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def stable_hash(value: Any) -> str:
+    payload = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def safe_name(value: str) -> str:
+    return re.sub(r"[^A-Za-z0-9_.-]+", "_", value)

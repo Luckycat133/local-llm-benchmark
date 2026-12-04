@@ -16,8 +16,6 @@ import signal
 import subprocess
 import sys
 import time
-import urllib.error
-import urllib.request
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -26,18 +24,19 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from speedbench import append_jsonl as _append_event
-from tune_mlx_model import (  # noqa: E402
+from benchmark_io import append_multimodal_event as _append_event, atomic_write_json as _write_state  # noqa: E402
+from mlx_profile_runner import (  # noqa: E402
     DEFAULT_PROFILES_PATH,
+    ROOT,
     build_runtime_path,
     load_profiles_registry,
     resolve_template_str,
+    runtime_env,
+    start_managed_server,
     stop_process_group,
 )
 
 TZ = ZoneInfo("Asia/Shanghai")
-ROOT = Path(__file__).resolve().parents[2]
-os.environ["PATH"] = build_runtime_path()
 DARKBLOOM_BIN = Path.home() / ".darkbloom" / "Darkbloom.app" / "Contents" / "MacOS" / "darkbloom"
 LAUNCH_AGENTS = Path.home() / "Library" / "LaunchAgents"
 PROVIDER_PLIST = LAUNCH_AGENTS / "io.darkbloom.provider.plist"
@@ -54,15 +53,16 @@ def _uid_domain() -> str:
     return f"gui/{os.getuid()}"
 
 
-def _write_state(path: Path, payload: dict[str, Any]) -> None:
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    os.replace(tmp, path)
-
-
 def _run_cmd(argv: list[str], timeout: float = 60.0) -> subprocess.CompletedProcess[str]:
     try:
-        return subprocess.run(argv, capture_output=True, text=True, timeout=timeout, check=False)
+        return subprocess.run(
+            argv,
+            env=runtime_env(),
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
+        )
     except subprocess.TimeoutExpired as exc:
         out = exc.stdout.decode("utf-8", errors="replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
         err = exc.stderr.decode("utf-8", errors="replace") if isinstance(exc.stderr, bytes) else (exc.stderr or "")
@@ -135,24 +135,6 @@ def _unload_ollama(model: str) -> None:
     _run_cmd(["ollama", "stop", model], timeout=30.0)
 
 
-def _wait_http_server(base_url: str, proc: subprocess.Popen[Any], fallback_model: str, deadline: dt.datetime) -> str:
-    while _now() < deadline:
-        if proc.poll() is not None:
-            raise RuntimeError(f"managed server exited unexpectedly with code {proc.returncode}")
-        try:
-            with urllib.request.urlopen(f"{base_url}/health", timeout=3.0) as resp:
-                if resp.status == 200:
-                    with urllib.request.urlopen(f"{base_url}/v1/models", timeout=3.0) as mresp:
-                        data = json.load(mresp).get("data") or []
-                        if data and data[0].get("id"):
-                            return str(data[0]["id"])
-                        return fallback_model
-        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError):
-            pass
-        time.sleep(2)
-    raise TimeoutError(f"Timed out waiting for managed server at {base_url}")
-
-
 def _run_bounded_command(
     cmd: list[str],
     *,
@@ -160,25 +142,32 @@ def _run_bounded_command(
     deadline: dt.datetime | None,
 ) -> tuple[int | None, bool]:
     """Run subprocess in its own process group until completion or optional hard deadline."""
+    log_file.parent.mkdir(parents=True, exist_ok=True)
     with log_file.open("a", encoding="utf-8") as handle:
         handle.write(f"\n=== START {' '.join(cmd)} @ {_now().isoformat()} ===\n")
         handle.flush()
         proc = subprocess.Popen(
             cmd,
             cwd=ROOT,
+            env=runtime_env(),
             stdout=handle,
             stderr=subprocess.STDOUT,
             start_new_session=True,
         )
+    try:
         while proc.poll() is None:
             if deadline is not None and _now() >= deadline:
-                handle.write(f"\n=== DEADLINE REACHED ({deadline.isoformat()}), STOPPING CHILD ===\n")
-                handle.flush()
+                with log_file.open("a", encoding="utf-8") as handle:
+                    handle.write(f"\n=== DEADLINE REACHED ({deadline.isoformat()}), STOPPING CHILD ===\n")
+                    handle.flush()
                 stop_process_group(proc)
                 return proc.returncode, True
             sleep_s = 2.0 if deadline is None else min(2.0, max(0.2, (deadline - _now()).total_seconds()))
             time.sleep(sleep_s)
         return proc.returncode, False
+    except BaseException:
+        stop_process_group(proc)
+        raise
 
 
 def _ensure_profile_tuned(
@@ -196,7 +185,10 @@ def _ensure_profile_tuned(
     scorecard_path = ROOT / "runs" / tune_run_id / "tuning_scorecard.json"
     default_sampler = dict(profile.get("native_sampler") or {})
     if profile["backend"] == "ollama":
-        default_runtime = dict(profile.get("ollama_runtime_defaults") or {"num_ctx": profile.get("context_tokens", 262144), "num_batch": 1024})
+        default_runtime = dict(
+            profile.get("ollama_runtime_defaults")
+            or {"num_ctx": profile.get("context_tokens", 262144), "num_batch": 1024}
+        )
     else:
         default_runtime = {
             "num_ctx": int(profile.get("context_tokens", 262144)),
@@ -316,50 +308,26 @@ def _run_stage_for_profile(
     backend = str(profile["backend"])
     resolved_model = resolve_template_str(str(profile["model"]), env_defaults)
     managed_proc: subprocess.Popen[Any] | None = None
-    srv_log = None
     try:
         model_id = resolved_model
         if backend != "ollama" and profile.get("server_launch"):
             launch = profile["server_launch"]
-            env = os.environ.copy()
-            env["PATH"] = build_runtime_path()
-            for k, v in (launch.get("env") or {}).items():
-                env[k] = resolve_template_str(str(v), env_defaults)
-            for k, v in (launch.get("cold_kv_env") or {}).items():
-                env[k] = str(v)
-            env["PORT"] = str(launch.get("port", 8081))
-
-            server_cmd = [resolve_template_str(str(tok), env_defaults) for tok in launch["command"]]
-            cwd = Path(resolve_template_str(str(launch.get("cwd", ".")), env_defaults))
-            mtp_cfg = profile.get("mtp") or {}
-            sidecar_raw = mtp_cfg.get("sidecar_path")
-            sidecar_dir = Path(resolve_template_str(str(sidecar_raw), env_defaults)) if sidecar_raw else None
             tuned_bs = runtime.get("block_size")
-            mtp_files_ok = bool(sidecar_dir and (sidecar_dir / "config.json").is_file() and (sidecar_dir / "model.safetensors").is_file())
-            mtp_enabled = mtp_files_ok and tuned_bs is not None
-            draft_keys = launch.get("draft_env_keys") or {}
-            if mtp_enabled and sidecar_dir is not None:
-                draft_kind = str(mtp_cfg.get("draft_kind", "mtp"))
-                if draft_keys.get("model"):
-                    env[draft_keys["model"]] = str(sidecar_dir)
-                if draft_keys.get("kind"):
-                    env[draft_keys["kind"]] = draft_kind
-                if draft_keys.get("block_size"):
-                    env[draft_keys["block_size"]] = str(tuned_bs)
-                for arg in launch.get("draft_cli_args") or []:
-                    server_cmd.append(arg.format(sidecar_path=str(sidecar_dir), draft_kind=draft_kind, block_size=tuned_bs))
-            else:
-                for key in draft_keys.values():
-                    env.pop(key, None)
-
-            srv_log = (run_root / f"{profile_name}-server-{stage_name}.log").open("a", encoding="utf-8")
-            managed_proc = subprocess.Popen(
-                server_cmd, cwd=cwd, env=env, stdout=srv_log, stderr=subprocess.STDOUT, start_new_session=True
-            )
             ready_deadline = _now() + dt.timedelta(minutes=5)
             if deadline is not None:
                 ready_deadline = min(deadline, ready_deadline)
-            model_id = _wait_http_server(str(profile["base_url"]), managed_proc, resolved_model, ready_deadline)
+            managed_proc, model_id, mtp_enabled = start_managed_server(
+                profile,
+                env_defaults,
+                port=int(launch.get("port", 8081)),
+                draft_block_size=tuned_bs,
+                warm_kv=False,
+                log_path=run_root / f"{profile_name}-server-{stage_name}.log",
+                require_sidecar_files=True,
+                base_url=str(profile["base_url"]),
+                deadline=ready_deadline,
+                now_fn=_now,
+            )
             _append_event(
                 events_path,
                 {
@@ -430,8 +398,6 @@ def _run_stage_for_profile(
         if backend == "ollama":
             _unload_ollama(resolved_model)
         stop_process_group(managed_proc)
-        if srv_log is not None:
-            srv_log.close()
     return False
 
 

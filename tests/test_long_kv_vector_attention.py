@@ -1,5 +1,11 @@
+import sys
 import unittest
-import mlx.core as mx
+try:
+    import mlx.core as mx
+except ModuleNotFoundError:
+    if sys.platform == 'darwin':
+        raise
+    raise unittest.SkipTest('mlx requires Apple Silicon / macOS')
 from scripts.benchmark.long_kv_vector_attention import make_attention
 
 

@@ -1,10 +1,16 @@
+import sys
 import unittest
 from scripts.benchmark.bonsai_prompt_alias import normalize_config, preserve_image_message, positioned_image_messages
 
 
 class PromptAliasTests(unittest.TestCase):
     def test_image_stays_in_original_message_after_append(self):
-        from mlx_vlm import prompt_utils
+        try:
+            from mlx_vlm import prompt_utils
+        except ModuleNotFoundError:
+            if sys.platform == 'darwin':
+                raise
+            self.skipTest('mlx_vlm requires Apple Silicon / macOS')
         source = [{'type': 'image_url', 'image_url': {'url': 'fixture'}}, {'type': 'text', 'text': 'Inspect'}]
         content = preserve_image_message(source, prompt_utils.extract_text_from_content)
         history = [{'role': 'user', 'content': content}, {'role': 'assistant', 'content': 'Red'},
@@ -15,7 +21,12 @@ class PromptAliasTests(unittest.TestCase):
         self.assertEqual(source[0]['type'], 'image_url')
     def test_runtime_config_object_and_real_image_formatter(self):
         from types import SimpleNamespace
-        from mlx_vlm.prompt_utils import apply_chat_template
+        try:
+            from mlx_vlm.prompt_utils import apply_chat_template
+        except ModuleNotFoundError:
+            if sys.platform == 'darwin':
+                raise
+            self.skipTest('mlx_vlm requires Apple Silicon / macOS')
         config = SimpleNamespace(model_type='prism_hadamard_qwen35')
         messages = apply_chat_template(None, normalize_config(config),
             [{'role': 'user', 'content': 'Inspect image.'}], num_images=1, return_messages=True)

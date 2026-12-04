@@ -4,9 +4,14 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts/benchmark'))
-import mlx.core as mx
-from optiq.runtime import engine
-from optiq.runtime.mtp import gdn_capture, cache_state
+try:
+    import mlx.core as mx
+    from optiq.runtime import engine
+    from optiq.runtime.mtp import gdn_capture, cache_state
+except ModuleNotFoundError:
+    if sys.platform == 'darwin':
+        raise
+    raise unittest.SkipTest('mlx/optiq requires Apple Silicon / macOS')
 from q4_optiq_server import install_engine_mtp_commit
 
 

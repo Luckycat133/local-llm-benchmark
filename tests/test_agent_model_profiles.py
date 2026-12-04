@@ -1,3 +1,4 @@
+import sys
 import importlib.util
 import json
 import unittest
@@ -89,7 +90,12 @@ class ProfileTests(unittest.TestCase):
         spec = importlib.util.spec_from_file_location('textvector', ROOT / 'scripts/benchmark/long_kv_vector_attention.py')
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        from mlx_lm.models import qwen3_5, qwen3_next
+        try:
+            from mlx_lm.models import qwen3_5, qwen3_next
+        except ModuleNotFoundError:
+            if sys.platform == 'darwin':
+                raise
+            self.skipTest('mlx_lm requires Apple Silicon / macOS')
         original = qwen3_next.scaled_dot_product_attention
         try:
             module.install_text()

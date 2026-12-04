@@ -10,15 +10,9 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import signal
 import statistics
-import subprocess
 import sys
-import tempfile
 import time
-import urllib.error
-import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -26,81 +20,51 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from benchmark_io import atomic_write_json, utc_now  # noqa: E402
+from mlx_profile_runner import (  # noqa: E402
+    DEFAULT_PROFILES_PATH,
+    ROOT,
+    apply_to_ollama as _apply_to_ollama,
+    build_runtime_path,
+    create_ollama_tag as _create_ollama_tag,
+    has_repetition_loop,
+    load_profiles_registry,
+    pick_best_sampler,
+    remove_ollama_tag as _remove_ollama_tag,
+    render_modelfile as _render_modelfile,
+    resolve_profile,
+    resolve_template_str,
+    start_managed_server,
+    stop_process_group,
+)
 from speedbench import (  # noqa: E402
     DEFAULT_OLLAMA_LOG,
-    ROOT,
-    atomic_write_json,
     check_backend_ready,
     load_speedbench_requests,
     resource_snapshot,
     stream_llama_server_chat_turn,
     stream_ollama_chat_turn,
-    utc_now,
 )
 
-DEFAULT_PROFILES_PATH = ROOT / "configs" / "mlx_speedbench_profiles.json"
 
-
-def build_runtime_path() -> str:
-    """Build a portable PATH including user-local and Homebrew/Ollama bins."""
-    entries = [
-        str(Path.home() / ".local" / "bin"),
-        "/opt/homebrew/bin",
-        "/usr/local/bin",
-        "/Applications/Ollama.app/Contents/Resources",
-        "/usr/bin",
-        "/bin",
-        "/usr/sbin",
-        "/sbin",
-    ]
-    existing = os.environ.get("PATH", "")
-    return ":".join(entries + ([existing] if existing else []))
-
-
-def load_profiles_registry(profiles_path: Path = DEFAULT_PROFILES_PATH) -> dict[str, Any]:
-    return json.loads(profiles_path.read_text(encoding="utf-8"))
-
-
-def resolve_template_str(value: str, env_defaults: dict[str, str] | None = None) -> str:
-    """Expand ``${VAR}`` and ``~`` using live env first, then profile defaults."""
-    merged = dict(env_defaults or {})
-    for k, v in merged.items():
-        if k in os.environ and os.environ[k]:
-            merged[k] = os.environ[k]
-        else:
-            raw = os.path.expanduser(v)
-            if not os.path.isabs(raw):
-                raw = str((ROOT / raw).resolve())
-            merged[k] = raw
-    result = value
-    for k, v in merged.items():
-        result = result.replace(f"${{{k}}}", v)
-    return os.path.expanduser(os.path.expandvars(result))
-
-
-def resolve_profile(
-    profile_name: str,
-    profiles_path: Path = DEFAULT_PROFILES_PATH,
-) -> tuple[dict[str, Any], dict[str, str]]:
-    registry = load_profiles_registry(profiles_path)
-    models = registry.get("models") or {}
-    if profile_name not in models:
-        available = ", ".join(sorted(models.keys()))
-        raise KeyError(f"Unknown profile {profile_name!r}; available: {available}")
-    env_defaults = registry.get("env_defaults") or {}
-    return models[profile_name], env_defaults
-
-
-def has_repetition_loop(text: str, window: int = 32) -> bool:
-    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
-    if len(lines) >= 12 and (len(set(lines)) / len(lines)) < 0.55:
-        return True
-    tokens = text.split()
-    if len(tokens) >= window * 3:
-        chunks = [tuple(tokens[i : i + window]) for i in range(0, len(tokens) - window, window)]
-        if chunks and (len(set(chunks)) / len(chunks)) < 0.5:
-            return True
-    return False
+def _start_managed_server(
+    profile: dict[str, Any],
+    env_defaults: dict[str, str],
+    *,
+    port: int,
+    draft_block_size: int | None,
+    warm_kv: bool,
+    log_path: Path,
+) -> tuple[Any, str]:
+    proc, model_id, _ = start_managed_server(
+        profile,
+        env_defaults,
+        port=port,
+        draft_block_size=draft_block_size,
+        warm_kv=warm_kv,
+        log_path=log_path,
+    )
+    return proc, model_id
 
 
 def _qualitative_row(request: dict[str, Any], turn: dict[str, Any], *, draft: bool = False) -> dict[str, Any]:
@@ -141,207 +105,6 @@ def _sampler_summary(profile: dict[str, Any], rows: list[dict[str, Any]]) -> dic
         **_speed_summary(rows),
         "rows": rows,
     }
-
-
-def pick_best_sampler(sampler_results: list[dict[str, Any]]) -> dict[str, Any]:
-    clean = [s for s in sampler_results if s["loops"] == 0]
-    return max(
-        clean or sampler_results,
-        key=lambda s: (s["natural_stops"], s["avg_decode_tok_s"] or 0.0),
-    )
-
-
-def _ollama_env() -> dict[str, str]:
-    env = os.environ.copy()
-    env["PATH"] = build_runtime_path()
-    return env
-
-
-def _render_modelfile(
-    base_model: str,
-    *,
-    num_ctx: int,
-    num_batch: int,
-    draft_num_predict: int,
-    sampler: dict[str, Any],
-    modelfile_cfg: dict[str, Any] | None = None,
-) -> str:
-    mf = modelfile_cfg or {}
-    lines = [f"FROM {base_model}"]
-    if mf.get("template"):
-        lines.append(f"TEMPLATE {mf['template']}")
-    if mf.get("renderer"):
-        lines.append(f"RENDERER {mf['renderer']}")
-    if mf.get("parser"):
-        lines.append(f"PARSER {mf['parser']}")
-    lines.extend([
-        f"PARAMETER num_ctx {num_ctx}",
-        f"PARAMETER num_batch {num_batch}",
-        f"PARAMETER draft_num_predict {draft_num_predict}",
-        f"PARAMETER temperature {sampler.get('temperature', 1.0)}",
-        f"PARAMETER top_p {sampler.get('top_p', 1.0)}",
-        f"PARAMETER top_k {sampler.get('top_k', 0)}",
-        f"PARAMETER min_p {sampler.get('min_p', 0.0)}",
-        f"PARAMETER repeat_penalty {sampler.get('repeat_penalty', 1.0)}",
-        f"PARAMETER presence_penalty {sampler.get('presence_penalty', 0.0)}",
-        f"PARAMETER frequency_penalty {sampler.get('frequency_penalty', 0.0)}",
-        f"PARAMETER repeat_last_n {sampler.get('repeat_last_n', 64)}",
-    ])
-    return "\n".join(lines) + "\n"
-
-
-def _create_ollama_tag(
-    base_model: str,
-    tag: str,
-    *,
-    num_ctx: int,
-    num_batch: int,
-    draft_num_predict: int,
-    sampler: dict[str, Any] | None = None,
-    modelfile_cfg: dict[str, Any] | None = None,
-) -> None:
-    content = _render_modelfile(
-        base_model,
-        num_ctx=num_ctx,
-        num_batch=num_batch,
-        draft_num_predict=draft_num_predict,
-        sampler=sampler or {},
-        modelfile_cfg=modelfile_cfg,
-    )
-    with tempfile.NamedTemporaryFile("w", suffix=".Modelfile", encoding="utf-8", delete=False) as tf:
-        tf.write(content)
-        mf_path = Path(tf.name)
-    try:
-        subprocess.run(
-            ["ollama", "create", tag, "-f", str(mf_path)],
-            env=_ollama_env(),
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-    finally:
-        mf_path.unlink(missing_ok=True)
-
-
-def _remove_ollama_tag(tag: str) -> None:
-    subprocess.run(["ollama", "stop", tag], env=_ollama_env(), check=False, capture_output=True, text=True)
-    subprocess.run(["ollama", "rm", tag], env=_ollama_env(), check=False, capture_output=True, text=True)
-
-
-def _apply_to_ollama(
-    base_model: str,
-    *,
-    num_ctx: int,
-    num_batch: int,
-    draft_num_predict: int,
-    sampler: dict[str, Any],
-    modelfile_cfg: dict[str, Any] | None = None,
-    env_defaults: dict[str, str] | None = None,
-) -> None:
-    subprocess.run(["ollama", "stop", base_model], env=_ollama_env(), check=False, capture_output=True, text=True)
-    _create_ollama_tag(
-        base_model,
-        base_model,
-        num_ctx=num_ctx,
-        num_batch=num_batch,
-        draft_num_predict=draft_num_predict,
-        sampler=sampler,
-        modelfile_cfg=modelfile_cfg,
-    )
-    mf_out = (modelfile_cfg or {}).get("apply_modelfile_path")
-    if mf_out:
-        target = Path(resolve_template_str(str(mf_out), env_defaults))
-        if target.parent.exists():
-            target.write_text(
-                _render_modelfile(
-                    base_model,
-                    num_ctx=num_ctx,
-                    num_batch=num_batch,
-                    draft_num_predict=draft_num_predict,
-                    sampler=sampler,
-                    modelfile_cfg=modelfile_cfg,
-                ),
-                encoding="utf-8",
-            )
-
-
-def _start_managed_server(
-    profile: dict[str, Any],
-    env_defaults: dict[str, str],
-    *,
-    port: int,
-    draft_block_size: int | None,
-    warm_kv: bool,
-    log_path: Path,
-) -> tuple[subprocess.Popen[Any], str]:
-    launch = profile["server_launch"]
-    env = os.environ.copy()
-    env["PATH"] = build_runtime_path()
-    for k, v in (launch.get("env") or {}).items():
-        env[k] = resolve_template_str(str(v), env_defaults)
-    kv_env = launch.get("warm_kv_env") if warm_kv else launch.get("cold_kv_env")
-    for k, v in (kv_env or {}).items():
-        env[k] = str(v)
-    env["PORT"] = str(port)
-
-    cmd = [resolve_template_str(str(tok), env_defaults) for tok in launch["command"]]
-    cwd = Path(resolve_template_str(str(launch.get("cwd", ".")), env_defaults))
-    mtp_cfg = profile.get("mtp") or {}
-    sidecar_raw = mtp_cfg.get("sidecar_path")
-    sidecar_path = resolve_template_str(str(sidecar_raw), env_defaults) if sidecar_raw else None
-    draft_kind = str(mtp_cfg.get("draft_kind", "mtp"))
-    draft_keys = launch.get("draft_env_keys") or {}
-
-    if draft_block_size is not None and sidecar_path:
-        if draft_keys.get("model"):
-            env[draft_keys["model"]] = sidecar_path
-        if draft_keys.get("kind"):
-            env[draft_keys["kind"]] = draft_kind
-        if draft_keys.get("block_size"):
-            env[draft_keys["block_size"]] = str(draft_block_size)
-        for arg in launch.get("draft_cli_args") or []:
-            cmd.append(arg.format(sidecar_path=sidecar_path, draft_kind=draft_kind, block_size=draft_block_size))
-    else:
-        for key in draft_keys.values():
-            env.pop(key, None)
-
-    handle = log_path.open("a", encoding="utf-8")
-    proc = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=handle, stderr=subprocess.STDOUT, start_new_session=True)
-    base_url = f"http://127.0.0.1:{port}"
-    fallback_model = resolve_template_str(str(profile["model"]), env_defaults)
-    deadline = time.monotonic() + 300.0
-    while time.monotonic() < deadline:
-        if proc.poll() is not None:
-            handle.close()
-            raise RuntimeError(f"managed server exited early with code {proc.returncode}")
-        try:
-            with urllib.request.urlopen(f"{base_url}/health", timeout=3.0) as resp:
-                if resp.status == 200:
-                    with urllib.request.urlopen(f"{base_url}/v1/models", timeout=3.0) as mr:
-                        data = json.load(mr).get("data") or []
-                        model_id = str(data[0]["id"]) if data and data[0].get("id") else fallback_model
-                        return proc, model_id
-        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError):
-            pass
-        time.sleep(2.0)
-    raise TimeoutError(f"managed server on {base_url} failed readiness")
-
-
-def stop_process_group(proc: subprocess.Popen[Any] | None) -> None:
-    if proc is None or proc.poll() is not None:
-        return
-    try:
-        os.killpg(proc.pid, signal.SIGTERM)
-    except ProcessLookupError:
-        return
-    try:
-        proc.wait(timeout=15)
-    except subprocess.TimeoutExpired:
-        try:
-            os.killpg(proc.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        proc.wait(timeout=10)
 
 
 def _tune_ollama_profile(
