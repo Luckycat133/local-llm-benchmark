@@ -40,7 +40,7 @@ EXPECTED_PINNED_RUNTIME_PATCHES = {
 
 
 def _collect_undefined_globals(path: Path) -> list[tuple[str, str]]:
-    builtin_names = set(dir(builtins)) | {"__annotations__", "__file__", "__name__", "__package__", "__doc__", "__spec__"}
+    builtin_names = set(dir(builtins)) | {"__annotations__", "__conditional_annotations__", "__file__", "__name__", "__package__", "__doc__", "__spec__"}
     root_table = symtable.symtable(path.read_text(encoding="utf-8"), str(path), "exec")
 
     def defined_in(st: symtable.SymbolTable) -> set[str]:
