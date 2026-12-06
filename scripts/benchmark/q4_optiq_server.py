@@ -6,7 +6,6 @@ import copy
 import json
 import os
 from contextvars import ContextVar
-import sys
 
 REQUEST_SAMPLING = ContextVar('optiq_http_sampling', default=None)
 REQUEST_CACHE = ContextVar('optiq_http_prefix', default=None)

@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import importlib.metadata
 import json
 import os
@@ -14,7 +13,6 @@ import time
 from pathlib import Path
 from typing import Any
 
-import mlx.core as mx
 from mlx_vlm.speculative.drafters import load_drafter
 
 from bonsai_speed import prepare_prompt

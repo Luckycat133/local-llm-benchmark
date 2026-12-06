@@ -1,6 +1,4 @@
 """No model requests: exercise real crouter provider/launcher with curl mocked."""
-import importlib.util
-import os
 import json
 import tempfile
 from unittest.mock import patch

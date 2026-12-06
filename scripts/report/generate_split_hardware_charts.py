@@ -4,7 +4,6 @@ Generate split-hardware benchmark charts:
 - Dataset 1: Mac Studio (Apple M2 Ultra 192GB, Batch 256)
 - Dataset 2: Mac mini (Apple M5 Pro 64GB, Batch 512)
 """
-import os
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')

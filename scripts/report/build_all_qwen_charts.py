@@ -8,8 +8,6 @@ Master runner to build all Qwen3.8 charts:
 """
 import csv
 import json
-import os
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -214,5 +212,4 @@ quantization_comparison_charts.dflash_q8_table(dflash_long)
 quantization_comparison_charts.write_dflash_csv(dflash_cross, dflash_long)
 
 print("\n--- Generating Split Hardware Benchmark Charts ---")
-import generate_split_hardware_charts
 # generate_split_hardware_charts already runs when imported/executed

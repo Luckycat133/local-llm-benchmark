@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from qwen38_mlx_comparison_charts import configure_style, setup_figure, footer, BG, TEXT, MUTED
+from qwen38_mlx_comparison_charts import configure_style, setup_figure, footer, BG, MUTED
 
 ROOT = Path(__file__).resolve().parents[2]
 DEST = ROOT / "artifacts/Qwen3.8-Q8完整评测"

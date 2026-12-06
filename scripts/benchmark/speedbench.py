@@ -13,7 +13,7 @@ import signal
 import statistics
 from typing import Any
 import urllib.error
-import urllib.request
+import urllib.request  # noqa: F401
 
 try:
     from scripts.benchmark import benchmark_io, benchmark_memory, speedbench_backends, speedbench_metrics

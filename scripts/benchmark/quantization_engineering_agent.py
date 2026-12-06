@@ -155,7 +155,7 @@ def runtime(directory, model, plan, env):
                     common.write(directory / 'model.json', metadata); break
                 except urllib.error.URLError:
                     if time.monotonic() - start > 300:
-                        raise RuntimeError('Startup deadline exceeded before request')
+                        raise RuntimeError('Startup deadline exceeded before request') from None
                     time.sleep(1)
             common.sanity(directory, model, profile['model_path'])
             requests = directory / 'actual-requests'

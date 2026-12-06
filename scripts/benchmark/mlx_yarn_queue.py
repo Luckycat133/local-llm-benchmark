@@ -12,7 +12,6 @@ import signal
 import subprocess
 import sys
 import threading
-import time
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -237,7 +236,7 @@ if __name__ == "__main__":
         raise SystemExit(main())
     except InterruptedError as exc:
         print(f"paused: {exc}", file=sys.stderr)
-        raise SystemExit(130)
+        raise SystemExit(130) from exc
     except Exception as exc:
         print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)
-        raise SystemExit(1)
+        raise SystemExit(1) from exc

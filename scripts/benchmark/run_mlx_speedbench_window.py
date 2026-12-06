@@ -28,7 +28,6 @@ from benchmark_io import append_multimodal_event as _append_event, atomic_write_
 from mlx_profile_runner import (  # noqa: E402
     DEFAULT_PROFILES_PATH,
     ROOT,
-    build_runtime_path,
     load_profiles_registry,
     resolve_template_str,
     runtime_env,

@@ -11,7 +11,7 @@ try:
 except ModuleNotFoundError:
     if sys.platform == 'darwin':
         raise
-    raise unittest.SkipTest('mlx/optiq requires Apple Silicon / macOS')
+    raise unittest.SkipTest('mlx/optiq requires Apple Silicon / macOS') from None
 from q4_optiq_server import install_engine_mtp_commit
 
 

@@ -16,7 +16,6 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from speedbench import (  # noqa: E402
-    ROOT,
     SPEEDBENCH_CONFIGS,
     run_speedbench_suite,
 )

@@ -6,9 +6,7 @@ from __future__ import annotations
 from collections import deque
 import json
 import math
-import os
 from pathlib import Path
-import random
 import statistics
 from typing import Any
 
@@ -104,7 +102,7 @@ def load_speedbench_requests(
     split_file = resolve_split_file(config_or_path, data_dir=data_dir)
     records: list[dict[str, Any]] = []
     if split_file.suffix == ".jsonl":
-        for line_no, line in enumerate(split_file.read_text(encoding="utf-8").splitlines(), 1):
+        for _line_no, line in enumerate(split_file.read_text(encoding="utf-8").splitlines(), 1):
             if not line.strip():
                 continue
             row = json.loads(line)

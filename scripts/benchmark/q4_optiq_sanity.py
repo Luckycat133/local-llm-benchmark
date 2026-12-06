@@ -6,7 +6,6 @@ import hashlib
 import io
 import json
 import os
-from pathlib import Path
 import signal
 import socket
 import subprocess
@@ -148,7 +147,7 @@ def main():
                     break
                 except (OSError, ValueError):
                     if time.monotonic() > deadline:
-                        raise RuntimeError('server readiness deadline exceeded, not a model generation timeout')
+                        raise RuntimeError('server readiness deadline exceeded, not a model generation timeout') from None
                     time.sleep(1)
             request(label + '-text', prefix)
             request(label + '-warm', prefix)

@@ -1,9 +1,6 @@
 """Phase execution methods for BenchmarkRunner (baseline through stability)."""
 from __future__ import annotations
 
-import shutil
-import subprocess
-import time
 from pathlib import Path
 from typing import Any
 
@@ -95,7 +92,7 @@ class BenchmarkScalingPhasesMixin:
             for repeat in range(repeats):
                 case_id = f"baseline-{cap}-r{repeat + 1}"
 
-                def action(monitor: ResourceMonitor, cap: int = cap, case_id: str = case_id) -> dict[str, Any]:
+                def action(monitor: ResourceMonitor, cap: int = cap, case_id: str = case_id, repeat: int = repeat) -> dict[str, Any]:
                     if repeat == 0:
                         self.unload()
                     result = self.generate(
@@ -345,6 +342,9 @@ class BenchmarkScalingPhasesMixin:
                     mode: str = mode,
                     case_id: str = case_id,
                     suffix: str = suffix,
+                    prefix: str = prefix,
+                    num_ctx: int = num_ctx,
+                    expected: dict[str, Any] = expected,
                 ) -> dict[str, Any]:
                     if mode == "cold":
                         self.unload()

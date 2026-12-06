@@ -440,7 +440,7 @@ def main() -> None:
     rows = load_terminal_rows("native", RUNS["native"]) + load_terminal_rows("yarn2", RUNS["yarn2"]) + load_terminal_rows("yarn4", RUNS["yarn4"])
     write_csv(rows)
     native = aggregate(rows, "native")
-    yarn = aggregate(rows, "yarn2")
+    _yarn = aggregate(rows, "yarn2")
     chart_native_decay(native)
     chart_ttft(native)
     chart_capacity(rows)

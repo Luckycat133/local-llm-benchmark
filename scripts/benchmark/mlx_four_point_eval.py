@@ -19,7 +19,6 @@ import platform
 import re
 import signal
 import socket
-import subprocess
 import sys
 import threading
 import time
@@ -631,7 +630,7 @@ if __name__ == "__main__":
         raise SystemExit(main())
     except Interrupted as exc:
         print(f"paused: {exc}", file=sys.stderr)
-        raise SystemExit(130)
+        raise SystemExit(130) from exc
     except Exception as exc:
         print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)
-        raise SystemExit(1)
+        raise SystemExit(1) from exc

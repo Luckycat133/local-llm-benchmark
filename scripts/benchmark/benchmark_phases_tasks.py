@@ -2,8 +2,6 @@
 from __future__ import annotations
 
 import shutil
-import subprocess
-import time
 from pathlib import Path
 from typing import Any
 
@@ -50,9 +48,9 @@ score_repo_patch = benchmark_scoring.score_repo_patch
 
 
 try:
-    from scripts.benchmark.benchmark_phases_scaling import allocation_summary, context_summary, find_case, last_success, phase_rows, round_down, round_up
+    from scripts.benchmark.benchmark_phases_scaling import allocation_summary, context_summary, find_case, round_down, round_up
 except ModuleNotFoundError:
-    from benchmark_phases_scaling import allocation_summary, context_summary, find_case, last_success, phase_rows, round_down, round_up  # type: ignore[no-redef]
+    from benchmark_phases_scaling import allocation_summary, context_summary, find_case, round_down, round_up  # type: ignore[no-redef]
 
 
 class BenchmarkTaskPhasesMixin:

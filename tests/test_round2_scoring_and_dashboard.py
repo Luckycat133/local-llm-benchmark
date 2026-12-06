@@ -13,7 +13,6 @@ from scripts.benchmark import (
     benchmark_io,
     dflash_common,
     report,
-    report_charts,
     speedbench_metrics,
     yarn_composite,
     yarn_context_eval,

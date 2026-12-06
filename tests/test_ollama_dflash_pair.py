@@ -22,7 +22,7 @@ def terminal(on=False):
 
 
 def stream(on=False):
-    return io.BytesIO(b'data: {"content":"READY", "stop":false}\n\n' +
+    return io.BytesIO(b'data: {"content":"READY", "stop":false}\n\n'
                       b'data: ' + json.dumps(terminal(on)).encode() + b'\n\ndata: [DONE]\n')
 
 

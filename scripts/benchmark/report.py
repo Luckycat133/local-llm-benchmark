@@ -13,10 +13,10 @@ from typing import Any
 
 try:
     from scripts.benchmark.benchmark_io import atomic_text, read_json, read_jsonl
-    from scripts.benchmark.report_charts import add_empty, generate_charts, save
+    from scripts.benchmark.report_charts import add_empty, generate_charts, save  # noqa: F401
 except ModuleNotFoundError:
     from benchmark_io import atomic_text, read_json, read_jsonl  # type: ignore[no-redef]
-    from report_charts import add_empty, generate_charts, save  # type: ignore[no-redef]
+    from report_charts import add_empty, generate_charts, save  # noqa: F401  # type: ignore[no-redef]
 
 rows = read_jsonl
 ROOT = Path(__file__).resolve().parent.parent.parent

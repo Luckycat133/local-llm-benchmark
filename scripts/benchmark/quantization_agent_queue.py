@@ -437,7 +437,7 @@ def main():
                             write(modelrun / 'loaded-model.json', models); break
                         except urllib.error.URLError:
                             if time.monotonic() - start > 300:
-                                raise RuntimeError('Startup deadline; no generation was interrupted')
+                                raise RuntimeError('Startup deadline; no generation was interrupted') from None
                             time.sleep(1)
                     update(status='runtime_sanity', model=name)
                     gate = sanity(modelrun, name, profile['model_path']); event({'event': 'sanity_passed', 'model': name, **gate})

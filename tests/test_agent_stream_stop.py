@@ -104,7 +104,7 @@ class RendererBackpressureTests(unittest.TestCase):
             renderer.write_text(renderer_body)
             agent = run / 'agent.py'
             agent.write_text('import os,sys\nfrom pathlib import Path\n'
-                             + 'Path(' + repr(str(run / 'agent.pid')) + ').write_text(str(os.getpid()))\n'
+                              'Path(' + repr(str(run / 'agent.pid')) + ').write_text(str(os.getpid()))\n'
                              + 'sys.stdout.buffer.write(b"x" * (2 * 1024 * 1024))\nsys.exit(7)\n')
             command = [sys.executable, str(ROOT / 'frontend-comparison/scripts/tools/run_agent_stream.py'),
                        '--stream', str(run / 'stream'), '--renderer', str(renderer), '--', sys.executable, str(agent)]

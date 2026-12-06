@@ -196,8 +196,8 @@ def write_report(run_dir: Path, config: dict[str, Any]) -> None:
     lines = [
         "# Qwen3.8-27B Q8 MTP YaRN 综合评测",
         "",
-        "同一条请求同时测 15 个头/中/尾锚点、四跳关联、聚合、时间排序、缺失项、"
-        "提示注入抵抗、证据和 128 行持续输出，并记录 Prefill、TTFT、Decode、内存、Swap 与功耗。",
+        ("同一条请求同时测 15 个头/中/尾锚点、四跳关联、聚合、时间排序、缺失项、"
+         "提示注入抵抗、证据和 128 行持续输出，并记录 Prefill、TTFT、Decode、内存、Swap 与功耗。"),
         "",
         "## 各档结果",
         "",
@@ -257,10 +257,10 @@ def write_report(run_dir: Path, config: dict[str, Any]) -> None:
             "",
             "## 解释边界",
             "",
-            "短上下文配对用于测静态 YaRN 本身是否损伤原生质量；超过 256K 后没有原生基线，"
-            "只报告绝对正确率、位置分布和性能曲线。功耗是 mactop 对整机功耗的近似采样。",
-            "llama.cpp 社区曾报告另一套 CUDA 构建在约 520K Prefill 发生服务退出；本机如果复现，"
-            "脚本会记录为 runner_failure 并保留 server 日志，不会伪装成模型答错。",
+            ("短上下文配对用于测静态 YaRN 本身是否损伤原生质量；超过 256K 后没有原生基线，"
+             "只报告绝对正确率、位置分布和性能曲线。功耗是 mactop 对整机功耗的近似采样。"),
+            ("llama.cpp 社区曾报告另一套 CUDA 构建在约 520K Prefill 发生服务退出；本机如果复现，"
+             "脚本会记录为 runner_failure 并保留 server 日志，不会伪装成模型答错。"),
             "",
             "## 资料",
             "",

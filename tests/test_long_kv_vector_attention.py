@@ -5,7 +5,7 @@ try:
 except ModuleNotFoundError:
     if sys.platform == 'darwin':
         raise
-    raise unittest.SkipTest('mlx requires Apple Silicon / macOS')
+    raise unittest.SkipTest('mlx requires Apple Silicon / macOS') from None
 from scripts.benchmark.long_kv_vector_attention import make_attention
 
 

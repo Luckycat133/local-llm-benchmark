@@ -107,7 +107,7 @@ def main():
               prompt_sha256=quality.sha256_text(prompt), estimated_seconds=estimate)
         safety = []
         sampler = ResourceSampler(RUN / 'raw' / f'{case}.resources.jsonl', os.getpid(), 5, 90,
-                                  lambda: safety.append(True)).start()
+                                  lambda safety=safety: safety.append(True)).start()
         mx.reset_peak_memory()
         mx.random.seed(380027)
         begin = time.monotonic()
