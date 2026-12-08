@@ -19,6 +19,8 @@ STARTER="$TASK_DIR/starter"
 WORKSPACE="$ROOT/workspaces/$RUN_ID"
 ARTIFACTS="$ROOT/runs/$RUN_ID"
 TOOLS="$SCRIPT_DIR/tools"
+PROMPT_FILE="$TASK_DIR/prompt.txt"
+[[ -f "$PROMPT_FILE" ]] || { print -u2 "Missing prompt file: $PROMPT_FILE"; exit 66; }
 MODEL_NAME=deepseek-v4-flash:q8
 CONTEXT_TOKENS=373760
 PWCLI=${HOME}/.codex/skills/playwright/scripts/playwright_cli.sh
@@ -46,7 +48,7 @@ rsync -a --exclude node_modules --exclude dist "$STARTER/" "$WORKSPACE/"
 cd "$WORKSPACE"
 npm ci > "$ARTIFACTS/npm-ci.log" 2>&1 || exit 1
 (cd "$STARTER" && find . -type f -not -path '*/node_modules/*' -exec shasum -a 256 {} + | sort) > "$ARTIFACTS/starter.sha256"
-cp "$STARTER/TASK.md" "$ARTIFACTS/prompt.txt"
+cp "$PROMPT_FILE" "$ARTIFACTS/prompt.txt"
 date -u +%Y-%m-%dT%H:%M:%SZ > "$ARTIFACTS/run.started-at"
 print -r -- "$RUN_ID" > "$ARTIFACTS/run.id"
 
@@ -93,7 +95,7 @@ if [[ $(curl -fsS http://127.0.0.1:11434/api/ps | jq '.models | length') != 0 ]]
   exit 75
 fi
 
-PROMPT=$(tr '\n' ' ' < "$STARTER/TASK.md" | sed 's/[[:space:]]*$//')
+PROMPT=$(tr '\n' ' ' < "$PROMPT_FILE" | sed 's/[[:space:]]*$//')
 print -P "%F{cyan}DeepSeek V4 Flash Q8 · $TASK_ID%f"
 print -P "%F{yellow}Prompt:%f $PROMPT"
 print -P "%F{yellow}Claude Code:%f effort=max · no artificial timeout"

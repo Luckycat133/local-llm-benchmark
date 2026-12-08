@@ -122,7 +122,7 @@ esac
 TASK_DIR="$ROOT/$TASK_ID"
 STARTER="$TASK_DIR/starter"
 RUBRIC="$TASK_DIR/rubric.json"
-PROMPT_FILE="$STARTER/TASK.md"
+PROMPT_FILE="$TASK_DIR/prompt.txt"
 TOOLS="$SCRIPT_DIR/tools"
 for required in "$STARTER/package.json" "$STARTER/package-lock.json" "$STARTER/index.html" "$PROMPT_FILE" "$RUBRIC"; do
   [[ -f "$required" ]] || { print -u2 "Missing required file: $required"; exit 66; }

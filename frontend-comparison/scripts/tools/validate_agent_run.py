@@ -18,8 +18,6 @@ def manifest(root: Path) -> dict[str, str]:
         if not path.is_file() or any(part in IGNORED for part in path.parts):
             continue
         relative = str(path.relative_to(root))
-        if relative == "TASK.md":
-            continue
         rows[relative] = hashlib.sha256(path.read_bytes()).hexdigest()
     return rows
 
