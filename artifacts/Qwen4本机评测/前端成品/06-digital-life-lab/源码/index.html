@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>数字生命实验室 · Digital Life Lab</title>
+</head>
+<body>
+  <div id="app">
+    <div id="stage">
+      <canvas id="sim"></canvas>
+      <div id="hud">
+        <span class="chip">🧬 个体 <b id="st-pop">0</b></span>
+        <span class="chip">🏘️ 族群 <b id="st-colony">0</b></span>
+        <span class="chip">✨ 最高世代 <b id="st-gen">1</b></span>
+        <span class="chip">🌫️ 光尘 <b id="st-dust">0</b></span>
+        <span class="chip warn" id="chip-pause" hidden>⏸ 已暂停</span>
+      </div>
+    </div>
+
+    <aside id="panel">
+      <header>
+        <h1>数字生命实验室</h1>
+        <p class="sub">调节光、温度、重力、声音与时间，孵化独一无二的发光生物——看它们破壳、学会游动、结成族群，并在水中留下光的轨迹。</p>
+      </header>
+
+      <section class="controls">
+        <div class="ctrl" id="ctrl-light" style="--c:#ffd76a">
+          <div class="ctrl-head">
+            <span class="ico">☀️</span><span class="name">光</span>
+            <span class="val" id="v-light">62</span>
+          </div>
+          <input type="range" id="light" min="0" max="100" step="1" value="62" />
+          <div class="hint">决定体色与发光强度，牵引生物的趋光性</div>
+        </div>
+
+        <div class="ctrl" id="ctrl-temp" style="--c:#ff8a5c">
+          <div class="ctrl-head">
+            <span class="ico">🌡️</span><span class="name">温度</span>
+            <span class="val" id="v-temp">22°C</span>
+          </div>
+          <input type="range" id="temp" min="-20" max="60" step="1" value="22" />
+          <div class="hint">影响体型、代谢与孵化速度；过热或过冷会致命</div>
+        </div>
+
+        <div class="ctrl" id="ctrl-gravity" style="--c:#8ab4ff">
+          <div class="ctrl-head">
+            <span class="ico">🪐</span><span class="name">重力</span>
+            <span class="val" id="v-gravity">0.60 g</span>
+          </div>
+          <input type="range" id="gravity" min="0" max="2" step="0.05" value="0.6" />
+          <div class="hint">改变浮沉平衡，重力越强游动越费力</div>
+        </div>
+
+        <div class="ctrl" id="ctrl-sound" style="--c:#b48aff">
+          <div class="ctrl-head">
+            <span class="ico">🔊</span><span class="name">声音</span>
+            <span class="val" id="v-sound">35</span>
+          </div>
+          <input type="range" id="sound" min="0" max="100" step="1" value="35" />
+          <div class="hint">声波涟漪推动身体，加速幼体学习与成体繁殖</div>
+        </div>
+
+        <div class="ctrl" id="ctrl-time" style="--c:#6affc7">
+          <div class="ctrl-head">
+            <span class="ico">⏳</span><span class="name">时间</span>
+            <span class="val" id="v-time">1.0×</span>
+          </div>
+          <input type="range" id="time" min="0" max="3" step="0.1" value="1" />
+          <div class="hint">世界流速，0 为静止观察</div>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="btn-cell" class="primary">🧫 孵化一枚新细胞</button>
+        <button id="btn-mote">🌫️ 撒下光尘</button>
+        <button id="btn-pause">⏸ 暂停</button>
+        <button id="btn-reset">♻️ 重置世界</button>
+      </section>
+
+      <footer class="hint">
+        💡 点击水域任意位置可投放一枚新细胞，空格键暂停。<br />
+        细胞在温暖中孵化；幼体靠练习学会游动；成体在光、声音与营养充足时分裂繁殖；死亡的个体会化作光尘，滋养整个族群。
+      </footer>
+    </aside>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>从未存在过的机械生命博物馆</title>
+</head>
+<body>
+<div id="app"></div>
+<div id="vignette"></div>
+<div id="crosshair"></div>
+
+<div id="topbar">
+  <div>
+    <div id="hallName">呼吸回廊厅</div>
+    <div id="hallSub">HALL OF BREATH</div>
+    <div id="hallStats"></div>
+  </div>
+  <div id="museumTag">
+    从未存在过的机械生命博物馆<br/>
+    MUSEUM OF IMPOSSIBLE MACHINAL LIFE<br/>
+    永久免费 · 请勿投喂（除非按 F）
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<div id="plaque">
+  <h3 id="pName"></h3>
+  <div class="latin" id="pLatin"></div>
+  <div id="pInfo"></div>
+  <div class="bar"><i id="pEnergy"></i></div>
+  <div class="bar age"><i id="pAge"></i></div>
+  <div class="keys"><b>左键</b>触碰 · <b>F</b>喂食 · <b>G</b>基因改刻 · <b>R</b>催殖 · <b>T</b>时光侵蚀 · <b>H</b>帮助</div>
+</div>
+
+<div id="help">
+  <div><b>WASD</b>移动</div>
+  <div><b>鼠标</b>环视</div>
+  <div><b>Shift</b>疾行</div>
+  <div><b>左键</b>触碰机械生命</div>
+  <div><b>F</b>注入能量尘</div>
+  <div><b>G</b>基因改刻</div>
+  <div><b>R</b>催化繁殖</div>
+  <div><b>T</b>时光侵蚀</div>
+  <div><b>M</b>静音</div>
+  <div><b>H</b>收起本面板</div>
+  <div class="note">展厅之间没有走廊。走进任何一座门，博物馆会在你身后折叠。</div>
+</div>
+
+<div id="fold"></div>
+
+<div id="intro" class="overlay">
+  <h1>从未存在过的机械生命博物馆</h1>
+  <p class="latin">MUSEUM OF IMPOSSIBLE MACHINAL LIFE</p>
+  <p>馆内陈列着会呼吸、捕食、繁殖与衰老的机械生命。<br/>
+     它们不是标本——至少，不一直是。<br/>
+     展厅之间没有走廊，只有不断折叠、变形的不可能空间。</p>
+  <p class="dim">建议佩戴耳机 · 需要鼠标与键盘</p>
+  <div class="cta" id="enterBtn">入 馆</div>
+</div>
+
+<div id="pause" class="overlay hidden">
+  <h1 class="small">参观暂停</h1>
+  <p>指针已释放，机械生命们仍在原处呼吸。</p>
+  <div class="cta" id="resumeBtn">继 续</div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

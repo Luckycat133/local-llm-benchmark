@@ -1,0 +1,98 @@
+[
+  {
+    "topic": "architecture",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "accessed": "2026-12-08",
+    "tier": "model_author",
+    "claims": [
+      "35B backbone/3B active plus 20B n-gram and MTP module",
+      "40 layers: 3 Gated DeltaNet + 1 Qwen Sparse Attention repeated ten times",
+      "native context 1048576",
+      "MTP updated 2026-12-07; main model unchanged",
+      "author claims improved frontend/3D/tool productivity; local quality evidence still required"
+    ]
+  },
+  {
+    "topic": "quantization",
+    "url": "https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+    "accessed": "2026-12-08",
+    "tier": "artifact_publisher",
+    "revision": "b2ba2a33a33b9885ec2795ad418bcf54735499d1",
+    "claims": [
+      "MLX community conversion of official Qwen weights; not Qwen-authored MLX release",
+      "updated MTP 12/7",
+      "mixed affine quantization, about 4.958 effective bits/weight",
+      "35.215GB checkpoint including n-gram, vision and MTP"
+    ]
+  },
+  {
+    "topic": "draft",
+    "url": "https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2",
+    "accessed": "2026-12-08",
+    "tier": "artifact_publisher",
+    "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+    "claims": [
+      "5 GQA layers, 395158784 parameters",
+      "8-wide verification: anchor plus 7 proposals",
+      "trained target originally NVFP4; MLX compatibility must be tested"
+    ]
+  },
+  {
+    "topic": "runtime",
+    "url": "https://github.com/incoai/splash/releases/tag/1.7.8",
+    "accessed": "2026-12-08",
+    "tier": "runtime_author",
+    "claims": [
+      "latest stable 1.7.8 at access date",
+      "strict-thinking opt-in prevents ending inside opening thinking block"
+    ]
+  },
+  {
+    "topic": "runtime_contract",
+    "url": "https://github.com/incoai/splash/blob/main/docs/models.md",
+    "accessed": "2026-12-08",
+    "tier": "runtime_author",
+    "claims": [
+      "supports compatible original or MLX quantized target weights with family DFlash2",
+      "cache_salt separates cached prompt identities",
+      "verify-rows all for reproducible greedy and seeded outputs"
+    ]
+  },
+  {
+    "topic": "MTP_alternative",
+    "url": "https://github.com/jundot/omlx/releases/tag/v0.8.6rc1",
+    "accessed": "2026-12-08",
+    "tier": "runtime_author",
+    "claims": [
+      "adds Qwen4 DFlash alongside Lightning MTP",
+      "published up-to44% uses aggregate 2-request throughput and mean fastest2of3; not our single stream measurement"
+    ]
+  },
+  {
+    "topic": "community_topic_signal",
+    "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yfsvs7/qwen435ba3b_mtp_update_beforeafter/",
+    "accessed": "2026-12-09",
+    "tier": "unverified_community_measurement",
+    "use": "Recent update/depth tradeoff is a discussion topic; external numeric claims are not local ground truth."
+  },
+  {
+    "topic": "community_topic_signal",
+    "url": "https://www.reddit.com/r/LocalLLM/comments/1ye5mz3/qwen435ba3b_on_an_m5_pro_64_gb_with_splash_mlx/",
+    "accessed": "2026-12-09",
+    "tier": "unverified_community_measurement",
+    "use": "Existing coverage focuses on runtime/quantization and small quality checks; same-task native artifacts and energy offer a differentiated angle."
+  },
+  {
+    "topic": "search_limits",
+    "query": "site.bilibili.com/video Qwen4 评测",
+    "accessed": "2026-12-09",
+    "tier": "search_only",
+    "use": "Returned older speculative Qwen4 content; insufficient for a current Bilibili popularity ranking. No view counts or trend ranking inferred."
+  },
+  {
+    "topic": "browser_acceptance_runtime",
+    "url": "https://playwright.dev/python/docs/browsers#chromium-new-headless-mode",
+    "tier": "tool_author",
+    "use": "Full Chromium new headless via channel chromium; canvas GPU renderer must be observed separately, not assumed."
+  }
+]

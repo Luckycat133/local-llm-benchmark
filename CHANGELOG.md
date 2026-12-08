@@ -18,6 +18,26 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 - Fixed Qwen3.8 dashboard `chart-q8-speed` context-length sorting (`[8K, 16K, 32K, 64K]`) and replaced hardcoded diagnostic/MTP/hardware series arrays with live `window.QWEN_DATA` bindings.
 - Hardened `frontend_lock.py` (`EPERM` live-PID detection, empty/prefix session-ID boundary matching, `.locks/` and `runs/_queue/` session path resolution, inode verification), `ollama_dflash_pair_driver.OwnedServer` (`stdout` FD closure and blank `ps` argv tolerance), `quantization_speed_queue.py` (child process-group reaping on interrupt), Modelfile whitespace path quoting, and `ProcessLookupError` signal races in `boundary_guard.py` / `stop_after_case.py`.
 
+## [0.4.11] - 2026-12-09
+
+### Added
+
+- Profile-driven HTTP context sweeps with runtime token calibration, cold-cache salts, attempt-specific evidence and explicit 1M runtime extrapolation scenarios.
+- Clean native Claude Code evaluation for the seven established frontend tasks, with isolated configuration, transparent local request capture, independent builds and desktop/mobile screenshots.
+- Isolated oMLX AR/DFlash2/native-MTP comparison workers sharing the target checkpoint, sampling and 32K workload.
+- Expose `--mtp-depth` for the adaptive MTP ceiling. Qwen4's observed default ceiling 3 reached median 106.1709 tok/s; sequential follow-ups reached 108.3824 at ceiling 4 (n=1) and median 108.6478 at ceiling 7 (n=3), with 1,203-token greedy parity. Follow-ups remain separate from the original nine-arm comparison.
+
+### Fixed
+
+- Separate Splash total/processed prompt tokens and exclude its first speculative emission from the matching decode interval; preserve raw native counters and terminal evidence.
+- Require fresh power samples before measurement, distinguish macmon DC-input power from chip estimates and mactop totals, and integrate over covered intervals with time-weighted averages.
+- Record GPU unified-memory driver counters and distinguish server process-family RSS from Claude client RSS.
+- Keep native frontend workspaces outside every Git checkout, link them from run evidence, and enforce the six core tools only at startup while retaining Claude Code's builtin catalogs and native helper requests.
+- Preflight Playwright and Chromium in the actual evaluation environment, preserve virtualenv Python symlink paths, and record full Chromium new-headless version and actual WebGL renderer.
+- Clean retained Vite previews after native execution only when exact workspace CWD and repeated PID identity match; leave mismatched processes untouched.
+- Sum disjoint resume intervals for elapsed time and energy without charging interruption gaps, and distinguish Agent, pipeline and independent browser-review phases.
+- Reserve both output tokens and tokenizer-calibration tolerance within the native context budget when projecting the 1M endpoint; preserve original measurements.
+
 ## [0.4.10] - 2026-12-02
 
 - Validate the raw evidence output before starting an Agent. Unify process/pipe/signal cleanup for normal exit, renderer startup failure and disk-write failure; reap owned child processes without imposing an Agent task deadline.

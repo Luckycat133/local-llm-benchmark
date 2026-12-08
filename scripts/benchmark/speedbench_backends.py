@@ -1,4 +1,5 @@
 """Streaming HTTP backend adapters and speculative log parsers for SPEED-Bench."""
+
 from __future__ import annotations
 
 import json
@@ -74,7 +75,9 @@ def check_backend_ready(
         ps = get_json_fn(f"{base}/api/ps", headers=headers)
         available = [m.get("name") for m in tags.get("models", [])]
         if model and model not in available:
-            raise RuntimeError(f"Ollama model '{model}' not found in /api/tags: {available}")
+            raise RuntimeError(
+                f"Ollama model '{model}' not found in /api/tags: {available}"
+            )
         return {
             "backend": "ollama",
             "base_url": base,
@@ -90,7 +93,9 @@ def check_backend_ready(
                 raise
             health = get_json_fn(f"{base}/health", headers=headers)
             models_doc = get_json_fn(f"{base}/v1/models", headers=headers)
-            model_ids = [m.get("id") for m in (models_doc.get("data") or []) if m.get("id")]
+            model_ids = [
+                m.get("id") for m in (models_doc.get("data") or []) if m.get("id")
+            ]
             return {
                 "backend": "llama-server",
                 "server_flavor": "openai-compatible",
@@ -101,7 +106,9 @@ def check_backend_ready(
             }
         busy = any(s.get("is_processing") is True for s in slots)
         if busy:
-            raise RuntimeError(f"llama-server at {base} has an active slot; wait until idle")
+            raise RuntimeError(
+                f"llama-server at {base} has an active slot; wait until idle"
+            )
         return {
             "backend": "llama-server",
             "server_flavor": "llama-server",
@@ -262,6 +269,8 @@ def stream_llama_server_chat_turn(
     presence_penalty: float | None = None,
     reasoning_effort: str | None = None,
     cache_prompt: bool = False,
+    cache_salt: str | None = None,
+    event_callback: Callable[[dict[str, Any]], Any] | None = None,
     api_key: str | None = None,
     clock: Any = time.monotonic,
     urlopen_fn: Callable[..., Any] | None = None,
@@ -277,6 +286,8 @@ def stream_llama_server_chat_turn(
         "cache_prompt": cache_prompt,
         "timings_per_token": True,
     }
+    if cache_salt is not None:
+        payload["cache_salt"] = cache_salt
     if temperature is not None:
         payload["temperature"] = temperature
     if top_p is not None:
@@ -309,18 +320,23 @@ def stream_llama_server_chat_turn(
     finish_reason: str | None = None
     timings: dict[str, Any] = {}
     usage: dict[str, Any] = {}
+    metrics: dict[str, Any] = {}
+    done_received = False
 
     active_urlopen = urlopen_fn or urllib.request.urlopen
     with active_urlopen(req, timeout=None) as resp:
         for raw_line in resp:
             line = raw_line.decode("utf-8", errors="replace").strip()
-            if not line or line.startswith(":") or line.startswith("event:"):
+            if not line or line.startswith((":", "event:")):
                 continue
             if line.startswith("data:"):
                 line = line[5:].strip()
             if line == "[DONE]":
+                done_received = True
                 break
             obj = json.loads(line)
+            if event_callback is not None:
+                event_callback(obj)
             if "error" in obj:
                 raise RuntimeError(f"llama-server error: {obj['error']}")
             if isinstance(obj.get("timings"), dict):
@@ -329,6 +345,10 @@ def stream_llama_server_chat_turn(
                         timings[key] = value
             if obj.get("usage"):
                 usage = obj["usage"]
+            if isinstance(obj.get("metrics"), dict):
+                for key, value in obj["metrics"].items():
+                    if value is not None:
+                        metrics[key] = value
             choices = obj.get("choices") or []
             if choices:
                 choice = choices[0]
@@ -336,7 +356,9 @@ def stream_llama_server_chat_turn(
                     finish_reason = choice["finish_reason"]
                 delta = choice.get("delta") or {}
                 piece = delta.get("content") or ""
-                think_piece = delta.get("reasoning_content") or delta.get("reasoning") or ""
+                think_piece = (
+                    delta.get("reasoning_content") or delta.get("reasoning") or ""
+                )
                 now = clock()
                 if piece or think_piece:
                     if ttft is None:
@@ -348,8 +370,8 @@ def stream_llama_server_chat_turn(
                         thinking_parts.append(think_piece)
 
     ended = clock()
-    if finish_reason is None and not timings and not usage:
-        raise RuntimeError("llama-server SSE closed without terminal finish_reason or timings")
+    if finish_reason is None:
+        raise RuntimeError("llama-server SSE closed without terminal finish_reason")
 
     prompt_n = int(timings.get("prompt_n") or usage.get("prompt_tokens") or 0)
     cache_n = int(timings.get("cache_n") or 0)
@@ -359,19 +381,40 @@ def stream_llama_server_chat_turn(
     prefill_s = prompt_ms / 1000.0
     decode_s = predicted_ms / 1000.0
     timing_source = "timings"
+    # Splash's compatibility timings use TOTAL prompt_n (llama.cpp uses
+    # processed prompt_n) and exclude the entire first speculative emission
+    # from the decode interval. Its explicit metrics remove that ambiguity.
+    splash_metrics = isinstance(metrics.get("prefill"), dict) and isinstance(
+        metrics.get("decode"), dict
+    )
+    total_prompt_n = int(usage.get("prompt_tokens") or (prompt_n + cache_n))
+    processed_prompt_n = prompt_n
+    decode_measured_n = output_n
+    if splash_metrics:
+        total_prompt_n = int(usage.get("prompt_tokens") or prompt_n)
+        processed_prompt_n = int(metrics["prefill"].get("tokens") or 0)
+        decode_measured_n = int(metrics["decode"].get("tokens") or 0)
+        latency = metrics.get("request_latency") or {}
+        prefill_s = float(latency.get("start_to_first_token_ms", prompt_ms)) / 1000.0
+        decode_s = float(latency.get("first_token_to_done_ms", predicted_ms)) / 1000.0
+        timing_source = "splash_request_intervals"
     if decode_s <= 0.0 and output_n > 0:
         pred_tps = float(timings.get("predicted_per_second") or 0.0)
         if pred_tps > 0.0:
-            decode_s = output_n / pred_tps
+            decode_s = decode_measured_n / pred_tps
             timing_source = "predicted_per_second"
         elif len(token_times) >= 3 and token_times[-1] > token_times[1]:
             decode_s = token_times[-1] - token_times[1]
             timing_source = "stream_fallback"
-    draft_n = int(timings.get("draft_n") or 0)
-    draft_accepted = int(timings.get("draft_n_accepted") or 0)
+    speculation = metrics.get("speculation") or {}
+    draft_n = int(speculation.get("drafted_tokens", timings.get("draft_n")) or 0)
+    draft_accepted = int(
+        speculation.get("accepted_draft_tokens", timings.get("draft_n_accepted")) or 0
+    )
+    cycles = int(speculation.get("cycles") or 0)
 
     if draft_n > 0 and output_n > 0:
-        est_iters = max(1, output_n - draft_accepted)
+        est_iters = cycles or max(1, output_n - draft_accepted)
         acceptance_length = output_n / est_iters
         draft_acceptance = draft_accepted / draft_n
     else:
@@ -381,20 +424,24 @@ def stream_llama_server_chat_turn(
     return {
         "content": "".join(content_parts),
         "thinking": "".join(thinking_parts),
-        "finish_reason": finish_reason or "stop",
+        "finish_reason": finish_reason,
+        "done_received": done_received,
         "timing_source": timing_source,
-        "prompt_tokens": prompt_n + cache_n,
-        "processed_prompt_tokens": prompt_n,
+        "prompt_tokens": total_prompt_n,
+        "processed_prompt_tokens": processed_prompt_n,
         "output_tokens": output_n,
         "cached_tokens": cache_n,
         "load_seconds": 0.0,
         "prefill_seconds": prefill_s,
         "decode_seconds": decode_s,
-        "prefill_tok_s": (prompt_n / prefill_s) if prefill_s > 0 else None,
-        "decode_tok_s": (output_n / decode_s) if decode_s > 0 else None,
-        "ttft_seconds": ttft if ttft is not None else (ended - started),
+        "prefill_tok_s": (processed_prompt_n / prefill_s) if prefill_s > 0 else None,
+        "decode_tok_s": (decode_measured_n / decode_s) if decode_s > 0 else None,
+        "decode_measured_tokens": decode_measured_n,
+        "ttft_seconds": ttft,
         "wall_seconds": ended - started,
         "token_times": token_times,
+        "runtime_timings": timings,
+        "runtime_metrics": metrics,
         "acceptance_length": acceptance_length,
         "draft_acceptance_rate": draft_acceptance,
         "spec_stats": {

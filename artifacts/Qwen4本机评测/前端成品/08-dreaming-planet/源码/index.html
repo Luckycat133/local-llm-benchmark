@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>孤星入梦 · Dreaming Planet</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23aab4ff'/%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23aab4ff' stroke-opacity='0.4' stroke-width='2'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div id="vignette"></div>
+
+  <div id="hud">
+    <div id="topbar">
+      <div id="title">
+        <h1>孤星入梦</h1>
+        <p>一颗在黑暗里漂流、会做梦的星球</p>
+      </div>
+      <div id="topright">
+        <span id="dreamCount"></span>
+        <button id="soundBtn" title="声音 (M)">🔊</button>
+      </div>
+    </div>
+
+    <div id="center">
+      <div id="dreamName">星尘</div>
+      <div id="dreamLine">它们排成队，去把黑夜缝亮。</div>
+      <div id="sleepWrap">
+        <div id="sleepLabel">睡意</div>
+        <div id="sleepBar"><div id="sleepFill"></div></div>
+      </div>
+      <div id="choices"></div>
+      <div id="hint"></div>
+    </div>
+  </div>
+
+  <div id="intro">
+    <div id="introCard">
+      <h1>孤星入梦</h1>
+      <p>它独自悬浮在黑暗里。<br/>你的鼠标会扰动它，你的停留会让它入睡，<br/>你的选择会决定它梦见什么。</p>
+      <button id="enter">进入梦境</button>
+      <p class="tip">建议打开声音 · 每一场梦，地表、天空、生物与声音都会彻底不同</p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

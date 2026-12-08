@@ -1,0 +1,97 @@
+{
+  "status": "estimated",
+  "measured_max_tokens": 262145,
+  "repeats": 3,
+  "output_tokens_per_case": 2048,
+  "native_context_limit": 1048576,
+  "native_output_reserve": 2048,
+  "token_count_tolerance": 2,
+  "excludes": [
+    "model load",
+    "warmups",
+    "retries",
+    "frontend evaluation",
+    "swapping or SSD spill beyond measured range"
+  ],
+  "central_total_seconds": 4815.884904213714,
+  "pessimistic_scenario_total_seconds": 11672.39351629738,
+  "points": [
+    {
+      "checkpoint": 8192,
+      "prompt_tokens_target": 8192,
+      "source": "measured_interpolation",
+      "central_seconds": 34.016830489971994,
+      "pessimistic_scenario_seconds": 34.016830489971994
+    },
+    {
+      "checkpoint": 16384,
+      "prompt_tokens_target": 16384,
+      "source": "measured_interpolation",
+      "central_seconds": 44.654986012901546,
+      "pessimistic_scenario_seconds": 44.654986012901546
+    },
+    {
+      "checkpoint": 32768,
+      "prompt_tokens_target": 32768,
+      "source": "measured_interpolation",
+      "central_seconds": 63.53773514846064,
+      "pessimistic_scenario_seconds": 63.53773514846064
+    },
+    {
+      "checkpoint": 65536,
+      "prompt_tokens_target": 65536,
+      "source": "measured_interpolation",
+      "central_seconds": 102.14208453905512,
+      "pessimistic_scenario_seconds": 102.14208453905512
+    },
+    {
+      "checkpoint": 131072,
+      "prompt_tokens_target": 131072,
+      "source": "measured_interpolation",
+      "central_seconds": 182.05706924456047,
+      "pessimistic_scenario_seconds": 182.05706924456047
+    },
+    {
+      "checkpoint": 196608,
+      "prompt_tokens_target": 196608,
+      "source": "measured_interpolation",
+      "central_seconds": 267.7611399094012,
+      "pessimistic_scenario_seconds": 267.7611399094012
+    },
+    {
+      "checkpoint": 262144,
+      "prompt_tokens_target": 262144,
+      "source": "measured_interpolation",
+      "central_seconds": 357.62303146646906,
+      "pessimistic_scenario_seconds": 357.62303146646906
+    },
+    {
+      "checkpoint": 393216,
+      "prompt_tokens_target": 393216,
+      "source": "linear_tail_extrapolation",
+      "central_seconds": 537.3469414664692,
+      "pessimistic_scenario_seconds": 785.3428685691761
+    },
+    {
+      "checkpoint": 524288,
+      "prompt_tokens_target": 524288,
+      "source": "linear_tail_extrapolation",
+      "central_seconds": 717.0708514664691,
+      "pessimistic_scenario_seconds": 1379.0041047084792
+    },
+    {
+      "checkpoint": 786432,
+      "prompt_tokens_target": 786432,
+      "source": "linear_tail_extrapolation",
+      "central_seconds": 1076.518671466469,
+      "pessimistic_scenario_seconds": 3064.146996911452
+    },
+    {
+      "checkpoint": 1048576,
+      "prompt_tokens_target": 1046526,
+      "source": "linear_tail_extrapolation",
+      "central_seconds": 1433.155563003487,
+      "pessimistic_scenario_seconds": 5392.106669297454
+    }
+  ]
+}

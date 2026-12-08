@@ -1,0 +1,418 @@
+{
+  "primary_11": {
+    "status": "estimated",
+    "measured_max_tokens": 262145,
+    "repeats": 3,
+    "output_tokens_per_case": 1199,
+    "native_context_limit": 1048576,
+    "native_output_reserve": 2048,
+    "token_count_tolerance": 2,
+    "excludes": [
+      "model load",
+      "warmups",
+      "retries",
+      "frontend evaluation",
+      "swapping or SSD spill beyond measured range"
+    ],
+    "central_total_seconds": 4698.501742548438,
+    "pessimistic_scenario_total_seconds": 11485.731454529552,
+    "points": [
+      {
+        "checkpoint": 8192,
+        "prompt_tokens_target": 8192,
+        "source": "measured_interpolation",
+        "central_seconds": 23.345633974946956,
+        "pessimistic_scenario_seconds": 23.345633974946956
+      },
+      {
+        "checkpoint": 16384,
+        "prompt_tokens_target": 16384,
+        "source": "measured_interpolation",
+        "central_seconds": 33.98378949787651,
+        "pessimistic_scenario_seconds": 33.98378949787651
+      },
+      {
+        "checkpoint": 32768,
+        "prompt_tokens_target": 32768,
+        "source": "measured_interpolation",
+        "central_seconds": 52.866538633435596,
+        "pessimistic_scenario_seconds": 52.866538633435596
+      },
+      {
+        "checkpoint": 65536,
+        "prompt_tokens_target": 65536,
+        "source": "measured_interpolation",
+        "central_seconds": 91.47088802403007,
+        "pessimistic_scenario_seconds": 91.47088802403007
+      },
+      {
+        "checkpoint": 131072,
+        "prompt_tokens_target": 131072,
+        "source": "measured_interpolation",
+        "central_seconds": 171.38587272953544,
+        "pessimistic_scenario_seconds": 171.38587272953544
+      },
+      {
+        "checkpoint": 196608,
+        "prompt_tokens_target": 196608,
+        "source": "measured_interpolation",
+        "central_seconds": 257.0899433943762,
+        "pessimistic_scenario_seconds": 257.0899433943762
+      },
+      {
+        "checkpoint": 262144,
+        "prompt_tokens_target": 262144,
+        "source": "measured_interpolation",
+        "central_seconds": 346.951834951444,
+        "pessimistic_scenario_seconds": 346.951834951444
+      },
+      {
+        "checkpoint": 393216,
+        "prompt_tokens_target": 393216,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 526.6757449514441,
+        "pessimistic_scenario_seconds": 769.336134857482
+      },
+      {
+        "checkpoint": 524288,
+        "prompt_tokens_target": 524288,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 706.3996549514441,
+        "pessimistic_scenario_seconds": 1357.661793092887
+      },
+      {
+        "checkpoint": 786432,
+        "prompt_tokens_target": 786432,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 1065.847474951444,
+        "pessimistic_scenario_seconds": 3032.1335294880632
+      },
+      {
+        "checkpoint": 1048576,
+        "prompt_tokens_target": 1046526,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 1422.484366488462,
+        "pessimistic_scenario_seconds": 5349.505495885475
+      }
+    ],
+    "generation_length_assumption": 1199,
+    "scenario": "Same ROW128 task, observed median output length; not a measurement beyond256K"
+  },
+  "historical_7": {
+    "status": "estimated",
+    "measured_max_tokens": 262145,
+    "repeats": 3,
+    "output_tokens_per_case": 1199,
+    "native_context_limit": 1048576,
+    "native_output_reserve": 2048,
+    "token_count_tolerance": 2,
+    "excludes": [
+      "model load",
+      "warmups",
+      "retries",
+      "frontend evaluation",
+      "swapping or SSD spill beyond measured range"
+    ],
+    "central_total_seconds": 3632.0256977999443,
+    "pessimistic_scenario_total_seconds": 9463.413494049226,
+    "points": [
+      {
+        "checkpoint": 8192,
+        "prompt_tokens_target": 8192,
+        "source": "measured_interpolation",
+        "central_seconds": 23.345633974946956,
+        "pessimistic_scenario_seconds": 23.345633974946956
+      },
+      {
+        "checkpoint": 32768,
+        "prompt_tokens_target": 32768,
+        "source": "measured_interpolation",
+        "central_seconds": 52.866538633435596,
+        "pessimistic_scenario_seconds": 52.866538633435596
+      },
+      {
+        "checkpoint": 131072,
+        "prompt_tokens_target": 131072,
+        "source": "measured_interpolation",
+        "central_seconds": 171.38587272953544,
+        "pessimistic_scenario_seconds": 171.38587272953544
+      },
+      {
+        "checkpoint": 245760,
+        "prompt_tokens_target": 245760,
+        "source": "measured_interpolation",
+        "central_seconds": 324.486346201444,
+        "pessimistic_scenario_seconds": 324.486346201444
+      },
+      {
+        "checkpoint": 507904,
+        "prompt_tokens_target": 507904,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 683.9341662014441,
+        "pessimistic_scenario_seconds": 1275.04623440859
+      },
+      {
+        "checkpoint": 768000,
+        "prompt_tokens_target": 768000,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 1040.573800107694,
+        "pessimistic_scenario_seconds": 2892.7026688830074
+      },
+      {
+        "checkpoint": 983040,
+        "prompt_tokens_target": 983040,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 1335.4333399514442,
+        "pessimistic_scenario_seconds": 4723.580199218266
+      }
+    ],
+    "generation_length_assumption": 1199,
+    "scenario": "Same ROW128 task, observed median output length; not a measurement beyond256K"
+  },
+  "dense_every_32k": {
+    "status": "estimated",
+    "measured_max_tokens": 262145,
+    "repeats": 3,
+    "output_tokens_per_case": 1199,
+    "native_context_limit": 1048576,
+    "native_output_reserve": 2048,
+    "token_count_tolerance": 2,
+    "excludes": [
+      "model load",
+      "warmups",
+      "retries",
+      "frontend evaluation",
+      "swapping or SSD spill beyond measured range"
+    ],
+    "central_total_seconds": 23370.77851917985,
+    "pessimistic_scenario_total_seconds": 60739.149181367204,
+    "points": [
+      {
+        "checkpoint": 32768,
+        "prompt_tokens_target": 32768,
+        "source": "measured_interpolation",
+        "central_seconds": 52.866538633435596,
+        "pessimistic_scenario_seconds": 52.866538633435596
+      },
+      {
+        "checkpoint": 65536,
+        "prompt_tokens_target": 65536,
+        "source": "measured_interpolation",
+        "central_seconds": 91.47088802403007,
+        "pessimistic_scenario_seconds": 91.47088802403007
+      },
+      {
+        "checkpoint": 98304,
+        "prompt_tokens_target": 98304,
+        "source": "measured_interpolation",
+        "central_seconds": 131.42835972953543,
+        "pessimistic_scenario_seconds": 131.42835972953543
+      },
+      {
+        "checkpoint": 131072,
+        "prompt_tokens_target": 131072,
+        "source": "measured_interpolation",
+        "central_seconds": 171.38587272953544,
+        "pessimistic_scenario_seconds": 171.38587272953544
+      },
+      {
+        "checkpoint": 163840,
+        "prompt_tokens_target": 163840,
+        "source": "measured_interpolation",
+        "central_seconds": 214.23786389437612,
+        "pessimistic_scenario_seconds": 214.23786389437612
+      },
+      {
+        "checkpoint": 196608,
+        "prompt_tokens_target": 196608,
+        "source": "measured_interpolation",
+        "central_seconds": 257.0899433943762,
+        "pessimistic_scenario_seconds": 257.0899433943762
+      },
+      {
+        "checkpoint": 229376,
+        "prompt_tokens_target": 229376,
+        "source": "measured_interpolation",
+        "central_seconds": 302.020857451444,
+        "pessimistic_scenario_seconds": 302.020857451444
+      },
+      {
+        "checkpoint": 262144,
+        "prompt_tokens_target": 262144,
+        "source": "measured_interpolation",
+        "central_seconds": 346.951834951444,
+        "pessimistic_scenario_seconds": 346.951834951444
+      },
+      {
+        "checkpoint": 294912,
+        "prompt_tokens_target": 294912,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 391.882812451444,
+        "pessimistic_scenario_seconds": 436.9901080393834
+      },
+      {
+        "checkpoint": 327680,
+        "prompt_tokens_target": 327680,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 436.81378995144405,
+        "pessimistic_scenario_seconds": 537.4008582303252
+      },
+      {
+        "checkpoint": 360448,
+        "prompt_tokens_target": 360448,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 481.744767451444,
+        "pessimistic_scenario_seconds": 648.1828671696915
+      },
+      {
+        "checkpoint": 393216,
+        "prompt_tokens_target": 393216,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 526.6757449514441,
+        "pessimistic_scenario_seconds": 769.336134857482
+      },
+      {
+        "checkpoint": 425984,
+        "prompt_tokens_target": 425984,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 571.606722451444,
+        "pessimistic_scenario_seconds": 900.8606612936967
+      },
+      {
+        "checkpoint": 458752,
+        "prompt_tokens_target": 458752,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 616.537699951444,
+        "pessimistic_scenario_seconds": 1042.7564464783356
+      },
+      {
+        "checkpoint": 491520,
+        "prompt_tokens_target": 491520,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 661.468677451444,
+        "pessimistic_scenario_seconds": 1195.023490411399
+      },
+      {
+        "checkpoint": 524288,
+        "prompt_tokens_target": 524288,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 706.3996549514441,
+        "pessimistic_scenario_seconds": 1357.661793092887
+      },
+      {
+        "checkpoint": 557056,
+        "prompt_tokens_target": 557056,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 751.330632451444,
+        "pessimistic_scenario_seconds": 1530.6713545227988
+      },
+      {
+        "checkpoint": 589824,
+        "prompt_tokens_target": 589824,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 796.2616099514441,
+        "pessimistic_scenario_seconds": 1714.0521747011353
+      },
+      {
+        "checkpoint": 622592,
+        "prompt_tokens_target": 622592,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 841.1925874514441,
+        "pessimistic_scenario_seconds": 1907.8042536278958
+      },
+      {
+        "checkpoint": 655360,
+        "prompt_tokens_target": 655360,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 886.1235649514441,
+        "pessimistic_scenario_seconds": 2111.9275913030806
+      },
+      {
+        "checkpoint": 688128,
+        "prompt_tokens_target": 688128,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 931.0545424514441,
+        "pessimistic_scenario_seconds": 2326.42218772669
+      },
+      {
+        "checkpoint": 720896,
+        "prompt_tokens_target": 720896,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 975.9855199514441,
+        "pessimistic_scenario_seconds": 2551.2880428987237
+      },
+      {
+        "checkpoint": 753664,
+        "prompt_tokens_target": 753664,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 1020.916497451444,
+        "pessimistic_scenario_seconds": 2786.525156819181
+      },
+      {
+        "checkpoint": 786432,
+        "prompt_tokens_target": 786432,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 1065.847474951444,
+        "pessimistic_scenario_seconds": 3032.1335294880632
+      },
+      {
+        "checkpoint": 819200,
+        "prompt_tokens_target": 819200,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 1110.778452451444,
+        "pessimistic_scenario_seconds": 3288.11316090537
+      },
+      {
+        "checkpoint": 851968,
+        "prompt_tokens_target": 851968,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 1155.7094299514442,
+        "pessimistic_scenario_seconds": 3554.4640510711006
+      },
+      {
+        "checkpoint": 884736,
+        "prompt_tokens_target": 884736,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 1200.6404074514442,
+        "pessimistic_scenario_seconds": 3831.1861999852554
+      },
+      {
+        "checkpoint": 917504,
+        "prompt_tokens_target": 917504,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 1245.571384951444,
+        "pessimistic_scenario_seconds": 4118.279607647835
+      },
+      {
+        "checkpoint": 950272,
+        "prompt_tokens_target": 950272,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 1290.5023624514442,
+        "pessimistic_scenario_seconds": 4415.7442740588385
+      },
+      {
+        "checkpoint": 983040,
+        "prompt_tokens_target": 983040,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 1335.4333399514442,
+        "pessimistic_scenario_seconds": 4723.580199218266
+      },
+      {
+        "checkpoint": 1015808,
+        "prompt_tokens_target": 1015808,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 1380.364317451444,
+        "pessimistic_scenario_seconds": 5041.7873831261195
+      },
+      {
+        "checkpoint": 1048576,
+        "prompt_tokens_target": 1046526,
+        "source": "linear_tail_extrapolation",
+        "central_seconds": 1422.484366488462,
+        "pessimistic_scenario_seconds": 5349.505495885475
+      }
+    ],
+    "generation_length_assumption": 1199,
+    "scenario": "Same ROW128 task, observed median output length; not a measurement beyond256K"
+  }
+}

@@ -27,7 +27,7 @@ python3 scripts/report/update_qwen38_q8_manifest.py
 
 评测运行时脚本集中在 `scripts/benchmark/`；`runs/` 里的历史命令和复现流程统一从这里调用。公共底座按职责分层：
 
-- `benchmark_io.py` / `benchmark_memory.py` / `benchmark_telemetry.py`：原子落盘（独立暂存目录 + `fsync` + `os.replace`）、macOS 内存/Swap 探针、后台资源与 `mactop` 功耗采样。
+- `benchmark_io.py` / `benchmark_memory.py` / `benchmark_telemetry.py`：原子落盘（独立暂存目录 + `fsync` + `os.replace`）、macOS 内存/Swap 探针、后台资源与 macmon DC 输入功耗采样；保留 `mactop` 以兼容旧运行。
 - `mlx_profile_runner.py` / `benchmark_prompts.py`：模型配置模板展开、Ollama Modelfile 渲染、子进程组无泄漏启停与确定性评测提示词生成。
 - `ollama_client.py` / `benchmark_phases_scaling.py` / `benchmark_phases_tasks.py` / `report_charts.py`：`benchmark.py` 与 `report.py` 拆出的客户端、上下文缩放、任务评测与图表绘制模块。
 - `speedbench_backends.py` / `speedbench_metrics.py`：SPEED-Bench 三后端流式客户端与分层抽样/汇总报表模块。
@@ -106,3 +106,36 @@ python3 scripts/benchmark/yarn_context_eval.py run \
 `comparisons.csv`、`scorecard.json`、`REPORT_CN.md`，以及压缩的提示词/回答、
 llama-server 日志、资源和 mactop 原始采样。若检测到另一个 Ollama 模型任务或
 `llama-server`，脚本会拒绝并发启动。
+
+
+## Qwen4 通用评测入口（0.4.11）
+
+- `benchmark/context_speed_sweep.py`：配置来自 `configs/mlx_speedbench_profiles.json`；支持 `--contexts`、`--repeats`、`--output-tokens`、`--start-server`、`--server-overrides-json`、`--resume` 和只读 `--plan`。额外服务参数以 JSON 字符串数组传入并写入配置快照，不修改共享 crouter 设置。
+- `benchmark/speculative_compare.py`：在支持新版 Qwen4 的独立 oMLX 环境运行；每个 AR/DFlash2/MTP 臂使用新进程，保留实际终态、采样、输出 token、原生推理日志、内存及功耗。与此前 Qwen3.8 的 32K / Prefill256 / 思考采样口径对齐。MTP 使用 target 权重内嵌预测头，不另找 sidecar；`--mtp-depth` 设置自适应深度上限，不传时使用运行时默认值。本轮默认实际上限为 3，中位 106.1709 tok/s；已完成上限 4（n=1，108.3824 tok/s）与上限 7（n=3，中位 108.6478 tok/s）补测，上限 7 贪心输出 1203 tokens 与原 AR/DFlash2/MTP 完全一致。补测是顺序调优，单列于 [MTP 深度补测](../artifacts/Qwen4本机评测/数据与复现/MTP深度补测.json)，不替换原九次交错配对。DFlash2 +35.8% 仅对应默认上限 3，不能称为最终性能上限。
+- `benchmark/native_frontend_eval.py`：默认七题为 01、02、04–08；依赖 Claude Code、npm、Playwright 和 macmon。仅原始 `prompt.txt` 与干净 Starter，不注入项目脚手架或个人 MCP/规则。`--resume` 保留工作区与 Claude session；生成结束后再构建和截图，不能把源码规则分当成完整交互或视觉验收。
+- 新运行以无需 sudo 的 macmon DC 输入传感器按约 1Hz 记录整机功耗，属于 DC 输入而非墙插实测。mactop 兼容采集器仍保留，其 total 曾出现双计，不能与 macmon DC 口径混用。原始文件、功率来源、时间加权积分覆盖和缺失区间可追溯。
+- 模型下载、散列校验、服务加载、推理完成、独立评分分别记录；不要从 `--plan` 或脚本存在推断评测成功。所有权重路径通过 `MODEL_LIBRARY_ROOT` 配置。
+- [benchmark/export_native_frontend_eval.py](benchmark/export_native_frontend_eval.py)：必传 `--run-dir` 与 `--output-dir`，从正式七题原始 run 导出逐请求 CSV 与性能 JSON；性能导出不生成视觉质量结论。
+- [report/build_qwen4_report.py](report/build_qwen4_report.py)：默认读取 `artifacts/Qwen4本机评测/`，可用 `--artifact-root` 指定其他成果根目录；从入库数据和 `数据与复现/视频选题方案.json` 重建报告，不依赖 scratch 文件。[实际重建命令](../artifacts/Qwen4本机评测/数据与复现/复现说明.md#从已保存数据重建性能与报告)不调用模型。
+
+原生工作区默认是 `~/.cache/local-llm-benchmark/native-evals/<run-id>/<project>`，证据目录 `runs/<run-id>/workspaces/<project>` 为链接。`--workspace-root` 也必须位于所有 Git 仓库之外，避免 Claude Code 注入父仓库状态。`--safe-mode`、私有配置、空 `--setting-sources` 和空外接 MCP 隔离个人规则；Claude Code 2.1.339 仍保留 builtin 插件与 skills 目录。Bash/Read/Write/Edit/Glob/Grep 六工具仅作启动门禁，后续原生 helper/压缩请求允许省略工具并保留记录。effort 为 `max`，本轮后端映射为 `xhigh`。
+
+实际执行前，脚本在当前 Python 环境预检 Playwright 导入与 Chromium 可执行文件。请直接调用虚拟环境 `bin/python`，不要先用 `Path(...).resolve()` 或 `realpath` 取基础解释器。以下从仓库根目录运行，路径须替换为各自环境；每次正式运行使用新的 run-id：
+
+```sh
+export MODEL_LIBRARY_ROOT=/path/to/models
+export EVAL_PYTHON=/path/to/evaluation-venv/bin/python
+export PAIRED_PYTHON=/path/to/omlx-venv/bin/python
+"$EVAL_PYTHON" -m playwright install chromium
+"$EVAL_PYTHON" scripts/benchmark/native_frontend_eval.py \
+  --run-id example-native-new --base-url http://127.0.0.1:11571 \
+  --model local/qwen4-35b-a3b-q4
+"$PAIRED_PYTHON" scripts/benchmark/speculative_compare.py \
+  --profile qwen4-splash-q4 --run-dir runs/example-mtp-depth4-new --mtp-depth 4
+```
+
+浏览器使用 `channel="chromium"` 的完整 Chromium 新 headless；`browser-runtime.json` 记录版本，页面事实记录实际 WebGL renderer，不能据 headless 模式推断硬件或软件 GPU 后端。原生模型退出后，只对 Vite 命令且 CWD 精确匹配本题工作区的遗留进程重复核验 PID/启动时间/命令身份，再发送 SIGTERM；身份变化或无法确认则保留，记录 `preview-cleanup.json`。
+
+`--resume` 的 Agent 与流水线区间分别保留，汇总耗时和能量只累计各次运行区间，排除中断空档。生成/构建成功与浏览器验收分开判断；若控制器误用基础 Python 导致缺 Playwright，缺图规则分属于验收工具失败，不能解释为模型质量。后补独立视觉与交互复验需单独记录浏览器环境、结果及功耗。
+
+本轮实际配对环境为 Python 3.12.15、MLX 0.32.5、mlx-lm `0.32.3.dev8+g0d4d3d04f`、Neywa-Labs mlx-vlm fork **0.8.1**（`36494b42c7676081aa3c14878b3175b90c2fedf4`）、oMLX 0.8.6rc1、Transformers **5.25.1**；验收环境为 Playwright 1.65.3。获取权重时的环境不能代替实际推理环境，完整记录见[运行环境](../artifacts/Qwen4本机评测/数据与复现/运行环境.json)。

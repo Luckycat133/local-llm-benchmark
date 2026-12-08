@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>水滴未来城 · Droplet City</title>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+  <div id="vignette"></div>
+
+  <header id="titlebar">
+    <h1>水滴未来城</h1>
+    <p>透明水滴中的微型未来都市 · 拖动旋转 · 滚轮缩放</p>
+  </header>
+
+  <div id="stage-hud">
+    <div id="stage-name">荒芜之地</div>
+    <div id="stage-bar"><div id="stage-fill"></div></div>
+    <div id="stage-sub">城市生长 0%</div>
+  </div>
+
+  <section id="panel">
+    <div class="panel-head">
+      <span>控制台</span>
+      <button id="panel-toggle" title="收起/展开">—</button>
+    </div>
+    <div class="panel-body" id="panel-body">
+
+      <div class="group">
+        <div class="group-label">时间流速 <span id="speed-val" class="readout">×8</span></div>
+        <div class="btn-row" id="speed-presets">
+          <button data-speed="0">⏸</button>
+          <button data-speed="1">×1</button>
+          <button data-speed="8" class="active">×8</button>
+          <button data-speed="30">×30</button>
+        </div>
+        <input id="speed-range" type="range" min="0" max="60" step="1" value="8" />
+      </div>
+
+      <div class="group">
+        <div class="group-label">昼夜 <span id="clock-val" class="readout">12:00</span></div>
+        <input id="day-range" type="range" min="0" max="24" step="0.05" value="12" />
+        <label class="check"><input id="day-auto" type="checkbox" checked /> 自动昼夜循环</label>
+      </div>
+
+      <div class="group">
+        <div class="group-label">天气</div>
+        <div class="btn-row weather-row" id="weather-row">
+          <button data-weather="clear" class="active">☀️ 晴</button>
+          <button data-weather="rain">🌧️ 雨</button>
+          <button data-weather="storm">⛈️ 雷暴</button>
+          <button data-weather="snow">❄️ 雪</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-label">视角</div>
+        <label class="check"><input id="autorotate" type="checkbox" checked /> 自动旋转</label>
+      </div>
+
+      <div class="group">
+        <div class="group-label">城市</div>
+        <button id="replay" class="wide-btn">↺ 从荒地重新生长</button>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="loading">正在凝聚水滴…</div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

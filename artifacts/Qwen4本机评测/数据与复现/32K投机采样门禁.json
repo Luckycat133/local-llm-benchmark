@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "actual_prompt_aligned": true,
+    "all_arms_terminal": true,
+    "cold_kv": true,
+    "drafting_observed": true,
+    "natural_stop": true,
+    "output_integrity": true,
+    "power_collected": true,
+    "token_count_complete": true,
+    "token_parity": false
+  },
+  "passed": false,
+  "scope": "same backend, quantized target and 32K Prefill256 official thinking sampler"
+}

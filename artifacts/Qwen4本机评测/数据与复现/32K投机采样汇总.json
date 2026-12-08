@@ -1,0 +1,41 @@
+[
+  {
+    "mode": "ar",
+    "n": 3,
+    "prefill_tok_s": 1958.6313592509105,
+    "decode_tok_s": 70.23087926486382,
+    "ttft_seconds": 16.730049708043225,
+    "wall_seconds": 35.79096308303997,
+    "mlx_peak_memory_gib": 34.679104522801936,
+    "average_system_power_w": 64.29174769480674,
+    "system_energy_j": 2301.0650455883415,
+    "decode_min": 70.11346573385993,
+    "decode_max": 70.91721893048806
+  },
+  {
+    "mode": "dflash",
+    "n": 3,
+    "prefill_tok_s": 1992.8020758990647,
+    "decode_tok_s": 144.15042864078825,
+    "ttft_seconds": 16.443178374960553,
+    "wall_seconds": 24.652390124974772,
+    "mlx_peak_memory_gib": 35.09032931830734,
+    "average_system_power_w": 65.12338071942138,
+    "system_energy_j": 1602.5556274467815,
+    "decode_min": 142.51578818910926,
+    "decode_max": 144.65788258285855
+  },
+  {
+    "mode": "mtp",
+    "n": 3,
+    "prefill_tok_s": 1902.7724349115147,
+    "decode_tok_s": 106.17087078349533,
+    "ttft_seconds": 17.221187042014208,
+    "wall_seconds": 29.001378750021104,
+    "mlx_peak_memory_gib": 34.819837572053075,
+    "average_system_power_w": 64.78089865420304,
+    "system_energy_j": 1880.5198166294813,
+    "decode_min": 98.69088319844046,
+    "decode_max": 106.17574775442544
+  }
+]

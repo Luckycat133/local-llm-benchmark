@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-09",
   "purpose": "Config-driven MLX SPEED-Bench & parameter tuning profiles. Add a new model entry here without writing per-model Python scripts.",
   "env_defaults": {
     "MODEL_LIBRARY_ROOT": "~/.cache/local-llm-models",
@@ -27,6 +27,74 @@
     }
   ],
   "models": {
+    "qwen4-splash-q4": {
+      "display_name": "Qwen4-35B-A3B oQ4e updated MTP / Splash DFlash2",
+      "speculative_compare": {
+        "target": "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-oQ4e-mtp",
+        "dflash": "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-Dflash2",
+        "mtp_source": "Embedded MTP head in target checkpoint; no separate sidecar"
+      },
+      "model": "local/qwen4-35b-a3b-q4",
+      "backend": "llama-server",
+      "server_flavor": "splash",
+      "base_url": "http://127.0.0.1:11571",
+      "context_tokens": 1048576,
+      "source": {
+        "repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+        "revision": "b2ba2a33a33b9885ec2795ad418bcf54735499d1",
+        "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+        "draft_revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8"
+      },
+      "native_sampler": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0
+      },
+      "server_launch": {
+        "command": [
+          "splash",
+          "serve",
+          "--model",
+          "local/qwen4-35b-a3b-q4",
+          "--model-dir",
+          "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-oQ4e-mtp-Splash-view",
+          "--draft-model",
+          "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-Dflash2",
+          "--offline",
+          "--language-only",
+          "--port",
+          "11571",
+          "--max-context",
+          "1048576",
+          "--max-concurrent-requests",
+          "1",
+          "--weights",
+          "original",
+          "--kv-format",
+          "int8",
+          "--state-format",
+          "fp32",
+          "--cached-states",
+          "exact",
+          "--verify-rows",
+          "all",
+          "--idle-release",
+          "off",
+          "--max-cache-disk",
+          "32G",
+          "--activations",
+          "auto"
+        ],
+        "cwd": ".",
+        "port": 11571,
+        "env": {},
+        "cold_kv_env": {},
+        "warm_kv_env": {}
+      }
+    },
     "inkling-2-mini-mlx": {
       "display_name": "inkling-2-mini:latest",
       "model": "inkling-2-mini:latest",

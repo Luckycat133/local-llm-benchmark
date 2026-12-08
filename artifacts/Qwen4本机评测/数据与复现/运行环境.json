@@ -1,0 +1,113 @@
+{
+  "hardware": {
+    "device": "Mac mini M5 Pro",
+    "gpu_cores": 20,
+    "memory_gib": 64,
+    "macos": "27.2.1"
+  },
+  "splash": "Splash 1.7.8",
+  "macmon": "macmon 0.12.2",
+  "node": "v26.13.1",
+  "paired_runtime": {
+    "python": "3.12.15",
+    "packages": {
+      "mlx": {
+        "version": "0.32.5"
+      },
+      "mlx-lm": {
+        "version": "0.32.3.dev8+g0d4d3d04f",
+        "public_source": {
+          "url": "https://github.com/ml-explore/mlx-lm",
+          "vcs_info": {
+            "vcs": "git",
+            "commit_id": "0d4d3d04f8ab7ce4a51e7209e8615755a48ba94d",
+            "requested_revision": "0d4d3d04f8ab7ce4a51e7209e8615755a48ba94d"
+          }
+        }
+      },
+      "mlx-vlm": {
+        "version": "0.8.1",
+        "public_source": {
+          "url": "https://github.com/Neywa-Labs/mlx-vlm",
+          "vcs_info": {
+            "vcs": "git",
+            "commit_id": "36494b42c7676081aa3c14878b3175b90c2fedf4",
+            "requested_revision": "36494b42c7676081aa3c14878b3175b90c2fedf4"
+          }
+        }
+      },
+      "omlx": {
+        "version": "0.8.6rc1",
+        "public_source": {
+          "url": "https://github.com/jundot/omlx/archive/refs/tags/v0.8.6rc1.tar.gz",
+          "archive_info": {}
+        }
+      },
+      "transformers": {
+        "version": "5.25.1"
+      },
+      "tokenizers": {
+        "version": "0.23.3"
+      },
+      "tiktoken": {
+        "version": "0.14.0"
+      },
+      "xgrammar": {
+        "version": "0.2.9"
+      },
+      "torch": {
+        "version": "2.15.0"
+      }
+    }
+  },
+  "browser_acceptance_environment": {
+    "python": "3.12.15",
+    "playwright": {
+      "version": "1.65.3"
+    },
+    "chromium": "159.0.8154.6",
+    "actual_webgl_renderer": "ANGLE Metal Renderer: Apple M5 Pro"
+  },
+  "native_generation_orchestrator": {
+    "python": "3.12.15",
+    "note": "Base Python stdlib orchestration; initial browser phase failed due to venv symlink resolution; post-review uses evaluation venv"
+  },
+  "native_cli": "Claude Code2.1.339 (actual per-case init records retained)",
+  "raw_evidence": "runs/qwen4-m5pro-20261208",
+  "benchmark_source_sha256": {
+    "scripts/benchmark/context_speed_sweep.py": "386f48a03321b628d58c776525a53b386857e78fe6297f662362a5cbd7a90b2b",
+    "scripts/benchmark/speculative_compare.py": "99732622a6d568b7e91d169fa560efd07394e06aaf7137c5a97a023f098e01e9",
+    "scripts/benchmark/native_frontend_eval.py": "80047c7700317696336826faccaee70a1a558c5aa88e4a1c4a28b21160f13b75",
+    "scripts/benchmark/benchmark_telemetry.py": "abf2a4429552a9a0f92113e33451227a2a4a9d18ab2b2683cdd4a1427976818d",
+    "scripts/benchmark/benchmark_memory.py": "a82b1c3e41c8d203df4d2b6225d816c8731c496e4cf38ff0ee6f93c214a84e82",
+    "scripts/benchmark/speedbench_backends.py": "3f791f4115cbae127d6c745b3edaa09ac5528f51405ed7cf860852a2283276c1",
+    "configs/mlx_speedbench_profiles.json": "b37987facd88033e5e704dc036b5a5d54902be5f2db0715cb101ad6da86ff5c5",
+    "scripts/benchmark/export_native_frontend_eval.py": "a1d68c90e1866c0fc4cb18fb07518f5e30f539f7d7583e4fe67d429f7cfcb557",
+    "scripts/report/build_qwen4_report.py": "7c65e23b4ea5483484b46ed09fe15387a35c9d9e65efa5c546423a967491a02f"
+  },
+  "native_agent_totals": {
+    "projects": 7,
+    "requests": 332,
+    "model_effort": "Claude Code max / Splash xhigh",
+    "quality_counts": {
+      "完整": 5,
+      "部分": 2,
+      "失败": 0
+    }
+  },
+  "offline_validation": {
+    "python": "3.12.15",
+    "environment": "requirements.txt pins; mlx0.32.2/mlx-lm0.31.3/mlx-vlm0.6.8; CPU default device",
+    "crouter_fixture_revision": "f63bbe10685bd85c6f8f2a1ede2bd48a998cf6c9",
+    "pytest_passed": 197,
+    "subtests_passed": 107,
+    "skipped": 1,
+    "skip_reason": "Historical multimodal video fixture unavailable; unrelated to new Qwen4 workload",
+    "selection": "--ignore=tests/test_mtp_single_kv_trim.py (separate OptiQ matrix, unchanged here)",
+    "post_suite_boundary_check": {
+      "tests_passed": 4,
+      "selection": "tests/test_context_speed_sweep.py",
+      "reason": "Align projected native-context endpoint with runtime 2-token calibration tolerance and separate generation length from reserved output budget"
+    }
+  }
+}

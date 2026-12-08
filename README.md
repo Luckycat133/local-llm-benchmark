@@ -1,8 +1,35 @@
 # 本地大模型评测项目 (local-llm-benchmark)
 
-这里集中保存 Apple Silicon 平台（Mac Studio / Mac mini）本地运行大模型（Qwen3.8-27B 与 DeepSeek-V4-Flash）及其多量化版本的评测代码、原始数据、整理后图表、前端 Agent 成品与项目级评测 skills。
+这里集中保存 Apple Silicon 平台（Mac Studio / Mac mini）本地运行大模型（Qwen4、Qwen3.8-27B 与 DeepSeek-V4-Flash）及其多量化版本的评测代码、原始数据、整理后图表、前端 Agent 成品与项目级评测 skills。
 
-0.4.10 的 Agent 流采集先确认原始证据可写，初始化或写盘失败会回收本次子进程；正常任务仍不设总时限。
+0.4.11 的 Agent 流采集先确认原始证据可写，初始化或写盘失败会回收本次子进程；正常任务仍不设总时限。
+
+## Qwen4 原生评测工具（0.4.11）
+
+本轮成果入口：[Qwen4 本机评测报告](artifacts/Qwen4本机评测/评测报告.html)、[数据索引](DATA_INDEX_CN.md#qwen4-本机评测0411)与[复现说明](artifacts/Qwen4本机评测/数据与复现/复现说明.md)。
+
+模型身份、运行状态和证据以每次新建的 `runs/<run-id>/` 为准。Qwen4 使用官方基模的 MLX Community Q4 转换，不能称为 Qwen 作者直接发布的 MLX 权重。含 MTP 的转换包若没有 `tokenizer.json`，Splash 使用单独、可追溯的官方 `tokenizer-compat` 加载视图，原权重包保持不变。
+
+```sh
+# 仅查看配置，不加载模型。MODEL_LIBRARY_ROOT 应包含已校验的权重与草稿。
+export MODEL_LIBRARY_ROOT=/path/to/models
+python3 scripts/benchmark/context_speed_sweep.py --profile qwen4-splash-q4 --run-id example-context --plan
+python3 scripts/benchmark/speculative_compare.py --profile qwen4-splash-q4 --run-dir runs/example-pair --plan
+python3 scripts/benchmark/native_frontend_eval.py --run-id example-frontend \
+  --base-url http://127.0.0.1:11571 --model local/qwen4-35b-a3b-q4 --plan
+```
+
+`context_speed_sweep.py` 用运行时 tokenizer 校准输入长度，以独立 `cache_salt` 和实际缓存计数确认冷 KV，分别保留原生计数、Prefill/Decode、首字延迟、资源与原始流。`speculative_compare.py` 使用独立 oMLX 0.8.6rc1 进程配对 AR、DFlash2 和新版原生 MTP，保持 32K、Prefill256、相同采样与主权重。`native_frontend_eval.py` 默认运行此前的七个前端项目（01、02、04–08），只发送原始单句提示词，使用原生 Claude Code 的 safe mode、私有配置目录、空 MCP 和内建工具；Agent 没有整题总超时，构建与浏览器评分独立进行，视觉和交互仍需逐项复核。
+
+原生工作区默认位于仓外 `~/.cache/local-llm-benchmark/native-evals/<run-id>/<project>`，`runs/<run-id>/workspaces/<project>` 仅为链接；`--workspace-root` 可另选仓外路径，检测到任何父级 Git 仓库会拒绝运行。Claude Code 2.1.339 的 `--safe-mode` 保留原生 builtin 插件与 skills 目录；空设置来源和空外接 MCP 不代表删除原生能力。六核心工具 Bash/Read/Write/Edit/Glob/Grep 只在启动请求执行门禁，后续原生 helper 请求可省略工具。effort 使用 `max`，本轮服务映射为 `xhigh`，因此本轮时延不代表客户端默认 effort。
+
+实际运行须使用装有 Playwright 与匹配 Chromium 的评测虚拟环境；调用其 `bin/python` 时保留符号链接路径，不要 `.resolve()` 到基础解释器。脚本在生成前预检依赖，浏览器使用 `channel="chromium"` 的新 headless，保存版本与实际 WebGL renderer，GPU 后端以记录为准。命令和验收边界见[脚本说明](scripts/README_CN.md#qwen4-通用评测入口0411)。
+
+新工具的整机功耗以无需 sudo 的 macmon DC 输入传感器按约 1Hz 采集，并记录时间加权积分、采样覆盖与缺失区间；这不是墙插电表实测。旧 mactop total 曾出现双计，保留作兼容证据，不能与 macmon DC 输入混用。Apple Silicon 的 GPU 使用内存、驱动预留内存、进程 RSS 与整机已用内存分别报告。1M 总耗时由已完成曲线外推，外推点不会标作实测。
+
+恢复时使用原 run-id 和 `--resume`，配置必须一致；原始流按尝试保留，不覆盖历史。耗时与能量按各次独立运行区间累计，排除中断空档，分别报告 Agent、完整流水线与浏览器复验阶段。`--mtp-depth` 可设 MTP 自适应深度上限；默认实际为 3，补测上限 4/7 已完成，结果单列且不替换原九次配对。既有 DFlash2 +35.8% 仅对应默认上限 3 的配对设置。
+
+七题共 332 次请求、137.8719 分钟 Agent 用时；独立复验为 **5 完整、2 部分、0 无法运行**，部分为机械生命博物馆与梦境星球。“完整”表示本轮可运行原型的主要要求通过，不等于商用品质。七题均通过构建、隔离和独立桌面/手机截图检查；具体证据见[独立验收汇总](artifacts/Qwen4本机评测/数据与复现/原生前端汇总.json)。
 
 ## 从哪里开始
 

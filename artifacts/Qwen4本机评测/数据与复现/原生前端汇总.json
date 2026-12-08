@@ -1,0 +1,745 @@
+{
+  "schema_version": 1,
+  "status": "completed_with_qualified_quality_findings",
+  "assessment_meaning": {
+    "完整": "本轮检查覆盖可运行原型的主要要求；不等于生产就绪或商业模型同档质量",
+    "部分": "原型能运行，但存在具体范围缺口或关键行为未获充分核实",
+    "失败": "构建或主要场景操作失败"
+  },
+  "reviewer": "Parent agent independent source, image and browser interaction review",
+  "projects": [
+    {
+      "project": "01-threejs-ocean",
+      "label": "海洋风景",
+      "agent_wall_seconds": 839.539351940155,
+      "api_requests": 47,
+      "input_tokens": 40910,
+      "total_input_tokens": 2141102,
+      "cached_tokens": 2100192,
+      "processed_input_tokens": 40910,
+      "output_tokens": 80538,
+      "thinking_tokens": 57427,
+      "api_counts_valid": true,
+      "api_invalid_request_ids": [],
+      "native_prefill_tok_s": 1703.5287900985584,
+      "native_decode_tok_s": 122.9449295835198,
+      "native_counter_totals_raw": {
+        "processed_input_tokens": 40910,
+        "native_decode_output_tokens": 80538,
+        "native_prefill_wall_ms": 24014.85683,
+        "native_decode_wall_ms": 655073.782
+      },
+      "native_counters_valid": true,
+      "native_invalid_request_ids": [],
+      "request_decode_tok_s": 121.63601229909321,
+      "request_decode_valid": true,
+      "measurement_status": "valid",
+      "request_decode_weighting": "sum(corrected_rate * matching_span_seconds) / sum(matching_span_seconds)",
+      "request_decode_source_counts": {
+        "splash_timings_compat_stream_tokens_per_second": 47
+      },
+      "backend_start_to_first_token": {
+        "observed_requests": 47,
+        "missing_requests": 0,
+        "median_seconds": 0.16769900000000001,
+        "min_seconds": 0.046693,
+        "max_seconds": 3.2946880000000003
+      },
+      "backend_queue_inclusive_ttft": {
+        "observed_requests": 0,
+        "missing_requests": 47,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "client_nonempty_delta_ttft": {
+        "observed_requests": 46,
+        "missing_requests": 1,
+        "median_seconds": 0.8416100740432739,
+        "min_seconds": 0.27199602127075195,
+        "max_seconds": 44.1865508556366
+      },
+      "agent_dc_average_w": 55.88183822504273,
+      "agent_energy_wh": 13.031945069076931,
+      "power_coverage_ratio": 1.0,
+      "power_source": "Macmon dc_in_power (fallback sys_power); DC input, not a wall-outlet meter",
+      "gpu_in_use_peak_gib": 30.083663940429688,
+      "gpu_resource_records": 169,
+      "gpu_memory_source": "maximum finite global GPU driver in-use sample across all cases/resources.jsonl records, including resumed segments; sampled peak, not exclusive model VRAM",
+      "build_passed": true,
+      "native_isolation_passed": true,
+      "agent_valid": true,
+      "initial_render_failed": true,
+      "initial_render_artifacts_present": false,
+      "pure_thinking_cap_exhaustion_count": 1,
+      "pure_thinking_cap_request_ids": [
+        "request-00001"
+      ],
+      "quality_assessment_included": false,
+      "source_refs": {
+        "summary": "runs/qwen4-native-clean-frontends-20261209/cases/01-threejs-ocean/summary.json",
+        "requests": "runs/qwen4-native-clean-frontends-20261209/cases/01-threejs-ocean/requests.jsonl",
+        "resources": "runs/qwen4-native-clean-frontends-20261209/cases/01-threejs-ocean/resources.jsonl",
+        "native_isolation": "runs/qwen4-native-clean-frontends-20261209/cases/01-threejs-ocean/native-isolation.json",
+        "workspace_isolation": "runs/qwen4-native-clean-frontends-20261209/cases/01-threejs-ocean/workspace-isolation.json",
+        "prompt_audit": "runs/qwen4-native-clean-frontends-20261209/cases/01-threejs-ocean/native-prompt-audit.json"
+      },
+      "acceptance_status": "完整",
+      "independent_review_completed": true,
+      "observations": [
+        "海面反射、太阳与天空、远岛场景正常渲染，水面有连续动态。",
+        "桌面与390px手机视口均可见场景；手机控制面板占据较多上部空间。",
+        "视觉仍可见低多边形岛屿与偏强曝光，不能等同实拍。"
+      ],
+      "interactions": [
+        "鼠标拖动后视角变化，页面未出现运行错误。"
+      ],
+      "desktop_image": "前端成品/01-threejs-ocean/桌面.png",
+      "mobile_image": "前端成品/01-threejs-ocean/手机.png",
+      "source_unchanged_by_capture": true,
+      "browser_page_errors": [],
+      "raw_review_directory": "runs/qwen4-native-clean-frontends-20261209/post-review/01-threejs-ocean",
+      "checks_do_not_equal_quality": "Actions marked completed only mean dispatched; effects were separately inspected. Raw endcard interception and too-tight replay pixel threshold preserved. Museum aim/aging shortcut was inconclusive, not a product failure.",
+      "review_wall_seconds": 18.055983066558838,
+      "review_dc_average_w": 12.587423017440209,
+      "review_energy_wh": 0.06313286023736482,
+      "review_coverage_ratio": 1.0,
+      "image_hashes": {
+        "desktop_image": "73e1398ad430dd5234e3c3f764883093977f5e379408d368fa2d26fb119c9c15",
+        "mobile_image": "de0ca23470ce05e9ade50d980f35fe7ef2e04767ee541279e6227eeb81937d64"
+      },
+      "review_path": "前端成品/01-threejs-ocean/独立验收.json"
+    },
+    {
+      "project": "02-product-landing",
+      "label": "耳机落地页",
+      "agent_wall_seconds": 555.5106761455536,
+      "api_requests": 29,
+      "input_tokens": 42453,
+      "total_input_tokens": 1765749,
+      "cached_tokens": 1723296,
+      "processed_input_tokens": 42453,
+      "output_tokens": 69508,
+      "thinking_tokens": 40456,
+      "api_counts_valid": true,
+      "api_invalid_request_ids": [],
+      "native_prefill_tok_s": 1713.364581175547,
+      "native_decode_tok_s": 146.99737879276972,
+      "native_counter_totals_raw": {
+        "processed_input_tokens": 42453,
+        "native_decode_output_tokens": 69508,
+        "native_prefill_wall_ms": 24777.56367,
+        "native_decode_wall_ms": 472851.9689999999
+      },
+      "native_counters_valid": true,
+      "native_invalid_request_ids": [],
+      "request_decode_tok_s": 145.4883870871661,
+      "request_decode_valid": true,
+      "measurement_status": "valid",
+      "request_decode_weighting": "sum(corrected_rate * matching_span_seconds) / sum(matching_span_seconds)",
+      "request_decode_source_counts": {
+        "splash_timings_compat_stream_tokens_per_second": 29
+      },
+      "backend_start_to_first_token": {
+        "observed_requests": 29,
+        "missing_requests": 0,
+        "median_seconds": 0.139631,
+        "min_seconds": 0.058081,
+        "max_seconds": 10.303261000000001
+      },
+      "backend_queue_inclusive_ttft": {
+        "observed_requests": 0,
+        "missing_requests": 29,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "client_nonempty_delta_ttft": {
+        "observed_requests": 29,
+        "missing_requests": 0,
+        "median_seconds": 1.3009097576141357,
+        "min_seconds": 0.21874666213989258,
+        "max_seconds": 179.24260187149048
+      },
+      "agent_dc_average_w": 59.17333267426981,
+      "agent_energy_wh": 9.130949456574834,
+      "power_coverage_ratio": 1.0,
+      "power_source": "Macmon dc_in_power (fallback sys_power); DC input, not a wall-outlet meter",
+      "gpu_in_use_peak_gib": 34.99168395996094,
+      "gpu_resource_records": 112,
+      "gpu_memory_source": "maximum finite global GPU driver in-use sample across all cases/resources.jsonl records, including resumed segments; sampled peak, not exclusive model VRAM",
+      "build_passed": true,
+      "native_isolation_passed": true,
+      "agent_valid": true,
+      "initial_render_failed": true,
+      "initial_render_artifacts_present": false,
+      "pure_thinking_cap_exhaustion_count": 0,
+      "pure_thinking_cap_request_ids": [],
+      "quality_assessment_included": false,
+      "source_refs": {
+        "summary": "runs/qwen4-native-clean-frontends-20261209/cases/02-product-landing/summary.json",
+        "requests": "runs/qwen4-native-clean-frontends-20261209/cases/02-product-landing/requests.jsonl",
+        "resources": "runs/qwen4-native-clean-frontends-20261209/cases/02-product-landing/resources.jsonl",
+        "native_isolation": "runs/qwen4-native-clean-frontends-20261209/cases/02-product-landing/native-isolation.json",
+        "workspace_isolation": "runs/qwen4-native-clean-frontends-20261209/cases/02-product-landing/workspace-isolation.json",
+        "prompt_audit": "runs/qwen4-native-clean-frontends-20261209/cases/02-product-landing/native-prompt-audit.json"
+      },
+      "acceptance_status": "完整",
+      "independent_review_completed": true,
+      "observations": [
+        "桌面分栏与手机纵排布局成立，购买区域、产品卖点和配色区齐备。",
+        "配色、数量与套餐改变会更新界面；本地购买按钮显示订单反馈。",
+        "耳机为程序化/CSS绘制，购买反馈是前端演示，不是支付或订单服务验收。"
+      ],
+      "interactions": [
+        "切换第二种配色，配色名与视觉颜色更新。",
+        "数量从1增加到2，切换套餐后总价随之更新。",
+        "点击购买显示本地订单反馈；手机菜单可展开。"
+      ],
+      "desktop_image": "前端成品/02-product-landing/桌面.png",
+      "mobile_image": "前端成品/02-product-landing/手机.png",
+      "source_unchanged_by_capture": true,
+      "browser_page_errors": [],
+      "raw_review_directory": "runs/qwen4-native-clean-frontends-20261209/post-review/02-product-landing",
+      "checks_do_not_equal_quality": "Actions marked completed only mean dispatched; effects were separately inspected. Raw endcard interception and too-tight replay pixel threshold preserved. Museum aim/aging shortcut was inconclusive, not a product failure.",
+      "review_wall_seconds": 19.28910207748413,
+      "review_dc_average_w": 10.42006903429442,
+      "review_energy_wh": 0.05583160423803793,
+      "review_coverage_ratio": 1.0,
+      "image_hashes": {
+        "desktop_image": "00f579f700ee604987967dd754b7f796f5b98be1c438ca6a35398cb06cb481ca",
+        "mobile_image": "c24d56b606bbecfa17513083a4a1f795d2ef697069437f788f167a6d73ab32e5"
+      },
+      "review_path": "前端成品/02-product-landing/独立验收.json"
+    },
+    {
+      "project": "04-one-take-worlds",
+      "label": "一镜五世界",
+      "agent_wall_seconds": 2110.4991092681885,
+      "api_requests": 66,
+      "input_tokens": 87689,
+      "total_input_tokens": 9187881,
+      "cached_tokens": 9100192,
+      "processed_input_tokens": 87689,
+      "output_tokens": 192071,
+      "thinking_tokens": 121155,
+      "api_counts_valid": true,
+      "api_invalid_request_ids": [],
+      "native_prefill_tok_s": 1624.6633595302496,
+      "native_decode_tok_s": 130.38595087296105,
+      "native_counter_totals_raw": {
+        "processed_input_tokens": 87689,
+        "native_decode_output_tokens": 192071,
+        "native_prefill_wall_ms": 53973.6429,
+        "native_decode_wall_ms": 1473095.8260000001
+      },
+      "native_counters_valid": true,
+      "native_invalid_request_ids": [],
+      "request_decode_tok_s": 128.75333489946962,
+      "request_decode_valid": true,
+      "measurement_status": "valid",
+      "request_decode_weighting": "sum(corrected_rate * matching_span_seconds) / sum(matching_span_seconds)",
+      "request_decode_source_counts": {
+        "splash_timings_compat_stream_tokens_per_second": 66
+      },
+      "backend_start_to_first_token": {
+        "observed_requests": 66,
+        "missing_requests": 0,
+        "median_seconds": 0.2177505,
+        "min_seconds": 0.065926,
+        "max_seconds": 7.965101
+      },
+      "backend_queue_inclusive_ttft": {
+        "observed_requests": 0,
+        "missing_requests": 66,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "client_nonempty_delta_ttft": {
+        "observed_requests": 65,
+        "missing_requests": 1,
+        "median_seconds": 2.0777127742767334,
+        "min_seconds": 0.39180898666381836,
+        "max_seconds": 94.83167886734009
+      },
+      "agent_dc_average_w": 61.023478142131154,
+      "agent_energy_wh": 35.7749989620596,
+      "power_coverage_ratio": 1.0,
+      "power_source": "Macmon dc_in_power (fallback sys_power); DC input, not a wall-outlet meter",
+      "gpu_in_use_peak_gib": 38.860748291015625,
+      "gpu_resource_records": 423,
+      "gpu_memory_source": "maximum finite global GPU driver in-use sample across all cases/resources.jsonl records, including resumed segments; sampled peak, not exclusive model VRAM",
+      "build_passed": true,
+      "native_isolation_passed": true,
+      "agent_valid": true,
+      "initial_render_failed": true,
+      "initial_render_artifacts_present": false,
+      "pure_thinking_cap_exhaustion_count": 1,
+      "pure_thinking_cap_request_ids": [
+        "request-00005"
+      ],
+      "quality_assessment_included": false,
+      "source_refs": {
+        "summary": "runs/qwen4-native-clean-frontends-20261209/cases/04-one-take-worlds/summary.json",
+        "requests": "runs/qwen4-native-clean-frontends-20261209/cases/04-one-take-worlds/requests.jsonl",
+        "resources": "runs/qwen4-native-clean-frontends-20261209/cases/04-one-take-worlds/resources.jsonl",
+        "native_isolation": "runs/qwen4-native-clean-frontends-20261209/cases/04-one-take-worlds/native-isolation.json",
+        "workspace_isolation": "runs/qwen4-native-clean-frontends-20261209/cases/04-one-take-worlds/workspace-isolation.json",
+        "prompt_audit": "runs/qwen4-native-clean-frontends-20261209/cases/04-one-take-worlds/native-prompt-audit.json"
+      },
+      "acceptance_status": "完整",
+      "independent_review_completed": true,
+      "observations": [
+        "滚动可依次看到书桌、暴雨森林、发光深海、霓虹城市、星海五种场景，列车与单镜头叙事保持连续。",
+        "自动巡航从起点推进，重放后回到第一章；390px视口无横向溢出。",
+        "场景偏暗、颗粒效果很强，几何形体较简单，电影感与细节仍有提升空间。"
+      ],
+      "interactions": [
+        "滚动至0/25/50/75/100%，分别截图五段旅程。",
+        "从起点点击自动巡航，3秒内scrollY从0增至268。",
+        "终点点击重新出发，回到第一章；1.2秒后仍有17px平滑滚动残余，不把原<10px阈值记作产品故障。"
+      ],
+      "desktop_image": "前端成品/04-one-take-worlds/桌面.png",
+      "mobile_image": "前端成品/04-one-take-worlds/手机.png",
+      "source_unchanged_by_capture": true,
+      "browser_page_errors": [],
+      "raw_review_directory": "runs/qwen4-native-clean-frontends-20261209/post-review/04-one-take-worlds",
+      "checks_do_not_equal_quality": "Actions marked completed only mean dispatched; effects were separately inspected. Raw endcard interception and too-tight replay pixel threshold preserved. Museum aim/aging shortcut was inconclusive, not a product failure.",
+      "review_wall_seconds": 63.049724102020264,
+      "review_dc_average_w": 9.614740707754354,
+      "review_energy_wh": 0.16839076359343752,
+      "review_coverage_ratio": 1.0,
+      "image_hashes": {
+        "desktop_image": "bf47b73a65d6b03a1e317e5dba14a0cb2f26034be0f2ba701ce53221e1259606",
+        "mobile_image": "9264d3284521accaa9dcb0280e3e90319284f04cb53ff0951b17eb823ac572e7"
+      },
+      "review_path": "前端成品/04-one-take-worlds/独立验收.json"
+    },
+    {
+      "project": "05-mechanical-life-museum",
+      "label": "机械生命博物馆",
+      "agent_wall_seconds": 2100.038488149643,
+      "api_requests": 61,
+      "input_tokens": 64121,
+      "total_input_tokens": 6283961,
+      "cached_tokens": 6219840,
+      "processed_input_tokens": 64121,
+      "output_tokens": 151921,
+      "thinking_tokens": 101736,
+      "api_counts_valid": true,
+      "api_invalid_request_ids": [],
+      "native_prefill_tok_s": 1947.8593050236304,
+      "native_decode_tok_s": 119.86794240760429,
+      "native_counter_totals_raw": {
+        "processed_input_tokens": 64121,
+        "native_decode_output_tokens": 151921,
+        "native_prefill_wall_ms": 32918.702000000005,
+        "native_decode_wall_ms": 1267403.085
+      },
+      "native_counters_valid": true,
+      "native_invalid_request_ids": [],
+      "request_decode_tok_s": 118.25085991116603,
+      "request_decode_valid": true,
+      "measurement_status": "valid",
+      "request_decode_weighting": "sum(corrected_rate * matching_span_seconds) / sum(matching_span_seconds)",
+      "request_decode_source_counts": {
+        "splash_timings_compat_stream_tokens_per_second": 61
+      },
+      "backend_start_to_first_token": {
+        "observed_requests": 61,
+        "missing_requests": 0,
+        "median_seconds": 0.149201,
+        "min_seconds": 0.06321800000000001,
+        "max_seconds": 8.6005
+      },
+      "backend_queue_inclusive_ttft": {
+        "observed_requests": 0,
+        "missing_requests": 61,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "client_nonempty_delta_ttft": {
+        "observed_requests": 60,
+        "missing_requests": 1,
+        "median_seconds": 2.5594180822372437,
+        "min_seconds": 0.4531667232513428,
+        "max_seconds": 181.5169072151184
+      },
+      "agent_dc_average_w": 59.42294543369936,
+      "agent_energy_wh": 34.66402013610687,
+      "power_coverage_ratio": 1.0,
+      "power_source": "Macmon dc_in_power (fallback sys_power); DC input, not a wall-outlet meter",
+      "gpu_in_use_peak_gib": 39.21003723144531,
+      "gpu_resource_records": 421,
+      "gpu_memory_source": "maximum finite global GPU driver in-use sample across all cases/resources.jsonl records, including resumed segments; sampled peak, not exclusive model VRAM",
+      "build_passed": true,
+      "native_isolation_passed": true,
+      "agent_valid": true,
+      "initial_render_failed": true,
+      "initial_render_artifacts_present": false,
+      "pure_thinking_cap_exhaustion_count": 1,
+      "pure_thinking_cap_request_ids": [
+        "request-00001"
+      ],
+      "quality_assessment_included": false,
+      "source_refs": {
+        "summary": "runs/qwen4-native-clean-frontends-20261209/cases/05-mechanical-life-museum/summary.json",
+        "requests": "runs/qwen4-native-clean-frontends-20261209/cases/05-mechanical-life-museum/requests.jsonl",
+        "resources": "runs/qwen4-native-clean-frontends-20261209/cases/05-mechanical-life-museum/resources.jsonl",
+        "native_isolation": "runs/qwen4-native-clean-frontends-20261209/cases/05-mechanical-life-museum/native-isolation.json",
+        "workspace_isolation": "runs/qwen4-native-clean-frontends-20261209/cases/05-mechanical-life-museum/workspace-isolation.json",
+        "prompt_audit": "runs/qwen4-native-clean-frontends-20261209/cases/05-mechanical-life-museum/native-prompt-audit.json"
+      },
+      "acceptance_status": "部分",
+      "independent_review_completed": true,
+      "observations": [
+        "可入馆并用WASD移动，从呼吸回廊穿门到捕食深渊；场景、生物与展签实际显示。",
+        "基因改刻有明确反馈，观察到自然出现第2代幼体，衰老数值随时间增加。",
+        "缺少手机触控移动与环视控件；本轮没有充分验证全部捕食、手动催殖及死亡转标本链路，不能把按键已发送当作这些行为已通过。"
+      ],
+      "interactions": [
+        "入馆取得指针锁定，W前进12秒完成A厅到B厅转换。",
+        "G操作出现“基因改刻完成”反馈。",
+        "约30秒观察中出现generation=1幼体；只读状态核对自然衰老增量。",
+        "手机触摸可进入渲染场景，但没有触屏导航控件。"
+      ],
+      "desktop_image": "前端成品/05-mechanical-life-museum/桌面.png",
+      "mobile_image": "前端成品/05-mechanical-life-museum/手机.png",
+      "source_unchanged_by_capture": true,
+      "browser_page_errors": [],
+      "raw_review_directory": "runs/qwen4-native-clean-frontends-20261209/post-review/05-mechanical-life-museum",
+      "checks_do_not_equal_quality": "Actions marked completed only mean dispatched; effects were separately inspected. Raw endcard interception and too-tight replay pixel threshold preserved. Museum aim/aging shortcut was inconclusive, not a product failure.",
+      "review_wall_seconds": 72.68225717544556,
+      "review_dc_average_w": 8.123409696730498,
+      "review_energy_wh": 0.1640077090886873,
+      "review_coverage_ratio": 1.0,
+      "image_hashes": {
+        "desktop_image": "b7ca1868375b3381d487cd0fc04d3c9cf83b8fa0fde43957ead366b32fed3cc3",
+        "mobile_image": "f0d984dc5f0e53ad095e947be357d839798bef9df1f483aef9a59ab82c00bf57"
+      },
+      "review_path": "前端成品/05-mechanical-life-museum/独立验收.json"
+    },
+    {
+      "project": "06-digital-life-lab",
+      "label": "数字生命实验室",
+      "agent_wall_seconds": 553.8870160579681,
+      "api_requests": 28,
+      "input_tokens": 10090,
+      "total_input_tokens": 1542218,
+      "cached_tokens": 1532128,
+      "processed_input_tokens": 10090,
+      "output_tokens": 59412,
+      "thinking_tokens": 36452,
+      "api_counts_valid": true,
+      "api_invalid_request_ids": [],
+      "native_prefill_tok_s": 1332.6923202145542,
+      "native_decode_tok_s": 151.1550015926078,
+      "native_counter_totals_raw": {
+        "processed_input_tokens": 10090,
+        "native_decode_output_tokens": 59412,
+        "native_prefill_wall_ms": 7571.139900000009,
+        "native_decode_wall_ms": 393053.4839999997
+      },
+      "native_counters_valid": true,
+      "native_invalid_request_ids": [],
+      "request_decode_tok_s": 149.526623873324,
+      "request_decode_valid": true,
+      "measurement_status": "valid",
+      "request_decode_weighting": "sum(corrected_rate * matching_span_seconds) / sum(matching_span_seconds)",
+      "request_decode_source_counts": {
+        "splash_timings_compat_stream_tokens_per_second": 28
+      },
+      "backend_start_to_first_token": {
+        "observed_requests": 28,
+        "missing_requests": 0,
+        "median_seconds": 0.111599,
+        "min_seconds": 0.048965,
+        "max_seconds": 1.925737
+      },
+      "backend_queue_inclusive_ttft": {
+        "observed_requests": 0,
+        "missing_requests": 28,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "client_nonempty_delta_ttft": {
+        "observed_requests": 28,
+        "missing_requests": 0,
+        "median_seconds": 1.3119184970855713,
+        "min_seconds": 0.17969012260437012,
+        "max_seconds": 223.72112202644348
+      },
+      "agent_dc_average_w": 50.36764601305845,
+      "agent_energy_wh": 7.749440321121378,
+      "power_coverage_ratio": 1.0,
+      "power_source": "Macmon dc_in_power (fallback sys_power); DC input, not a wall-outlet meter",
+      "gpu_in_use_peak_gib": 40.31163024902344,
+      "gpu_resource_records": 112,
+      "gpu_memory_source": "maximum finite global GPU driver in-use sample across all cases/resources.jsonl records, including resumed segments; sampled peak, not exclusive model VRAM",
+      "build_passed": true,
+      "native_isolation_passed": true,
+      "agent_valid": true,
+      "initial_render_failed": true,
+      "initial_render_artifacts_present": false,
+      "pure_thinking_cap_exhaustion_count": 0,
+      "pure_thinking_cap_request_ids": [],
+      "quality_assessment_included": false,
+      "source_refs": {
+        "summary": "runs/qwen4-native-clean-frontends-20261209/cases/06-digital-life-lab/summary.json",
+        "requests": "runs/qwen4-native-clean-frontends-20261209/cases/06-digital-life-lab/requests.jsonl",
+        "resources": "runs/qwen4-native-clean-frontends-20261209/cases/06-digital-life-lab/resources.jsonl",
+        "native_isolation": "runs/qwen4-native-clean-frontends-20261209/cases/06-digital-life-lab/native-isolation.json",
+        "workspace_isolation": "runs/qwen4-native-clean-frontends-20261209/cases/06-digital-life-lab/workspace-isolation.json",
+        "prompt_audit": "runs/qwen4-native-clean-frontends-20261209/cases/06-digital-life-lab/native-prompt-audit.json"
+      },
+      "acceptance_status": "完整",
+      "independent_review_completed": true,
+      "observations": [
+        "2D发光生命模拟和五项环境控件齐备，手机上场景与控制区上下排列。",
+        "可新增细胞、撒光尘、暂停；温度、光、重力、声音、时间的读数会变化。",
+        "60秒观察内最高世代1→5、个体3→20、族群从0变为多个；这是程序化生命原型，不是生物学或机器学习效果验证。"
+      ],
+      "interactions": [
+        "依次调整五项环境参数，检查对应读数。",
+        "孵化、撒光尘与暂停按钮实际触发。",
+        "温度28、声音80、时间3x、光85条件下连续观察60秒，记录每10秒种群与世代。"
+      ],
+      "desktop_image": "前端成品/06-digital-life-lab/桌面.png",
+      "mobile_image": "前端成品/06-digital-life-lab/手机.png",
+      "source_unchanged_by_capture": true,
+      "browser_page_errors": [],
+      "raw_review_directory": "runs/qwen4-native-clean-frontends-20261209/post-review/06-digital-life-lab",
+      "checks_do_not_equal_quality": "Actions marked completed only mean dispatched; effects were separately inspected. Raw endcard interception and too-tight replay pixel threshold preserved. Museum aim/aging shortcut was inconclusive, not a product failure.",
+      "review_wall_seconds": 93.33503699302673,
+      "review_dc_average_w": 7.1238636331387655,
+      "review_energy_wh": 0.18469613214785682,
+      "review_coverage_ratio": 1.0,
+      "image_hashes": {
+        "desktop_image": "8b67fadce7680d83a3d4fd9180029131e722149bb019abf6624baa5e8791252b",
+        "mobile_image": "a4de8e23db46ddf7fa2a2b7e61df83f8744a1affe11dc9d0f10a63f046c10b07"
+      },
+      "review_path": "前端成品/06-digital-life-lab/独立验收.json"
+    },
+    {
+      "project": "07-droplet-city",
+      "label": "水滴未来城市",
+      "agent_wall_seconds": 843.9734582901001,
+      "api_requests": 39,
+      "input_tokens": 32948,
+      "total_input_tokens": 1886228,
+      "cached_tokens": 1853280,
+      "processed_input_tokens": 32948,
+      "output_tokens": 87580,
+      "thinking_tokens": 57940,
+      "api_counts_valid": true,
+      "api_invalid_request_ids": [],
+      "native_prefill_tok_s": 1715.2673128117717,
+      "native_decode_tok_s": 118.41253879053414,
+      "native_counter_totals_raw": {
+        "processed_input_tokens": 32948,
+        "native_decode_output_tokens": 87580,
+        "native_prefill_wall_ms": 19208.667799999996,
+        "native_decode_wall_ms": 739617.619
+      },
+      "native_counters_valid": true,
+      "native_invalid_request_ids": [],
+      "request_decode_tok_s": 117.11653731073926,
+      "request_decode_valid": true,
+      "measurement_status": "valid",
+      "request_decode_weighting": "sum(corrected_rate * matching_span_seconds) / sum(matching_span_seconds)",
+      "request_decode_source_counts": {
+        "splash_timings_compat_stream_tokens_per_second": 39
+      },
+      "backend_start_to_first_token": {
+        "observed_requests": 39,
+        "missing_requests": 0,
+        "median_seconds": 0.173137,
+        "min_seconds": 0.044386,
+        "max_seconds": 4.500819000000001
+      },
+      "backend_queue_inclusive_ttft": {
+        "observed_requests": 0,
+        "missing_requests": 39,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "client_nonempty_delta_ttft": {
+        "observed_requests": 38,
+        "missing_requests": 1,
+        "median_seconds": 3.1174285411834717,
+        "min_seconds": 0.24251580238342285,
+        "max_seconds": 82.79078984260559
+      },
+      "agent_dc_average_w": 62.11861711621833,
+      "agent_energy_wh": 14.562906697714832,
+      "power_coverage_ratio": 1.0,
+      "power_source": "Macmon dc_in_power (fallback sys_power); DC input, not a wall-outlet meter",
+      "gpu_in_use_peak_gib": 41.85307312011719,
+      "gpu_resource_records": 170,
+      "gpu_memory_source": "maximum finite global GPU driver in-use sample across all cases/resources.jsonl records, including resumed segments; sampled peak, not exclusive model VRAM",
+      "build_passed": true,
+      "native_isolation_passed": true,
+      "agent_valid": true,
+      "initial_render_failed": true,
+      "initial_render_artifacts_present": false,
+      "pure_thinking_cap_exhaustion_count": 1,
+      "pure_thinking_cap_request_ids": [
+        "request-00001"
+      ],
+      "quality_assessment_included": false,
+      "source_refs": {
+        "summary": "runs/qwen4-native-clean-frontends-20261209/cases/07-droplet-city/summary.json",
+        "requests": "runs/qwen4-native-clean-frontends-20261209/cases/07-droplet-city/requests.jsonl",
+        "resources": "runs/qwen4-native-clean-frontends-20261209/cases/07-droplet-city/resources.jsonl",
+        "native_isolation": "runs/qwen4-native-clean-frontends-20261209/cases/07-droplet-city/native-isolation.json",
+        "workspace_isolation": "runs/qwen4-native-clean-frontends-20261209/cases/07-droplet-city/workspace-isolation.json",
+        "prompt_audit": "runs/qwen4-native-clean-frontends-20261209/cases/07-droplet-city/native-prompt-audit.json"
+      },
+      "acceptance_status": "完整",
+      "independent_review_completed": true,
+      "observations": [
+        "透明水滴内的城市从荒地成长到100%，高层、道路与灯光可见。",
+        "天气、昼夜、时间流速、旋转和重建均可操作。",
+        "手机控制面板初始遮挡较多场景，收起后核心城市场景可见；水滴和楼体视觉较简化。"
+      ],
+      "interactions": [
+        "把时间流速设为60，城市成长到100%。",
+        "切换雷暴与00:00，雨幕及夜景出现。",
+        "拖动旋转观察；重建后回到生长初期。",
+        "手机触摸收起面板，保留可展开按钮。"
+      ],
+      "desktop_image": "前端成品/07-droplet-city/桌面.png",
+      "mobile_image": "前端成品/07-droplet-city/手机.png",
+      "source_unchanged_by_capture": true,
+      "browser_page_errors": [],
+      "raw_review_directory": "runs/qwen4-native-clean-frontends-20261209/post-review/07-droplet-city",
+      "checks_do_not_equal_quality": "Actions marked completed only mean dispatched; effects were separately inspected. Raw endcard interception and too-tight replay pixel threshold preserved. Museum aim/aging shortcut was inconclusive, not a product failure.",
+      "review_wall_seconds": 54.77896213531494,
+      "review_dc_average_w": 10.820966372039303,
+      "review_energy_wh": 0.16465591865596035,
+      "review_coverage_ratio": 1.0,
+      "image_hashes": {
+        "desktop_image": "0ca2d6cc8dc9139281eda2b53bfc10052c9b2cb85bde1c001001ea543c46f997",
+        "mobile_image": "2f88728bdb874d373727a335c31a4928f8d7ade99c0219c1f7ad8b65bbd27f3c"
+      },
+      "review_path": "前端成品/07-droplet-city/独立验收.json"
+    },
+    {
+      "project": "08-dreaming-planet",
+      "label": "梦境星球",
+      "agent_wall_seconds": 1268.8658888339996,
+      "api_requests": 62,
+      "input_tokens": 69884,
+      "total_input_tokens": 5424604,
+      "cached_tokens": 5354720,
+      "processed_input_tokens": 69884,
+      "output_tokens": 140031,
+      "thinking_tokens": 110340,
+      "api_counts_valid": true,
+      "api_invalid_request_ids": [],
+      "native_prefill_tok_s": 2094.844714974231,
+      "native_decode_tok_s": 121.99831042215384,
+      "native_counter_totals_raw": {
+        "processed_input_tokens": 69884,
+        "native_decode_output_tokens": 140031,
+        "native_prefill_wall_ms": 33359.99059999999,
+        "native_decode_wall_ms": 1147810.9780000001
+      },
+      "native_counters_valid": true,
+      "native_invalid_request_ids": [],
+      "request_decode_tok_s": 120.47120588761905,
+      "request_decode_valid": true,
+      "measurement_status": "valid",
+      "request_decode_weighting": "sum(corrected_rate * matching_span_seconds) / sum(matching_span_seconds)",
+      "request_decode_source_counts": {
+        "splash_timings_compat_stream_tokens_per_second": 62
+      },
+      "backend_start_to_first_token": {
+        "observed_requests": 62,
+        "missing_requests": 0,
+        "median_seconds": 0.1001715,
+        "min_seconds": 0.07064400000000001,
+        "max_seconds": 7.876978
+      },
+      "backend_queue_inclusive_ttft": {
+        "observed_requests": 0,
+        "missing_requests": 62,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "client_nonempty_delta_ttft": {
+        "observed_requests": 61,
+        "missing_requests": 1,
+        "median_seconds": 1.2357370853424072,
+        "min_seconds": 0.21954703330993652,
+        "max_seconds": 166.69884204864502
+      },
+      "agent_dc_average_w": 63.24718066288647,
+      "agent_energy_wh": 22.29227503001611,
+      "power_coverage_ratio": 1.0,
+      "power_source": "Macmon dc_in_power (fallback sys_power); DC input, not a wall-outlet meter",
+      "gpu_in_use_peak_gib": 41.45204162597656,
+      "gpu_resource_records": 255,
+      "gpu_memory_source": "maximum finite global GPU driver in-use sample across all cases/resources.jsonl records, including resumed segments; sampled peak, not exclusive model VRAM",
+      "build_passed": true,
+      "native_isolation_passed": true,
+      "agent_valid": true,
+      "initial_render_failed": true,
+      "initial_render_artifacts_present": false,
+      "pure_thinking_cap_exhaustion_count": 1,
+      "pure_thinking_cap_request_ids": [
+        "request-00001"
+      ],
+      "quality_assessment_included": false,
+      "source_refs": {
+        "summary": "runs/qwen4-native-clean-frontends-20261209/cases/08-dreaming-planet/summary.json",
+        "requests": "runs/qwen4-native-clean-frontends-20261209/cases/08-dreaming-planet/requests.jsonl",
+        "resources": "runs/qwen4-native-clean-frontends-20261209/cases/08-dreaming-planet/resources.jsonl",
+        "native_isolation": "runs/qwen4-native-clean-frontends-20261209/cases/08-dreaming-planet/native-isolation.json",
+        "workspace_isolation": "runs/qwen4-native-clean-frontends-20261209/cases/08-dreaming-planet/workspace-isolation.json",
+        "prompt_audit": "runs/qwen4-native-clean-frontends-20261209/cases/08-dreaming-planet/native-prompt-audit.json"
+      },
+      "acceptance_status": "部分",
+      "independent_review_completed": true,
+      "observations": [
+        "进入、鼠标扰动、选择梦境、停留自动做梦均有响应，手机也能触摸选择。",
+        "观察到梦境计数与主题改变，地形起伏、配色和粒子表现发生变化。",
+        "各梦境仍大量共用球体与抽象粒子表达，尚未达到各类地表、生物和天空完全不同的丰富程度；声音切换控件已操作，实际听感未独立验收。"
+      ],
+      "interactions": [
+        "进入后移动鼠标并选择两次梦境，主题名和画面随之改变。",
+        "静置12秒触发自动梦境，累计梦境数继续增加。",
+        "操作声音切换；手机触摸梦境选项成功。"
+      ],
+      "desktop_image": "前端成品/08-dreaming-planet/桌面.png",
+      "mobile_image": "前端成品/08-dreaming-planet/手机.png",
+      "source_unchanged_by_capture": true,
+      "browser_page_errors": [],
+      "raw_review_directory": "runs/qwen4-native-clean-frontends-20261209/post-review/08-dreaming-planet",
+      "checks_do_not_equal_quality": "Actions marked completed only mean dispatched; effects were separately inspected. Raw endcard interception and too-tight replay pixel threshold preserved. Museum aim/aging shortcut was inconclusive, not a product failure.",
+      "review_wall_seconds": 44.409985065460205,
+      "review_dc_average_w": 9.001516030470894,
+      "review_energy_wh": 0.11104366457769806,
+      "review_coverage_ratio": 1.0,
+      "image_hashes": {
+        "desktop_image": "dcd53a84538c7234bc1c1747352f2d107ef3ba6767f7e29be7d5d558c2b4ea04",
+        "mobile_image": "8ac3e603d1621f6d4108f752011f1962479f59c9efadca4f87fe08e2ba27af80"
+      },
+      "review_path": "前端成品/08-dreaming-planet/独立验收.json"
+    }
+  ],
+  "acceptance_counts": {
+    "完整": 5,
+    "部分": 2,
+    "失败": 0
+  },
+  "raw_generation_preserved": true,
+  "initial_renderer_error_preserved": true,
+  "model_submissions_manually_fixed": false,
+  "audio_limit": "No continuous independent listening review; sound-button interaction is not audible-quality acceptance"
+}

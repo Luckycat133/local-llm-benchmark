@@ -1,4 +1,17 @@
-# Qwen3.8 本地大模型评测与量化对比数据索引
+# 本地大模型评测数据索引
+
+## Qwen4 本机评测（0.4.11）
+
+本轮权威入口为 [Qwen4 本机评测报告](artifacts/Qwen4本机评测/评测报告.html)与[复现说明](artifacts/Qwen4本机评测/数据与复现/复现说明.md)，硬件为 Mac mini M5 Pro 64GB。模型为官方基模的 MLX Community oQ4e/MTP 转换；Qwen3.8 的历史硬件、配置和成绩见下方原始记录，不与本轮合并。
+
+- 速度与资源：[长上下文逐次数据](artifacts/Qwen4本机评测/数据与复现/长上下文逐次数据.csv)、[长上下文汇总](artifacts/Qwen4本机评测/数据与复现/长上下文汇总.json)、[32K 投机采样逐次数据](artifacts/Qwen4本机评测/数据与复现/32K投机采样逐次数据.csv)、[32K 投机采样汇总](artifacts/Qwen4本机评测/数据与复现/32K投机采样汇总.json)。Splash 冷 KV 实测覆盖 8K–256K 共 21 次；原 oMLX AR/DFlash2/MTP 配对各 3 次，共 9 次。
+- MTP 调优：[MTP 深度补测](artifacts/Qwen4本机评测/数据与复现/MTP深度补测.json)。原九次配对的 MTP 使用运行时默认自适应上限 3，中位 106.1709 tok/s；上限 4 为 108.3824 tok/s（n=1），上限 7 中位 108.6478 tok/s（n=3）。上限 7 的贪心输出与原 AR/DFlash2/MTP 的 1203 tokens 完全一致。后补调优不是重新交错采集的九次矩阵，保留独立结果，不能把上限 7 混替为原默认 MTP，也不能把原 DFlash2 +35.8% 套到调优后 MTP。
+- 原生前端：[逐请求数据](artifacts/Qwen4本机评测/数据与复现/原生前端逐请求数据.csv)、[性能汇总](artifacts/Qwen4本机评测/数据与复现/原生前端性能汇总.json)、[独立验收汇总](artifacts/Qwen4本机评测/数据与复现/原生前端汇总.json)。七题累计 332 次请求、137.8719 分钟 Agent 用时、781061 输出 tokens（含 525506 思考 tokens），Agent 阶段 DC 输入积分 137.2065Wh，独立补验收另计。原生构建与隔离、独立重新构建和桌面/手机截图均 7/7 通过，实际 renderer 为 Metal / Apple M5 Pro。质量结论为 **5 完整、2 部分、0 无法运行**；部分为机械生命博物馆、梦境星球。“完整”指本轮原型主要要求，不代表生产就绪或商用品质。
+- 1M 估算：[主估算](artifacts/Qwen4本机评测/数据与复现/1M耗时估算.json)、[多网格情景](artifacts/Qwen4本机评测/数据与复现/1M多网格耗时估算.json)、[同任务自然停止情景](artifacts/Qwen4本机评测/数据与复现/1M同任务自然停止耗时估算.json)。256K 以上为曲线外推，排除模型加载、预热、重试、前端任务以及尚未实测的换页/SSD 开销，不是 1M 实测。
+- 环境与来源：[运行环境](artifacts/Qwen4本机评测/数据与复现/运行环境.json)、[资料来源](artifacts/Qwen4本机评测/数据与复现/sources.json)。整机功耗采用 macmon DC 输入传感器，非墙插实测；原始记录保留于 `runs/`，详见复现说明。
+- 成品与重建：[前端成品及源码](artifacts/Qwen4本机评测/前端成品/)、[视频选题方案](artifacts/Qwen4本机评测/数据与复现/视频选题方案.json)、[性能导出工具](scripts/benchmark/export_native_frontend_eval.py)、[报告生成工具](scripts/report/build_qwen4_report.py)。报告从入库 JSON 重建，不依赖 scratch 脚本；具体命令见复现说明。
+
+## Qwen3.8 历史记录
 
 2026-11-08 Qwen3.8-27B 硬件分立评测（Mac Studio vs Mac mini M5 Pro）与超长上下文补充集：鉴于历史基准由 Mac Studio（M2 Ultra 192GB，Batch 256）产出，而本次生产实测基于 Mac mini（M5 Pro 64GB，Batch 512），为避免硬件架构混淆，正式拆分为两份独立数据集与对应对比图表，历史跑分保持不变。
 1. 数据集拆分：历史基准归档为 `mac_studio_m2ultra_benchmark.json`（8K~64K）；生产实测归档为 `mac_mini_m5pro_production.json`（8K~256K极限，累计 1,639 次真实任务、1,915,972 输出 tokens、6,642,938 复用前缀 tokens）。

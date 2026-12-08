@@ -1,0 +1,29 @@
+{
+  "project": "04-one-take-worlds",
+  "acceptance_status": "完整",
+  "independent_review_completed": true,
+  "observations": [
+    "滚动可依次看到书桌、暴雨森林、发光深海、霓虹城市、星海五种场景，列车与单镜头叙事保持连续。",
+    "自动巡航从起点推进，重放后回到第一章；390px视口无横向溢出。",
+    "场景偏暗、颗粒效果很强，几何形体较简单，电影感与细节仍有提升空间。"
+  ],
+  "interactions": [
+    "滚动至0/25/50/75/100%，分别截图五段旅程。",
+    "从起点点击自动巡航，3秒内scrollY从0增至268。",
+    "终点点击重新出发，回到第一章；1.2秒后仍有17px平滑滚动残余，不把原<10px阈值记作产品故障。"
+  ],
+  "desktop_image": "前端成品/04-one-take-worlds/桌面.png",
+  "mobile_image": "前端成品/04-one-take-worlds/手机.png",
+  "source_unchanged_by_capture": true,
+  "browser_page_errors": [],
+  "raw_review_directory": "runs/qwen4-native-clean-frontends-20261209/post-review/04-one-take-worlds",
+  "checks_do_not_equal_quality": "Actions marked completed only mean dispatched; effects were separately inspected. Raw endcard interception and too-tight replay pixel threshold preserved. Museum aim/aging shortcut was inconclusive, not a product failure.",
+  "review_wall_seconds": 63.049724102020264,
+  "review_dc_average_w": 9.614740707754354,
+  "review_energy_wh": 0.16839076359343752,
+  "review_coverage_ratio": 1.0,
+  "image_hashes": {
+    "desktop_image": "bf47b73a65d6b03a1e317e5dba14a0cb2f26034be0f2ba701ce53221e1259606",
+    "mobile_image": "9264d3284521accaa9dcb0280e3e90319284f04cb53ff0951b17eb823ac572e7"
+  }
+}

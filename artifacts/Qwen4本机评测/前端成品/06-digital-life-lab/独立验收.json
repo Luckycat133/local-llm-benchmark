@@ -1,0 +1,29 @@
+{
+  "project": "06-digital-life-lab",
+  "acceptance_status": "完整",
+  "independent_review_completed": true,
+  "observations": [
+    "2D发光生命模拟和五项环境控件齐备，手机上场景与控制区上下排列。",
+    "可新增细胞、撒光尘、暂停；温度、光、重力、声音、时间的读数会变化。",
+    "60秒观察内最高世代1→5、个体3→20、族群从0变为多个；这是程序化生命原型，不是生物学或机器学习效果验证。"
+  ],
+  "interactions": [
+    "依次调整五项环境参数，检查对应读数。",
+    "孵化、撒光尘与暂停按钮实际触发。",
+    "温度28、声音80、时间3x、光85条件下连续观察60秒，记录每10秒种群与世代。"
+  ],
+  "desktop_image": "前端成品/06-digital-life-lab/桌面.png",
+  "mobile_image": "前端成品/06-digital-life-lab/手机.png",
+  "source_unchanged_by_capture": true,
+  "browser_page_errors": [],
+  "raw_review_directory": "runs/qwen4-native-clean-frontends-20261209/post-review/06-digital-life-lab",
+  "checks_do_not_equal_quality": "Actions marked completed only mean dispatched; effects were separately inspected. Raw endcard interception and too-tight replay pixel threshold preserved. Museum aim/aging shortcut was inconclusive, not a product failure.",
+  "review_wall_seconds": 93.33503699302673,
+  "review_dc_average_w": 7.1238636331387655,
+  "review_energy_wh": 0.18469613214785682,
+  "review_coverage_ratio": 1.0,
+  "image_hashes": {
+    "desktop_image": "8b67fadce7680d83a3d4fd9180029131e722149bb019abf6624baa5e8791252b",
+    "mobile_image": "a4de8e23db46ddf7fa2a2b7e61df83f8744a1affe11dc9d0f10a63f046c10b07"
+  }
+}

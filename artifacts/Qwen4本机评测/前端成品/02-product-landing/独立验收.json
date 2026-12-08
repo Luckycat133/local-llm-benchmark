@@ -1,0 +1,29 @@
+{
+  "project": "02-product-landing",
+  "acceptance_status": "完整",
+  "independent_review_completed": true,
+  "observations": [
+    "桌面分栏与手机纵排布局成立，购买区域、产品卖点和配色区齐备。",
+    "配色、数量与套餐改变会更新界面；本地购买按钮显示订单反馈。",
+    "耳机为程序化/CSS绘制，购买反馈是前端演示，不是支付或订单服务验收。"
+  ],
+  "interactions": [
+    "切换第二种配色，配色名与视觉颜色更新。",
+    "数量从1增加到2，切换套餐后总价随之更新。",
+    "点击购买显示本地订单反馈；手机菜单可展开。"
+  ],
+  "desktop_image": "前端成品/02-product-landing/桌面.png",
+  "mobile_image": "前端成品/02-product-landing/手机.png",
+  "source_unchanged_by_capture": true,
+  "browser_page_errors": [],
+  "raw_review_directory": "runs/qwen4-native-clean-frontends-20261209/post-review/02-product-landing",
+  "checks_do_not_equal_quality": "Actions marked completed only mean dispatched; effects were separately inspected. Raw endcard interception and too-tight replay pixel threshold preserved. Museum aim/aging shortcut was inconclusive, not a product failure.",
+  "review_wall_seconds": 19.28910207748413,
+  "review_dc_average_w": 10.42006903429442,
+  "review_energy_wh": 0.05583160423803793,
+  "review_coverage_ratio": 1.0,
+  "image_hashes": {
+    "desktop_image": "00f579f700ee604987967dd754b7f796f5b98be1c438ca6a35398cb06cb481ca",
+    "mobile_image": "c24d56b606bbecfa17513083a4a1f795d2ef697069437f788f167a6d73ab32e5"
+  }
+}

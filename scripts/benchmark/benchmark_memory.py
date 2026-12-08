@@ -1,4 +1,5 @@
 """Read macOS swap, memory pressure, RSS, and disk probes via diagnostic commands."""
+
 from __future__ import annotations
 
 import re
@@ -43,6 +44,53 @@ def process_rss_gib(command: Command, pid: int) -> float | None:
         return None
 
 
+def gpu_snapshot(command: Command) -> dict[str, float | None]:
+    """Global unified-memory driver counters; these are not model-only VRAM."""
+    result = command(["ioreg", "-r", "-c", "IOAccelerator", "-l"], timeout=15)
+    text = result.get("stdout", "")
+    keys = {
+        "gpu_in_use_gib": "In use system memory",
+        "gpu_allocated_gib": "Alloc system memory",
+        "gpu_utilization_percent": "Device Utilization %",
+    }
+    answer = {}
+    for name, key in keys.items():
+        values = [
+            float(x)
+            for x in re.findall(r'"' + re.escape(key) + r'"\s*=\s*([0-9.]+)', text)
+        ]
+        value = (
+            (max(values) if name.endswith("percent") else sum(values))
+            if values
+            else None
+        )
+        answer[name] = (
+            value if value is None or name.endswith("percent") else value / 1024**3
+        )
+    return answer
+
+
+def process_family_rss_gib(command: Command, pid: int) -> float | None:
+    """Summed RSS of a server and descendants; shared pages can be counted twice."""
+    result = command(["ps", "-axo", "pid=,ppid=,rss="])
+    rows = []
+    for line in result.get("stdout", "").splitlines():
+        with_values = line.split()
+        if len(with_values) == 3:
+            try:
+                rows.append(tuple(map(int, with_values)))
+            except ValueError:
+                pass
+    family = {pid}
+    while True:
+        expanded = family | {child for child, parent, _ in rows if parent in family}
+        if expanded == family:
+            break
+        family = expanded
+    values = [rss for child, _, rss in rows if child in family]
+    return sum(values) / 1024**2 if values else None
+
+
 def disk_snapshot(path: Path, *, rounded: bool = True) -> dict[str, float]:
     usage = shutil.disk_usage(path)
     gib = 1024**3
@@ -64,7 +112,9 @@ def disk_snapshot(path: Path, *, rounded: bool = True) -> dict[str, float]:
     }
 
 
-def raw_resource_snapshot(pid: int | None = None, *, timestamp: str | None = None) -> dict[str, Any]:
+def raw_resource_snapshot(
+    pid: int | None = None, *, timestamp: str | None = None
+) -> dict[str, Any]:
     if pid is not None and (isinstance(pid, bool) or not isinstance(pid, int)):
         raise TypeError(f"pid must be int | None, got {type(pid).__name__}")
     snap: dict[str, Any] = {"time": timestamp or utc_now()}
@@ -77,7 +127,9 @@ def raw_resource_snapshot(pid: int | None = None, *, timestamp: str | None = Non
         commands.insert(0, ("process", ["ps", "-p", str(pid), "-o", "pid=,rss=,%cpu="]))
     for name, cmd in commands:
         try:
-            snap[name] = subprocess.check_output(cmd, text=True, stderr=subprocess.STDOUT, timeout=15).strip()
+            snap[name] = subprocess.check_output(
+                cmd, text=True, stderr=subprocess.STDOUT, timeout=15
+            ).strip()
         except (OSError, subprocess.SubprocessError) as exc:
             snap[name] = f"unavailable:{type(exc).__name__}"
     return snap

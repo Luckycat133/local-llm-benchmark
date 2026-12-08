@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "raw_evidence": "runs/qwen4-omlx-mtp-depth-tune-20261209",
+  "comparison_scope": "Sequential tuning followups, not an interleaved replacement of the original nine-arm matrix; identical target/workload/backend/Prefill256/sampling except noted greedy temperature0",
+  "summary": [
+    {
+      "depth": 4,
+      "repeats": 1,
+      "median_decode_tok_s": 108.3823626549485,
+      "all_valid": true
+    },
+    {
+      "depth": 7,
+      "repeats": 3,
+      "median_decode_tok_s": 108.64777391456987,
+      "all_valid": true
+    }
+  ],
+  "greedy_token_parity": true,
+  "greedy_output_tokens": 1203,
+  "greedy_checks": {
+    "natural_stop": true,
+    "complete_rows": true,
+    "cold_kv": true
+  },
+  "attempts": [
+    {
+      "arm": "mtp_d4",
+      "mode": "mtp",
+      "mtp_depth_requested": 4,
+      "effective_speculative_depth": 4,
+      "actual_prompt_tokens": 32768,
+      "actual_output_tokens": 1361,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "output_integrity": true,
+      "prefill_tok_s": 2062.612313699621,
+      "decode_tok_s": 108.3823626549485,
+      "ttft_seconds": 15.886650041968096,
+      "wall_seconds": 28.468164458987303,
+      "mlx_peak_memory_gib": 34.82009674422443,
+      "draft": {
+        "cycles": 349,
+        "accepted": 1006,
+        "drafted": 1018,
+        "tokens_per_cycle": 3.9,
+        "acceptance_rate": 0.9882121807465619
+      },
+      "average_system_power_w": 69.08171111641427,
+      "system_energy_j": 1966.6314885765016,
+      "coverage_ratio": 1.0
+    },
+    {
+      "arm": "mtp_d7",
+      "mode": "mtp",
+      "mtp_depth_requested": 7,
+      "effective_speculative_depth": 7,
+      "actual_prompt_tokens": 32768,
+      "actual_output_tokens": 1191,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "output_integrity": true,
+      "prefill_tok_s": 2059.217329002526,
+      "decode_tok_s": 109.12726038667195,
+      "ttft_seconds": 15.912841999961529,
+      "wall_seconds": 26.825586916995235,
+      "mlx_peak_memory_gib": 34.81996074132621,
+      "draft": {
+        "cycles": 247,
+        "accepted": 939,
+        "drafted": 946,
+        "tokens_per_cycle": 4.83,
+        "acceptance_rate": 0.992600422832981
+      },
+      "average_system_power_w": 70.78450973300222,
+      "system_energy_j": 1898.837866038934,
+      "coverage_ratio": 1.0
+    },
+    {
+      "arm": "mtp_d7_r2",
+      "mode": "mtp",
+      "mtp_depth_requested": 7,
+      "effective_speculative_depth": 7,
+      "actual_prompt_tokens": 32768,
+      "actual_output_tokens": 1191,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "output_integrity": true,
+      "prefill_tok_s": 2062.1912915881417,
+      "decode_tok_s": 107.98742935235684,
+      "ttft_seconds": 15.889893500017934,
+      "wall_seconds": 26.923005792021286,
+      "mlx_peak_memory_gib": 34.819914599880576,
+      "draft": {
+        "cycles": 281,
+        "accepted": 905,
+        "drafted": 910,
+        "tokens_per_cycle": 4.24,
+        "acceptance_rate": 0.9945054945054945
+      },
+      "average_system_power_w": 71.53155998708665,
+      "system_energy_j": 1925.8456972824051,
+      "coverage_ratio": 1.0
+    },
+    {
+      "arm": "mtp_d7_r3",
+      "mode": "mtp",
+      "mtp_depth_requested": 7,
+      "effective_speculative_depth": 7,
+      "actual_prompt_tokens": 32768,
+      "actual_output_tokens": 1191,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "output_integrity": true,
+      "prefill_tok_s": 1963.3469817300936,
+      "decode_tok_s": 108.64777391456987,
+      "ttft_seconds": 16.68986700003734,
+      "wall_seconds": 27.652522041054908,
+      "mlx_peak_memory_gib": 34.820358300581574,
+      "draft": {
+        "cycles": 264,
+        "accepted": 923,
+        "drafted": 930,
+        "tokens_per_cycle": 4.52,
+        "acceptance_rate": 0.9924731182795699
+      },
+      "average_system_power_w": 67.50740741185032,
+      "system_energy_j": 1866.7518932361356,
+      "coverage_ratio": 1.0
+    },
+    {
+      "arm": "mtp_d7_greedy",
+      "mode": "mtp",
+      "mtp_depth_requested": 7,
+      "effective_speculative_depth": 7,
+      "actual_prompt_tokens": 32768,
+      "actual_output_tokens": 1203,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "output_integrity": true,
+      "prefill_tok_s": 1931.3980588856602,
+      "decode_tok_s": 109.91332921420582,
+      "ttft_seconds": 16.965948499972,
+      "wall_seconds": 27.91040791699197,
+      "mlx_peak_memory_gib": 34.819868030026555,
+      "draft": {
+        "cycles": 214,
+        "accepted": 985,
+        "drafted": 995,
+        "tokens_per_cycle": 5.63,
+        "acceptance_rate": 0.9899497487437185
+      },
+      "average_system_power_w": 65.8800388653323,
+      "system_energy_j": 1838.740555707048,
+      "coverage_ratio": 1.0
+    }
+  ]
+}

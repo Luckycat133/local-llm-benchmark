@@ -1,0 +1,139 @@
+{
+  "config": {
+    "arms": [
+      "ar",
+      "dflash",
+      "mtp"
+    ],
+    "backend": "oMLX 0.8.6rc1 native VLM engine",
+    "bounded_diagnostic": false,
+    "cold_kv": true,
+    "dflash_block_size": 8,
+    "draft_quantization": "4-bit group64",
+    "kv_quantization": null,
+    "min_p": 0.0,
+    "output_limit": 229376,
+    "prefill_step_size": 256,
+    "profile": "qwen4-splash-q4",
+    "profile_snapshot": {
+      "backend": "llama-server",
+      "base_url": "http://127.0.0.1:11571",
+      "context_tokens": 1048576,
+      "display_name": "Qwen4-35B-A3B oQ4e updated MTP / Splash DFlash2",
+      "model": "local/qwen4-35b-a3b-q4",
+      "native_sampler": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "server_flavor": "splash",
+      "server_launch": {
+        "cold_kv_env": {},
+        "command": [
+          "splash",
+          "serve",
+          "--model",
+          "local/qwen4-35b-a3b-q4",
+          "--model-dir",
+          "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-oQ4e-mtp-Splash-view",
+          "--draft-model",
+          "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-Dflash2",
+          "--offline",
+          "--language-only",
+          "--port",
+          "11571",
+          "--max-context",
+          "1048576",
+          "--max-concurrent-requests",
+          "1",
+          "--weights",
+          "original",
+          "--kv-format",
+          "int8",
+          "--state-format",
+          "fp32",
+          "--cached-states",
+          "exact",
+          "--verify-rows",
+          "all",
+          "--idle-release",
+          "off",
+          "--max-cache-disk",
+          "32G"
+        ],
+        "cwd": ".",
+        "env": {},
+        "port": 11571,
+        "warm_kv_env": {}
+      },
+      "source": {
+        "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+        "draft_revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+        "repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+        "revision": "b2ba2a33a33b9885ec2795ad418bcf54735499d1"
+      },
+      "speculative_compare": {
+        "dflash": "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-Dflash2",
+        "mtp": "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-oQ4e-mtp-sidecar",
+        "target": "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-oQ4e-mtp"
+      }
+    },
+    "repeats": 1,
+    "seed": 380027,
+    "target_tokens": 32768,
+    "temperature": 0.0,
+    "thinking": "xhigh",
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "scorecard": {
+    "checks": {
+      "actual_prompt_aligned": true,
+      "all_arms_terminal": true,
+      "cold_kv": true,
+      "drafting_observed": true,
+      "natural_stop": true,
+      "output_integrity": true,
+      "power_collected": true,
+      "token_count_complete": true,
+      "token_parity": true
+    },
+    "passed": true,
+    "scope": "same backend, quantized target and 32K Prefill256 official thinking sampler"
+  },
+  "summary": [
+    {
+      "mode": "ar",
+      "actual_prompt_tokens": 32768,
+      "actual_output_tokens": 1203,
+      "cached_tokens": 0,
+      "decode_tok_s": 71.08110732168859,
+      "finish_reason": "stop",
+      "output_integrity": true,
+      "mlx_peak_memory_gib": 34.679119744338095
+    },
+    {
+      "mode": "dflash",
+      "actual_prompt_tokens": 32768,
+      "actual_output_tokens": 1203,
+      "cached_tokens": 0,
+      "decode_tok_s": 146.87736297790596,
+      "finish_reason": "stop",
+      "output_integrity": true,
+      "mlx_peak_memory_gib": 35.09034456219524
+    },
+    {
+      "mode": "mtp",
+      "actual_prompt_tokens": 32768,
+      "actual_output_tokens": 1203,
+      "cached_tokens": 0,
+      "decode_tok_s": 108.46296129192766,
+      "finish_reason": "stop",
+      "output_integrity": true,
+      "mlx_peak_memory_gib": 34.819591807201505
+    }
+  ]
+}

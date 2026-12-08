@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "exported_at_utc": "2026-12-08T19:55:51.825832+00:00",
+  "native_run": "qwen4-native-clean-frontends-20261209",
+  "native_terminal_status": "completed",
+  "terminal_receipt_sha256": {
+    "state.json": "05a33f9bef8a971eda9a5c7cde2f718370e62967415b341bdc366f3d2ac0f7b5",
+    "config.json": "b82ff609ac970912b11da191c85c7b404b6a3e4482d4c88ea615c813d6ce95a8",
+    "results.jsonl": "f961fd7bf86bc6946dbd4ed1cb148ecba66f555fc00119bb04fbfa9a4442f55e"
+  },
+  "source_workspace_root": "${NATIVE_WORKSPACE_ROOT}",
+  "policy": "Exact bytes from recorded workspaces; strict product allowlist, operational/private/media exclusions, regular files only, common credential checks, no installs/builds/tests, no overwrite of differing exports",
+  "excluded_subtrees": "Dependency/build/private directories are pruned as entire subtrees; their contents are not read or exported",
+  "source_editing": false,
+  "projects": [
+    {
+      "project": "01-threejs-ocean",
+      "session_id": "372aa82d-cdfa-4a61-98f5-7ae2e1ab2ae5",
+      "product_entrypoints": {
+        "package_json": true,
+        "package_lock_json": true,
+        "index_html": true,
+        "src_files": 2
+      },
+      "files": [
+        {
+          "relative_path": "index.html",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/01-threejs-ocean/index.html",
+          "destination": "前端成品/01-threejs-ocean/源码/index.html",
+          "bytes": 317,
+          "sha256": "4198fbb4fceb2d71ca6df624e31fb1e666ba22ac97ece66523cd0f2fc35d2ee0",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "package-lock.json",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/01-threejs-ocean/package-lock.json",
+          "destination": "前端成品/01-threejs-ocean/源码/package-lock.json",
+          "bytes": 25003,
+          "sha256": "e5e5aa7698e9c588ad4ada665342f3e58e4a1373d4dfca04ff0947616812d509",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "package.json",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/01-threejs-ocean/package.json",
+          "destination": "前端成品/01-threejs-ocean/源码/package.json",
+          "bytes": 325,
+          "sha256": "83726e30ded91b643b40a4679231f071f640cdf9a079f985d4dbfce874d27d44",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "src/main.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/01-threejs-ocean/src/main.js",
+          "destination": "前端成品/01-threejs-ocean/源码/src/main.js",
+          "bytes": 22192,
+          "sha256": "480a1c330d4e97bfe025c801a00174f01dd5f013bbc77cbf714f25fd017faa3d",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/style.css",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/01-threejs-ocean/src/style.css",
+          "destination": "前端成品/01-threejs-ocean/源码/src/style.css",
+          "bytes": 1505,
+          "sha256": "a45f0ae9b320a56a2ded69bb9918ff3c9c08a239b4978c110851d68c2159f55c",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        }
+      ],
+      "excluded": [
+        {
+          "path": "dist/",
+          "kind": "directory_subtree",
+          "reason": "operational_or_dependency_directory_subtree"
+        },
+        {
+          "path": "node_modules/",
+          "kind": "directory_subtree",
+          "reason": "operational_or_dependency_directory_subtree"
+        }
+      ]
+    },
+    {
+      "project": "02-product-landing",
+      "session_id": "5fb94c1e-e4bb-4ad9-a284-46a829cd7315",
+      "product_entrypoints": {
+        "package_json": true,
+        "package_lock_json": true,
+        "index_html": true,
+        "src_files": 2
+      },
+      "files": [
+        {
+          "relative_path": "index.html",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/02-product-landing/index.html",
+          "destination": "前端成品/02-product-landing/源码/index.html",
+          "bytes": 1212,
+          "sha256": "85f054c8a563ff464eb05e94d0b524357ab77544a9f97bc0fe8d651417a96ad5",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "package-lock.json",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/02-product-landing/package-lock.json",
+          "destination": "前端成品/02-product-landing/源码/package-lock.json",
+          "bytes": 24954,
+          "sha256": "3ffb76b1690705d73c1e1a22bb9a527d01da74a0039eba7390a6b5c4cbd67c49",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "package.json",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/02-product-landing/package.json",
+          "destination": "前端成品/02-product-landing/源码/package.json",
+          "bytes": 253,
+          "sha256": "b502e0d2b6cc803637cbbf12d7eff05349c557871d8301176b244f40feca0e14",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "src/main.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/02-product-landing/src/main.js",
+          "destination": "前端成品/02-product-landing/源码/src/main.js",
+          "bytes": 29789,
+          "sha256": "6cfcfce58d38021ec14611266a7da31363c4327720c4942c1c801c7398bfddd5",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/style.css",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/02-product-landing/src/style.css",
+          "destination": "前端成品/02-product-landing/源码/src/style.css",
+          "bytes": 31564,
+          "sha256": "1ef92b680c4ffa04b8bd943cfa39d1f6b4940f1d551ef63160afeaaecf3bd46a",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        }
+      ],
+      "excluded": [
+        {
+          "path": "dist/",
+          "kind": "directory_subtree",
+          "reason": "operational_or_dependency_directory_subtree"
+        },
+        {
+          "path": "node_modules/",
+          "kind": "directory_subtree",
+          "reason": "operational_or_dependency_directory_subtree"
+        }
+      ]
+    },
+    {
+      "project": "04-one-take-worlds",
+      "session_id": "05d887c7-e880-4ea1-83e7-d579f8e2e664",
+      "product_entrypoints": {
+        "package_json": true,
+        "package_lock_json": true,
+        "index_html": true,
+        "src_files": 5
+      },
+      "files": [
+        {
+          "relative_path": "index.html",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/04-one-take-worlds/index.html",
+          "destination": "前端成品/04-one-take-worlds/源码/index.html",
+          "bytes": 2239,
+          "sha256": "882f84106c03c4be44166a7dd48db9a413a227fc43e4549272efee7c7072ee83",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "package-lock.json",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/04-one-take-worlds/package-lock.json",
+          "destination": "前端成品/04-one-take-worlds/源码/package-lock.json",
+          "bytes": 25698,
+          "sha256": "e3e4318bf1e774329386483c14719735c6b11a106dab592db77834560f8f2456",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "package.json",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/04-one-take-worlds/package.json",
+          "destination": "前端成品/04-one-take-worlds/源码/package.json",
+          "bytes": 269,
+          "sha256": "d215e4c96e49a22edcdc78f6197ce890d4baebc05da65eb63e8d5b7f9ece5f20",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "src/main.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/04-one-take-worlds/src/main.js",
+          "destination": "前端成品/04-one-take-worlds/源码/src/main.js",
+          "bytes": 20364,
+          "sha256": "3366f02560b83eed19e799c25695d49ea0813a4e5b1069f666d83efc23e12455",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/style.css",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/04-one-take-worlds/src/style.css",
+          "destination": "前端成品/04-one-take-worlds/源码/src/style.css",
+          "bytes": 7985,
+          "sha256": "0702a295761df8a653feecfe320a0df57d5e7fff35e582994a646d7a1ca9dbe7",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/train.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/04-one-take-worlds/src/train.js",
+          "destination": "前端成品/04-one-take-worlds/源码/src/train.js",
+          "bytes": 10151,
+          "sha256": "b699dcec5c586651db558607ad4baa036c964adddeefc587eaa8de5d17b2e6ea",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/utils.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/04-one-take-worlds/src/utils.js",
+          "destination": "前端成品/04-one-take-worlds/源码/src/utils.js",
+          "bytes": 4013,
+          "sha256": "0932986a9ad51b075c212b889ddf385c8a517998bc23c4199747a3f981233f18",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/worlds.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/04-one-take-worlds/src/worlds.js",
+          "destination": "前端成品/04-one-take-worlds/源码/src/worlds.js",
+          "bytes": 43022,
+          "sha256": "eb24c32402ffc4e6d4a04f76e42dc68250b628f01e8108afdf0e3f209496dbe1",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        }
+      ],
+      "excluded": [
+        {
+          "path": "dist/",
+          "kind": "directory_subtree",
+          "reason": "operational_or_dependency_directory_subtree"
+        },
+        {
+          "path": "node_modules/",
+          "kind": "directory_subtree",
+          "reason": "operational_or_dependency_directory_subtree"
+        }
+      ]
+    },
+    {
+      "project": "05-mechanical-life-museum",
+      "session_id": "87b5b070-8f9f-4cff-bb73-8c891670bfd2",
+      "product_entrypoints": {
+        "package_json": true,
+        "package_lock_json": true,
+        "index_html": true,
+        "src_files": 8
+      },
+      "files": [
+        {
+          "relative_path": "README.md",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/05-mechanical-life-museum/README.md",
+          "destination": "前端成品/05-mechanical-life-museum/源码/README.md",
+          "bytes": 2947,
+          "sha256": "f3e999f0b5824e6a56a65294f56449e6aa225f780a01f7fa8a35c13271f9074f",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "index.html",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/05-mechanical-life-museum/index.html",
+          "destination": "前端成品/05-mechanical-life-museum/源码/index.html",
+          "bytes": 2250,
+          "sha256": "2b0540a250a1bb6e793ddcf44ab609c47fc44a9cd4316dec5c99a4866581a30d",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "package-lock.json",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/05-mechanical-life-museum/package-lock.json",
+          "destination": "前端成品/05-mechanical-life-museum/源码/package-lock.json",
+          "bytes": 25712,
+          "sha256": "0828147668884b3fa73a6f1e5bea1c8e55bd973e196ce0c41e62ffc381e77778",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "package.json",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/05-mechanical-life-museum/package.json",
+          "destination": "前端成品/05-mechanical-life-museum/源码/package.json",
+          "bytes": 276,
+          "sha256": "1c286afd32a597cd3d7fbddb72be0ca2e16e09a17aeecd14c9d812e0ebc8a0ab",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "src/audio.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/05-mechanical-life-museum/src/audio.js",
+          "destination": "前端成品/05-mechanical-life-museum/源码/src/audio.js",
+          "bytes": 6872,
+          "sha256": "f0e8c8e65a76162be64bf4bf20e7cbc2c98659279b74f835586efad517f02a0b",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/creature.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/05-mechanical-life-museum/src/creature.js",
+          "destination": "前端成品/05-mechanical-life-museum/源码/src/creature.js",
+          "bytes": 26676,
+          "sha256": "9625b4a7e89ec017156df9b0d120e4257253d9e04c63013bd3efc9d84805dd94",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/fx.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/05-mechanical-life-museum/src/fx.js",
+          "destination": "前端成品/05-mechanical-life-museum/源码/src/fx.js",
+          "bytes": 4415,
+          "sha256": "e46e6d93a846dadf60cf4e3a9c3240a3b4de102a18794f412fd013d164a0167a",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/halls.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/05-mechanical-life-museum/src/halls.js",
+          "destination": "前端成品/05-mechanical-life-museum/源码/src/halls.js",
+          "bytes": 26909,
+          "sha256": "0cf8725adc29d87655a5b3c07fee7f75796ee840fca40dea3d3f43170cb9af72",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/main.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/05-mechanical-life-museum/src/main.js",
+          "destination": "前端成品/05-mechanical-life-museum/源码/src/main.js",
+          "bytes": 7302,
+          "sha256": "ac0391797782593b80eeb1cbcf5bd726c34afa6443fddcba6de4c8aac84b9fcb",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/shaders.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/05-mechanical-life-museum/src/shaders.js",
+          "destination": "前端成品/05-mechanical-life-museum/源码/src/shaders.js",
+          "bytes": 5595,
+          "sha256": "a5560713b84c1a60473360828bbc9405f06b2dc23ecb005a27e6d6f2157e69d9",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/style.css",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/05-mechanical-life-museum/src/style.css",
+          "destination": "前端成品/05-mechanical-life-museum/源码/src/style.css",
+          "bytes": 4560,
+          "sha256": "703e1f628d55e329a1bd90e4463b96f7f2c599cd3dc544b4e237f8f81c6240fb",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/ui.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/05-mechanical-life-museum/src/ui.js",
+          "destination": "前端成品/05-mechanical-life-museum/源码/src/ui.js",
+          "bytes": 3239,
+          "sha256": "694c5da2dfbca8b1882bc2ca4bd9f3aaacc3ad0f2a0366fcfedffd500ff6788f",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        }
+      ],
+      "excluded": [
+        {
+          "path": "dist/",
+          "kind": "directory_subtree",
+          "reason": "operational_or_dependency_directory_subtree"
+        },
+        {
+          "path": "node_modules/",
+          "kind": "directory_subtree",
+          "reason": "operational_or_dependency_directory_subtree"
+        }
+      ]
+    },
+    {
+      "project": "06-digital-life-lab",
+      "session_id": "4b6f2b19-5738-4890-8cbc-34b2a4c1d3d4",
+      "product_entrypoints": {
+        "package_json": true,
+        "package_lock_json": true,
+        "index_html": true,
+        "src_files": 2
+      },
+      "files": [
+        {
+          "relative_path": "index.html",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/06-digital-life-lab/index.html",
+          "destination": "前端成品/06-digital-life-lab/源码/index.html",
+          "bytes": 3920,
+          "sha256": "bd808afcbb262a164f5bd85f318f149e4b2a190ddf0e64318fab7fa1d04e9466",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "package-lock.json",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/06-digital-life-lab/package-lock.json",
+          "destination": "前端成品/06-digital-life-lab/源码/package-lock.json",
+          "bytes": 25700,
+          "sha256": "98e39d4d4d9635e0676a1592292c77580e9ae787c8749a50e51758e165b0f449",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "package.json",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/06-digital-life-lab/package.json",
+          "destination": "前端成品/06-digital-life-lab/源码/package.json",
+          "bytes": 270,
+          "sha256": "0fecda4aad52877c685ff296c386e1a1cb9d6ba2df3dfe4d8e99227b2162df64",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "src/main.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/06-digital-life-lab/src/main.js",
+          "destination": "前端成品/06-digital-life-lab/源码/src/main.js",
+          "bytes": 28765,
+          "sha256": "475724dbb7fc801a0f8b5b67bd1c1147bb8d08c28bfc6666b930a05406b850b3",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/style.css",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/06-digital-life-lab/src/style.css",
+          "destination": "前端成品/06-digital-life-lab/源码/src/style.css",
+          "bytes": 5243,
+          "sha256": "f49210ed9b07abf10237adc93fecdcce2ae9d5c49c34fa9ddbdb22f3d6fe023f",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        }
+      ],
+      "excluded": [
+        {
+          "path": "dist/",
+          "kind": "directory_subtree",
+          "reason": "operational_or_dependency_directory_subtree"
+        },
+        {
+          "path": "node_modules/",
+          "kind": "directory_subtree",
+          "reason": "operational_or_dependency_directory_subtree"
+        }
+      ]
+    },
+    {
+      "project": "07-droplet-city",
+      "session_id": "383d0491-68a5-468d-8d66-495b51c4a80b",
+      "product_entrypoints": {
+        "package_json": true,
+        "package_lock_json": true,
+        "index_html": true,
+        "src_files": 8
+      },
+      "files": [
+        {
+          "relative_path": "index.html",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/07-droplet-city/index.html",
+          "destination": "前端成品/07-droplet-city/源码/index.html",
+          "bytes": 2534,
+          "sha256": "ef94a2cf1fd9856119371f6f3d091097c2c35aeac33d98cbfd55ffe315901424",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "package-lock.json",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/07-droplet-city/package-lock.json",
+          "destination": "前端成品/07-droplet-city/源码/package-lock.json",
+          "bytes": 25692,
+          "sha256": "48c89e969658b1fd5e52eb2b28da1935d0b352e1f49494a7b01513a23cecc375",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "package.json",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/07-droplet-city/package.json",
+          "destination": "前端成品/07-droplet-city/源码/package.json",
+          "bytes": 266,
+          "sha256": "11e1ea2648ca84f34ee0ed568797051bf3d385853cd8f6a061429f9df3730593",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "src/city.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/07-droplet-city/src/city.js",
+          "destination": "前端成品/07-droplet-city/源码/src/city.js",
+          "bytes": 20235,
+          "sha256": "16ff5c5fa2b6180f4e9bfba446b155087b96445232f0456bab8100f99ef74b0a",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/droplet.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/07-droplet-city/src/droplet.js",
+          "destination": "前端成品/07-droplet-city/源码/src/droplet.js",
+          "bytes": 3794,
+          "sha256": "3b7789cae682abf3234f67dfca65a01b20b97a40c6a822a73a1a709e236d3e55",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/main.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/07-droplet-city/src/main.js",
+          "destination": "前端成品/07-droplet-city/源码/src/main.js",
+          "bytes": 5409,
+          "sha256": "8a74e60f9a7f27fb4dea98b8e02901732f0f6992e211224d9500c2e279e2e379",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/sky.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/07-droplet-city/src/sky.js",
+          "destination": "前端成品/07-droplet-city/源码/src/sky.js",
+          "bytes": 4475,
+          "sha256": "d4ee30136563ea8ac1af1b86267b15214f337bd6ad7d5217792b25d12f710dc8",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/style.css",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/07-droplet-city/src/style.css",
+          "destination": "前端成品/07-droplet-city/源码/src/style.css",
+          "bytes": 4864,
+          "sha256": "6429d6dad2d589049665e536226a6e0842d0cf0d094bf57d53909cdc6094c2cf",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/ui.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/07-droplet-city/src/ui.js",
+          "destination": "前端成品/07-droplet-city/源码/src/ui.js",
+          "bytes": 2922,
+          "sha256": "35ee3e1fff79430055d289978baaab2a42d9495a5acdc714b629709bdcb6656e",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/utils.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/07-droplet-city/src/utils.js",
+          "destination": "前端成品/07-droplet-city/源码/src/utils.js",
+          "bytes": 4897,
+          "sha256": "15e4ea6c2ca62f7698c5a3919020c76ecdac975ce7e536d345309e69a0c490cf",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/weather.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/07-droplet-city/src/weather.js",
+          "destination": "前端成品/07-droplet-city/源码/src/weather.js",
+          "bytes": 9282,
+          "sha256": "aaa930de651ad3a6776e3aa644065d2ce24d500ef7abdeef1d3fb319b03672ad",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        }
+      ],
+      "excluded": [
+        {
+          "path": "dist/",
+          "kind": "directory_subtree",
+          "reason": "operational_or_dependency_directory_subtree"
+        },
+        {
+          "path": "node_modules/",
+          "kind": "directory_subtree",
+          "reason": "operational_or_dependency_directory_subtree"
+        }
+      ]
+    },
+    {
+      "project": "08-dreaming-planet",
+      "session_id": "5df4fdee-81a9-453d-9fb4-c05322347fbf",
+      "product_entrypoints": {
+        "package_json": true,
+        "package_lock_json": true,
+        "index_html": true,
+        "src_files": 5
+      },
+      "files": [
+        {
+          "relative_path": "index.html",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/08-dreaming-planet/index.html",
+          "destination": "前端成品/08-dreaming-planet/源码/index.html",
+          "bytes": 1693,
+          "sha256": "622e6834fd0caa1fb22abfada652c02cb9dec6325767c6df6f4604e7ee7ed92a",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "package-lock.json",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/08-dreaming-planet/package-lock.json",
+          "destination": "前端成品/08-dreaming-planet/源码/package-lock.json",
+          "bytes": 25698,
+          "sha256": "5029b0cfda8aecaff365cb259144a91aa29b1941d25e9fc833bb396456b19866",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "package.json",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/08-dreaming-planet/package.json",
+          "destination": "前端成品/08-dreaming-planet/源码/package.json",
+          "bytes": 301,
+          "sha256": "b535a9e2cc1f95c04618d0747464972eaf82936178bd1ad305d62fb621103534",
+          "allow_reason": "root_product_file_allowlist"
+        },
+        {
+          "relative_path": "src/audio.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/08-dreaming-planet/src/audio.js",
+          "destination": "前端成品/08-dreaming-planet/源码/src/audio.js",
+          "bytes": 4786,
+          "sha256": "346d4c0d24129f81f0d702a9f8e2ba0f0eabbb3381b2b19105c6b951c2c8e92f",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/dreams.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/08-dreaming-planet/src/dreams.js",
+          "destination": "前端成品/08-dreaming-planet/源码/src/dreams.js",
+          "bytes": 5668,
+          "sha256": "9cd37eac8c37b811d135dc9004e7430e10dc1cb7cb9e7e890fedac500dfe63b3",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/main.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/08-dreaming-planet/src/main.js",
+          "destination": "前端成品/08-dreaming-planet/源码/src/main.js",
+          "bytes": 19463,
+          "sha256": "c5052b4812f4d8177abb7204dd325813945f787cf8eeb5d12b7754ea25360129",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/shaders.js",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/08-dreaming-planet/src/shaders.js",
+          "destination": "前端成品/08-dreaming-planet/源码/src/shaders.js",
+          "bytes": 10296,
+          "sha256": "ef761bb35bd5698d91c930e4be57e4fbc8576ca76bfa954b99ecb86a71e77fbf",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        },
+        {
+          "relative_path": "src/style.css",
+          "source": "${NATIVE_WORKSPACE_ROOT}/qwen4-native-clean-frontends-20261209/08-dreaming-planet/src/style.css",
+          "destination": "前端成品/08-dreaming-planet/源码/src/style.css",
+          "bytes": 4733,
+          "sha256": "933370bfbb06dfc3cf039028c24150c4940f663ad7a71042ad41bf4d3102daee",
+          "allow_reason": "product_directory_and_extension_allowlist"
+        }
+      ],
+      "excluded": [
+        {
+          "path": "dist/",
+          "kind": "directory_subtree",
+          "reason": "operational_or_dependency_directory_subtree"
+        },
+        {
+          "path": "node_modules/",
+          "kind": "directory_subtree",
+          "reason": "operational_or_dependency_directory_subtree"
+        }
+      ]
+    }
+  ],
+  "archives": [],
+  "total_files": 54,
+  "total_source_bytes": 588514
+}
