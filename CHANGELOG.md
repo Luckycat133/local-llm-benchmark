@@ -7,6 +7,11 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ## [Unreleased]
 
+### Added
+
+- Added `--seed-root` and `--feedback-root` to `scripts/benchmark/native_frontend_eval.py` for isolated Round 2 iteration runs grounded in Round 1 source and independent review feedback without altering Round 1 defaults or scores, plus `--allow-subset` in `scripts/benchmark/export_native_frontend_eval.py`.
+- Archived standalone `384K–1M` Splash tail measurements (`artifacts/Qwen4本机评测/数据与复现/长上下文384K至1M补测.json`, `repeats=1`, `--max-cache-disk 0 --max-memory 36G`) and separate Round 2 comparison artifacts for `05-mechanical-life-museum` and `08-dreaming-planet` (`artifacts/Qwen4本机评测/Round2对照/`).
+
 ### Changed
 
 - Extracted shared benchmark runtime layers (`mlx_profile_runner.py`, `benchmark_telemetry.py`, `speedbench_backends.py`, `benchmark_prompts.py`), decomposed `benchmark.py` (`ollama_client.py`, `benchmark_phases_scaling.py`, `benchmark_phases_tasks.py`), `speedbench.py` (`speedbench_metrics.py`), `report.py` (`report_charts.py`), `yarn_context_eval.py` (`yarn_composite.py`, `yarn_llama_client.py`, `yarn_report.py`), DFlash evaluators/scorers (`dflash_common.py`), Matplotlib report builders (`scripts/report/chart_theme.py`), and the Qwen3.8 ECharts dashboard (`artifacts/qwen38-dashboard/chart-theme.js` + dynamic `app.js` bindings).

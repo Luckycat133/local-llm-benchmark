@@ -372,21 +372,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--allow-subset", action="store_true")
     args = parser.parse_args()
     run = args.run_dir.absolute()
     relative(run)
     terminals = [row for _, row in read_rows(run / "results.jsonl") if row.get("event") == "project_end"]
     observed = [r.get("project") for r in terminals]
-    if len(terminals) != 7 or len(set(observed)) != 7 or set(observed) != set(PROJECTS):
+    if len(terminals) != len(set(observed)) or any(p not in PROJECTS for p in observed):
+        raise DataError(f"Refusing export: duplicate or unknown project_end records in {observed}")
+    if not args.allow_subset and (len(terminals) != 7 or set(observed) != set(PROJECTS)):
         raise DataError(f"Refusing final export: require exactly seven unique expected project_end records; observed {len(terminals)}")
+    selected = [p for p in PROJECTS if p in set(observed)] if args.allow_subset else list(PROJECTS)
+    if not selected:
+        raise DataError("No completed project_end records found")
     # Validate and calculate everything before creating either final artifact.
     projects, requests = [], []
-    for project in PROJECTS:
+    for project in selected:
         item, rows = export_project(run, project)
         projects.append(item)
         requests.extend(rows)
     data = {
-        "schema_version": 1, "run_id": run.name, "project_end_records": 7,
+        "schema_version": 1, "run_id": run.name, "project_end_records": len(selected),
         "scope": "Native frontend performance only; build validity is mechanical, not visual/interaction acceptance",
         "quality_assessment_included": False,
         "all_native_counters_valid": all(p["native_counters_valid"] for p in projects),
@@ -422,7 +428,7 @@ def main():
     json_tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
     os.replace(csv_tmp, csv_path)
     os.replace(json_tmp, json_path)
-    print(f"Exported performance evidence for 7 projects and {len(requests)} inference requests; no quality conclusion generated.")
+    print(f"Exported performance evidence for {len(selected)} projects and {len(requests)} inference requests; no quality conclusion generated.")
     if not data["all_api_counts_valid"] or not data["all_native_counters_valid"] or not data["all_request_decode_intervals_valid"]:
         print("NOT_VALID: one or more request measurements failed alignment; see explicit flags and null aggregate rates.", file=sys.stderr)
         return 2

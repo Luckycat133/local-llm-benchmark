@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "run_id": "qwen4-native-round2-20261209",
+  "comparison_scope": "Round 2 follow-up iteration starting from Round 1 exported source + Round 1 independent review feedback; kept separate from Round 1 single-pass rankings",
+  "projects": [
+    {
+      "project": "05-mechanical-life-museum",
+      "label": "机械生命博物馆",
+      "round1_status": "部分",
+      "round1_wall_seconds": 2100.038488149643,
+      "round1_requests": 61,
+      "round1_energy_wh": 34.66402013610687,
+      "round2_status": "完整",
+      "round2_wall_seconds": 1887.0073201656342,
+      "round2_requests": 92,
+      "round2_input_tokens": 98690,
+      "round2_cached_tokens": 12556128,
+      "round2_output_tokens": 153407,
+      "round2_thinking_tokens": 99784,
+      "round2_native_prefill_tok_s": 2016.5768860407268,
+      "round2_native_decode_tok_s": 121.97442150098158,
+      "round2_dc_average_w": 65.3617273887301,
+      "round2_energy_wh": 34.26057167811231,
+      "round2_gpu_in_use_peak_gib": 37.56999206542969,
+      "round2_build_passed": true,
+      "round2_native_isolation_passed": true
+    },
+    {
+      "project": "08-dreaming-planet",
+      "label": "梦境星球",
+      "round1_status": "部分",
+      "round1_wall_seconds": 1268.8658888339996,
+      "round1_requests": 62,
+      "round1_energy_wh": 22.29227503001611,
+      "round2_status": "完整",
+      "round2_wall_seconds": 1033.0591039657593,
+      "round2_requests": 60,
+      "round2_input_tokens": 95078,
+      "round2_cached_tokens": 6455904,
+      "round2_output_tokens": 107139,
+      "round2_thinking_tokens": 59789,
+      "round2_native_prefill_tok_s": 1770.1645919267917,
+      "round2_native_decode_tok_s": 142.8954485995739,
+      "round2_dc_average_w": 67.4318921461752,
+      "round2_energy_wh": 19.350313910900965,
+      "round2_gpu_in_use_peak_gib": 41.66082763671875,
+      "round2_build_passed": true,
+      "round2_native_isolation_passed": true
+    }
+  ]
+}

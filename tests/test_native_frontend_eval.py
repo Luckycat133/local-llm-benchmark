@@ -13,8 +13,10 @@ from unittest.mock import patch
 from scripts.benchmark.native_frontend_eval import (
     PROJECTS,
     CaptureProxy,
+    build_project_prompt,
     clean_environment,
     cleanup_preview_processes,
+    resolve_seed_dir,
 )
 
 
@@ -191,6 +193,44 @@ class NativeFrontendTests(unittest.TestCase):
     def test_proxy_refuses_remote_endpoint(self):
         with self.assertRaises(ValueError):
             CaptureProxy("https://example.com", Path("/tmp"))
+
+    def test_round2_seed_and_feedback_helpers(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            task = root / "task"
+            (task / "starter").mkdir(parents=True)
+            (task / "prompt.txt").write_text("制作测试页面。")
+            self.assertEqual(
+                resolve_seed_dir(task, None, "05-mechanical-life-museum"),
+                task / "starter",
+            )
+            self.assertEqual(
+                build_project_prompt(task, None, "05-mechanical-life-museum"),
+                "制作测试页面。",
+            )
+            seed_root = root / "artifacts"
+            exported = seed_root / "05-mechanical-life-museum" / "源码"
+            exported.mkdir(parents=True)
+            (seed_root / "05-mechanical-life-museum" / "独立验收.json").write_text(
+                json.dumps(
+                    {
+                        "acceptance_status": "部分",
+                        "observations": ["缺少触屏控件"],
+                        "interactions": ["桌面 WASD 正常"],
+                    },
+                    ensure_ascii=False,
+                )
+            )
+            self.assertEqual(
+                resolve_seed_dir(task, seed_root, "05-mechanical-life-museum"),
+                exported.resolve(),
+            )
+            prompt = build_project_prompt(
+                task, seed_root, "05-mechanical-life-museum"
+            )
+            self.assertIn("制作测试页面。", prompt)
+            self.assertIn("缺少触屏控件", prompt)
+            self.assertIn("桌面 WASD 正常", prompt)
 
 
 if __name__ == "__main__":

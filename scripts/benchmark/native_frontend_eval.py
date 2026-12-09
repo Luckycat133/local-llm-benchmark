@@ -457,8 +457,64 @@ def capture_browser(workspace, artifacts, port):
         log.close()
 
 
-def _run_project(run, project, model, base, server_pid, claude, workspace_root):
+def resolve_seed_dir(task, seed_root, project):
+    """Return the initial source directory copied into the isolated workspace."""
+    if seed_root is None:
+        return task / "starter"
+    base = Path(seed_root).expanduser().resolve()
+    exported = base / project / "源码"
+    if exported.is_dir():
+        return exported
+    direct = base / project
+    if direct.is_dir():
+        return direct
+    raise FileNotFoundError(f"Seed directory not found for {project} under {base}")
+
+
+def build_project_prompt(task, feedback_root, project):
+    """Return the original task prompt, optionally augmented with Round 1 review feedback."""
+    prompt = (task / "prompt.txt").read_text().strip()
+    if feedback_root is None:
+        return prompt
+    base = Path(feedback_root).expanduser().resolve()
+    review_json = base / project / "独立验收.json"
+    feedback_txt = base / project / "feedback.txt"
+    if review_json.is_file():
+        review = io.read_json(review_json)
+        observations = "\n".join(
+            f"- {item}" for item in review.get("observations", []) if str(item).strip()
+        )
+        interactions = "\n".join(
+            f"- {item}" for item in review.get("interactions", []) if str(item).strip()
+        )
+        status = review.get("acceptance_status") or "部分"
+        return (
+            f"这是基于第 1 轮成品源码的第 2 轮迭代。\n\n"
+            f"原任务要求：{prompt}\n\n"
+            f"当前工作区已包含第 1 轮实现的完整代码。第 1 轮独立渲染与交互验收评级为「{status}」，具体观察结论如下：\n"
+            f"{observations}\n\n"
+            f"第 1 轮实测交互记录：\n{interactions}\n\n"
+            f"请先阅读现有代码并实际运行检查，保留已正常运行的功能与交互，针对上述未满足或薄弱之处完成第 2 轮迭代优化，并确保 `npm run build` 通过、桌面端与移动端页面无报错且效果完整。"
+        )
+    if feedback_txt.is_file():
+        extra = feedback_txt.read_text().strip()
+        return f"原任务要求：{prompt}\n\n第 2 轮迭代要求：\n{extra}"
+    raise FileNotFoundError(f"Feedback file not found for {project} under {base}")
+
+
+def _run_project(
+    run,
+    project,
+    model,
+    base,
+    server_pid,
+    claude,
+    workspace_root,
+    seed_root=None,
+    feedback_root=None,
+):
     task = ROOT / "frontend-comparison" / project
+    seed_dir = resolve_seed_dir(task, seed_root, project)
     evidence = run / "cases" / project
     workspace = workspace_root / run.name / project
     recovering = (evidence / "launch.json").exists()
@@ -467,7 +523,7 @@ def _run_project(run, project, model, base, server_pid, claude, workspace_root):
         if workspace.exists():
             raise ValueError("Unowned existing workspace")
         shutil.copytree(
-            task / "starter",
+            seed_dir,
             workspace,
             ignore=shutil.ignore_patterns(
                 "node_modules",
@@ -504,7 +560,7 @@ def _run_project(run, project, model, base, server_pid, claude, workspace_root):
     links.mkdir(exist_ok=True)
     if not (links / project).exists():
         (links / project).symlink_to(workspace, target_is_directory=True)
-    prompt = (task / "prompt.txt").read_text().strip()
+    prompt = build_project_prompt(task, feedback_root, project)
     io.atomic_text(evidence / "prompt.txt", prompt + "\n")
     install = (
         0
@@ -684,7 +740,7 @@ def _run_project(run, project, model, base, server_pid, claude, workspace_root):
             "--stream",
             str(evidence / "claude.stream.jsonl"),
             "--starter",
-            str(task / "starter"),
+            str(seed_dir),
             "--workspace",
             str(workspace),
             "--model",
@@ -742,7 +798,17 @@ def _run_project(run, project, model, base, server_pid, claude, workspace_root):
     return result
 
 
-def run_project(run, project, model, base, server_pid, claude, workspace_root):
+def run_project(
+    run,
+    project,
+    model,
+    base,
+    server_pid,
+    claude,
+    workspace_root,
+    seed_root=None,
+    feedback_root=None,
+):
     evidence = run / "cases" / project
     evidence.mkdir(parents=True, exist_ok=True)
     recorder = telemetry.MacmonRecorder(evidence)
@@ -752,7 +818,15 @@ def run_project(run, project, model, base, server_pid, claude, workspace_root):
     try:
         recorder.wait_ready()
         result = _run_project(
-            run, project, model, base, server_pid, claude, workspace_root
+            run,
+            project,
+            model,
+            base,
+            server_pid,
+            claude,
+            workspace_root,
+            seed_root=seed_root,
+            feedback_root=feedback_root,
         )
     finally:
         pipeline_end = time.time()
@@ -819,6 +893,8 @@ def main():
         default=Path.home() / ".cache/local-llm-benchmark/native-evals",
     )
     p.add_argument("--projects", nargs="+", default=PROJECTS)
+    p.add_argument("--seed-root", type=Path)
+    p.add_argument("--feedback-root", type=Path)
     p.add_argument("--resume", action="store_true")
     p.add_argument("--plan", action="store_true")
     args = p.parse_args()
@@ -836,6 +912,10 @@ def main():
         "effort": "max",
         "workspace_root": str(args.workspace_root.expanduser().resolve()),
     }
+    if args.seed_root is not None:
+        config["seed_root"] = str(args.seed_root.expanduser().resolve())
+    if args.feedback_root is not None:
+        config["feedback_root"] = str(args.feedback_root.expanduser().resolve())
     if args.plan:
         print(json.dumps(config, indent=2))
         return
@@ -883,6 +963,8 @@ def main():
                 args.server_pid,
                 claude,
                 args.workspace_root.expanduser().resolve(),
+                seed_root=args.seed_root,
+                feedback_root=args.feedback_root,
             )
             io.append_jsonl(run / "results.jsonl", result)
             print(json.dumps(result, ensure_ascii=False), flush=True)

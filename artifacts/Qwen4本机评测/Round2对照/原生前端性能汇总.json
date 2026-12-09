@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "run_id": "qwen4-native-round2-20261209",
+  "project_end_records": 2,
+  "scope": "Native frontend performance only; build validity is mechanical, not visual/interaction acceptance",
+  "quality_assessment_included": false,
+  "all_native_counters_valid": true,
+  "all_api_counts_valid": true,
+  "all_request_decode_intervals_valid": true,
+  "semantics": {
+    "input_tokens": "Sum of Anthropic usage.input_tokens per request: API uncached input; not the total prompt size",
+    "total_input_tokens": "Sum of timings.prompt_n per request, INCLUDING reused cached input; not unique tokens",
+    "cached_tokens": "Sum of usage.cache_read_input_tokens per request",
+    "processed_input_tokens": "Sum of native prefill_input_tokens only when all per-request input/output counters align with usage",
+    "output_tokens": "Sum of actual usage.output_tokens, cross-checked with raw SSE and native decode_output_tokens",
+    "native_rates": "Ratio of summed native token counters to summed matching native executor milliseconds; never mean of per-call rates",
+    "request_decode_rate": "Explicit metrics when present; otherwise verified Splash1.7.8 compatibility alias. Reconstructed numerator is DERIVED, not an actual token counter; never predicted_n / predicted_ms",
+    "backend_first_token": "start_to_first_token from metrics or compatibility prompt_ms; excludes queue and HTTP preprocessing",
+    "client_first_delta": "Proxy's first nonempty text/thinking/partial_json delta; signature-only or hidden-thinking-only requests can remain null",
+    "power": "Covered-interval DC input energy, including all agent attempts and native retries; no extrapolation over unsampled gaps; render acceptance performed later is separate",
+    "nulls": "Missing data remains JSON null / empty CSV cell; invalid native rates are null, with explicit request IDs and alignment flags",
+    "sampling_requests": "null parameter means client did not explicitly send it, not zero or a guessed backend default",
+    "quality": "No original regex score or visual success conclusion exported; initial render failures remain visible after later acceptance repair"
+  },
+  "projects": [
+    {
+      "project": "05-mechanical-life-museum",
+      "label": "机械生命博物馆",
+      "agent_wall_seconds": 1887.0073201656342,
+      "api_requests": 92,
+      "input_tokens": 98690,
+      "total_input_tokens": 12654818,
+      "cached_tokens": 12556128,
+      "processed_input_tokens": 98690,
+      "output_tokens": 153407,
+      "thinking_tokens": 99784,
+      "api_counts_valid": true,
+      "api_invalid_request_ids": [],
+      "native_prefill_tok_s": 2016.5768860407268,
+      "native_decode_tok_s": 121.97442150098158,
+      "native_counter_totals_raw": {
+        "processed_input_tokens": 98690,
+        "native_decode_output_tokens": 153407,
+        "native_prefill_wall_ms": 48939.36883,
+        "native_decode_wall_ms": 1257698.115
+      },
+      "native_counters_valid": true,
+      "native_invalid_request_ids": [],
+      "request_decode_tok_s": 119.17610254720128,
+      "request_decode_valid": true,
+      "measurement_status": "valid",
+      "request_decode_weighting": "sum(corrected_rate * matching_span_seconds) / sum(matching_span_seconds)",
+      "request_decode_source_counts": {
+        "splash_timings_compat_stream_tokens_per_second": 92
+      },
+      "backend_start_to_first_token": {
+        "observed_requests": 92,
+        "missing_requests": 0,
+        "median_seconds": 0.1849265,
+        "min_seconds": 0.03734899999999999,
+        "max_seconds": 7.15048
+      },
+      "backend_queue_inclusive_ttft": {
+        "observed_requests": 0,
+        "missing_requests": 92,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "client_nonempty_delta_ttft": {
+        "observed_requests": 92,
+        "missing_requests": 0,
+        "median_seconds": 1.700958490371704,
+        "min_seconds": 0.19394898414611816,
+        "max_seconds": 150.44089913368225
+      },
+      "agent_dc_average_w": 65.3617273887301,
+      "agent_energy_wh": 34.26057167811231,
+      "power_coverage_ratio": 1.0,
+      "power_source": "Macmon dc_in_power (fallback sys_power); DC input, not a wall-outlet meter",
+      "gpu_in_use_peak_gib": 37.56999206542969,
+      "gpu_resource_records": 378,
+      "gpu_memory_source": "maximum finite global GPU driver in-use sample across all cases/resources.jsonl records, including resumed segments; sampled peak, not exclusive model VRAM",
+      "build_passed": true,
+      "native_isolation_passed": true,
+      "agent_valid": true,
+      "initial_render_failed": false,
+      "initial_render_artifacts_present": true,
+      "pure_thinking_cap_exhaustion_count": 0,
+      "pure_thinking_cap_request_ids": [],
+      "quality_assessment_included": false,
+      "source_refs": {
+        "summary": "runs/qwen4-native-round2-20261209/cases/05-mechanical-life-museum/summary.json",
+        "requests": "runs/qwen4-native-round2-20261209/cases/05-mechanical-life-museum/requests.jsonl",
+        "resources": "runs/qwen4-native-round2-20261209/cases/05-mechanical-life-museum/resources.jsonl",
+        "native_isolation": "runs/qwen4-native-round2-20261209/cases/05-mechanical-life-museum/native-isolation.json",
+        "workspace_isolation": "runs/qwen4-native-round2-20261209/cases/05-mechanical-life-museum/workspace-isolation.json",
+        "prompt_audit": "runs/qwen4-native-round2-20261209/cases/05-mechanical-life-museum/native-prompt-audit.json"
+      }
+    },
+    {
+      "project": "08-dreaming-planet",
+      "label": "梦境星球",
+      "agent_wall_seconds": 1033.0591039657593,
+      "api_requests": 60,
+      "input_tokens": 95078,
+      "total_input_tokens": 6550982,
+      "cached_tokens": 6455904,
+      "processed_input_tokens": 95078,
+      "output_tokens": 107139,
+      "thinking_tokens": 59789,
+      "api_counts_valid": true,
+      "api_invalid_request_ids": [],
+      "native_prefill_tok_s": 1770.1645919267917,
+      "native_decode_tok_s": 142.8954485995739,
+      "native_counter_totals_raw": {
+        "processed_input_tokens": 95078,
+        "native_decode_output_tokens": 107139,
+        "native_prefill_wall_ms": 53711.38957000001,
+        "native_decode_wall_ms": 749771.956
+      },
+      "native_counters_valid": true,
+      "native_invalid_request_ids": [],
+      "request_decode_tok_s": 140.3214609920524,
+      "request_decode_valid": true,
+      "measurement_status": "valid",
+      "request_decode_weighting": "sum(corrected_rate * matching_span_seconds) / sum(matching_span_seconds)",
+      "request_decode_source_counts": {
+        "splash_timings_compat_stream_tokens_per_second": 60
+      },
+      "backend_start_to_first_token": {
+        "observed_requests": 60,
+        "missing_requests": 0,
+        "median_seconds": 0.1984875,
+        "min_seconds": 0.041083,
+        "max_seconds": 9.226769
+      },
+      "backend_queue_inclusive_ttft": {
+        "observed_requests": 0,
+        "missing_requests": 60,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "client_nonempty_delta_ttft": {
+        "observed_requests": 60,
+        "missing_requests": 0,
+        "median_seconds": 1.8955110311508179,
+        "min_seconds": 0.3341488838195801,
+        "max_seconds": 150.17135620117188
+      },
+      "agent_dc_average_w": 67.4318921461752,
+      "agent_energy_wh": 19.350313910900965,
+      "power_coverage_ratio": 1.0,
+      "power_source": "Macmon dc_in_power (fallback sys_power); DC input, not a wall-outlet meter",
+      "gpu_in_use_peak_gib": 41.66082763671875,
+      "gpu_resource_records": 208,
+      "gpu_memory_source": "maximum finite global GPU driver in-use sample across all cases/resources.jsonl records, including resumed segments; sampled peak, not exclusive model VRAM",
+      "build_passed": true,
+      "native_isolation_passed": true,
+      "agent_valid": true,
+      "initial_render_failed": false,
+      "initial_render_artifacts_present": true,
+      "pure_thinking_cap_exhaustion_count": 0,
+      "pure_thinking_cap_request_ids": [],
+      "quality_assessment_included": false,
+      "source_refs": {
+        "summary": "runs/qwen4-native-round2-20261209/cases/08-dreaming-planet/summary.json",
+        "requests": "runs/qwen4-native-round2-20261209/cases/08-dreaming-planet/requests.jsonl",
+        "resources": "runs/qwen4-native-round2-20261209/cases/08-dreaming-planet/resources.jsonl",
+        "native_isolation": "runs/qwen4-native-round2-20261209/cases/08-dreaming-planet/native-isolation.json",
+        "workspace_isolation": "runs/qwen4-native-round2-20261209/cases/08-dreaming-planet/workspace-isolation.json",
+        "prompt_audit": "runs/qwen4-native-round2-20261209/cases/08-dreaming-planet/native-prompt-audit.json"
+      }
+    }
+  ]
+}
