@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-11T18:18:57.296071+08:00",
+  "status": "partial_128k_and_phase3_pending",
+  "historical_32k_baseline_tok_s": {
+    "ar": 70.23,
+    "mtp": 106.17,
+    "dflash": 144.15
+  },
+  "speculative": [
+    {
+      "context_tokens": 65536,
+      "run_id": "qwen4-omlx-64k-pair-20261211",
+      "greedy_run_id": "qwen4-omlx-64k-greedy-20261211",
+      "repeats": 1,
+      "temperature": 1.0,
+      "greedy_tokens": 1203,
+      "greedy_parity": true,
+      "dflash_over_mtp_percent": 43.41710594581536,
+      "arms": [
+        {
+          "arm": "ar_r1",
+          "mode": "ar",
+          "actual_prompt_tokens": 65536,
+          "actual_output_tokens": 1238,
+          "decode_tok_s": 64.90524369812923,
+          "mlx_peak_memory_gib": 38.412424250505865,
+          "ttft_seconds": 36.96608191600535,
+          "finish_reason": "stop",
+          "token_ids_path": "raw/ar_r1-24fce578.tokens.json",
+          "response_path": "raw/ar_r1-24fce578.response.txt"
+        },
+        {
+          "arm": "dflash_r1",
+          "mode": "dflash",
+          "actual_prompt_tokens": 65536,
+          "actual_output_tokens": 1187,
+          "decode_tok_s": 125.22754520701154,
+          "mlx_peak_memory_gib": 38.82648254092783,
+          "ttft_seconds": 36.36981654196279,
+          "finish_reason": "stop",
+          "token_ids_path": "raw/dflash_r1-fcabd9ca.tokens.json",
+          "response_path": "raw/dflash_r1-fcabd9ca.response.txt"
+        },
+        {
+          "arm": "mtp_r1",
+          "mode": "mtp",
+          "actual_prompt_tokens": 65536,
+          "actual_output_tokens": 1190,
+          "decode_tok_s": 87.3170214816104,
+          "mlx_peak_memory_gib": 37.58656710013747,
+          "ttft_seconds": 36.253880042000674,
+          "finish_reason": "stop",
+          "token_ids_path": "raw/mtp_r1-169f46d4.tokens.json",
+          "response_path": "raw/mtp_r1-169f46d4.response.txt"
+        }
+      ]
+    },
+    {
+      "context_tokens": 98304,
+      "run_id": "qwen4-omlx-96k-pair-20261211",
+      "greedy_run_id": "qwen4-omlx-96k-greedy-20261211",
+      "repeats": 1,
+      "temperature": 1.0,
+      "greedy_tokens": 1198,
+      "greedy_parity": true,
+      "dflash_over_mtp_percent": 34.83405903523493,
+      "arms": [
+        {
+          "arm": "ar_r1",
+          "mode": "ar",
+          "actual_prompt_tokens": 98304,
+          "actual_output_tokens": 1226,
+          "decode_tok_s": 66.12646413550691,
+          "mlx_peak_memory_gib": 44.18385050725192,
+          "ttft_seconds": 51.17182445799699,
+          "finish_reason": "stop",
+          "token_ids_path": "raw/ar_r1-340f006d.tokens.json",
+          "response_path": "raw/ar_r1-340f006d.response.txt"
+        },
+        {
+          "arm": "dflash_r1",
+          "mode": "dflash",
+          "actual_prompt_tokens": 98304,
+          "actual_output_tokens": 1203,
+          "decode_tok_s": 125.80374816296636,
+          "mlx_peak_memory_gib": 44.59790583420545,
+          "ttft_seconds": 52.38655858300626,
+          "finish_reason": "stop",
+          "token_ids_path": "raw/dflash_r1-8cbf8f59.tokens.json",
+          "response_path": "raw/dflash_r1-8cbf8f59.response.txt"
+        },
+        {
+          "arm": "mtp_r1",
+          "mode": "mtp",
+          "actual_prompt_tokens": 98304,
+          "actual_output_tokens": 1211,
+          "decode_tok_s": 93.3026485022536,
+          "mlx_peak_memory_gib": 42.41769349575043,
+          "ttft_seconds": 55.28594516700832,
+          "finish_reason": "stop",
+          "token_ids_path": "raw/mtp_r1-85039368.tokens.json",
+          "response_path": "raw/mtp_r1-85039368.response.txt"
+        }
+      ]
+    }
+  ],
+  "low_thinking": {
+    "run_id": "qwen4-native-lowthink-08-20261211",
+    "independent_acceptance": {
+      "status": "部分",
+      "source_modified": false,
+      "independent_review": "supervisor-review.json",
+      "desktop_viewport": [
+        2560,
+        1440
+      ],
+      "mobile_viewport": [
+        390,
+        844
+      ],
+      "observations": [
+        "桌面和手机停留触发及手动选择梦境均实测有效。",
+        "两端AudioContext为running，输出RMS约0.02，确认非零合成音频。",
+        "手机选择菜单三个按钮横向固定宽度，最左x=-116、最右x=506，超出390px视口，左右选项被裁切。",
+        "真实鼠标小幅反复移动未观察到触发来源变化；仅确认停留和选择，鼠标触发未通过本轮实证。",
+        "首屏及梦境文字与亮色粒子对比偏弱。"
+      ],
+      "metrics": {
+        "output_tokens": 18147,
+        "thinking_tokens": 5743,
+        "thinking_percent": 31.647104204551717,
+        "wall_seconds": 153.30890583992004,
+        "energy_wh": 3.0637498575880637,
+        "energy_coverage_ratio": 1.0,
+        "completed_requests": 9
+      },
+      "baseline": {
+        "output_tokens": 140031,
+        "thinking_tokens": 110340,
+        "agent_wall_seconds": 1268.8658888339996,
+        "agent_energy_wh": 22.29227503001611
+      },
+      "changes_percent": {
+        "output_tokens": -87.04072669623156,
+        "wall_seconds": -87.91764305518525,
+        "energy_wh": -86.25645048133138
+      },
+      "build_passed": true,
+      "raw_terminal_responses": true
+    },
+    "source_refs": [
+      "cases/08-dreaming-planet/summary.json",
+      "cases/08-dreaming-planet/requests.jsonl",
+      "cases/08-dreaming-planet/supervisor-review.json",
+      "cases/08-dreaming-planet/supervisor-acceptance.json"
+    ]
+  },
+  "pending_128k": {
+    "failed_run_id": "qwen4-omlx-128k-pair-20261211",
+    "processed_before_failure": 129536,
+    "target_tokens": 131072,
+    "classification": "Metal OOM in this oMLX configuration; memory growth cause under diagnosis, not a machine-wide capacity conclusion",
+    "new_formal_results_available": false
+  },
+  "phase3": "pending",
+  "power_source": "macmon dc_in_power whole-machine DC input; time-weighted integration; not mactop total or wall-outlet meter",
+  "historical_1m_reference": {
+    "run_id": "qwen4-splash-1m-tail-20261209",
+    "source": "长上下文384K至1M补测.json",
+    "actual_prompt_tokens": 1046527,
+    "ttft_seconds": 625.2668093749671,
+    "decode_tok_s": 178.81858663841138,
+    "scope": "Repeats=1 exploratory tail extension (384K-1M) with --max-cache-disk 0 --max-memory 36G; kept separate from the 8K-256K repeats=3 sweep without --max-memory cap"
+  }
+}

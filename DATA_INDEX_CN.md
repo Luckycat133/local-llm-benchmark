@@ -2,6 +2,8 @@
 
 ## Qwen4 本机评测（0.4.11）
 
+12月11日增量：[第二阶段补测](artifacts/Qwen4本机评测/数据与复现/第二阶段补测.json)包含64K/96K正式投机配对与独立贪心、08题low思考对照（独立评级部分）；128K修复与Phase3热缓存/多针尚待完成。
+
 本轮权威入口为 [Qwen4 本机评测报告](artifacts/Qwen4本机评测/评测报告.html)与[复现说明](artifacts/Qwen4本机评测/数据与复现/复现说明.md)，硬件为 Mac mini M5 Pro 64GB。模型为官方基模的 MLX Community oQ4e/MTP 转换；Qwen3.8 的历史硬件、配置和成绩见下方原始记录，不与本轮合并。
 
 - 速度与资源：[长上下文逐次数据](artifacts/Qwen4本机评测/数据与复现/长上下文逐次数据.csv)、[长上下文汇总](artifacts/Qwen4本机评测/数据与复现/长上下文汇总.json)、[32K 投机采样逐次数据](artifacts/Qwen4本机评测/数据与复现/32K投机采样逐次数据.csv)、[32K 投机采样汇总](artifacts/Qwen4本机评测/数据与复现/32K投机采样汇总.json)。Splash 冷 KV 实测覆盖 8K–256K 共 21 次；原 oMLX AR/DFlash2/MTP 配对各 3 次，共 9 次。
