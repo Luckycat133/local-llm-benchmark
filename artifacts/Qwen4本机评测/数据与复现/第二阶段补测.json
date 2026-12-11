@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-11T18:18:57.296071+08:00",
-  "status": "partial_128k_and_phase3_pending",
+  "updated": "2026-12-11T22:15:00+08:00",
+  "status": "final_scope_completed_with_cancellations",
   "historical_32k_baseline_tok_s": {
     "ar": 70.23,
     "mtp": 106.17,
@@ -160,10 +160,23 @@
     "failed_run_id": "qwen4-omlx-128k-pair-20261211",
     "processed_before_failure": 129536,
     "target_tokens": 131072,
-    "classification": "Metal OOM in this oMLX configuration; memory growth cause under diagnosis, not a machine-wide capacity conclusion",
+    "status": "cancelled_by_user",
+    "classification": "Metal OOM in this oMLX configuration; follow-up 128K rerun and 96K/128K memory diagnostics cancelled by user; not a machine-wide capacity conclusion",
     "new_formal_results_available": false
   },
-  "phase3": "pending",
+  "phase3": "replaced_by_real_request_observation_multi_needle_cancelled",
+  "final_scope": {
+    "omlx128k": "cancelled_by_user",
+    "memory_diagnostics_96k_128k": "cancelled_by_user",
+    "calibration_32k": "cancelled_by_user",
+    "synthetic_warm_cache": "replaced_by_real_request_observation",
+    "multi_needle": "cancelled_by_user",
+    "real_request_cache_observation": {
+      "source_file": "真实请求缓存观测.json",
+      "source_run": "qwen4-real-request-cache-20261211-v2",
+      "new_requests_sent": 0
+    }
+  },
   "power_source": "macmon dc_in_power whole-machine DC input; time-weighted integration; not mactop total or wall-outlet meter",
   "historical_1m_reference": {
     "run_id": "qwen4-splash-1m-tail-20261209",
@@ -172,5 +185,9 @@
     "ttft_seconds": 625.2668093749671,
     "decode_tok_s": 178.81858663841138,
     "scope": "Repeats=1 exploratory tail extension (384K-1M) with --max-cache-disk 0 --max-memory 36G; kept separate from the 8K-256K repeats=3 sweep without --max-memory cap"
-  }
+  },
+  "removed_from_scope_2026-12-11": [
+    "128k_formal_pair_rerun (failed attempt qwen4-omlx-128k-pair-20261211 retained in runs/)",
+    "phase3_hot_cache_and_multineedle"
+  ]
 }

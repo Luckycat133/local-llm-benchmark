@@ -1,0 +1,117 @@
+{
+  "schema_version": 2,
+  "scored_at": "2026-12-11",
+  "scorer": "current-session model (meta/muse-ember-1.1), single rater, non-blind",
+  "scope": "Qwen4 native frontend Round 1 seven tasks (runs/qwen4-native-clean-frontends-20261209), plus Round 2 re-scores for 05/08",
+  "scale_correction": "v1 of this file mistakenly used a 100-point visual scale. The repository convention is visual_score out of 10 with functional checks out of 100% (see artifacts/DeepSeek-V4-Flash-评测数据与复现/docs/评测说明.md and historical frontend-comparison visual-review.json files, e.g. 8.6/8.8/9.0). v2 re-scores directly on that historical /10 rubric below; it is a re-score, not a linear /10 conversion of v1. Superseded v1 hundred-scale totals were: 01=59, 02=81, 04=67, 05=59 (R2=75), 06=71, 07=65, 08=63 (R2=78), mean 66.4.",
+  "why_filled_now": "Original scorecards left visual_score=null ('Reserved for blinded local-versus-cloud comparison') because evaluate_submission.py only fills visual_score from an artifacts/visual-review.json, which this run never produced: post-review repaired screenshots and ran independent acceptance, but no blinded local-vs-cloud visual review was scheduled or executed. This file fills the gap outside that blinded protocol; scores are absolute-rubric, non-blind, and must not be cited as blind-comparison results.",
+  "rubric": {
+    "visual_fidelity_out_of_4": 4,
+    "composition_hierarchy_out_of_2": 2,
+    "responsive_out_of_2": 2,
+    "usability_and_visible_bugs_out_of_2": 2,
+    "total_out_of": 10,
+    "calibration_refs": "Historical anchors viewed before re-scoring: Qwen3.8 ocean visual_score 8.6 and dreaming-planet 9.0 (frontend-comparison/runs/*qwen38*), whose screenshots share some flaws rated here (sun glare, raw parameter panel) — historical reviewers are lenient; these v2 scores preserve that calibration direction while rating Qwen4's objectively flatter sky/islands, sparser scenes and missing mobile controls lower."
+  },
+  "evidence": "Per-project desktop/mobile screenshots in ../前端成品/<project>/ (and Round2对照 for round2), independent acceptance observations in ../前端成品/<project>/独立验收.json; still-frame based, motion/growth dynamics not directly scored",
+  "projects": [
+    {
+      "project": "01-threejs-ocean",
+      "label": "海洋风景",
+      "round1": {
+        "visual_score": 6.6,
+        "rubric": {"visual_fidelity_out_of_4": 2.6, "composition_hierarchy_out_of_2": 1.4, "responsive_out_of_2": 1.2, "usability_and_visible_bugs_out_of_2": 1.4},
+        "acceptance_status": "完整",
+        "functional_score_percent_postreview": 90.0,
+        "note": "水面太阳反光与远岛倒影成立，但天空过曝近乎纯白、云层涂抹感重、岛屿是扁平低多边形岩板；默认 lil-gui 控制台未经样式化占桌面右上、手机上遮住上部约三分之一且压住标题。参照 Qwen3.8 海洋 8.6 的同类问题（太阳高光大、面板占位）本项问题更重，故低于该锚点。"
+      }
+    },
+    {
+      "project": "02-product-landing",
+      "label": "耳机落地页",
+      "round1": {
+        "visual_score": 8.4,
+        "rubric": {"visual_fidelity_out_of_4": 3.0, "composition_hierarchy_out_of_2": 1.7, "responsive_out_of_2": 1.8, "usability_and_visible_bugs_out_of_2": 1.9},
+        "acceptance_status": "完整",
+        "functional_score_percent_postreview": 100.0,
+        "note": "七题中最成熟的商业页面：深色底+亮蓝主题统一，大标题排版与购买区完整，桌面/手机排版都干净；扣分在耳机为 CSS/程序化扁平插画而非真实渲染。与 Qwen3.8 同题 8.8（SVG 概念渲染）基本同档。"
+      }
+    },
+    {
+      "project": "04-one-take-worlds",
+      "label": "一镜五世界",
+      "round1": {
+        "visual_score": 7.5,
+        "rubric": {"visual_fidelity_out_of_4": 2.8, "composition_hierarchy_out_of_2": 1.4, "responsive_out_of_2": 1.6, "usability_and_visible_bugs_out_of_2": 1.7},
+        "acceptance_status": "完整",
+        "functional_score_percent_postreview": 100.0,
+        "note": "章节标题与进度条电影感好，霓虹巨城段有大胆配色；但桌面截图右半边大面积空黑、车厢窗光过曝成白块、颗粒噪点偏重，五场景细节密度不均。"
+      }
+    },
+    {
+      "project": "05-mechanical-life-museum",
+      "label": "机械生命博物馆",
+      "round1": {
+        "visual_score": 6.3,
+        "rubric": {"visual_fidelity_out_of_4": 2.6, "composition_hierarchy_out_of_2": 1.3, "responsive_out_of_2": 1.0, "usability_and_visible_bugs_out_of_2": 1.4},
+        "acceptance_status": "部分",
+        "functional_score_percent_postreview": 89.47,
+        "note": "铜脊机械生物造型有辨识度、标本卡 UI 精细；但展厅为空盒子+纯色地板，铜棕单色调压抑，手机端无触控控件（Round1 已知缺口）、顶部文字挤压且生物出画裁切。"
+      },
+      "round2": {
+        "visual_score": 7.8,
+        "rubric": {"visual_fidelity_out_of_4": 3.0, "composition_hierarchy_out_of_2": 1.5, "responsive_out_of_2": 1.6, "usability_and_visible_bugs_out_of_2": 1.7},
+        "acceptance_status": "完整",
+        "functional_score_percent": 94.74,
+        "note": "捕食深渊换青绿冷调与齿轮/尖锥陈设，和呼吸回廊形成不同展厅气氛，右侧触控按钮补齐可达性；仍有空旷地板与几何体感强的环境。"
+      }
+    },
+    {
+      "project": "06-digital-life-lab",
+      "label": "数字生命实验室",
+      "round1": {
+        "visual_score": 8.0,
+        "rubric": {"visual_fidelity_out_of_4": 2.9, "composition_hierarchy_out_of_2": 1.5, "responsive_out_of_2": 1.7, "usability_and_visible_bugs_out_of_2": 1.9},
+        "acceptance_status": "完整",
+        "functional_score_percent_postreview": 95.0,
+        "note": "右侧五项环境控件面板是七题中最工整的控制 UI，紫色发光生物+光锥氛围统一；截图时刻生物个体偏小偏稀、水域大面积空暗，主体存在感弱于面板。"
+      }
+    },
+    {
+      "project": "07-droplet-city",
+      "label": "水滴未来城市",
+      "round1": {
+        "visual_score": 7.2,
+        "rubric": {"visual_fidelity_out_of_4": 2.7, "composition_hierarchy_out_of_2": 1.4, "responsive_out_of_2": 1.4, "usability_and_visible_bugs_out_of_2": 1.7},
+        "acceptance_status": "完整",
+        "functional_score_percent_postreview": 94.74,
+        "note": "水滴球内城市的母题成立、控制台清晰；但球内建筑只占下三分之一且细节粗糙，天空为平板蓝渐变、球面高光是生硬的白色块，手机端球体裁切且副标题与球面叠压。"
+      }
+    },
+    {
+      "project": "08-dreaming-planet",
+      "label": "梦境星球",
+      "round1": {
+        "visual_score": 6.9,
+        "rubric": {"visual_fidelity_out_of_4": 2.5, "composition_hierarchy_out_of_2": 1.3, "responsive_out_of_2": 1.4, "usability_and_visible_bugs_out_of_2": 1.7},
+        "acceptance_status": "部分",
+        "functional_score_percent_postreview": 100.0,
+        "note": "发光星球+衬线梦境标题有氛围，与功能分100%形成对照：各梦境仍共用同一球体，周围漂浮的是无细节的平板圆盘，画面深度靠粒子硬撑，手机端球体被裁切。明显弱于 Qwen3.8 同题 9.0 的多形态梦境。"
+      },
+      "round2": {
+        "visual_score": 8.0,
+        "rubric": {"visual_fidelity_out_of_4": 3.1, "composition_hierarchy_out_of_2": 1.6, "responsive_out_of_2": 1.5, "usability_and_visible_bugs_out_of_2": 1.8},
+        "acceptance_status": "完整",
+        "functional_score_percent": 100.0,
+        "note": "极光段背景换成蓝绿垂帘光幕并新增光灵生物轮廓，画面由单球+黑空变为有环境层的梦境；生物仍为描边空形，手机端标签行偏暗偏挤。"
+      }
+    }
+  ],
+  "round1_mean_visual_score": 7.3,
+  "limitations": [
+    "单评者非盲评：评分者已知七题均为 Qwen4 本机产物，与原设计预留的 blinded local-vs-cloud 协议（见 evaluate_submission.py 默认 visual_score_note）不兼容，不可冒充盲评结果。",
+    "以静帧截图评分为主：海洋动态、滚动叙事、城市生长等运动中画面未逐帧复核，分数对动态表现保守。",
+    "Round2 的 05/08 桌面证据图为入场页，场景分主要依据交互截图与独立验收记录，证据强度低于 Round1 的双端实景截图。",
+    "与历史分数跨轮比较时须注意评者差异：v2 已按历史锚点校准，但仍是本会话模型单人评分，不等于历史评审者的分数。"
+  ]
+}

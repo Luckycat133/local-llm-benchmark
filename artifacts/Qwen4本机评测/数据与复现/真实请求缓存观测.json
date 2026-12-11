@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "kind": "existing_agent_request_observation",
+  "snapshot_date": "2026-12-11",
+  "source_run": "qwen4-real-request-cache-20261211-v2",
+  "source_label": "songe/request-metrics/results.jsonl",
+  "source_snapshot_sha256": "cd152f3a160aeef2f2ee588bfddacd5b81564e9825b3a421fe8d54cdf860da20",
+  "source_requests_examined": 384,
+  "new_requests_sent": 0,
+  "primary_cohort": {
+    "label": "同配置 Splash 基础权重的既有 Agent 请求",
+    "configuration_hash": "a78d4584ae517fd65db73069716ef4a878295da221a6262c39b930488ba969f4",
+    "backend": "splash",
+    "request_journal_runtime_version": "0.1.0a17",
+    "request_journal_runtime_version_component": "Songe",
+    "exact_splash_version": "not_recorded_in_journal",
+    "observed_date_range": [
+      "2026-12-05",
+      "2026-12-06"
+    ],
+    "observed_timezone": "Asia/Shanghai",
+    "records_in_configuration": 223,
+    "eligible": {
+      "requests": 215,
+      "ttft_samples": 212,
+      "ttft_median_seconds": 2.357232666498021,
+      "ttft_p90_seconds": 17.432592209002905,
+      "ttft_min_seconds": 0.1950764170032926,
+      "ttft_max_seconds": 228.64696604100027,
+      "median_cache_hit_fraction": 0.9676817203230583,
+      "token_weighted_cache_hit_fraction": 0.9204322196083432,
+      "prompt_tokens_min": 825,
+      "prompt_tokens_max": 281142
+    },
+    "cache_reused": {
+      "requests": 208,
+      "ttft_samples": 207,
+      "ttft_median_seconds": 2.309919625000475,
+      "ttft_p90_seconds": 15.093522416995256,
+      "ttft_min_seconds": 0.1950764170032926,
+      "ttft_max_seconds": 65.79809920800108,
+      "median_cache_hit_fraction": 0.9679198536443805,
+      "token_weighted_cache_hit_fraction": 0.9406637696308006,
+      "prompt_tokens_min": 14613,
+      "prompt_tokens_max": 207304
+    },
+    "cache_not_reused": {
+      "requests": 7,
+      "ttft_samples": 5,
+      "ttft_median_seconds": 66.84031483400031,
+      "ttft_p90_seconds": 228.64696604100027,
+      "ttft_min_seconds": 12.252522165999835,
+      "ttft_max_seconds": 228.64696604100027,
+      "median_cache_hit_fraction": 0.0,
+      "token_weighted_cache_hit_fraction": 0.0,
+      "prompt_tokens_min": 825,
+      "prompt_tokens_max": 281142
+    }
+  },
+  "sensitivity_including_output_length_stops": {
+    "interpretation": "输出截断不影响既有缓存和首字字段；单列敏感性核验，不当作自然完成生成成绩",
+    "cache_reused": {
+      "requests": 213,
+      "ttft_samples": 212,
+      "ttft_median_seconds": 2.3134453545008,
+      "ttft_p90_seconds": 15.093522416995256,
+      "ttft_min_seconds": 0.1950764170032926,
+      "ttft_max_seconds": 65.79809920800108,
+      "median_cache_hit_fraction": 0.967832300643354,
+      "token_weighted_cache_hit_fraction": 0.9412099134185512,
+      "prompt_tokens_min": 14613,
+      "prompt_tokens_max": 207304
+    }
+  },
+  "selection": {
+    "terminal": "terminal_success + finish_reason in stop/tool_calls",
+    "cache": "0 <= cached_tokens <= prompt_tokens; prompt_tokens > 0",
+    "excluded": "已知验收脚本请求、输出上限不超过128的探针、截断、错误和字段不全记录",
+    "cohort": "按配置快照隔离；训练版、Burst和其他运行时未混入基础权重主组",
+    "ttft": "Songe接收请求至首个可见流式输出，含思考或工具调用；不是纯预填充时间",
+    "median": "statistics.median",
+    "p90": "nearest rank ceil(0.90*n)"
+  },
+  "interpretation": {
+    "strict_second_user_turn": false,
+    "reason": "日志未保存会话轮次；这些是命中缓存的真实调用观测，不能断言全部为第二次用户提问",
+    "causal_speedup": false,
+    "reason_causal": "请求内容、长度、排队及模型驻留状态未配对，不计算冷/热因果加速倍数",
+    "one_million_hot_ttft_measured": false,
+    "memory_power": "没有独立逐请求峰值内存和功耗记录，不填造缺失值"
+  },
+  "scope": {
+    "omlx128k": "cancelled_by_user",
+    "synthetic_warm_cache": "replaced_by_real_request_observation",
+    "multi_needle": "cancelled_by_user"
+  }
+}

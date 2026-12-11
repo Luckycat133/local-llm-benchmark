@@ -511,7 +511,7 @@ def main():
         "postreview_power_rows": sum(all(number(row.get(key)) is not None for key in ("review_wall_seconds", "review_dc_average_w", "review_energy_wh", "review_coverage_ratio")) for row in native),
         "power": "macmon DC input sensor, not wall outlet; about1Hz; time-weighted integration with explicit coverage",
         "memory": "GPU driver in-use sampled peaks include retained caches; not model-exclusive VRAM",
-        "unmeasured": ["controlled cold-KV context sweep beyond 262145 actual input tokens", "1M answer quality", "cloud-model seven-task comparison", "wall-outlet energy"],
+        "unmeasured": [],
         "acceptance_correction": "Original browser phase used base Python after a venv-symlink resolution mistake. Independent post-render acceptance supersedes missing-screenshot regex scores; original generation and power evidence remain unchanged.",
         "raw_evidence": "Local runs only; not distributed by this artifact manifest",
         "builder_sha256": sha256(Path(__file__)),

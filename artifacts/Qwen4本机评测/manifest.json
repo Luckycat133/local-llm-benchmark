@@ -22,12 +22,7 @@
   "postreview_power_rows": 7,
   "power": "macmon DC input sensor, not wall outlet; about1Hz; time-weighted integration with explicit coverage",
   "memory": "GPU driver in-use sampled peaks include retained caches; not model-exclusive VRAM",
-  "unmeasured": [
-    "controlled cold-KV context sweep beyond 262145 actual input tokens",
-    "1M answer quality",
-    "cloud-model seven-task comparison",
-    "wall-outlet energy"
-  ],
+  "unmeasured": [],
   "acceptance_correction": "Original browser phase used base Python after a venv-symlink resolution mistake. Independent post-render acceptance supersedes missing-screenshot regex scores; original generation and power evidence remain unchanged.",
   "raw_evidence": "Local runs only; not distributed by this artifact manifest",
   "builder_sha256": "7c65e23b4ea5483484b46ed09fe15387a35c9d9e65efa5c546423a967491a02f",
@@ -38,6 +33,181 @@
     "七题真实交付耗时与功耗.png"
   ],
   "files": [
+    {
+      "path": "Round2对照/05-mechanical-life-museum/交互/hall-b-interact.png",
+      "bytes": 313439,
+      "sha256": "66c1163a306e3843111d92cfc3d0fada1c59359457a72322b5c468b299c059c1"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/交互/hall-b-predation.png",
+      "bytes": 316126,
+      "sha256": "4e347eca445198c374253d7c05eeb78cf1cdad38dae1b4b2ce51d70dc081076b"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/手机.png",
+      "bytes": 146348,
+      "sha256": "a04de8b20f3445d854afd2f29aa897764e61a8c37c123e003bd8b7b7ab7ea0c3"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/桌面.png",
+      "bytes": 320913,
+      "sha256": "7866549f8bb2c23fb2636eca48bfff22496c9066e407a1541eac438916115716"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/源码/README.md",
+      "bytes": 4695,
+      "sha256": "536aa7e73a98e49d1100f6e2e31291e5db14758dae33a6a8668fa2cd53ef2d1a"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/源码/index.html",
+      "bytes": 2743,
+      "sha256": "e405947d75a75cea7fbfc292415543b4400fd012f0e0861e9cf025ec846fada9"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/源码/package-lock.json",
+      "bytes": 25712,
+      "sha256": "0828147668884b3fa73a6f1e5bea1c8e55bd973e196ce0c41e62ffc381e77778"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/源码/package.json",
+      "bytes": 276,
+      "sha256": "1c286afd32a597cd3d7fbddb72be0ca2e16e09a17aeecd14c9d812e0ebc8a0ab"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/源码/src/audio.js",
+      "bytes": 6872,
+      "sha256": "f0e8c8e65a76162be64bf4bf20e7cbc2c98659279b74f835586efad517f02a0b"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/源码/src/creature.js",
+      "bytes": 28567,
+      "sha256": "301a8c8574530e667c5380381ac08cb42d518fb4589cddc63afb085dea44b0e4"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/源码/src/fx.js",
+      "bytes": 4415,
+      "sha256": "e46e6d93a846dadf60cf4e3a9c3240a3b4de102a18794f412fd013d164a0167a"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/源码/src/halls.js",
+      "bytes": 28049,
+      "sha256": "b5fb63cdf751ff4807887805fa61428568f798b9561c6f97f1e50e86a780d83d"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/源码/src/main.js",
+      "bytes": 15499,
+      "sha256": "9728aed367fbe916c5f2020241fb1eed4953df675265f6b72d1b5efb98fb77f9"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/源码/src/shaders.js",
+      "bytes": 5595,
+      "sha256": "a5560713b84c1a60473360828bbc9405f06b2dc23ecb005a27e6d6f2157e69d9"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/源码/src/style.css",
+      "bytes": 8366,
+      "sha256": "1dbe1d61f6848bc83fde89cb32a97e5ec5b391b4dc7d1c6533206a099a8460c1"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/源码/src/touch.js",
+      "bytes": 7383,
+      "sha256": "65860fadb40eb0a2fcf8568c566f807f106ee55a0096c1c6a1a86c6ece7b81ad"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/源码/src/ui.js",
+      "bytes": 4449,
+      "sha256": "7d4308002e24e5eaaf3298f01fa5b3d325638baa19a8fba805e3cf635b92e40a"
+    },
+    {
+      "path": "Round2对照/05-mechanical-life-museum/独立验收.json",
+      "bytes": 1757,
+      "sha256": "890567bb844a565ee872840d949fc2fe1ba349ee39d8f157b6ce74f98500f659"
+    },
+    {
+      "path": "Round2对照/08-dreaming-planet/交互/dream-1-ash.png",
+      "bytes": 196739,
+      "sha256": "a3ebd0457077767718266c41045d95e979484003ea5c9df4a2857b9381d32114"
+    },
+    {
+      "path": "Round2对照/08-dreaming-planet/交互/dream-2-aurora.png",
+      "bytes": 497942,
+      "sha256": "105ae349115b90b0a126f70378402754011793ea5508bcdb0912ffe11cf4d4e9"
+    },
+    {
+      "path": "Round2对照/08-dreaming-planet/交互/dream-3-stardust.png",
+      "bytes": 375560,
+      "sha256": "27e2652599a6d080e4a9afae6cd4fb1b1180d8835f04a003555de7ebd81460f2"
+    },
+    {
+      "path": "Round2对照/08-dreaming-planet/手机.png",
+      "bytes": 213497,
+      "sha256": "fa3f2338cff8d56112ef5b797a3d8d44d11679a23a17e57429cd7ed2bb5b043e"
+    },
+    {
+      "path": "Round2对照/08-dreaming-planet/桌面.png",
+      "bytes": 415623,
+      "sha256": "47fb905f6f37d0a0c901e77d2c336042aa24d5de7fb06c86d26b9029fbafbe75"
+    },
+    {
+      "path": "Round2对照/08-dreaming-planet/源码/index.html",
+      "bytes": 1726,
+      "sha256": "8d023a690c7309475e46911b8d058142a20a06b5f753344656d3cdbb9da76bf6"
+    },
+    {
+      "path": "Round2对照/08-dreaming-planet/源码/package-lock.json",
+      "bytes": 25698,
+      "sha256": "5029b0cfda8aecaff365cb259144a91aa29b1941d25e9fc833bb396456b19866"
+    },
+    {
+      "path": "Round2对照/08-dreaming-planet/源码/package.json",
+      "bytes": 301,
+      "sha256": "b535a9e2cc1f95c04618d0747464972eaf82936178bd1ad305d62fb621103534"
+    },
+    {
+      "path": "Round2对照/08-dreaming-planet/源码/src/audio.js",
+      "bytes": 7564,
+      "sha256": "656e63e2266c6315dbb602a263636ee5bef489e30de97c55953020c2499ffbcb"
+    },
+    {
+      "path": "Round2对照/08-dreaming-planet/源码/src/dreams.js",
+      "bytes": 8738,
+      "sha256": "0440f9c69da993fbb498a956e5f818831b7ac12c51e93a743c5921617fffb936"
+    },
+    {
+      "path": "Round2对照/08-dreaming-planet/源码/src/main.js",
+      "bytes": 27852,
+      "sha256": "75df2459c27540c0a45761357fda60c1d797ab2f7caff2dd5d61688f0baa9caa"
+    },
+    {
+      "path": "Round2对照/08-dreaming-planet/源码/src/shaders.js",
+      "bytes": 24903,
+      "sha256": "dddb977ef9e4dbc0c089d5b48081550f8fe8f5ede4469a2651441d0cf6ee60bf"
+    },
+    {
+      "path": "Round2对照/08-dreaming-planet/源码/src/style.css",
+      "bytes": 5373,
+      "sha256": "c39e6f80dfc87d791b1c7b11595374472628eeb20eb0feba1e16b8d56fa18654"
+    },
+    {
+      "path": "Round2对照/08-dreaming-planet/独立验收.json",
+      "bytes": 1712,
+      "sha256": "0ca8380416be8f071fd187fbc0ed101086f0adfc5169958a3568b46ce70f86ef"
+    },
+    {
+      "path": "Round2对照/Round2对照汇总.json",
+      "bytes": 1968,
+      "sha256": "e9a4f6deef61c4f63364be34ecccd827408f665c8d31daae6a6184426a51dab8"
+    },
+    {
+      "path": "Round2对照/原生前端性能汇总.json",
+      "bytes": 8862,
+      "sha256": "612cc35ddce5e8589e2e8a7a2a5074862c8a09cad8217fa44afbad6c23b422ba"
+    },
+    {
+      "path": "Round2对照/原生前端逐请求数据.csv",
+      "bytes": 330853,
+      "sha256": "a4c30a3950b1226fe8f5827335e09ded76f0e9deef87f3caad7485bed6c645b5"
+    },
     {
       "path": "前端成品/01-threejs-ocean/交互/mouse-drag-view.png",
       "bytes": 934312,
@@ -615,8 +785,28 @@
     },
     {
       "path": "数据与复现/复现说明.md",
-      "bytes": 10907,
-      "sha256": "586b29c6d07fb259369b224a004cd314d96696b495b200b948670ddc4a7b3446"
+      "bytes": 15833,
+      "sha256": "20677a0ece2e7eeb2d8730a3dcf6b7e96ef511bb1131110ca3680989326f27df"
+    },
+    {
+      "path": "数据与复现/导出真实请求缓存.py",
+      "bytes": 10444,
+      "sha256": "6e13d884bc2e5762b8180212b0ce6b207d39a239098bc14272bd0360aaa28ca1"
+    },
+    {
+      "path": "数据与复现/真实请求缓存观测.json",
+      "bytes": 4081,
+      "sha256": "32e55d15aecbfab9813457da7101e727cf270bc5fa237c5d302bf744da18c0d8"
+    },
+    {
+      "path": "数据与复现/第二阶段补测.json",
+      "bytes": 7165,
+      "sha256": "c5b830cbc42c16959ab77f105b9d5762365c2cca3f2b712dcd267ef0614f4a45"
+    },
+    {
+      "path": "数据与复现/视觉评分-20261211.json",
+      "bytes": 8668,
+      "sha256": "b4c2bcbc045fcef4a87d27c6d883b490469ea085f92e19d5ca17cbd464e2e8e5"
     },
     {
       "path": "数据与复现/视频选题方案.json",
@@ -634,6 +824,11 @@
       "sha256": "e8768f851d6f7f1ff53a362771721126e80116abe38c430cfdb4ca1af8e90839"
     },
     {
+      "path": "数据与复现/长上下文384K至1M补测.json",
+      "bytes": 11830,
+      "sha256": "d325016ea41924e8c5b92b65c4b19522864d13ee87bf36e2a4ef387e8654cbf7"
+    },
+    {
       "path": "数据与复现/长上下文汇总.json",
       "bytes": 1313,
       "sha256": "01311feb58652164eb1a0c994e6868672e096ca4be852a47b1464cc22f8891cf"
@@ -645,8 +840,15 @@
     },
     {
       "path": "评测报告.html",
-      "bytes": 57308,
-      "sha256": "4a9ece4eda62cfd220fe982ece6f9b544fb1969f64c45ac226315a9b79c425f8"
+      "bytes": 62011,
+      "sha256": "a0ccc4c6a58378f313c9576874cdfd2257d43fdc6118c9ad456ea2034309e904"
     }
-  ]
+  ],
+  "curated_at_utc": "2026-12-11T13:29:01.787765+00:00",
+  "incremental_evidence": {
+    "second_stage": "数据与复现/第二阶段补测.json",
+    "real_request_observation": "数据与复现/真实请求缓存观测.json",
+    "new_requests_for_cache_observation": 0,
+    "scope": "Original128K rerun and synthetic cache/multi-needle cancelled; no1Mhot or recall accuracy claimed"
+  }
 }

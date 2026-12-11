@@ -9,8 +9,10 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ### Added
 
+- Added read-only historical Qwen4 Agent cache observations (`qwen4-real-request-cache-20261211-v2`): 208 cache-reused requests, 207 TTFT samples, median cached input 96.8% and first streaming output 2.31 s, dated December 5–6. No new inference requests; distinct from fixed-length 1M hot-cache testing. Synchronized the report, 22-page video deck and three manuscripts with the final scope.
 - Added `--seed-root` and `--feedback-root` to `scripts/benchmark/native_frontend_eval.py` for isolated Round 2 iteration runs grounded in Round 1 source and independent review feedback without altering Round 1 defaults or scores, plus `--allow-subset` in `scripts/benchmark/export_native_frontend_eval.py`.
 - Archived standalone `384K–1M` Splash tail measurements (`artifacts/Qwen4本机评测/数据与复现/长上下文384K至1M补测.json`, `repeats=1`, `--max-cache-disk 0 --max-memory 36G`) and separate Round 2 comparison artifacts for `05-mechanical-life-museum` and `08-dreaming-planet` (`artifacts/Qwen4本机评测/Round2对照/`).
+- Backfilled the reserved Qwen4 frontend visual scores with a single-rater, non-blind review by the current-session model on the repository's historical /10 rubric (fidelity /4 + composition /2 + responsive /2 + usability /2; `artifacts/Qwen4本机评测/数据与复现/视觉评分-20261211.json`, v2 — v1's mistaken 100-point draft is recorded as superseded inside the file): Round 1 mean 7.3/10 (02 highest at 8.4, 06 at 8.0; 05 lowest at 6.3, 01 at 6.6), Round 2 re-scores 7.8 (05) and 8.0 (08). Explicitly not a substitute for the blinded local-vs-cloud comparison the original scorecards reserved `visual_score` for (that comparison has since been removed from scope, see Removed below).
 
 ### Changed
 
@@ -22,6 +24,10 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 - Added missing `os` import in `q4_optiq_server.py` (`LONG_KV_VECTOR_ATTENTION` check), fixed `speedbench.resource_snapshot()` argument bug with integer PID validation in `benchmark_memory.raw_resource_snapshot()`, and eliminated `yarn_context_eval.py self-test` temporary artifact pollution under `tests/`.
 - Fixed Qwen3.8 dashboard `chart-q8-speed` context-length sorting (`[8K, 16K, 32K, 64K]`) and replaced hardcoded diagnostic/MTP/hardware series arrays with live `window.QWEN_DATA` bindings.
 - Hardened `frontend_lock.py` (`EPERM` live-PID detection, empty/prefix session-ID boundary matching, `.locks/` and `runs/_queue/` session path resolution, inode verification), `ollama_dflash_pair_driver.OwnedServer` (`stdout` FD closure and blank `ps` argv tolerance), `quantization_speed_queue.py` (child process-group reaping on interrupt), Modelfile whitespace path quoting, and `ProcessLookupError` signal races in `boundary_guard.py` / `stop_after_case.py`.
+
+### Removed
+
+- Removed from the Qwen4 evaluation scope (2026-12-11 decision; raw evidence retained in `runs/`): 128K oMLX formal-pair rerun, Phase 3 synthetic hot-cache/multi-needle validation (cache reporting replaced by passive real-request observations), blinded local-vs-cloud seven-task comparison, 1M answer-quality and controlled cold-KV sweep beyond 256K, wall-outlet energy measurement, and independent continuous audio listening review. Cleared the matching pending/unmeasured markers in `DATA_INDEX_CN.md`, `manifest.json`, `第二阶段补测.json`, `复现说明.md`, `评测报告.html` and the report builder.
 
 ## [0.4.11] - 2026-12-09
 
