@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "run_id": "qwen4-native-fullq8-low-ocean-20261212",
+  "project_end_records": 1,
+  "scope": "Native frontend performance only; build validity is mechanical, not visual/interaction acceptance",
+  "quality_assessment_included": false,
+  "all_native_counters_valid": true,
+  "all_api_counts_valid": true,
+  "all_request_decode_intervals_valid": true,
+  "semantics": {
+    "input_tokens": "Sum of Anthropic usage.input_tokens per request: API uncached input; not the total prompt size",
+    "total_input_tokens": "Sum of timings.prompt_n per request, INCLUDING reused cached input; not unique tokens",
+    "cached_tokens": "Sum of usage.cache_read_input_tokens per request",
+    "processed_input_tokens": "Sum of native prefill_input_tokens only when all per-request input/output counters align with usage",
+    "output_tokens": "Sum of actual usage.output_tokens, cross-checked with raw SSE and native decode_output_tokens",
+    "native_rates": "Ratio of summed native token counters to summed matching native executor milliseconds; never mean of per-call rates",
+    "request_decode_rate": "Explicit metrics when present; otherwise verified Splash1.7.8 compatibility alias. Reconstructed numerator is DERIVED, not an actual token counter; never predicted_n / predicted_ms",
+    "backend_first_token": "start_to_first_token from metrics or compatibility prompt_ms; excludes queue and HTTP preprocessing",
+    "client_first_delta": "Proxy's first nonempty text/thinking/partial_json delta; signature-only or hidden-thinking-only requests can remain null",
+    "power": "Covered-interval DC input energy, including all agent attempts and native retries; no extrapolation over unsampled gaps; render acceptance performed later is separate",
+    "nulls": "Missing data remains JSON null / empty CSV cell; invalid native rates are null, with explicit request IDs and alignment flags",
+    "sampling_requests": "null parameter means client did not explicitly send it, not zero or a guessed backend default",
+    "quality": "No original regex score or visual success conclusion exported; initial render failures remain visible after later acceptance repair"
+  },
+  "projects": [
+    {
+      "project": "01-threejs-ocean",
+      "label": "海洋风景",
+      "agent_wall_seconds": 68.93208384513855,
+      "api_requests": 2,
+      "input_tokens": 4676,
+      "total_input_tokens": 13636,
+      "cached_tokens": 8960,
+      "processed_input_tokens": 4676,
+      "output_tokens": 4696,
+      "thinking_tokens": 148,
+      "api_counts_valid": true,
+      "api_invalid_request_ids": [],
+      "native_prefill_tok_s": 2439.834842862612,
+      "native_decode_tok_s": 84.3645824715204,
+      "native_counter_totals_raw": {
+        "processed_input_tokens": 4676,
+        "native_decode_output_tokens": 4696,
+        "native_prefill_wall_ms": 1916.523167,
+        "native_decode_wall_ms": 55663.168861
+      },
+      "native_counters_valid": true,
+      "native_invalid_request_ids": [],
+      "request_decode_tok_s": 83.95514513043703,
+      "request_decode_valid": true,
+      "measurement_status": "valid",
+      "request_decode_weighting": "sum(corrected_rate * matching_span_seconds) / sum(matching_span_seconds)",
+      "request_decode_source_counts": {
+        "splash_timings_compat_stream_tokens_per_second": 2
+      },
+      "backend_start_to_first_token": {
+        "observed_requests": 2,
+        "missing_requests": 0,
+        "median_seconds": 6.262077,
+        "min_seconds": 0.195303,
+        "max_seconds": 12.328851
+      },
+      "backend_queue_inclusive_ttft": {
+        "observed_requests": 0,
+        "missing_requests": 2,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "client_nonempty_delta_ttft": {
+        "observed_requests": 2,
+        "missing_requests": 0,
+        "median_seconds": 7.725146532058716,
+        "min_seconds": 1.0297048091888428,
+        "max_seconds": 14.420588254928589
+      },
+      "agent_dc_average_w": 58.72056104722517,
+      "agent_energy_wh": 1.1243696215391394,
+      "power_coverage_ratio": 1.0,
+      "power_source": "Macmon dc_in_power (fallback sys_power); DC input, not a wall-outlet meter",
+      "gpu_in_use_peak_gib": 38.98506164550781,
+      "gpu_resource_records": 15,
+      "gpu_memory_source": "maximum finite global GPU driver in-use sample across all cases/resources.jsonl records, including resumed segments; sampled peak, not exclusive model VRAM",
+      "build_passed": true,
+      "native_isolation_passed": true,
+      "agent_valid": true,
+      "initial_render_failed": false,
+      "initial_render_artifacts_present": true,
+      "pure_thinking_cap_exhaustion_count": 0,
+      "pure_thinking_cap_request_ids": [],
+      "quality_assessment_included": false,
+      "source_refs": {
+        "summary": "runs/qwen4-native-fullq8-low-ocean-20261212/cases/01-threejs-ocean/summary.json",
+        "requests": "runs/qwen4-native-fullq8-low-ocean-20261212/cases/01-threejs-ocean/requests.jsonl",
+        "resources": "runs/qwen4-native-fullq8-low-ocean-20261212/cases/01-threejs-ocean/resources.jsonl",
+        "native_isolation": "runs/qwen4-native-fullq8-low-ocean-20261212/cases/01-threejs-ocean/native-isolation.json",
+        "workspace_isolation": "runs/qwen4-native-fullq8-low-ocean-20261212/cases/01-threejs-ocean/workspace-isolation.json",
+        "prompt_audit": "runs/qwen4-native-fullq8-low-ocean-20261212/cases/01-threejs-ocean/native-prompt-audit.json"
+      }
+    }
+  ]
+}

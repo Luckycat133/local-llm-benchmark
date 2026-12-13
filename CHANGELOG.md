@@ -7,6 +7,12 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ## [Unreleased]
 
+## [0.4.13] - 2026-12-13
+
+- Added opt-in verified shard recovery, receipt-based serial handoff and process exit observation, pinned native client selection, paper comparisons, and offline office evidence checks.
+- Published the reviewed Qwen4 follow-ups, 1,758 numeric request rows and a 21-demo inventory. Added reproducible gallery packaging, browser checks and private preview export.
+- Fixed lost supplements, stale 1M status and missing nested checksums on report rebuild. Separated interrupted work, post-result notifications, cached input and independently scored outcomes.
+
 ### Added
 
 - Added read-only historical Qwen4 Agent cache observations (`qwen4-real-request-cache-20261211-v2`): 208 cache-reused requests, 207 TTFT samples, median cached input 96.8% and first streaming output 2.31 s, dated December 5–6. No new inference requests; distinct from fixed-length 1M hot-cache testing. Synchronized the report, 22-page video deck and three manuscripts with the final scope.
@@ -28,6 +34,12 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 ### Removed
 
 - Removed from the Qwen4 evaluation scope (2026-12-11 decision; raw evidence retained in `runs/`): 128K oMLX formal-pair rerun, Phase 3 synthetic hot-cache/multi-needle validation (cache reporting replaced by passive real-request observations), blinded local-vs-cloud seven-task comparison, 1M answer-quality and controlled cold-KV sweep beyond 256K, wall-outlet energy measurement, and independent continuous audio listening review. Cleared the matching pending/unmeasured markers in `DATA_INDEX_CN.md`, `manifest.json`, `第二阶段补测.json`, `复现说明.md`, `评测报告.html` and the report builder.
+
+## [0.4.12] - 2026-12-11
+
+### Added
+
+- Added optional `--full-context-output` flag to `scripts/benchmark/native_frontend_eval.py` (off by default, preserving existing run and `--resume` config compatibility): reads `capabilities.max_context_tokens` from the local server's `/status` endpoint, replaces the native Anthropic Messages `max_tokens` cap (default `32000`) with the full model context window so local Splash clamps output budget to remaining context after prompt tokenization, records `request-*.client-request.json`, forwarded `request-*.request.json`, and `request-*.output-policy.json`, and fails closed with HTTP `502` if a valid positive context capability cannot be retrieved. Agent execution remains without per-task wall-time or turn limits; offline proxy regression coverage is added in `tests/test_native_frontend_eval.py`, and CLI documentation is synchronized in `README.md` and `scripts/README_CN.md`.
 
 ## [0.4.11] - 2026-12-09
 

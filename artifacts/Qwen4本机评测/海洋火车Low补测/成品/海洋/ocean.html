@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Realistic Ocean — three.js</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #000; height: 100%; }
+  #info {
+    position: absolute; top: 12px; left: 0; width: 100%;
+    text-align: center; color: rgba(255,255,255,.75);
+    font: 13px/1.6 -apple-system, "PingFang SC", sans-serif;
+    pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.6);
+  }
+</style>
+</head>
+<body>
+<div id="info">🌊 拖动鼠标环视 · 滚轮缩放 · 静止时镜头自动巡游</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { Water } from 'three/addons/objects/Water.js';
+import { Sky } from 'three/addons/objects/Sky.js';
+
+/* ---------------- renderer / scene / camera ---------------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.55;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 1, 60000);
+camera.position.set(0, 22, 260);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.04;
+controls.maxPolarAngle = Math.PI * 0.495; // 不允许钻到水下
+controls.minDistance = 5;
+controls.maxDistance = 4000;
+controls.target.set(0, 15, 0);
+
+/* ---------------- sky & sun ---------------- */
+const sky = new Sky();
+sky.scale.setScalar(20000);
+scene.add(sky);
+const skyU = sky.material.uniforms;
+skyU.turbidity.value = 6;
+skyU.rayleigh.value = 1.8;
+skyU.mieCoefficient.value = 0.004;
+skyU.mieDirectionalG.value = 0.85;
+
+const sun = new THREE.Vector3();
+const elevation = 12, azimuth = 175; // 低角度夕阳，海面更有金色反光
+const phi = THREE.MathUtils.degToRad(90 - elevation);
+const theta = THREE.MathUtils.degToRad(azimuth);
+sun.setFromSphericalCoords(1, phi, theta);
+skyU.sunPosition.value.copy(sun);
+
+/* ---------------- lighting ---------------- */
+const sunLight = new THREE.DirectionalLight(0xffd9a0, 2.2);
+sunLight.position.copy(sun).multiplyScalar(1000);
+scene.add(sunLight);
+scene.add(new THREE.HemisphereLight(0x88bbee, 0x11303f, 0.55));
+
+/* ---------------- fog (horizon haze) ---------------- */
+scene.fog = new THREE.FogExp2(0xa8c4d8, 0.000045);
+
+/* ---------------- ocean ---------------- */
+// 程序化生成水面法线贴图（无需外部资源）
+function makeWaterNormals(size = 512) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const ctx = c.getContext('2d');
+  const img = ctx.createImageData(size, size);
+  // 用多个不同频率的正弦叠加近似水面细波纹高度场
+  const waves = [];
+  for (let i = 0; i < 24; i++) {
+    waves.push({
+      fx: (Math.random() * 2 - 1) * 8,
+      fy: (Math.random() * 2 - 1) * 8,
+      a: Math.random() * 0.9 + 0.1,
+      p: Math.random() * Math.PI * 2
+    });
+  }
+  const h = (x, y) => {
+    let v = 0;
+    for (const w of waves) v += w.a * Math.sin((x * w.fx + y * w.fy) + w.p);
+    return v;
+  };
+  const e = 1.2;
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const dx = h(x + e, y) - h(x - e, y);
+      const dy = h(x, y + e) - h(x, y - e);
+      const n = new THREE.Vector3(-dx, -dy, 2).normalize();
+      const i = (y * size + x) * 4;
+      img.data[i]     = (n.x * 0.5 + 0.5) * 255;
+      img.data[i + 1] = (n.y * 0.5 + 0.5) * 255;
+      img.data[i + 2] = (n.z * 0.5 + 0.5) * 255;
+      img.data[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+}
+const waterNormals = makeWaterNormals();
+
+const geometry = new THREE.PlaneGeometry(20000, 20000, 512, 512);
+const water = new Water(geometry, {
+  textureWidth: 1024,
+  textureHeight: 1024,
+  waterNormals,
+  sunDirection: sun,
+  sunColor: 0xffeecc,
+  waterColor: 0x001e0f,       // 深海水色
+  distortionScale: 4.5,
+  fog: true
+});
+water.rotation.x = -Math.PI / 2;
+water.material.uniforms.size.value = 6; // 波纹细节尺度
+scene.add(water);
+
+/* ---------------- 远处海岛剪影（增加纵深） ---------------- */
+function makeIsland(x, z, s, color) {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color, roughness: 1 });
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  for (let i = 0; i < 6; i++) {
+    const peak = new THREE.Mesh(
+      new THREE.ConeGeometry(rnd(60, 160) * s, rnd(90, 260) * s, 7),
+      mat
+    );
+    peak.position.set(rnd(-220, 220) * s, rnd(-20, 30) * s, rnd(-120, 120) * s);
+    g.add(peak);
+  }
+  g.position.set(x, 0, z);
+  return g;
+}
+scene.add(makeIsland(-5200, -6800, 2.4, 0x33424d));
+scene.add(makeIsland(6500, -9000, 3.2, 0x2c3a45));
+
+/* ---------------- 海鸥（简单的点动画） ---------------- */
+const birdGeo = new THREE.BufferGeometry();
+const birdCount = 40;
+const birdPos = new Float32Array(birdCount * 3);
+const birdSeed = [];
+for (let i = 0; i < birdCount; i++) {
+  birdSeed.push({
+    r: 200 + Math.random() * 900,
+    h: 60 + Math.random() * 120,
+    sp: 0.05 + Math.random() * 0.1,
+    ph: Math.random() * Math.PI * 2
+  });
+}
+birdGeo.setAttribute('position', new THREE.BufferAttribute(birdPos, 3));
+const birds = new THREE.Points(birdGeo, new THREE.PointsMaterial({
+  color: 0x222222, size: 2.2, sizeAttenuation: true
+}));
+scene.add(birds);
+
+/* ---------------- 自动巡游 ---------------- */
+let idleTimer = 0;
+let autoRoam = true;
+controls.addEventListener('start', () => { idleTimer = 0; autoRoam = false; });
+controls.addEventListener('end',   () => { idleTimer = 0; });
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  const dt = clock.getDelta() || 0.016;
+
+  water.material.uniforms.time.value += 0.35 * 0.016; // 波浪动画速度
+
+  // 海鸥环绕飞行
+  for (let i = 0; i < birdCount; i++) {
+    const b = birdSeed[i];
+    const a = t * b.sp + b.ph;
+    birdPos[i * 3]     = Math.cos(a) * b.r;
+    birdPos[i * 3 + 1] = b.h + Math.sin(t * 2 + b.ph) * 6;
+    birdPos[i * 3 + 2] = Math.sin(a) * b.r;
+  }
+  birdGeo.attributes.position.needsUpdate = true;
+
+  // 5 秒无操作后镜头缓慢自动巡游
+  idleTimer += 0.016;
+  if (idleTimer > 5) autoRoam = true;
+  if (autoRoam) {
+    const a = t * 0.03;
+    camera.position.x = Math.sin(a) * 420;
+    camera.position.z = Math.cos(a) * 420;
+    camera.position.y = 24 + Math.sin(t * 0.15) * 8;
+    controls.target.set(0, 18, 0);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

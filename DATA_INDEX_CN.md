@@ -1,5 +1,9 @@
 # 本地大模型评测数据索引
 
+## Qwen4 增量复核（0.4.13）
+
+[复现与问题清单](docs/qwen4-reproduction.md) · [量化、草稿、数学与游戏](artifacts/Qwen4本机评测/数据与复现/量化草稿与整卷复核.json) · [1,758 条逐请求](artifacts/Qwen4本机评测/数据与复现/量化与游戏逐请求.csv) · [办公题](artifacts/Qwen4本机评测/数据与复现/办公四题复核.json) · [21 份网页清单](artifacts/Qwen4本机评测/数据与复现/体验室清单.json)
+
 ## Qwen4 本机评测（0.4.11）
 
 12月11日最终范围：[第二阶段补测](artifacts/Qwen4本机评测/数据与复现/第二阶段补测.json)包含 64K/96K 正式投机配对与独立贪心、08 题 low 思考对照（独立评级部分）；[真实请求缓存观测](artifacts/Qwen4本机评测/数据与复现/真实请求缓存观测.json)（`qwen4-real-request-cache-20261211-v2`，只读提取，新发本地请求 0）替代专门冷/热合成请求。oMLX 128K 三臂及配套 96K/128K 内存诊断、32K 校准、专门冷/热合成请求与多针检索已由用户取消，待跑队列已停止（原 128K 预填充 129,536/131,072 处 Metal OOM 证据保留）。
@@ -17,6 +21,10 @@
 - Round 2 对照（独立续改实验，不改 Round 1 单轮榜单）：[Round2对照汇总](artifacts/Qwen4本机评测/Round2对照/Round2对照汇总.json)、[Round 2 性能汇总](artifacts/Qwen4本机评测/Round2对照/原生前端性能汇总.json)、[Round 2 逐请求数据](artifacts/Qwen4本机评测/Round2对照/原生前端逐请求数据.csv)。基于 Round 1 成品源码与 `独立验收.json` 短板继续迭代 `05-mechanical-life-museum`（1887.0 s / 92 次请求 / 34.26 Wh，新增 `src/touch.js` 触控摇杆与 5 枚动作按钮并实测跨厅捕食及衰老标本转化）与 `08-dreaming-planet`（1033.1 s / 60 次请求 / 19.35 Wh，重构 8 种地表/9 种天空/7 类 3D 生物与独立音景）；两题共计 152 次请求全部对齐校验通过，Metal WebGL 独立复验均为 **完整**。
 - 环境与来源：[运行环境](artifacts/Qwen4本机评测/数据与复现/运行环境.json)、[资料来源](artifacts/Qwen4本机评测/数据与复现/sources.json)。整机功耗采用 macmon DC 输入传感器，非墙插实测；原始记录保留于 `runs/`，详见复现说明。
 - 成品与重建：[前端成品及源码](artifacts/Qwen4本机评测/前端成品/)、[视频选题方案](artifacts/Qwen4本机评测/数据与复现/视频选题方案.json)、[性能导出工具](scripts/benchmark/export_native_frontend_eval.py)、[报告生成工具](scripts/report/build_qwen4_report.py)。报告从入库 JSON 重建，不依赖 scratch 脚本；具体命令见复现说明。
+- 海洋与火车 Low 补测（独立配置对照，不并入原 oQ4e max/xhigh 七题榜单，亦非仅思考档位的因果控制对照）：[对照报告](artifacts/Qwen4本机评测/海洋火车Low补测/对照报告.md)、[对照汇总](artifacts/Qwen4本机评测/海洋火车Low补测/对照汇总.json)。使用现有 Unsloth 混合 Q4 主模型（`unsloth/Qwen4-35B-A3B-MLX-4bit`）+ 8bit Engram、Splash 1.7.8 + DFlash2、无 LoRA、原生 Claude Code 2.1.339、后端 `low` 思考档位及模型物理剩余全上下文输出（原始隔离记录 `runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated`）。独立验收结果：海洋 Decode `137.72 tok/s`、Agent 耗时 `26.9 s`、DC 能耗 `0.455 Wh`，评级 **部分**（独立 HTML 入口 `ocean.html` 可运行，默认工程入口未接入）；火车 Decode `144.43 tok/s`、Agent 耗时 `122.0 s`、DC 能耗 `2.124 Wh`，评级 **完整（原型）**。
+
+
+完整Q8海洋同题补测已完成（`qwen4-native-fullq8-low-ocean-20261212`）：[对照报告](artifacts/Qwen4本机评测/海洋Q8对照/对照报告.md)、[截图对照](artifacts/Qwen4本机评测/海洋Q8对照/对照页面.html)。固定 MLX Community 完整 affine8/group64 主干及 Engram，12片59.883GB权重全部SHA256通过；同一原生客户端与后端low、无LoRA、不加额外输出/思考/轮数/整题时限。2次请求实测 Decode **84.36 tok/s**、Prefill **2439.83 tok/s**、Agent **68.9s / 1.124Wh**，输出4696/思考148 tokens（3.15%），GPU在用峰值38.99GiB。独立页面能运行，但水面白斑、多边形和低角度黑白条带明显，WebGL有贴图类型警告，手机pointercancel使完整拖动未通过；本轮没有改善前轮Q4效果。Q8从外置SSD读取，Q4基线为内置SSD，来源和Engram分组亦不同，速度差包含这些条件。前轮Q4海洋独立HTML已按用户标准接受，默认首页问题单列，原严格评分和旧run保留。
 
 ## Qwen3.8 历史记录
 

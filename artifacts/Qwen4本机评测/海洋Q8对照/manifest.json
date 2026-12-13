@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-12T09:51:38.984693+08:00",
+  "run_id": "qwen4-native-fullq8-low-ocean-20261212",
+  "files": [
+    {
+      "path": "原生前端性能汇总.json",
+      "bytes": 5522,
+      "sha256": "2407e5a0d9ca3458e7600bd076a879e037e13c0b198ab198ac3d91ba83b66545"
+    },
+    {
+      "path": "原生前端逐请求数据.csv",
+      "bytes": 5402,
+      "sha256": "134bad390190d8a690e948fbdc1fd510fdde1368d890aec05bd6814ab81c0e9c"
+    },
+    {
+      "path": "对照报告.md",
+      "bytes": 2800,
+      "sha256": "3e959c6e9e256bfbb028aec050c711c4ce21c8a8c013eadf5d0c0f2687739b62"
+    },
+    {
+      "path": "对照汇总.json",
+      "bytes": 7452,
+      "sha256": "4e733b59d5b80120cb8c74f02f9a8d1bfaa30bd7ce52875932fab02e8b436022"
+    },
+    {
+      "path": "对照页面.html",
+      "bytes": 3191,
+      "sha256": "9f04f43e7e38e1ac2543298070ce08f15ce7ab9e2f941a9e6445fa85dd48bf00"
+    },
+    {
+      "path": "成品/Q8海洋/index.html",
+      "bytes": 335,
+      "sha256": "72a62c569b51b3a93b74b02c36801e7779c5cbc04b607ca87cebdf98c7fbee7e"
+    },
+    {
+      "path": "成品/Q8海洋/ocean.html",
+      "bytes": 11066,
+      "sha256": "7bdc5169f562d57b10cf1a8e23ce9a7fb092dfc53d115271a2a2732ab21d47a3"
+    },
+    {
+      "path": "成品/Q8海洋/package-lock.json",
+      "bytes": 25003,
+      "sha256": "e5e5aa7698e9c588ad4ada665342f3e58e4a1373d4dfca04ff0947616812d509"
+    },
+    {
+      "path": "成品/Q8海洋/package.json",
+      "bytes": 325,
+      "sha256": "83726e30ded91b643b40a4679231f071f640cdf9a079f985d4dbfce874d27d44"
+    },
+    {
+      "path": "成品/Q8海洋/src/main.js",
+      "bytes": 113,
+      "sha256": "b7f3ab1edb3c6582ca904d64ed9adb9fa6a53a2e5e5bf5b4acb7f1fcd2891dbb"
+    },
+    {
+      "path": "成品/Q8海洋/src/style.css",
+      "bytes": 167,
+      "sha256": "e6391525224a0cceda42a61aa042ff024cba0cab311f7979b722069fab68e7b9"
+    },
+    {
+      "path": "截图/desktop-initial.png",
+      "bytes": 960249,
+      "sha256": "36865038e5d87b71785c8c628418a94d9fbd159061810d9db56b679d814f3c6f"
+    },
+    {
+      "path": "截图/desktop-low-angle-v2.png",
+      "bytes": 1087236,
+      "sha256": "d9007d1dd8258613b00afd9080634736b5a5d293cfc66e9d587e3d81acdb86a0"
+    },
+    {
+      "path": "截图/mobile-initial.png",
+      "bytes": 115706,
+      "sha256": "83ad4dd0feb23f5e3ef3870c56eba89d8b910e3528a746bc3b9bb5b9f5071637"
+    },
+    {
+      "path": "截图/mobile-low-angle-v2.png",
+      "bytes": 51573,
+      "sha256": "f8e34d63fec2c931f646784e87c0c136be8c8f1c5e20735ff13a2560439edb05"
+    }
+  ]
+}

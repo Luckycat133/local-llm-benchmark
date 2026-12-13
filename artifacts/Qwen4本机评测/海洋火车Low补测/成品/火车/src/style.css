@@ -1,0 +1,69 @@
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:auto}
+html,body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;background:#000}
+
+/* 滚动轨道：页面高度即旅程长度 */
+#scroll-space{height:900vh;width:100%}
+
+/* 固定全屏画布 */
+#scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+
+/* ---------- UI 覆盖层 ---------- */
+#ui{position:fixed;inset:0;z-index:2;pointer-events:none;color:#fff}
+
+#title{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  text-align:center;transition:opacity 1.2s ease,letter-spacing 1.2s ease;
+}
+#title h1{
+  font-size:clamp(28px,5vw,64px);font-weight:200;letter-spacing:.4em;
+  text-shadow:0 0 30px rgba(255,200,120,.5);
+}
+#title p{
+  margin-top:18px;font-size:clamp(12px,1.4vw,16px);letter-spacing:.35em;
+  opacity:.7;
+}
+#title .hint{
+  margin-top:48px;font-size:12px;letter-spacing:.3em;opacity:.55;
+  animation:pulse 2.2s ease-in-out infinite;
+}
+#title .hint::after{content:" ↓";animation:drop 1.6s ease-in-out infinite}
+#title.fade{opacity:0}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:.75}}
+@keyframes drop{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* 章节名 */
+#chapter{
+  position:absolute;left:6vw;bottom:12vh;
+  font-size:clamp(16px,2.4vw,28px);font-weight:200;letter-spacing:.5em;
+  opacity:0;text-shadow:0 0 24px rgba(120,200,255,.6);
+}
+#chapter.show{animation:chapterIn 3.4s ease forwards}
+@keyframes chapterIn{
+  0%{opacity:0;transform:translateY(14px);letter-spacing:.9em}
+  18%{opacity:1;transform:translateY(0)}
+  78%{opacity:1}
+  100%{opacity:0;letter-spacing:.45em}
+}
+
+/* 进度条 */
+#bar{
+  position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:rgba(255,255,255,.08);
+}
+#bar-fill{
+  height:100%;transform-origin:left;transform:scaleX(0);
+  background:linear-gradient(90deg,#ffb45e,#3fd4ff,#ff2fa5,#aaccff);
+}
+
+/* 暗角，电影感 */
+#vignette{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);
+}
+
+/* 上下黑边（letterbox） */
+.letterbox{position:absolute;left:0;right:0;height:5vh;background:#000;z-index:3;pointer-events:none}
+#lb-top{top:0}
+#lb-bottom{bottom:0}

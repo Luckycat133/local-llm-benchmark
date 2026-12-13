@@ -4,6 +4,10 @@
 - `report/build_standalone_demos.mjs`：把九个 Vite 前端成品的 CSS/JS 内联为可直接双击打开的 `standalone.html`。
 - `report/validate_presentation.mjs`：用 1920×1080 浏览器逐个验证九个 Demo 和 23 页视频演示，输出截图与结构检查报告。
 
+## Qwen4 评测工具（0.4.13）
+
+[从这里开始](../docs/qwen4-reproduction.md)。运行前查 [verified_shards](../docs/verified-shards.md)，串行任务用 [serial_handoff](../docs/serial-handoff.md)。前端、整卷和逐请求计数见 [native_campaign](../docs/native-campaign.md)，实际工作见 [office_review](../docs/office-review.md)。离线报告由 `report/build_qwen4_report.py` 重建，课件、游戏验收与分包工具在 `report/qwen4/`。
+
 ## Qwen3.8 交付复现
 
 以下命令只读取现有原始证据，不启动模型：
@@ -112,7 +116,10 @@ llama-server 日志、资源和 mactop 原始采样。若检测到另一个 Olla
 
 - `benchmark/context_speed_sweep.py`：配置来自 `configs/mlx_speedbench_profiles.json`；支持 `--contexts`、`--repeats`、`--output-tokens`、`--start-server`、`--server-overrides-json`、`--resume` 和只读 `--plan`。额外服务参数以 JSON 字符串数组传入并写入配置快照，不修改共享 crouter 设置。
 - `benchmark/speculative_compare.py`：在支持新版 Qwen4 的独立 oMLX 环境运行；每个 AR/DFlash2/MTP 臂使用新进程，保留实际终态、采样、输出 token、原生推理日志、内存及功耗。与此前 Qwen3.8 的 32K / Prefill256 / 思考采样口径对齐。MTP 使用 target 权重内嵌预测头，不另找 sidecar；`--mtp-depth` 设置自适应深度上限，不传时使用运行时默认值。本轮默认实际上限为 3，中位 106.1709 tok/s；已完成上限 4（n=1，108.3824 tok/s）与上限 7（n=3，中位 108.6478 tok/s）补测，上限 7 贪心输出 1203 tokens 与原 AR/DFlash2/MTP 完全一致。补测是顺序调优，单列于 [MTP 深度补测](../artifacts/Qwen4本机评测/数据与复现/MTP深度补测.json)，不替换原九次交错配对。DFlash2 +35.8% 仅对应默认上限 3，不能称为最终性能上限。
-- `benchmark/native_frontend_eval.py`：默认七题为 01、02、04–08；依赖 Claude Code、npm、Playwright 和 macmon。仅原始 `prompt.txt` 与干净 Starter，不注入项目脚手架或个人 MCP/规则。`--resume` 保留工作区与 Claude session；生成结束后再构建和截图，不能把源码规则分当成完整交互或视觉验收。
+- `benchmark/native_frontend_eval.py`：默认七题为 01、02、04–08；依赖 Claude Code、npm、Playwright 和 macmon。仅原始 `prompt.txt` 与干净 Starter，不注入项目脚手架或个人 MCP/规则。`--resume` 保留工作区与 Claude session；生成结束后再构建和截图，不能把源码规则分当成完整交互或视觉验收。可选 `--full-context-output`（0.4.12，默认关闭）：在 `/v1/messages` 转发前读取本地 `/status` 的 `capabilities.max_context_tokens`，将原生客户端默认 `max_tokens`（如 `32000`）放宽为真实模型上下文窗口，由 Splash 后端按已分词 prompt 夹至剩余上下文；同时保存 `request-*.client-request.json`、`request-*.request.json` 与 `request-*.output-policy.json`，并将 `output_policy: "full_remaining_model_context"` 写入 `config.json`。若 `/status` 缺少有效正整数上下文能力，代理返回 HTTP `502` 拒绝转发而不回退旧上限；默认关闭时与旧 run/`--resume` 完全兼容，且 Agent 仍不设总超时或轮数限制。海洋与火车题 `thinking=low` 单轮补测已完成（正式 run `qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated`，见[对照报告](../artifacts/Qwen4本机评测/海洋火车Low补测/对照报告.md)）：采用 Unsloth 混合 Q4 主干 + 8bit Engram、无 LoRA 及完整剩余上下文输出，海洋达 `137.72 tok/s`、`26.9 s`、`0.455 Wh`、**部分**（独立 HTML 可运行，默认工程入口未接入），火车达 `144.43 tok/s`、`122.0 s`、`2.124 Wh`、**完整（原型）**；因权重量化、Engram 及输出策略与旧 `oQ4e` `max`/`xhigh` 基线不同，结果单列且不可直接作为纯 `low` 因果对照。
+
+
+完整Q8海洋同题补测已完成（`qwen4-native-fullq8-low-ocean-20261212`）：[对照报告](../artifacts/Qwen4本机评测/海洋Q8对照/对照报告.md)、[截图对照](../artifacts/Qwen4本机评测/海洋Q8对照/对照页面.html)。固定 MLX Community 完整 affine8/group64 主干及 Engram，12片59.883GB权重全部SHA256通过；同一原生客户端与后端low、无LoRA、不加额外输出/思考/轮数/整题时限。2次请求实测 Decode **84.36 tok/s**、Prefill **2439.83 tok/s**、Agent **68.9s / 1.124Wh**，输出4696/思考148 tokens（3.15%），GPU在用峰值38.99GiB。独立页面能运行，但水面白斑、多边形和低角度黑白条带明显，WebGL有贴图类型警告，手机pointercancel使完整拖动未通过；本轮没有改善前轮Q4效果。Q8从外置SSD读取，Q4基线为内置SSD，来源和Engram分组亦不同，速度差包含这些条件。前轮Q4海洋独立HTML已按用户标准接受，默认首页问题单列，原严格评分和旧run保留。
 - 新运行以无需 sudo 的 macmon DC 输入传感器按约 1Hz 记录整机功耗，属于 DC 输入而非墙插实测。mactop 兼容采集器仍保留，其 total 曾出现双计，不能与 macmon DC 口径混用。原始文件、功率来源、时间加权积分覆盖和缺失区间可追溯。
 - 模型下载、散列校验、服务加载、推理完成、独立评分分别记录；不要从 `--plan` 或脚本存在推断评测成功。所有权重路径通过 `MODEL_LIBRARY_ROOT` 配置。
 - [benchmark/export_native_frontend_eval.py](benchmark/export_native_frontend_eval.py)：必传 `--run-dir` 与 `--output-dir`，从正式七题原始 run 导出逐请求 CSV 与性能 JSON；性能导出不生成视觉质量结论。
@@ -130,6 +137,7 @@ export PAIRED_PYTHON=/path/to/omlx-venv/bin/python
 "$EVAL_PYTHON" scripts/benchmark/native_frontend_eval.py \
   --run-id example-native-new --base-url http://127.0.0.1:11571 \
   --model local/qwen4-35b-a3b-q4
+# 需要按本地 /status 上下文窗口放开原生 32K 输出上限时，显式追加 --full-context-output（可先加 --plan 核对）
 "$PAIRED_PYTHON" scripts/benchmark/speculative_compare.py \
   --profile qwen4-splash-q4 --run-dir runs/example-mtp-depth4-new --mtp-depth 4
 ```

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>前端体验 · Qwen4</title>
+  <link rel="icon" href="assets/qwen_logo.png">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <main id="lobby">
+    <header>
+      <div class="logo"><img src="assets/qwen_logo.png" alt="">Qwen<b>4</b></div>
+
+    </header>
+    <div id="intro">
+      <h1>前端体验<span>室</span></h1>
+      <p>选一份作品直接操作。打开后可切换版本、调整视口，或单独全屏体验。</p>
+    </div>
+    <nav id="tabs" aria-label="选择实验"></nav>
+    <div id="sets"></div>
+  </main>
+  <main id="viewer" hidden>
+    <div id="toolbar">
+      <div class="selection">
+        <button id="home" type="button" class="sub">← 作品</button>
+        <div class="dropdown">
+          <select id="project" aria-label="切换作品"></select>
+        </div>
+        <div class="dropdown">
+          <select id="variant" aria-label="切换版本"></select>
+        </div>
+      </div>
+      <div class="controls">
+        <div id="views" role="group" aria-label="作品视口">
+          <button data-size="fit" type="button" title="随窗口大小显示" aria-pressed="true">自适应</button>
+          <button data-size="tall" type="button" title="390 × 844" aria-pressed="false">手机</button>
+          <button data-size="wide" type="button" title="844 × 390" aria-pressed="false">横屏</button>
+        </div>
+        <button id="reset" type="button">重载</button>
+        <a id="native" rel="noopener" target="_blank">独立打开 ↗</a>
+        <button id="full" type="button">全屏</button>
+        <button id="fold" type="button" title="收起工具栏，保留当前画面" aria-label="收起工具栏">收起 ↑</button>
+      </div>
+    </div>
+    <div id="stage">
+      <div id="viewport"></div>
+    </div>
+    <aside>
+      <span id="tip" aria-live="polite"></span>
+      <div class="controls">
+        <button id="prompt" type="button">原题</button>
+
+      </div>
+    </aside>
+    <button id="restore" type="button" title="展开工具栏" aria-label="展开工具栏">⌄</button>
+  </main>
+  <dialog id="brief" aria-labelledby="brief-title">
+    <form method="dialog"><h2 id="brief-title"></h2><button aria-label="关闭">×</button></form>
+    <p id="text"></p>
+    <div id="details"></div>
+  </dialog>
+  <script src="studio-extra.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

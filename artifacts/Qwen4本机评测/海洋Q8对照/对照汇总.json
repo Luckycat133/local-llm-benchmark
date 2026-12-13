@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-12T09:51:38.984693+08:00",
+  "status": "completed_and_independently_reviewed",
+  "run_id": "qwen4-native-fullq8-low-ocean-20261212",
+  "baseline_run_id": "qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated",
+  "hardware": "Mac mini M5 Pro,20GPUcores,64GiB",
+  "project": "01-threejs-ocean",
+  "prompt": "用three.js+html生成海洋风景画，越真实越好。",
+  "q8_model": {
+    "repo": "mlx-community/Qwen4-35B-A3B-8bit",
+    "revision": "b53e4e4ca4baad8b669c019e3d84f5235bbc3f91",
+    "source_revision": "c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+    "quantization": "affine8/group64 mainlanguage matrices and Engram; smallnorms andvisionBF16",
+    "verified_weight_bytes": 59883154624,
+    "verified_weight_shards": 12,
+    "engram_table_bytes": 21760487424,
+    "storage": "ExternalACSISSSD; actual source served directly; no quantization conversion"
+  },
+  "baseline_model": {
+    "repo": "unsloth/Qwen4-35B-A3B-MLX-4bit",
+    "quantization": "mixed4/5/8bit main; Engram affine8/group32",
+    "storage": "internalSSD",
+    "artifact_usable_user_accepted": true,
+    "original_strict_rating_preserved": "部分;independentHTML works butStarterentry notconnected"
+  },
+  "shared_settings": {
+    "runtime": "Splash1.7.8+DFlash2",
+    "client": "nativeClaudeCode2.1.339",
+    "reasoning_effort": "backendlow",
+    "lora": null,
+    "output_policy": "full remaining physical context; no extra output/thinking/Agentturn/deadline caps",
+    "starter": "freshisolated; originalsingleprompt; no feedback orprevioussource",
+    "native_system_prompt_sha256": "5ccddb32209501b546f3c9e17501783e56b770885cba24e72978db0239cdcebd"
+  },
+  "comparison_scope": "One artifact permodel. Native client/systemprompt/runtime/effort match; modelsource,quantization,Engram groupandstorage differ. Timing differences include externalvsinternalSSD; notpurequantizationcausality.",
+  "power_scope": "Agentphase integrated macmon dc_in_power, excluding download, hashing, modelregistration/loading, waitGPU and acceptance",
+  "metrics": {
+    "mixed_q4": {
+      "agent_wall_seconds": 26.924238681793213,
+      "api_requests": 2,
+      "output_tokens": 3377,
+      "thinking_tokens": 357,
+      "native_prefill_tok_s": 2792.0556848585716,
+      "native_decode_tok_s": 137.72254496319073,
+      "request_decode_tok_s": 136.18315379282592,
+      "agent_energy_wh": 0.45496983375687083,
+      "agent_dc_average_w": 60.83334132052227,
+      "power_coverage_ratio": 1.0,
+      "gpu_in_use_peak_gib": 25.353530883789062,
+      "backend_start_to_first_token": {
+        "observed_requests": 2,
+        "missing_requests": 0,
+        "median_seconds": 0.934733,
+        "min_seconds": 0.090374,
+        "max_seconds": 1.7790920000000001
+      },
+      "thinking_percent": 10.571513177376369
+    },
+    "full_q8": {
+      "agent_wall_seconds": 68.93208384513855,
+      "api_requests": 2,
+      "output_tokens": 4696,
+      "thinking_tokens": 148,
+      "native_prefill_tok_s": 2439.834842862612,
+      "native_decode_tok_s": 84.3645824715204,
+      "request_decode_tok_s": 83.95514513043703,
+      "agent_energy_wh": 1.1243696215391394,
+      "agent_dc_average_w": 58.72056104722517,
+      "power_coverage_ratio": 1.0,
+      "gpu_in_use_peak_gib": 38.98506164550781,
+      "backend_start_to_first_token": {
+        "observed_requests": 2,
+        "missing_requests": 0,
+        "median_seconds": 6.262077,
+        "min_seconds": 0.195303,
+        "max_seconds": 12.328851
+      },
+      "thinking_percent": 3.151618398637138
+    }
+  },
+  "changes_percent_q8_vs_q4": {
+    "agent_wall_seconds": 156.0224066493364,
+    "output_tokens": 39.05833580100682,
+    "native_decode_tok_s": -38.74308487831922,
+    "native_prefill_tok_s": -12.615108069157333,
+    "agent_energy_wh": 147.13058715448506,
+    "gpu_in_use_peak_gib": 53.76580810065668
+  },
+  "acceptance": {
+    "reviewed_at": "2026-12-12T09:51:38.984693+08:00",
+    "reviewer": "Codex main; independent second reviewer also inspected actual source screenshots and code; not blinded",
+    "artifact_runs": true,
+    "desktop_drag_zoom_passed": true,
+    "mobile_drag_passed": false,
+    "visual_realism_passed": false,
+    "default_entry_connected": false,
+    "entry_issue_accepted_by_user": true,
+    "source_modified": false,
+    "source_unchanged": true,
+    "rating": "可运行；视觉效果与手机拖动有缺陷",
+    "conclusion": "本轮Q8没有改善海洋画面，默认构图与水面真实感逊于本轮混合Q4作品。",
+    "observations": [
+      "桌面和手机默认视角偏俯视，主要是蓝绿多边形、大块白斑和黑斑。",
+      "桌面通过正常拖动降低视角后可见晚霞和地平线，但水面呈规则白黑条带、折线和块状接缝，写实效果未通过。",
+      "桌面鼠标拖动和滚轮缩放响应，海面动画运行；手机触摸只触发pointerdown、一次pointermove、随后pointercancel，完整拖动未通过。",
+      "两个视口均有WebGL bindTexture multiple targets警告；源码将PMREM生成的环境图当samplerCube使用。",
+      "favicon.ico的404单列，不属于海洋资源失败。",
+      "独立ocean.html可运行；默认Starter入口未接入。按用户最新标准，该入口问题不作为主要扣分。"
+    ],
+    "viewports": [
+      "2560x1440",
+      "390x844"
+    ],
+    "renderer": "ANGLE Metal Renderer: Apple M5 Pro",
+    "all_12_screenshots_individually_viewed": true,
+    "raw_review": "runs/qwen4-native-fullq8-low-ocean-20261212/cases/01-threejs-ocean/supervisor-acceptance/review.json",
+    "console_and_touch_review": "runs/qwen4-native-fullq8-low-ocean-20261212/cases/01-threejs-ocean/supervisor-acceptance/additional-console-angle-review-v2.json"
+  },
+  "all_request_metrics_aligned": true,
+  "source_refs": {
+    "q8": {
+      "summary": "runs/qwen4-native-fullq8-low-ocean-20261212/cases/01-threejs-ocean/summary.json",
+      "requests": "runs/qwen4-native-fullq8-low-ocean-20261212/cases/01-threejs-ocean/requests.jsonl",
+      "resources": "runs/qwen4-native-fullq8-low-ocean-20261212/cases/01-threejs-ocean/resources.jsonl",
+      "native_isolation": "runs/qwen4-native-fullq8-low-ocean-20261212/cases/01-threejs-ocean/native-isolation.json",
+      "workspace_isolation": "runs/qwen4-native-fullq8-low-ocean-20261212/cases/01-threejs-ocean/workspace-isolation.json",
+      "prompt_audit": "runs/qwen4-native-fullq8-low-ocean-20261212/cases/01-threejs-ocean/native-prompt-audit.json"
+    },
+    "q4": {
+      "summary": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/01-threejs-ocean/summary.json",
+      "requests": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/01-threejs-ocean/requests.jsonl",
+      "resources": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/01-threejs-ocean/resources.jsonl",
+      "native_isolation": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/01-threejs-ocean/native-isolation.json",
+      "workspace_isolation": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/01-threejs-ocean/workspace-isolation.json",
+      "prompt_audit": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/01-threejs-ocean/native-prompt-audit.json"
+    },
+    "independent_acceptance": "runs/qwen4-native-fullq8-low-ocean-20261212/independent-acceptance.json"
+  }
+}

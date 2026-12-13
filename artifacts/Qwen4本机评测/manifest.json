@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-08T19:55:52.349780+00:00",
+  "generated_at_utc": "2026-12-13T10:12:50.802870+00:00",
   "hardware": "Mac mini M5 Pro, 20 GPU cores, 64 GiB unified memory",
   "model_source": {
     "repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
@@ -25,13 +25,47 @@
   "unmeasured": [],
   "acceptance_correction": "Original browser phase used base Python after a venv-symlink resolution mistake. Independent post-render acceptance supersedes missing-screenshot regex scores; original generation and power evidence remain unchanged.",
   "raw_evidence": "Local runs only; not distributed by this artifact manifest",
-  "builder_sha256": "7c65e23b4ea5483484b46ed09fe15387a35c9d9e65efa5c546423a967491a02f",
+  "builder_sha256": "31eb574b0c870dd871fca7c54c20b39e3fccf4a6d4a5c12e071661206b0078f5",
   "charts": [
     "长上下文速度与首字延迟.png",
     "功耗与统一内存.png",
     "32K投机采样比较.png",
     "七题真实交付耗时与功耗.png"
   ],
+  "incremental_evidence": {
+    "second_stage": "数据与复现/第二阶段补测.json",
+    "real_request_observation": "数据与复现/真实请求缓存观测.json",
+    "new_requests_for_cache_observation": 0,
+    "scope": "Original128K rerun and synthetic cache/multi-needle cancelled; no1Mhot or recall accuracy claimed",
+    "low_ocean_train_20261212": {
+      "source": "海洋火车Low补测/对照汇总.json",
+      "run_id": "qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated",
+      "separate_quantization": true,
+      "no_overwrite_of_seven_task_baseline": true
+    },
+    "full_q8_low_ocean_20261212": {
+      "run_id": "qwen4-native-fullq8-low-ocean-20261212",
+      "report": "海洋Q8对照/对照报告.md",
+      "visual_comparison": "海洋Q8对照/对照页面.html",
+      "summary": "海洋Q8对照/对照汇总.json",
+      "status": "completed_and_independently_reviewed",
+      "formal_requests": 2,
+      "quality": "可运行；视觉效果与手机拖动存在缺陷，未改善Q4海洋",
+      "strict_baseline_scores_unchanged": true
+    }
+  },
+  "supplement_20261213": {
+    "quantization_and_draft_cases": 10,
+    "additional_game": 1,
+    "game_followup": 1,
+    "aime_papers": 4,
+    "putnam_papers": 4
+  },
+  "office_dec13": {
+    "formal": 4,
+    "extra_interface_check": 1,
+    "scoring": "manual"
+  },
   "files": [
     {
       "path": "Round2对照/05-mechanical-life-museum/交互/hall-b-interact.png",
@@ -759,14 +793,29 @@
       "sha256": "9f66a80a772f4d1a00180cb6d288e720a55f64fdc0aa91665f7b3f86a30ed6a2"
     },
     {
+      "path": "数据与复现/Putnam逐题复核.md",
+      "bytes": 17824,
+      "sha256": "1e5eb329832f3d567f77c4bf10c928ff820197497ee3db260e0d52686a416104"
+    },
+    {
       "path": "数据与复现/sources.json",
       "bytes": 3832,
       "sha256": "7bbf89721e023493d9c105b55d82a7a5ce700225656bc491b0cb2656f64178eb"
     },
     {
+      "path": "数据与复现/体验室清单.json",
+      "bytes": 12359,
+      "sha256": "bc2164dfd11665370c5c99793fda7f389de19a97e23501284621e04b7179720e"
+    },
+    {
       "path": "数据与复现/前端源码导出清单.json",
       "bytes": 29331,
       "sha256": "c6560d1337a123e7df0b57fc8723ac7de451c5c757052bfccebc09e35acacb1a"
+    },
+    {
+      "path": "数据与复现/办公四题复核.json",
+      "bytes": 8917,
+      "sha256": "0782cfab958d8963fa2a02fd5497b64b8d9ef82c34c4aee06d1d6e0bc65168d1"
     },
     {
       "path": "数据与复现/原生前端性能汇总.json",
@@ -785,8 +834,8 @@
     },
     {
       "path": "数据与复现/复现说明.md",
-      "bytes": 15833,
-      "sha256": "20677a0ece2e7eeb2d8730a3dcf6b7e96ef511bb1131110ca3680989326f27df"
+      "bytes": 16601,
+      "sha256": "5e3f425667b0c1abb9adae3e622f85db866340624ce562d2bdd27e5b1fd8879c"
     },
     {
       "path": "数据与复现/导出真实请求缓存.py",
@@ -824,6 +873,16 @@
       "sha256": "e8768f851d6f7f1ff53a362771721126e80116abe38c430cfdb4ca1af8e90839"
     },
     {
+      "path": "数据与复现/量化与游戏逐请求.csv",
+      "bytes": 357334,
+      "sha256": "d5e7b052a2b9035176fb6ca792e61539abceae24ef68b5ccfdecec0531f04712"
+    },
+    {
+      "path": "数据与复现/量化草稿与整卷复核.json",
+      "bytes": 19097,
+      "sha256": "516aab3c3ce54710e815638d73a3b115e6e7f824779d2b61feca50662ae841bf"
+    },
+    {
       "path": "数据与复现/长上下文384K至1M补测.json",
       "bytes": 11830,
       "sha256": "d325016ea41924e8c5b92b65c4b19522864d13ee87bf36e2a4ef387e8654cbf7"
@@ -839,16 +898,184 @@
       "sha256": "43d416b8309d7dab7e32b2877a9c49b507125c2293eb3100a631cf3636107324"
     },
     {
+      "path": "海洋Q8对照/manifest.json",
+      "bytes": 2570,
+      "sha256": "d7b9af093080d25be97657c4c1dddea1081de0db745b7205d6c7586243a107b7"
+    },
+    {
+      "path": "海洋Q8对照/原生前端性能汇总.json",
+      "bytes": 5522,
+      "sha256": "2407e5a0d9ca3458e7600bd076a879e037e13c0b198ab198ac3d91ba83b66545"
+    },
+    {
+      "path": "海洋Q8对照/原生前端逐请求数据.csv",
+      "bytes": 5402,
+      "sha256": "134bad390190d8a690e948fbdc1fd510fdde1368d890aec05bd6814ab81c0e9c"
+    },
+    {
+      "path": "海洋Q8对照/对照报告.md",
+      "bytes": 2800,
+      "sha256": "3e959c6e9e256bfbb028aec050c711c4ce21c8a8c013eadf5d0c0f2687739b62"
+    },
+    {
+      "path": "海洋Q8对照/对照汇总.json",
+      "bytes": 7452,
+      "sha256": "4e733b59d5b80120cb8c74f02f9a8d1bfaa30bd7ce52875932fab02e8b436022"
+    },
+    {
+      "path": "海洋Q8对照/对照页面.html",
+      "bytes": 3191,
+      "sha256": "9f04f43e7e38e1ac2543298070ce08f15ce7ab9e2f941a9e6445fa85dd48bf00"
+    },
+    {
+      "path": "海洋Q8对照/成品/Q8海洋/index.html",
+      "bytes": 335,
+      "sha256": "72a62c569b51b3a93b74b02c36801e7779c5cbc04b607ca87cebdf98c7fbee7e"
+    },
+    {
+      "path": "海洋Q8对照/成品/Q8海洋/ocean.html",
+      "bytes": 11066,
+      "sha256": "7bdc5169f562d57b10cf1a8e23ce9a7fb092dfc53d115271a2a2732ab21d47a3"
+    },
+    {
+      "path": "海洋Q8对照/成品/Q8海洋/package-lock.json",
+      "bytes": 25003,
+      "sha256": "e5e5aa7698e9c588ad4ada665342f3e58e4a1373d4dfca04ff0947616812d509"
+    },
+    {
+      "path": "海洋Q8对照/成品/Q8海洋/package.json",
+      "bytes": 325,
+      "sha256": "83726e30ded91b643b40a4679231f071f640cdf9a079f985d4dbfce874d27d44"
+    },
+    {
+      "path": "海洋Q8对照/成品/Q8海洋/src/main.js",
+      "bytes": 113,
+      "sha256": "b7f3ab1edb3c6582ca904d64ed9adb9fa6a53a2e5e5bf5b4acb7f1fcd2891dbb"
+    },
+    {
+      "path": "海洋Q8对照/成品/Q8海洋/src/style.css",
+      "bytes": 167,
+      "sha256": "e6391525224a0cceda42a61aa042ff024cba0cab311f7979b722069fab68e7b9"
+    },
+    {
+      "path": "海洋Q8对照/截图/desktop-initial.png",
+      "bytes": 960249,
+      "sha256": "36865038e5d87b71785c8c628418a94d9fbd159061810d9db56b679d814f3c6f"
+    },
+    {
+      "path": "海洋Q8对照/截图/desktop-low-angle-v2.png",
+      "bytes": 1087236,
+      "sha256": "d9007d1dd8258613b00afd9080634736b5a5d293cfc66e9d587e3d81acdb86a0"
+    },
+    {
+      "path": "海洋Q8对照/截图/mobile-initial.png",
+      "bytes": 115706,
+      "sha256": "83ad4dd0feb23f5e3ef3870c56eba89d8b910e3528a746bc3b9bb5b9f5071637"
+    },
+    {
+      "path": "海洋Q8对照/截图/mobile-low-angle-v2.png",
+      "bytes": 51573,
+      "sha256": "f8e34d63fec2c931f646784e87c0c136be8c8f1c5e20735ff13a2560439edb05"
+    },
+    {
+      "path": "海洋火车Low补测/manifest.json",
+      "bytes": 3225,
+      "sha256": "44684c3a0c68929806b3bad54ca24468748d15c29970f6f11933a90f3421f868"
+    },
+    {
+      "path": "海洋火车Low补测/原生前端性能汇总.json",
+      "bytes": 9226,
+      "sha256": "66cf452dcd2218b2f1b3edcb0e40aa62266da6eb772e931cfb5b62eeb5c1a6f7"
+    },
+    {
+      "path": "海洋火车Low补测/原生前端逐请求数据.csv",
+      "bytes": 33597,
+      "sha256": "08f428fac17474f1d1bc5d0c32d4df396f4112d6ddb1808400ca8fd0118bbb1c"
+    },
+    {
+      "path": "海洋火车Low补测/对照报告.md",
+      "bytes": 3991,
+      "sha256": "4fec06a60d74785d5cfe339a819ae6e429f4c26b276b7a5c1bd7466710ba42ed"
+    },
+    {
+      "path": "海洋火车Low补测/对照汇总.json",
+      "bytes": 9212,
+      "sha256": "4692cd9ae7061d5e6de4edce3af068d16584de22af4e0f3221643ab3f26a0ab7"
+    },
+    {
+      "path": "海洋火车Low补测/成品/海洋/ocean.html",
+      "bytes": 7294,
+      "sha256": "2a393635da22f43de33566241c8f0548a82e12606c716ee68300f440dae7523b"
+    },
+    {
+      "path": "海洋火车Low补测/成品/火车/index.html",
+      "bytes": 739,
+      "sha256": "4c0bfdc69b2cd03c68b274ce3a2bb30bdf2262851319086b1c5b5c03cc233b1d"
+    },
+    {
+      "path": "海洋火车Low补测/成品/火车/package-lock.json",
+      "bytes": 25698,
+      "sha256": "e3e4318bf1e774329386483c14719735c6b11a106dab592db77834560f8f2456"
+    },
+    {
+      "path": "海洋火车Low补测/成品/火车/package.json",
+      "bytes": 269,
+      "sha256": "d215e4c96e49a22edcdc78f6197ce890d4baebc05da65eb63e8d5b7f9ece5f20"
+    },
+    {
+      "path": "海洋火车Low补测/成品/火车/src/main.js",
+      "bytes": 25468,
+      "sha256": "90083f4552e92bb118719f0b1cfbc893693453e8af14581c87131030ef097cb1"
+    },
+    {
+      "path": "海洋火车Low补测/成品/火车/src/style.css",
+      "bytes": 2250,
+      "sha256": "66b34c00d35d556d6e50c15ced29d843759ca9eb07a4aff792411f8130f2c70b"
+    },
+    {
+      "path": "海洋火车Low补测/截图/01-threejs-ocean/desktop-initial.png",
+      "bytes": 2243392,
+      "sha256": "96e69042c7b03ceea266265735c46c0fcd56af271efd9e8e2b61a1474489704f"
+    },
+    {
+      "path": "海洋火车Low补测/截图/01-threejs-ocean/mobile-initial.png",
+      "bytes": 243012,
+      "sha256": "f678ad76535593cd5509c0f668b2dfa5ed1cec4c3f152d79be629786f958d8eb"
+    },
+    {
+      "path": "海洋火车Low补测/截图/01-threejs-ocean/ocean-all.jpg",
+      "bytes": 455637,
+      "sha256": "126c2266f97bd0f90c77c6aff758c9fed3152142688dd710767e3dd1f93d85bd"
+    },
+    {
+      "path": "海洋火车Low补测/截图/04-one-take-worlds/train-desktop-transitions.jpg",
+      "bytes": 272743,
+      "sha256": "b0ad5b71c014bf43df472e4985519a5ae9ada1a02e92cb9d14909bb3a2c63121"
+    },
+    {
+      "path": "海洋火车Low补测/截图/04-one-take-worlds/train-desktop-worlds.jpg",
+      "bytes": 203590,
+      "sha256": "d9ad7ca17ff09a9dd6f98652ea2b84ee28fb13fe0c3d376d5be05c941bc82bb3"
+    },
+    {
+      "path": "海洋火车Low补测/截图/04-one-take-worlds/train-extra-frames.jpg",
+      "bytes": 120406,
+      "sha256": "2e65916676ecc47c6f465cd67fea663f7a395aa72a0ad5de129c9aea63f24de7"
+    },
+    {
+      "path": "海洋火车Low补测/截图/04-one-take-worlds/train-mobile-transitions.jpg",
+      "bytes": 160143,
+      "sha256": "552c318af14d2523a0d502afb2ab3f11425c1930832b359fb0722db743a626de"
+    },
+    {
+      "path": "海洋火车Low补测/截图/04-one-take-worlds/train-mobile-worlds.jpg",
+      "bytes": 208383,
+      "sha256": "48f70a92a918d4a97cdb3b38c015b7b9a0e83d43650b94a7ce6e706c1ec72323"
+    },
+    {
       "path": "评测报告.html",
-      "bytes": 62011,
-      "sha256": "a0ccc4c6a58378f313c9576874cdfd2257d43fdc6118c9ad456ea2034309e904"
+      "bytes": 78026,
+      "sha256": "15dd9aee32f4c11d1d45c9b1f45917d32f99deaa976d6574d8efc2a4fd8b0c68"
     }
-  ],
-  "curated_at_utc": "2026-12-11T13:29:01.787765+00:00",
-  "incremental_evidence": {
-    "second_stage": "数据与复现/第二阶段补测.json",
-    "real_request_observation": "数据与复现/真实请求缓存观测.json",
-    "new_requests_for_cache_observation": 0,
-    "scope": "Original128K rerun and synthetic cache/multi-needle cancelled; no1Mhot or recall accuracy claimed"
-  }
+  ]
 }

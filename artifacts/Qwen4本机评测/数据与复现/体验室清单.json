@@ -1,0 +1,264 @@
+{
+  "01": {
+    "path": "demos/01.html",
+    "run_id": "qwen4-native-clean-frontends-20261209",
+    "project": "01-threejs-ocean",
+    "original_rating": "",
+    "size": 603908,
+    "sha256": "a2d4d48f493f80dfc45a5a0c694d26b39d043cc51600207c645631c974a3533c",
+    "sources": {
+      "index.html": "e19da8535ba0397234d4dc175f7c10eee108d190861222b635fb3399d5a2eefd",
+      "assets/index-De_cuaL9.js": "54321ac3af86cf729deac4bb781c37da3aea7118721039a70c7357f3c655801e",
+      "assets/index-C95YpSP4.css": "c63b05df8806b90954b7c60e09b12e491a53e740eb48f7f9cd9e907de52825c2"
+    },
+    "offline_change": "Inline original module and CSS."
+  },
+  "02": {
+    "path": "demos/02.html",
+    "run_id": "qwen4-native-clean-frontends-20261209",
+    "project": "02-product-landing",
+    "original_rating": "",
+    "size": 50756,
+    "sha256": "24f39fa32b72045639e3f5ac510f80fa2155af65606bbf50874a3e4eb07ff551",
+    "sources": {
+      "index.html": "397cf9683497b4a85a6f7ab71cb1f37ed8e06986028de0d2c31f16bc690e4505",
+      "assets/index-Vx1y4_kG.js": "4c886e308221844faf47419918933e26cd6f57d1d96f407ecdad8bfa2f5d3dcc",
+      "assets/index-J-ApsyG_.css": "9c41ab0d40d0a12f24b0b75073b9e38a22ff030b511b3791921bf67860dc5f09"
+    },
+    "offline_change": "Inline original module and CSS."
+  },
+  "04": {
+    "path": "demos/04.html",
+    "run_id": "qwen4-native-clean-frontends-20261209",
+    "project": "04-one-take-worlds",
+    "original_rating": "",
+    "size": 789879,
+    "sha256": "909ed6aa98a428429ac10553d7a90ce39cecf9c1fdf59d4f14bcc638fe2299b2",
+    "sources": {
+      "index.html": "bf3f153f6fc4b631a50eecad76422a2bd41c2371289a42977acb2b8d7e10f36e",
+      "assets/index-BoR8TMSn.css": "28f510310aee33cda79a2c7d85e97281bc2f1510a83bcf2641b5908fe602ef5d",
+      "assets/index-1mRL0cJL.js": "9a7cc78dffd6e9269c6bc3efdb008cc5f385586a287db5b55f8b998602809ddd"
+    },
+    "offline_change": "Inline original module and CSS."
+  },
+  "05": {
+    "path": "demos/05.html",
+    "run_id": "qwen4-native-clean-frontends-20261209",
+    "project": "05-mechanical-life-museum",
+    "original_rating": "",
+    "size": 598561,
+    "sha256": "c4cc8ed6866c274f8603d2eeb44bfa886e223ddb0ef80bb4bbfc5f11c19a9d3d",
+    "sources": {
+      "index.html": "fa8275df6126a47bc124f68a81f0bf3e04474f01d85fa3f8adec47dfdf3378e8",
+      "assets/index-CMXzczFp.css": "35d92e5edf2df009778b9de2140e3df60b9bbe729bc3ffa75a96489fadec123c",
+      "assets/index-fJ1t8WI0.js": "618ac84741cbedcaebae462c947f537861a8e4c511d13064da846ec06184648e"
+    },
+    "offline_change": "Inline original module and CSS."
+  },
+  "06": {
+    "path": "demos/06.html",
+    "run_id": "qwen4-native-clean-frontends-20261209",
+    "project": "06-digital-life-lab",
+    "original_rating": "",
+    "size": 23947,
+    "sha256": "112ca504b22c7b074ffdaa8e30c49c83e8cc43251394b26bdd67fd3eee45372e",
+    "sources": {
+      "index.html": "fed9636518c15bda2755e411833730ec4965d5f20c353eb647e92804afd98700",
+      "assets/index-2EgYGpfe.css": "1e666ac662e3297d17595e083e4f5c7fb3d5deeda7213efc45103248d1ce39ff",
+      "assets/index-4m141a8V.js": "0f4aec574dc3731886aec6347115b586362fe00c774af0464ac82a131e26c5b5"
+    },
+    "offline_change": "Inline original module and CSS."
+  },
+  "07": {
+    "path": "demos/07.html",
+    "run_id": "qwen4-native-clean-frontends-20261209",
+    "project": "07-droplet-city",
+    "original_rating": "",
+    "size": 603613,
+    "sha256": "5ae8231c34ec72e05fd892b64f00eb40359b0aed2d27f1eb0f31211063034f86",
+    "sources": {
+      "index.html": "e547e4057c59cbd4b0b3ef55547a56942229c53a530e1a780a283994582d0276",
+      "assets/index-CUlV7DDE.css": "b3cb15053af4611a917c5d46d865e87b61f54159d7d254f6bf92ad7baa2a9033",
+      "assets/index-icxKe0_0.js": "fd10a259527536d63d140456ac4fcbbbfe2f669577c40900e0d2bd54224a807e"
+    },
+    "offline_change": "Inline original module and CSS."
+  },
+  "08": {
+    "path": "demos/08.html",
+    "run_id": "qwen4-native-clean-frontends-20261209",
+    "project": "08-dreaming-planet",
+    "original_rating": "",
+    "size": 558329,
+    "sha256": "f3a1ec3b3a149603c62dd6a639e85c5b797d8b96f3203f30cb6cda3956065fc5",
+    "sources": {
+      "index.html": "6b1bad212ab44aad9faf5efef27bcb02ca634e30e665c0995b66f1e82fe8f6b6",
+      "assets/index-DI9MIRbY.css": "ce78790f1c25f3a4ffedd67d5d0d65766cddb64f16dcea61d3876a9cff6979b0",
+      "assets/index-DgiAtRa4.js": "430ef78ee3fb93c6d6366738960cd0a96f213a5657c0ca8598344416c8ad8de1"
+    },
+    "offline_change": "Inline original module and CSS."
+  },
+  "05r2": {
+    "path": "demos/05r2.html",
+    "run_id": "qwen4-native-round2-20261209",
+    "project": "05-mechanical-life-museum",
+    "original_rating": "",
+    "size": 613300,
+    "sha256": "421ece886386d98fcd7a0bc7f5d426c160f540991ce099986cdd59463e65ae8d",
+    "sources": {
+      "index.html": "f75d6c3e2ab9ea1f23e4d48e9ef9e7fb1e021885eca1ce409c67644703d37a03",
+      "assets/index-CEoAkr_4.js": "43dfe3f12a35db599d77ec598fc5fec73caefb80efe98ed59a624c9c123bad52",
+      "assets/index-BhYe654u.css": "adec00f5eef416e662f81969a16ed8831aeb0f7064c50833d05b142be63ecee1"
+    },
+    "offline_change": "Inline original module and CSS."
+  },
+  "08r2": {
+    "path": "demos/08r2.html",
+    "run_id": "qwen4-native-round2-20261209",
+    "project": "08-dreaming-planet",
+    "original_rating": "",
+    "size": 584289,
+    "sha256": "2ac19f6ae375488f78c8ed9e9bf807f6203a8fb8119bebb99b601730979063df",
+    "sources": {
+      "index.html": "3ef564788245e119a7d4f286c43f61e0087f03dc1d172a8ff1fe1aff142ac089",
+      "assets/index-Dcn5B9TH.js": "5c3ad07d78c1427a89fbe17273336e8c03680a3978bbd3511cd8fbe97cbde6ec",
+      "assets/index-Dy5iKmPd.css": "d0ef6d14648bb4276451694b325ae1af7663341fe53359e9f1f13827023f20f9"
+    },
+    "offline_change": "Inline original module and CSS."
+  },
+  "01-unsloth": {
+    "path": "demos/01-unsloth.html",
+    "run_id": "qwen4-q4-draft-speed-20261212-formal-all-v5-targets-unsloth-radix-native",
+    "project": "01-threejs-ocean",
+    "original_rating": "完整（原型）",
+    "size": 577686,
+    "sha256": "2420860bed32c79e485173cd2cb55728c0a74bb4f403fb4394802f7d5ed201ea",
+    "sources": {
+      "index.html": "749ad3da5b28adcc6baff5b93c81f0b6a5b68a682d3c13506ef50c7d9d9cf191",
+      "assets/index-DO2XBiev.js": "c21addfa7c730b3d709dc1c12ab875f570c0cfd706995c3716d006dd6d281824",
+      "assets/index-GBg5rjKO.css": "45fc1dd238714fdaeba719d0433d8b96e6a52603922ab331960eb60252d07248"
+    },
+    "offline_change": "Inline original module and CSS."
+  },
+  "04-unsloth": {
+    "path": "demos/04-unsloth.html",
+    "run_id": "qwen4-q4-draft-speed-20261212-formal-all-v5-targets-unsloth-radix-native",
+    "project": "04-one-take-worlds",
+    "original_rating": "完整（原型）",
+    "size": 807558,
+    "sha256": "9f799e43a94fb33932eb7c708015db02896185d13e7809baa255c08c66eb711a",
+    "sources": {
+      "index.html": "f9c0e8bc65340b663d8133975a026515b27aff93e05f55ffb9277c05d37b37be",
+      "assets/index-DgY39U49.js": "65aa7676c62102ae1b2122e7d8f6f2e9444659201a9ae3b3aed8c3e501519c0d",
+      "assets/index-CRj2FmQk.css": "961627974600b6f889d6dc634b2c7d5191bf079b3082bf00cb3679b0b1a4cbdf"
+    },
+    "offline_change": "Inline original module and CSS."
+  },
+  "04-oq4e": {
+    "path": "demos/04-oq4e.html",
+    "run_id": "qwen4-q4-draft-speed-20261212-formal-all-v5-targets-oq4e-radix-native",
+    "project": "04-one-take-worlds",
+    "original_rating": "完整（原型）",
+    "size": 608525,
+    "sha256": "b2c5c1771d0880ee9a62c4782bb6bf28ba00a5ece5d48186419d28cf691cf493",
+    "sources": {
+      "index.html": "2c5ec98d2d761c22e8a3ffb2e19c353f56d8c52dd6301c18fde77155c65c3f5c",
+      "assets/index-Dp_oCe8b.js": "dcc6f59e3e9a63228754e46017f170628971c5e3fa3c724559c87a538a392656",
+      "assets/index-BTLnlujv.css": "1c6c824634cbbf4416c6bb1ffe45041bf2bdc4982747b472e630d36d21c6c45e"
+    },
+    "offline_change": "Inline original module and CSS."
+  },
+  "01-oq4e": {
+    "path": "demos/01-oq4e.html",
+    "run_id": "qwen4-q4-draft-speed-20261212-finish-v6-targets-oq4e-radix-native",
+    "project": "01-threejs-ocean",
+    "original_rating": "完整（原型）",
+    "size": 566185,
+    "sha256": "1552a724ea9dc32e42fa7bdc8b306aaf8bca55501c82838105c92df041d53441",
+    "sources": {
+      "index.html": "a72cf2c6f7735991bbeeba36b6c860148afcf3cc016e5ee3bc6e9c759ee8f083",
+      "assets/index-Djkj-F2d.css": "52030f13ef83a458e04762f95939020f3c7227f2b3bdb7653aa8e2f9f07d2d03",
+      "assets/index-AgJQtFc4.js": "7e7b8a4fd7aea1ad52fcda62d5c568407779837186a99f07d3e22d193109de3e"
+    },
+    "offline_change": "Inline original module and CSS."
+  },
+  "01-done": {
+    "path": "demos/01-done.html",
+    "run_id": "qwen4-q4-draft-speed-20261212-finish-v6-targets-done-radix-native",
+    "project": "01-threejs-ocean",
+    "original_rating": "部分",
+    "size": 613683,
+    "sha256": "3a7d4b58523e8c3405a90b4ab69df26b904389822630cda72c20750335059d71",
+    "sources": {
+      "index.html": "f0f8b44f1aaff17cbe68e582a6168acd2719db75136402134c7cb0fcc92951fe",
+      "assets/index-CFg0sJV8.css": "867ac8c229c49d19d068748c7ea57b5a6c7dbca0ac00c0b9f8a1160c94528635",
+      "assets/index-BOMMRcoG.js": "ba5f99826cdb237b488a47693c8a252cdd590dd5af94dabd35681a2dea80fc39"
+    },
+    "offline_change": "Inline original module and CSS."
+  },
+  "04-done": {
+    "path": "demos/04-done.html",
+    "run_id": "qwen4-q4-draft-speed-20261212-finish-v6-targets-done-radix-native",
+    "project": "04-one-take-worlds",
+    "original_rating": "完整（原型）",
+    "size": 598936,
+    "sha256": "61cc82a1ed534db56723ada67ea527adbabf6f9e46129268ed0563bb4820dceb",
+    "sources": {
+      "index.html": "2b73d2073eeb68409f679e7908d5ec8e6c29cc786a1e534825265011fc0ca647",
+      "assets/index-Cp4YBBC8.css": "9d862b515e2ae1ad784a619682a96a8867a7e717afdb6440acfc1efb25a0d86e",
+      "assets/index-BdEjx4iK.js": "875821b23923d5b23118a79371dead0d3ff47df7c82de0e9ee34dbc674fd8f4b"
+    },
+    "offline_change": "Inline original module and CSS."
+  },
+  "01-standard": {
+    "path": "demos/01-standard.html",
+    "run_id": "qwen4-q4-draft-speed-20261212-formal-all-v5-targets-standard-radix-native",
+    "project": "01-threejs-ocean",
+    "original_rating": "部分",
+    "size": 614037,
+    "sha256": "fc5a905b807012db8def42e750790359136e63da4a7c2ec9cf60dd71276c0927",
+    "sources": {
+      "index.html": "1f09ec4ed581a64fb4439f9e85e60dde7347fb53deaa15814cc0ca20804c09e4",
+      "assets/index-EhExsTgi.css": "7e2846c55401ca459e57c17516f0e11e25cc05aa75ac48fb2c42a4bb050fe8f6",
+      "assets/index-D1chnj16.js": "73c2a1e98ed46be8ed8bb02394d5b43f85c4e56f2360a64fe76f8a46b9cacaca"
+    },
+    "offline_change": "Inline original module and CSS."
+  },
+  "04-standard": {
+    "path": "demos/04-standard.html",
+    "run_id": "qwen4-q4-draft-speed-20261212-formal-all-v5-targets-standard-radix-native",
+    "project": "04-one-take-worlds",
+    "original_rating": "无法运行",
+    "size": 617227,
+    "sha256": "a251e9d4df1763162ba3b1996e226f6276483752eaa6d7b6d079e928c866b45d",
+    "sources": {
+      "index.html": "cca76fb8525663f890d0197230a32e5a55b1cc5dc9ffa5e260f23e2929d9558b",
+      "assets/index-D1U5ospC.css": "c2d7637732fc4b7c963861ababe257b1db86488a685c0addcb954059bb1d9348",
+      "assets/index-CmT8WWrP.js": "45f8f8ba7a3b780177101d223d0ec9f674bd4db917ab9939de5b55e39bcf870e"
+    },
+    "offline_change": "Inline original module and CSS. Offline fallback font, omitted external font connection and @import."
+  },
+  "01-inco": {
+    "path": "demos/01-inco.html",
+    "run_id": "qwen4-q4-draft-speed-20261212-fresh-draft-pair-draft-unsloth-inco-native",
+    "project": "01-threejs-ocean",
+    "sha256": "93692cf4ca2efb5652d5ed96383a01205f71f837135f7dacba6526ad6a7a4696"
+  },
+  "04-inco": {
+    "path": "demos/04-inco.html",
+    "run_id": "qwen4-q4-draft-speed-20261212-fresh-draft-pair-draft-unsloth-inco-native",
+    "project": "04-one-take-worlds",
+    "sha256": "9002c971ce759ae3fd4ad17d9c7b42921dde8692cc7d74bdddf2c242efe112ba"
+  },
+  "09": {
+    "path": "demos/09.html",
+    "run_id": "qwen4-q4-draft-speed-20261212-backrooms-20261213-native",
+    "project": "09-backrooms",
+    "sha256": "8312490a584848e7387c1d989ccffb4e2799b2e3df94d44afa7163b426f5ee73"
+  },
+  "09r2": {
+    "path": "demos/09r2.html",
+    "run_id": "qwen4-q4-draft-speed-20261212-backrooms-r2b-20261213-native",
+    "project": "09-backrooms",
+    "sha256": "a681c32650b27836c233afa6b5c30f949b29484cd1e815ed39fe03747310ca45"
+  }
+}

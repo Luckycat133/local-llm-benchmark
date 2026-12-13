@@ -1,0 +1,96 @@
+{
+  "created_at": "2026-12-12T01:18:10.304327+08:00",
+  "run_id": "qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated",
+  "files": [
+    {
+      "path": "原生前端性能汇总.json",
+      "bytes": 9226,
+      "sha256": "66cf452dcd2218b2f1b3edcb0e40aa62266da6eb772e931cfb5b62eeb5c1a6f7"
+    },
+    {
+      "path": "原生前端逐请求数据.csv",
+      "bytes": 33597,
+      "sha256": "08f428fac17474f1d1bc5d0c32d4df396f4112d6ddb1808400ca8fd0118bbb1c"
+    },
+    {
+      "path": "对照报告.md",
+      "bytes": 3991,
+      "sha256": "4fec06a60d74785d5cfe339a819ae6e429f4c26b276b7a5c1bd7466710ba42ed"
+    },
+    {
+      "path": "对照汇总.json",
+      "bytes": 9212,
+      "sha256": "4692cd9ae7061d5e6de4edce3af068d16584de22af4e0f3221643ab3f26a0ab7"
+    },
+    {
+      "path": "成品/海洋/ocean.html",
+      "bytes": 7294,
+      "sha256": "2a393635da22f43de33566241c8f0548a82e12606c716ee68300f440dae7523b"
+    },
+    {
+      "path": "成品/火车/index.html",
+      "bytes": 739,
+      "sha256": "4c0bfdc69b2cd03c68b274ce3a2bb30bdf2262851319086b1c5b5c03cc233b1d"
+    },
+    {
+      "path": "成品/火车/package-lock.json",
+      "bytes": 25698,
+      "sha256": "e3e4318bf1e774329386483c14719735c6b11a106dab592db77834560f8f2456"
+    },
+    {
+      "path": "成品/火车/package.json",
+      "bytes": 269,
+      "sha256": "d215e4c96e49a22edcdc78f6197ce890d4baebc05da65eb63e8d5b7f9ece5f20"
+    },
+    {
+      "path": "成品/火车/src/main.js",
+      "bytes": 25468,
+      "sha256": "90083f4552e92bb118719f0b1cfbc893693453e8af14581c87131030ef097cb1"
+    },
+    {
+      "path": "成品/火车/src/style.css",
+      "bytes": 2250,
+      "sha256": "66b34c00d35d556d6e50c15ced29d843759ca9eb07a4aff792411f8130f2c70b"
+    },
+    {
+      "path": "截图/01-threejs-ocean/desktop-initial.png",
+      "bytes": 2243392,
+      "sha256": "96e69042c7b03ceea266265735c46c0fcd56af271efd9e8e2b61a1474489704f"
+    },
+    {
+      "path": "截图/01-threejs-ocean/mobile-initial.png",
+      "bytes": 243012,
+      "sha256": "f678ad76535593cd5509c0f668b2dfa5ed1cec4c3f152d79be629786f958d8eb"
+    },
+    {
+      "path": "截图/01-threejs-ocean/ocean-all.jpg",
+      "bytes": 455637,
+      "sha256": "126c2266f97bd0f90c77c6aff758c9fed3152142688dd710767e3dd1f93d85bd"
+    },
+    {
+      "path": "截图/04-one-take-worlds/train-desktop-transitions.jpg",
+      "bytes": 272743,
+      "sha256": "b0ad5b71c014bf43df472e4985519a5ae9ada1a02e92cb9d14909bb3a2c63121"
+    },
+    {
+      "path": "截图/04-one-take-worlds/train-desktop-worlds.jpg",
+      "bytes": 203590,
+      "sha256": "d9ad7ca17ff09a9dd6f98652ea2b84ee28fb13fe0c3d376d5be05c941bc82bb3"
+    },
+    {
+      "path": "截图/04-one-take-worlds/train-extra-frames.jpg",
+      "bytes": 120406,
+      "sha256": "2e65916676ecc47c6f465cd67fea663f7a395aa72a0ad5de129c9aea63f24de7"
+    },
+    {
+      "path": "截图/04-one-take-worlds/train-mobile-transitions.jpg",
+      "bytes": 160143,
+      "sha256": "552c318af14d2523a0d502afb2ab3f11425c1930832b359fb0722db743a626de"
+    },
+    {
+      "path": "截图/04-one-take-worlds/train-mobile-worlds.jpg",
+      "bytes": 208383,
+      "sha256": "48f70a92a918d4a97cdb3b38c015b7b9a0e83d43650b94a7ce6e706c1ec72323"
+    }
+  ]
+}

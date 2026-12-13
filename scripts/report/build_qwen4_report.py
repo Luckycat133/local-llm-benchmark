@@ -342,7 +342,369 @@ def research_html(research):
     return "".join(parts)
 
 
-def build_html(root, contexts, speculative, native, cap, natural, greedy, sources, profile, research):
+def followup_html(root):
+    """Rebuild from published, manually reviewed rows. Never replay private runs."""
+    data = root / "数据与复现"
+    requests = csv_rows(data / "量化与游戏逐请求.csv")
+    if (len(requests),sum(x["confirmed"]=="1" for x in requests),sum(x["post_result_notification"]=="1" for x in requests)) != (1758,1725,75):
+        raise ValueError("Check per-request evidence and published totals")
+    phase = read_json(data / "第二阶段补测.json")
+    cache = read_json(data / "真实请求缓存观测.json")
+    tail = read_json(data / "长上下文384K至1M补测.json")["cases"]
+    if (
+        len(tail) != 4
+        or not all(
+            x["valid"]
+            and x["output_integrity"]
+            and x["task_valid"]
+            and not x["cached_tokens"]
+            for x in tail
+        )
+        or tail[-1]["prompt_tokens"] != 1046527
+        or cache["new_requests_sent"] != 0
+    ):
+        raise ValueError("Cold tail or historical cache cohort changed")
+    last = tail[-1]
+    note = f"1M 冷启动单次实测，输入 {last['prompt_tokens']:,} tokens，首字 {last['ttft_seconds']:.1f} 秒，生成 {last['decode_tok_s']:.1f} tok/s。缓存观测来自另一批历史请求。"
+    parts = [
+        '<section id="phase2-increment"><h2>长窗口补测与真实请求缓存</h2><p>384K 至 1M 各一次，Splash 内存预算 36G。下表均为冷启动，与前面的三重复曲线分列。</p>',
+        table(
+            ["输入 tokens", "预填充 tok/s", "首字 s", "生成 tok/s"],
+            [
+                [
+                    f"{x['prompt_tokens']:,}",
+                    fmt(x["prefill_tok_s"]),
+                    fmt(x["ttft_seconds"]),
+                    fmt(x["decode_tok_s"]),
+                ]
+                for x in tail
+            ],
+        ),
+    ]
+    obs = cache["primary_cohort"]["cache_reused"]
+    parts.append(
+        f"""<p>另有 {obs["requests"]} 条历史 Agent 缓存复用请求，命中率中位数 {obs["median_cache_hit_fraction"]:.1%}，按输入加权 {obs["token_weighted_cache_hit_fraction"]:.1%}。{obs["ttft_samples"]} 条有首个可见流式输出，TTFT 中位 {obs["ttft_median_seconds"]:.2f} 秒，P90 {obs["ttft_p90_seconds"]:.2f} 秒。最长输入 {obs["prompt_tokens_max"]:,} tokens。包含思考及工具调用，不能据此计算 1M 热缓存加速或多针召回。</p>"""
+    )
+    specs = []
+    if [x["context_tokens"] for x in phase["speculative"]] != [65536, 98304]:
+        raise ValueError("Missing 64K or 96K evidence")
+    for x in phase["speculative"]:
+        arms = {a["mode"]: a for a in x["arms"]}
+        ordered = [arms[k] for k in ("ar", "mtp", "dflash")]
+        specs.append(
+            [
+                str(x["context_tokens"] // 1024) + "K",
+                *[fmt(a["decode_tok_s"], 2) for a in ordered],
+                f"{(ordered[2]['decode_tok_s'] / ordered[1]['decode_tok_s'] - 1):+.1%}",
+                " / ".join(fmt(a["mlx_peak_memory_gib"], 2) for a in ordered),
+                f"{x['greedy_tokens']:,} tokens 一致"
+                if x["greedy_parity"]
+                else "未通过",
+            ]
+        )
+    parts.extend(
+        [
+            "<h3>oMLX 0.8.6rc1 · 长窗口投机</h3><p>正式采样每组一次，T=1。贪心一致性另按 T=0 核验。128K 原尝试在预填充发生 Metal OOM，未继续，不能推断整机容量上限。</p>",
+            table(
+                [
+                    "窗口",
+                    "AR tok/s",
+                    "MTP tok/s",
+                    "DFlash2 tok/s",
+                    "相对 MTP",
+                    "MLX 峰值 GiB（按列顺序）",
+                    "贪心",
+                ],
+                specs,
+            ),
+        ]
+    )
+    dream = phase["low_thinking"]["independent_acceptance"]
+    old = dream["baseline"]
+    low = dream["metrics"]
+    parts.extend(
+        [
+            "<h3>梦境星球 · 同题降低思考强度</h3>",
+            table(
+                ["思考", "输出", "思考占比", "分钟", "Wh", "验收"],
+                [
+                    [
+                        "max / xhigh",
+                        old["output_tokens"],
+                        f"{old['thinking_tokens'] / old['output_tokens']:.1%}",
+                        fmt(old["agent_wall_seconds"] / 60, 2),
+                        fmt(old["agent_energy_wh"], 2),
+                        "部分",
+                    ],
+                    [
+                        "low",
+                        low["output_tokens"],
+                        f"{low['thinking_percent']:.1f}%",
+                        fmt(low["wall_seconds"] / 60, 2),
+                        fmt(low["energy_wh"], 2),
+                        dream["status"],
+                    ],
+                ],
+            ),
+            list_html(dream["observations"]),
+            "</section>",
+        ]
+    )
+    pair = read_json(root / "海洋火车Low补测/对照汇总.json")
+    q8 = read_json(root / "海洋Q8对照/对照汇总.json")
+    if len(pair["projects"]) != 2 or not q8["all_request_metrics_aligned"]:
+        raise ValueError("Missing low or Q8 evidence")
+    rows = []
+
+    def perf(label, m):
+        return [
+            label,
+            fmt(m["native_prefill_tok_s"], 2),
+            fmt(m["native_decode_tok_s"], 2),
+            m["output_tokens"],
+            f"{m['thinking_tokens'] / m['output_tokens']:.1%}",
+            fmt(m["agent_wall_seconds"], 1),
+            fmt(m["agent_energy_wh"], 3),
+        ]
+
+    for x in pair["projects"]:
+        rows.extend(
+            [
+                perf(x["label"] + " · 首轮", x["baseline"]),
+                perf(x["label"] + " · low", x["new"]),
+            ]
+        )
+    headers = ["任务", "预填充 tok/s", "生成 tok/s", "输出", "思考占比", "秒", "Wh"]
+    parts.extend(
+        [
+            '<section id="low-ocean-train-20261212"><h2>海洋与火车 low 补测</h2><p>Unsloth 混合 Q4 + 8bit Engram。与首轮同时改变了权重、输出策略和思考档位。海洋独立 HTML 可用，默认入口未接入。火车原型在双端可滚动通过五幕。</p>',
+            table(headers, rows),
+            '<p><a href="海洋火车Low补测/对照报告.md">完整对照与效果图</a></p></section>',
+            '<section id="q8-ocean-20261212"><h2>完整 Q8 海洋</h2>',
+            table(
+                headers, [perf(k, q8["metrics"][k]) for k in ["mixed_q4", "full_q8"]]
+            ),
+            '<p>Q8 的白斑、多边形和低角度条带仍明显，手机拖动触发 pointercancel。两组的存储位置和 Engram 分组有差别。<a href="海洋Q8对照/对照页面.html">截图对照</a> · <a href="海洋Q8对照/对照报告.md">完整报告与成品</a></p></section>',
+        ]
+    )
+    study = read_json(data / "量化草稿与整卷复核.json")
+    q, a, P, g, follow = (
+        study[k] for k in ("frontends", "aime", "putnam", "game", "game_followup")
+    )
+    if (
+        not g
+        or not follow
+        or len({(x["project"], x["model"], x["draft"]) for x in q}) != 10
+        or len(q) != 10
+        or any(
+            len(rows) != 4 or len({x["effort"] for x in rows}) != 4 for rows in (a, P)
+        )
+        or not (data / "Putnam逐题复核.md").is_file()
+    ):
+        raise ValueError("Incomplete matrix or paper evidence")
+    models = dict(
+        unsloth="Unsloth", oq4e="oQ4e", done="Donedynamics", standard="MLX 普通版"
+    )
+    weights = lambda x: (
+        models[x["model"]] + " / " + ("RadixArk" if x["draft"] == "radix" else "Inco")
+    )
+    project = lambda x: "海洋" if x["project"].startswith("01") else "火车"
+    rows = []
+    for x in q:
+        rows.append(
+            [
+                weights(x),
+                project(x),
+                f"{x['prefill_tok_s']:,.1f}",
+                f"{x['decode_tok_s']:.1f}",
+                f"{x['output_tokens']:,}",
+                f"{x['minutes']:.2f}",
+                f"{x['wh']:.2f}",
+                x["rating"] + (" · 续接" if x["resumed"] else ""),
+                x["unverified"],
+            ]
+        )
+    parts += [
+        "<!-- dec13 begin -->",
+        '<section id="dec13"><h2>12 月 13 日复核 · 四种量化与两种草稿</h2><p>固定 Splash 1.7.8、最高思考与 RadixArk DFlash2，四种主模型各做海洋和火车。选出 Unsloth 后，复用原有两题，只追加 Inco 两题。下表的十份作品独立于七题首轮。输入速度只计新读入的内容。整机输入能耗按 macmon 的 dc_in_power 积分。</p>',
+        table(
+            [
+                "量化 / 草稿",
+                "题目",
+                "输入 tok/s",
+                "生成 tok/s",
+                "已计输出",
+                "分钟",
+                "Wh",
+                "双端交付",
+                "计数缺失请求",
+            ],
+            rows,
+        ),
+        "<p>速度只计可核实请求。续接题合并已记录的活动区间。oQ4e 火车受中断影响，不能参加计时排名。Unsloth 的 RadixArk 火车已扣除约 5,179 秒的交卷后空等。普通版海洋与火车各自出现单次超过 100 万思考 token 的请求，不能把这组平均速度当作正常表现。<a href='数据与复现/量化与游戏逐请求.csv'>下载 1,758 条逐请求记录</a>，其中 33 条计数不完整，75 条已标记为交卷后通知。</p>",
+        "<p>同一份 Unsloth 权重，换 Inco 后海洋耗时从 10.62 分钟增到 26.79 分钟，火车从 43.01 分钟降到 19.26 分钟。两题合计用时减少约 14%，但生成内容和长度不同，各跑一次不足以断言哪份草稿一定更快。</p>",
+        "<details><summary>展开桌面和手机逐题验收记录</summary>"
+        + "".join(
+            "<p><b>"
+            + h(weights(x))
+            + " · "
+            + project(x)
+            + "</b>　"
+            + h(x["review"])
+            + "</p>"
+            for x in q
+        )
+        + "</details>",
+    ]
+    if g:
+        parts.extend(
+            [
+                "<h3>独立追加 · 后室恐怖游戏</h3><p>Unsloth + Inco，单句需求，独立新项目。"
+                + h(g["review"])
+                + "</p>",
+                table(
+                    ["预填充 tok/s", "生成 tok/s", "输出", "分钟", "Wh", "完成度"],
+                    [
+                        [
+                            f"{g['prefill_tok_s']:,.1f}",
+                            f"{g['decode_tok_s']:.1f}",
+                            f"{g['output_tokens']:,}",
+                            f"{g['seconds'] / 60:.2f}",
+                            f"{g['wh']:.2f}",
+                            g["rating"],
+                        ]
+                    ],
+                ),
+            ]
+        )
+    parts += [
+        "<h3>《坠层》原会话续改</h3><p>" + h(follow["review"]) + "</p>",
+        table(
+            ["预填充 tok/s", "生成 tok/s", "输出", "分钟", "Wh", "完成度"],
+            [
+                [
+                    f"{follow['prefill_tok_s']:,.1f}",
+                    f"{follow['decode_tok_s']:.1f}",
+                    f"{follow['output_tokens']:,}",
+                    f"{follow['seconds'] / 60:.2f}",
+                    f"{follow['wh']:.2f}",
+                    follow["rating"],
+                ]
+            ],
+        ),
+    ]
+    parts += [
+        "<h3>四档思考 · 整张试卷一次提交</h3><p>Unsloth + RadixArk，同一张卷的四个会话独立，工具关闭。关闭档客户端标为 high，实际服务端设为 none，独立思考用量为零。关闭思考仍会在正文中写推导。AIME II 以最终整数计分，未采集整卷能耗。每档只测一卷，不能据此确认训练数据收录情况。</p>"
+    ]
+    test = []
+    for name, xx in [("2026 AIME II", a), ("2026 Putnam", P)]:
+        for x in xx:
+            test.append(
+                [
+                    name,
+                    x["effort"],
+                    f"{x['prefill_tok_s']:,.0f}",
+                    f"{x['decode_tok_s']:.1f}",
+                    f"{x['output_tokens']:,}",
+                    f"{x['reasoning_tokens']:,}",
+                    f"{x['seconds'] / 60:.2f}",
+                    f"{x['wh']:.2f}" if "wh" in x else "—",
+                    str(x["correct"]) + "/15"
+                    if "correct" in x
+                    else str(x["complete"]) + "/12",
+                ]
+            )
+    parts += [
+        table(
+            [
+                "试卷",
+                "后端",
+                "输入 tok/s",
+                "生成 tok/s",
+                "总输出",
+                "思考",
+                "分钟",
+                "Wh",
+                "答对或证明完整",
+            ],
+            test,
+        )
+    ]
+    if P:
+        parts += [
+            '<p>Putnam 按证明完整性逐题复核。只给出正确结果、论证缺步的题不计入完整数。以 high 的 A1 为例，声称构造了 6j + 3，实际相减只有 6j。<a href="数据与复现/Putnam逐题复核.md">逐题复核记录</a> · <a href="https://kskedlaya.org/putnam-archive/2026.pdf">原卷</a> · <a href="https://kskedlaya.org/putnam-archive/2026s.pdf">公开解答</a>。</p>'
+        ]
+    parts += [
+        '<p><a href="数据与复现/量化草稿与整卷复核.json">逐题数据与本地运行编号</a>。上述评测使用标准版 Splash。日用 Songe 的 Burst 和 Draft Ahead 数据另计，未计入这里的提速。</p></section><!-- dec13 end -->'
+    ]
+    data = read_json(root / "数据与复现/办公四题复核.json")
+    if len(data["cases"]) != 4 or any(not x["grade"] for x in data["cases"]):
+        raise ValueError("Four manual reviews required")
+    content = data
+    escape = html.escape
+    block = [
+        "<!-- office-mac begin -->",
+        '<section id="office-mac"><h2>四件真实工作，哪些可以直接交付？</h2>',
+        "<p>" + escape(content["runtime"]) + "。" + escape(content["method"]) + "</p>",
+    ]
+    block.append(
+        '<div class="table-wrap"><table><thead><tr>'
+        + "".join(
+            "<th>" + v + "</th>"
+            for v in [
+                "任务",
+                "预填充 tok/s",
+                "生成 tok/s",
+                "实际读入",
+                "输出",
+                "用时",
+                "整机 Wh",
+                "人工评价",
+            ]
+        )
+        + "</tr></thead><tbody>"
+    )
+    for x in data["cases"]:
+        r = [
+            x["label"],
+            f"{x['prefill_tok_s']:,.1f}",
+            f"{x['decode_tok_s']:.1f}",
+            f"{x['input_tokens']:,}",
+            f"{x['output_tokens']:,}",
+            f"{x['client_seconds'] / 60:.2f} 分",
+            f"{x['dc_in_wh']:.2f}",
+            x["grade"],
+        ]
+        block.append(
+            "<tr>" + "".join("<td>" + escape(v) + "</td>" for v in r) + "</tr>"
+        )
+    block.append("</tbody></table></div>")
+    for x in data["cases"]:
+        block.append(
+            "<h3>"
+            + escape(x["label"] + "　·　" + x["answer"])
+            + "</h3><p>"
+            + escape(x["detail"])
+            + "</p>"
+        )
+    block.append(
+        '<p><a href="数据与复现/办公四题复核.json">四题脱敏指标与复核记录</a>。独立的邮件接口试跑只验证数据读取，未计入桌面操作成绩。</p></section><!-- office-mac end -->'
+    )
+    return note, "".join(parts + block)
+
+
+def build_html(
+    root,
+    contexts,
+    speculative,
+    native,
+    cap,
+    natural,
+    greedy,
+    sources,
+    profile,
+    research,
+):
     context_groups = group_rows(contexts, "target_tokens", 3)
     spec_groups = group_rows(speculative, "mode", 3)
     context_points = sorted(context_groups, key=int)
@@ -352,13 +714,14 @@ def build_html(root, contexts, speculative, native, cap, natural, greedy, source
     acceptance = collections.Counter(row["acceptance_status"] for row in native)
     total_minutes = sum(numeric(row, "agent_wall_seconds") for row in native) / 60
     total_wh = sum(numeric(row, "agent_energy_wh") for row in native)
+    note, supplements = followup_html(root)
     pieces = [f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qwen4 本机评测</title><style>
 :root{{color-scheme:light;--ink:#18232c;--muted:#52616e;--line:#d6e0e6;--blue:#174f78;--paper:#fff;--soft:#eef4f7}}*{{box-sizing:border-box}}body{{margin:0;background:#e9eff2;color:var(--ink);font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}}main{{max-width:1180px;margin:32px auto;background:var(--paper);padding:36px 42px 56px;border-radius:14px;box-shadow:0 8px 40px #16324b0a}}h1{{font-size:36px;line-height:1.2;margin:0 0 10px}}h2{{font-size:25px;margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}}h3{{font-size:20px;margin:24px 0 8px}}p{{margin:12px 0}}a{{color:var(--blue)}}.subtitle,.note,figcaption,.sources{{color:var(--muted)}}.note{{padding:12px 16px;border-left:3px solid #7b9bac;background:var(--soft)}}.lead{{font-size:19px}}.facts{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}}.fact{{background:var(--soft);padding:16px;border-radius:9px}}.fact strong{{display:block;font-size:26px;line-height:1.2;color:var(--blue)}}.fact span{{font-size:13px;color:var(--muted)}}.table-wrap{{overflow:auto;margin:18px 0}}table{{border-collapse:collapse;width:100%;font-size:14px}}th,td{{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}}th{{background:var(--soft);white-space:nowrap}}td{{font-variant-numeric:tabular-nums}}figure{{margin:24px 0}}figure img{{width:100%;height:auto;border:1px solid var(--line)}}figcaption{{font-size:13px;line-height:1.55;margin-top:7px}}.gallery{{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start}}.gallery img{{display:block;max-width:100%;height:auto;border:1px solid var(--line)}}.topic{{padding:6px 20px 18px;margin:18px 0;border:1px solid var(--line);border-radius:10px}}code{{font:13px/1.5 ui-monospace,SFMono-Regular,monospace;background:var(--soft);padding:2px 5px;overflow-wrap:anywhere}}dl{{display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:8px 15px}}dt{{font-weight:600}}dd{{margin:0}}li{{margin:5px 0}}footer{{margin-top:38px;padding-top:20px;border-top:1px solid var(--line)}}@media(max-width:700px){{main{{margin:0;padding:24px 18px;border-radius:0}}h1{{font-size:29px}}.facts{{grid-template-columns:repeat(2,1fr)}}.gallery{{grid-template-columns:1fr}}.gallery .mobile{{max-width:280px}}dl{{grid-template-columns:1fr}}h2{{font-size:23px}}}}
 </style><main><header><h1>Qwen4 本机评测</h1><p class="subtitle">Mac mini · M5 Pro（20 核 GPU）· 64 GiB · 原生 Claude Code 七题独立验收</p></header>
 <p class="lead">长上下文的解码速度保持稳定，但首字等待随输入增长；七题真实交付还包括思考、工具与视觉自查，不能由重复文本码率直接推算。</p>
 <div class="facts"><div class="fact"><strong>{fmt(med(last, 'decode_tok_s'))}</strong><span>256K 解码 token/s，中位数 n=3</span></div><div class="fact"><strong>{fmt(med(last, 'ttft_seconds'))} s</strong><span>256K 后端首字延迟，中位数 n=3</span></div><div class="fact"><strong>+{fmt(dflash_gain)}%</strong><span>同后端 32K：DFlash2 对 MTP 默认上限3</span></div><div class="fact"><strong>{fmt(total_minutes)} min</strong><span>七题实际生成阶段合计</span></div></div>
 <p>七题独立验收：完整 {acceptance['完整']}，部分 {acceptance['部分']}，失败 {acceptance['失败']}。生成阶段 DC 能量合计 {fmt(total_wh,2)} Wh。验收状态与具体缺陷见成品表，完整表示通过本次任务要求，不等同生产级或对其他模型的胜率。</p>
-<p class="note">1M 尚未实测。1M 排期属于条件外推，压力情景不是统计置信区间或最坏情况保证，也不证明本机 1M 可运行。</p>
+<p class="note">{note}</p>
 <h2>模型、运行时与测量口径</h2>
 <p>使用官方原始 Qwen4 模型的 MLX Community oQ4e-mtp 转换，包含 12/7 更新的 MTP。它不是 Qwen 作者直接发布的 MLX 文件；oQ4e 为混合精度，全包约 35.215 GB、有效约 4.958 bit/weight。模型标签的 35B 骨干之外另有大 n-gram 表与 MTP 模块，不把不同统计口径硬相加为精确总参数量。</p>
 """]
@@ -397,7 +760,7 @@ def build_html(root, contexts, speculative, native, cap, natural, greedy, source
     greedy_ok = greedy.get("scorecard", {}).get("checks", {}).get("token_parity") is True
     pieces.append(f'<p>另做 T=0 贪心一致性诊断（每模式一次）：逐 token 一致性门禁为 <strong>{"通过" if greedy_ok else "未通过"}</strong>。以 config.temperature=0 为准；历史 scorecard.scope 的静态“official sampler”文字不改变实际参数。</p>')
     pieces.append(table(("模式", "实际输入", "实际输出", "解码 token/s", "输出完整"), [(MODE_NAMES.get(row["mode"],row["mode"]), row["actual_prompt_tokens"],row["actual_output_tokens"],fmt(row["decode_tok_s"]),"通过" if row["output_integrity"] else "未通过") for row in greedy.get("summary", [])]))
-    pieces.append('<h2>测到 1M 的排期估算</h2><p>已测最大实际输入为 262,145 token。以内区间按测点插值，以上按末段预填斜率线性外推，中心解码假设使用末点速度。压力情景假设预填二次增长、解码随长度继续变慢，仅作排期情景。表中均为每点三次的请求时间，不含模型加载、预热、重试、数据构造/验收与超出实测范围的换页或 SSD spill 代价。</p>')
+    pieces.append('<h2>1M 排期历史估算</h2><p>估算时最大实际输入为 262,145 token。以内区间按测点插值，以上按末段预填斜率线性外推，中心解码假设使用末点速度。压力情景假设预填二次增长、解码随长度继续变慢，仅作排期情景。表中均为每点三次的请求时间，不含模型加载、预热、重试、数据构造/验收与超出实测范围的换页或 SSD spill 代价。</p>')
     grid_rows = []
     for key in ("historical_7", "primary_11", "dense_every_32k"):
         upper, observed = cap[key], natural[key]
@@ -443,6 +806,19 @@ def build_html(root, contexts, speculative, native, cap, natural, greedy, source
                 images.append(f'<p>{title}未生成，按实际失败状态保留。</p>')
         pieces.append('<div class="gallery">'+"".join(images)+'</div></article>')
     pieces.append('<p>各题原始模型源码位于对应成品目录的“源码”子目录；哈希清单与运行方法见数据和复现说明。</p>')
+    visual_path = root / "数据与复现/视觉评分-20261211.json"
+    if visual_path.exists():
+        visual = read_json(visual_path)
+        visual_url = quote(visual_path.relative_to(root).as_posix(), safe="/")
+        pieces.append(f'<h3>视觉评分（十分制，非盲评补评）</h3><p>2026-12-11 由本会话模型单评者按历史十分制量表（真实感/4 + 构图层次/2 + 响应式/2 + 可用性与可见缺陷/2）对桌面与手机截图打分；Round 1 七题均分 {fmt(visual.get("round1_mean_visual_score"), 1)}。评分者已知产物模型身份，非盲评，不可冒充原 scorecard 预留的 blinded local-versus-cloud 对比；逐题分项、依据与局限见 <a href="{visual_url}">视觉评分 JSON</a>。静帧评分不直接覆盖运动中画面。</p>')
+        visual_rows = []
+        for vp in visual.get("projects", []):
+            r1 = vp["round1"]
+            rub = r1["rubric"]
+            r2 = vp.get("round2")
+            visual_rows.append((vp["label"], fmt(r1["visual_score"], 1), fmt(rub["visual_fidelity_out_of_4"], 1), fmt(rub["composition_hierarchy_out_of_2"], 1), fmt(rub["responsive_out_of_2"], 1), fmt(rub["usability_and_visible_bugs_out_of_2"], 1), r1["acceptance_status"], fmt(r2["visual_score"], 1) if r2 else "—"))
+        pieces.append(table(("项目", "视觉分 /10", "真实感 /4", "构图 /2", "响应式 /2", "可用性 /2", "独立验收", "Round2 视觉分"), visual_rows))
+    pieces.append(supplements)
     pieces.append('<h2>版本变化与视频选题</h2>')
     pieces.append(research_html(research))
     pieces.append('<h2>数据、来源与复现边界</h2><p>以下文件保留逐次测量、独立复核和外推假设。原始 SSE、完整原生请求、配置目录与未脱敏的运行时记录只保留在本机 runs，不把这些路径当成推送后可公开下载的附件。</p><ul>')
@@ -457,7 +833,7 @@ def build_html(root, contexts, speculative, native, cap, natural, greedy, source
         if source_item.get("url") and source_item["url"] not in seen:
             seen.add(source_item["url"])
             pieces.append('<li>' + source_link(source_item.get("topic", "来源"), source_item["url"]) + ' · ' + h(source_item.get("tier", "")) + '</li>')
-    pieces.append('</ul><p>官方基准与社区讨论用于解释版本变化和选题环境，不替代本机证据；未对 B 站实时热度、播放量或其他模型的七题成绩作排名。</p><footer><strong>提醒：记得恢复 Songe 训练。</strong>本任务不会自动恢复训练。</footer></main></html>')
+    pieces.append('</ul><p>官方基准与社区讨论用于解释版本变化和选题环境，不替代本机证据；未对 B 站实时热度、播放量或其他模型的七题成绩作排名。</p></main></html>')
     result = "".join(pieces)
     if "/Users/" in result or "file://" in result:
         raise ValueError("Report contains an absolute personal filesystem path; sanitize inputs before publishing")
@@ -478,6 +854,8 @@ def main():
     args = parser.parse_args()
     root = args.artifact_root.resolve()
     data = root / "数据与复现"
+    if any(p.is_symlink() for p in root.rglob("*")):
+        raise ValueError("Artifact tree must not contain symlinks")
     native = reviewed_native(root)  # Gate before drawing or writing any report.
     contexts = csv_rows(data / "长上下文逐次数据.csv")
     speculative = csv_rows(data / "32K投机采样逐次数据.csv")
@@ -516,10 +894,11 @@ def main():
         "raw_evidence": "Local runs only; not distributed by this artifact manifest",
         "builder_sha256": sha256(Path(__file__)),
         "charts": charts,
+        **{'incremental_evidence': {'second_stage': '数据与复现/第二阶段补测.json', 'real_request_observation': '数据与复现/真实请求缓存观测.json', 'new_requests_for_cache_observation': 0, 'scope': 'Original128K rerun and synthetic cache/multi-needle cancelled; no1Mhot or recall accuracy claimed', 'low_ocean_train_20261212': {'source': '海洋火车Low补测/对照汇总.json', 'run_id': 'qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated', 'separate_quantization': True, 'no_overwrite_of_seven_task_baseline': True}, 'full_q8_low_ocean_20261212': {'run_id': 'qwen4-native-fullq8-low-ocean-20261212', 'report': '海洋Q8对照/对照报告.md', 'visual_comparison': '海洋Q8对照/对照页面.html', 'summary': '海洋Q8对照/对照汇总.json', 'status': 'completed_and_independently_reviewed', 'formal_requests': 2, 'quality': '可运行；视觉效果与手机拖动存在缺陷，未改善Q4海洋', 'strict_baseline_scores_unchanged': True}}, 'supplement_20261213': {'quantization_and_draft_cases': 10, 'additional_game': 1, 'game_followup': 1, 'aime_papers': 4, 'putnam_papers': 4}, 'office_dec13': {'formal': 4, 'extra_interface_check': 1, 'scoring': 'manual'}},
         "files": [],
     }
     for path in sorted(root.rglob("*")):
-        if not path.is_file() or path.name == "manifest.json":
+        if not path.is_file() or path == root / "manifest.json" or path.name.startswith("."):
             continue
         manifest["files"].append({"path": path.relative_to(root).as_posix(), "bytes": path.stat().st_size, "sha256": sha256(path)})
     (root / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")

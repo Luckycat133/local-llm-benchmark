@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海洋风景 — Three.js Ocean</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; height: 100%; background: #000; }
+  #info {
+    position: absolute; top: 12px; left: 0; width: 100%;
+    text-align: center; color: rgba(255,255,255,0.75);
+    font-family: -apple-system, "PingFang SC", sans-serif; font-size: 13px;
+    pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  }
+</style>
+</head>
+<body>
+<div id="info">拖动旋转视角 · 滚轮缩放 — Three.js 海洋</div>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+// ---------- 基础场景 ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.1, 20000);
+
+// 太阳方向（低角度，黄昏感）
+const sunDir = new THREE.Vector3(-0.55, 0.22, -0.8).normalize();
+
+// ---------- 天空（着色器穹顶：渐变 + 太阳 + 程序化云） ----------
+const skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  depthWrite: false,
+  uniforms: { uSun: { value: sunDir }, uTime: { value: 0 } },
+  vertexShader: `
+    varying vec3 vDir;
+    void main(){
+      vDir = normalize(position);
+      vec4 p = projectionMatrix * modelViewMatrix * vec4(position,1.0);
+      gl_Position = p.xyww;
+    }`,
+  fragmentShader: `
+    precision highp float;
+    varying vec3 vDir;
+    uniform vec3 uSun; uniform float uTime;
+
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+    float noise(vec2 p){
+      vec2 i = floor(p), f = fract(p);
+      f = f*f*(3.0-2.0*f);
+      return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),
+                 mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y);
+    }
+    float fbm(vec2 p){
+      float v=0.0, a=0.5;
+      for(int i=0;i<5;i++){ v+=a*noise(p); p*=2.03; a*=0.5; }
+      return v;
+    }
+
+    void main(){
+      vec3 d = normalize(vDir);
+      float h = clamp(d.y, -1.0, 1.0);
+
+      // 天空渐变：地平线暖色 -> 天顶深蓝
+      vec3 zenith  = vec3(0.10, 0.28, 0.55);
+      vec3 horizon = vec3(0.85, 0.62, 0.45);
+      float t = pow(1.0 - max(h,0.0), 6.0);
+      vec3 sky = mix(zenith, horizon, t);
+      sky = mix(sky, vec3(0.95,0.75,0.55), pow(1.0-max(h,0.0), 24.0));
+
+      // 太阳
+      float sd = dot(d, uSun);
+      float sunDisk = smoothstep(0.9993, 0.9997, sd);
+      float sunGlow = pow(max(sd,0.0), 32.0)*0.5 + pow(max(sd,0.0), 8.0)*0.15;
+      sky += vec3(1.0, 0.85, 0.6)*sunDisk*3.0;
+      sky += vec3(1.0, 0.7, 0.4)*sunGlow;
+
+      // 程序化云（仅地平线以上）
+      if(h > 0.01){
+        vec2 uv = d.xz / (d.y + 0.15) * 0.6;
+        uv += vec2(uTime*0.004, 0.0);
+        float c = fbm(uv*2.0);
+        float cloud = smoothstep(0.52, 0.75, c);
+        cloud *= smoothstep(0.0, 0.15, h); // 地平线附近淡出
+        vec3 cloudLit = mix(vec3(1.0,0.85,0.7), vec3(1.0), sunGlow*2.0);
+        sky = mix(sky, cloudLit, cloud*0.55);
+      }
+
+      // 地平线下方渐暗（被海面遮挡）
+      sky = mix(sky, vec3(0.05,0.09,0.14), smoothstep(0.0,-0.05,h));
+      gl_FragColor = vec4(sky, 1.0);
+    }`
+});
+const sky = new THREE.Mesh(new THREE.SphereGeometry(9000, 32, 32), skyMat);
+scene.add(sky);
+
+// 用天空生成环境贴图，供水面反射
+const pmrem = new THREE.PMREMGenerator(renderer);
+let envRT = null;
+function refreshEnv(){
+  const skyScene = new THREE.Scene();
+  skyScene.add(new THREE.Mesh(new THREE.SphereGeometry(100, 32, 32), skyMat.clone()));
+  if(envRT) envRT.dispose();
+  envRT = pmrem.fromScene(skyScene);
+  waterMat.uniforms.uEnv.value = envRT.texture;
+}
+
+// ---------- 海洋 ----------
+const SIZE = 4000;
+const SEGS = 512;
+const geo = new THREE.PlaneGeometry(SIZE, SIZE, SEGS, SEGS);
+geo.rotateX(-Math.PI/2);
+
+const waveGLSL = `
+  // Gerstner 波
+  uniform float uTime;
+  vec3 gerstner(vec2 p, vec2 dir, float steep, float wl, float speed){
+    float k = 6.28318/wl;
+    float c = sqrt(9.8/k)*speed;
+    float f = k*dot(dir,p) - c*uTime;
+    float a = steep/k;
+    return vec3(dir.x*a*cos(f), a*sin(f), dir.y*a*cos(f));
+  }
+  vec3 waveDisp(vec2 p){
+    vec3 d = vec3(0.0);
+    d += gerstner(p, normalize(vec2(1.0,0.3)), 0.22, 60.0, 1.0);
+    d += gerstner(p, normalize(vec2(0.7,-1.0)), 0.18, 31.0, 1.0);
+    d += gerstner(p, normalize(vec2(-0.4,0.8)), 0.15, 17.0, 1.0);
+    d += gerstner(p, normalize(vec2(1.0,-0.5)), 0.12, 9.0, 1.0);
+    d += gerstner(p, normalize(vec2(0.2,1.0)), 0.08, 4.5, 1.0);
+    return d;
+  }`;
+
+const waterMat = new THREE.ShaderMaterial({
+  uniforms: {
+    uTime: { value: 0 },
+    uSun: { value: sunDir },
+    uEnv: { value: null },
+    uCamPos: { value: camera.position },
+  },
+  vertexShader: waveGLSL + `
+    varying vec3 vWorldPos;
+    varying vec3 vNormal;
+    varying float vHeight;
+    void main(){
+      vec3 wp = (modelMatrix * vec4(position,1.0)).xyz;
+      vec3 d = waveDisp(wp.xz);
+      wp += d;
+      vHeight = d.y;
+
+      // 有限差分求法线
+      float e = 0.6;
+      vec3 dx = waveDisp(wp.xz + vec2(e,0.0)) - d;
+      vec3 dz = waveDisp(wp.xz + vec2(0.0,e)) - d;
+      vNormal = normalize(cross(normalize(vec3(0.0,e,0.0)-dz+vec3(0,e,0)),
+                                    normalize(vec3(e,0.0,0.0)-dx+vec3(e,0,0))));
+      // 更稳妥的解析法线：
+      vec3 tx = normalize(vec3(e, 0.0, 0.0) - dx);
+      vec3 tz = normalize(vec3(0.0, 0.0, e) - dz);
+      vNormal = normalize(cross(tz, tx));
+
+      vWorldPos = wp;
+      gl_Position = projectionMatrix * viewMatrix * vec4(wp,1.0);
+    }`,
+  fragmentShader: `
+    precision highp float;
+    varying vec3 vWorldPos;
+    varying vec3 vNormal;
+    varying float vHeight;
+    uniform vec3 uSun;
+    uniform vec3 uCamPos;
+    uniform samplerCube uEnv;
+    uniform float uTime;
+
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+    float noise(vec2 p){
+      vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+      return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),
+                 mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y);
+    }
+
+    void main(){
+      vec3 N = normalize(vNormal);
+      vec3 V = normalize(uCamPos - vWorldPos);
+      float dist = length(uCamPos - vWorldPos);
+
+      // 高频细节法线（远处衰减防闪烁）
+      float det = exp(-dist*0.004);
+      vec2 uv = vWorldPos.xz*0.35 + uTime*0.5;
+      float n1 = noise(uv*1.5);
+      float n2 = noise(uv*3.7 - uTime*0.3);
+      N = normalize(N + vec3(n1-0.5, 0.0, n2-0.5)*0.35*det);
+
+      // 菲涅尔
+      float fresnel = pow(1.0 - max(dot(N,V),0.0), 5.0);
+      fresnel = mix(0.02, 1.0, fresnel);
+
+      // 反射（天空环境贴图）
+      vec3 R = reflect(-V, N);
+      R.y = abs(R.y);
+      vec3 refl = textureCube(uEnv, R).rgb;
+
+      // 水体色：深绿蓝，随深度/波高变化
+      float shallow = smoothstep(-1.5, 2.5, vHeight);
+      vec3 deepColor = vec3(0.02, 0.10, 0.16);
+      vec3 bodyColor = mix(deepColor, vec3(0.05, 0.35, 0.38), shallow*0.6);
+
+      // 次表面散射：浪尖透光（夕阳下偏暖绿）
+      float sss = pow(max(dot(V, -(uSun + vec3(0.0,0.3,0.0))), 0.0), 3.0);
+      sss *= smoothstep(0.5, 2.5, vHeight);
+      bodyColor += vec3(0.1, 0.45, 0.35)*sss*0.8;
+
+      // 太阳高光（Blinn-Phong 宽窄两层）
+      vec3 H = normalize(uSun + V);
+      float spec = pow(max(dot(N,H),0.0), 800.0)*3.0
+                 + pow(max(dot(N,H),0.0), 60.0)*0.4;
+      // 日光路（sun glitter path）
+      float glitter = pow(max(dot(N,H),0.0), 200.0);
+      vec3 specColor = vec3(1.0, 0.8, 0.55)*spec + vec3(1.0,0.9,0.7)*glitter*2.0;
+
+      vec3 color = mix(bodyColor, refl, fresnel) + specColor;
+
+      // 浪尖泡沫
+      float foamNoise = noise(vWorldPos.xz*0.8 + uTime*0.6);
+      float foam = smoothstep(1.6, 2.6, vHeight + foamNoise*0.8);
+      foam *= det*2.0;
+      color = mix(color, vec3(0.9,0.95,0.97), clamp(foam,0.0,0.85));
+
+      // 距离雾（与地平线天空融合）
+      vec3 fogColor = textureCube(uEnv, normalize(vec3(V.x, 0.02, V.z))).rgb;
+      float fog = 1.0 - exp(-dist*0.0011);
+      color = mix(color, fogColor, clamp(fog,0.0,1.0));
+
+      gl_FragColor = vec4(color, 1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`
+});
+
+const water = new THREE.Mesh(geo, waterMat);
+water.frustumCulled = false;
+scene.add(water);
+refreshEnv();
+
+// 远处海平面（防止几何边缘露出）
+const farPlane = new THREE.Mesh(
+  new THREE.CircleGeometry(9000, 64).rotateX(-Math.PI/2),
+  new THREE.ShaderMaterial({
+    uniforms: { uEnv: waterMat.uniforms.uEnv, uSun: waterMat.uniforms.uSun },
+    vertexShader: `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `
+      precision highp float;
+      varying vec3 vP; uniform samplerCube uEnv; uniform vec3 uSun;
+      void main(){
+        vec3 V = normalize(cameraPosition - vP);
+        vec3 R = reflect(-V, vec3(0.0,1.0,0.0)); R.y = abs(R.y);
+        vec3 c = textureCube(uEnv, R).rgb*0.6 + vec3(0.02,0.10,0.16);
+        gl_FragColor = vec4(c,1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  })
+);
+farPlane.position.y = -0.5;
+scene.add(farPlane);
+
+// ---------- 简单轨道控制 ----------
+let camTheta = Math.PI*0.75, camPhi = 1.35, camDist = 55;
+let dragging = false, px=0, py=0;
+addEventListener('pointerdown', e => { dragging = true; px=e.clientX; py=e.clientY; });
+addEventListener('pointerup', () => dragging = false);
+addEventListener('pointermove', e => {
+  if(!dragging) return;
+  camTheta -= (e.clientX-px)*0.004;
+  camPhi = Math.min(1.52, Math.max(0.35, camPhi - (e.clientY-py)*0.004));
+  px = e.clientX; py = e.clientY;
+});
+addEventListener('wheel', e => {
+  camDist = Math.min(400, Math.max(15, camDist * (1 + Math.sign(e.deltaY)*0.08)));
+}, { passive: true });
+
+function updateCamera(){
+  camera.position.set(
+    Math.cos(camTheta)*Math.cos(camPhi)*camDist,
+    Math.sin(camPhi)*camDist,
+    Math.sin(camTheta)*Math.cos(camPhi)*camDist
+  );
+  camera.lookAt(0, 4, 0);
+}
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+// ---------- 动画循环 ----------
+const clock = new THREE.Clock();
+function tick(){
+  requestAnimationFrame(tick);
+  const t = clock.getElapsedTime();
+  waterMat.uniforms.uTime.value = t;
+  skyMat.uniforms.uTime.value = t;
+  updateCamera();
+  renderer.render(scene, camera);
+}
+tick();
+</script>
+</body>
+</html>

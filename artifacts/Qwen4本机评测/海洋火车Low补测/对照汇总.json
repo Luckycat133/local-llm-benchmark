@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "status": "completed_and_independently_accepted",
+  "created_at": "2026-12-12T01:18:10.304327+08:00",
+  "run_id": "qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated",
+  "hardware": "Mac mini M5 Pro 64GB",
+  "model_source": "unsloth/Qwen4-35B-A3B-MLX-4bit",
+  "main_quantization": "mixed affine4/5/8bit; default4bit group64",
+  "engram": "converted Q8_0 to affine8/group32;128shards;23040516096bytes",
+  "engram_source_sha256": "0d6fdae2bf06db3dc0275cc307f147b2b4f74d0c1406f22713a6ee45ce4e31ec",
+  "runtime": "Splash1.7.8;DFlash2;original base weights;no LoRA",
+  "client": "ClaudeCode2.1.339, safe mode, native system prompt, isolated starter",
+  "thinking": "backend reasoning_effort=low",
+  "output_policy": "full remaining physical model context; no extra thinking/output/turn/Agent deadline cap",
+  "comparison": "Descriptive comparison with historical oQ4e max/xhigh. Quantization,Engram and output policy differ; not a causal thinking-only paired experiment.",
+  "power": "integrated macmon dc_in_power whole-machine DC input; Agent intervals only, excluding queue/model load and independent acceptance",
+  "formal_requests": 14,
+  "raw_source": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated",
+  "interrupted_attempt_excluded": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212",
+  "acceptance": {
+    "reviewed_at": "2026-12-12T01:18:10.304327+08:00",
+    "reviewer": "current Codex conversation; independent from generation; not blinded",
+    "viewports": [
+      "2560x1440",
+      "390x844"
+    ],
+    "renderer": "ANGLE Metal Renderer: Apple M5 Pro",
+    "source_modified": false,
+    "projects": [
+      {
+        "project": "01-threejs-ocean",
+        "rating": "部分",
+        "standalone_functional_rating": "完整原型",
+        "default_project_entry_passed": false,
+        "observations": [
+          "按Agent声明的ocean.html独立入口，桌面与手机均成功显示海面、天空、太阳、岛屿和连续水面动画；拖动与缩放可用。",
+          "独立HTML需联网加载固定three.js CDN，验收期间模块加载成功，无页面异常和HTTP错误。",
+          "默认Starter首页仍未接入海洋，production build原入口没有该场景，保留自动评分70%原值。",
+          "海面法线呈明显规则重复，岛屿为简单锥体、海鸟为点，写实质感有限。"
+        ],
+        "shots": [
+          "ocean-all.jpg",
+          "desktop-initial.png",
+          "mobile-initial.png"
+        ],
+        "review_source": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/01-threejs-ocean/supervisor-acceptance/review.json",
+        "all_screenshots_visually_reviewed": true,
+        "visual_review_method": "all42 source PNGs inspected through six labeled source-preserving contact sheets plus full-size ocean desktop/mobile views",
+        "source_unchanged": true,
+        "page_errors": 0,
+        "http_errors": 0
+      },
+      {
+        "project": "04-one-take-worlds",
+        "rating": "完整（原型）",
+        "default_project_entry_passed": true,
+        "observations": [
+          "桌面真实鼠标滚轮、手机真实触摸滑动均推进旅程，滚动复位能回到起点。",
+          "卧室桌面、暴雨森林、发光深海、赛博城市、宇宙空间五段可见；同一镜头和列车连续推进，跨段无页面重载、白屏或WebGL错误。",
+          "转场主要采用前行、配色插值及世界淡入淡出；不将其表述为任意拓扑的几何变形。",
+          "几何与材质较简单，局部近景树木遮挡画面；手机构图中列车占比偏大。"
+        ],
+        "shots": [
+          "train-desktop-worlds.jpg",
+          "train-desktop-transitions.jpg",
+          "train-mobile-worlds.jpg",
+          "train-mobile-transitions.jpg",
+          "train-extra-frames.jpg"
+        ],
+        "review_source": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/04-one-take-worlds/supervisor-acceptance/review.json",
+        "all_screenshots_visually_reviewed": true,
+        "visual_review_method": "all42 source PNGs inspected through six labeled source-preserving contact sheets plus full-size ocean desktop/mobile views",
+        "source_unchanged": true,
+        "page_errors": 0,
+        "http_errors": 0
+      }
+    ],
+    "screenshot_count": 42
+  },
+  "projects": [
+    {
+      "project": "01-threejs-ocean",
+      "label": "海洋风景",
+      "baseline_run": "qwen4-native-clean-frontends-20261209",
+      "new_run": "qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated",
+      "baseline": {
+        "agent_wall_seconds": 839.539351940155,
+        "api_requests": 47,
+        "output_tokens": 80538,
+        "thinking_tokens": 57427,
+        "native_prefill_tok_s": 1703.5287900985584,
+        "native_decode_tok_s": 122.9449295835198,
+        "agent_energy_wh": 13.031945069076931,
+        "acceptance_status": "完整"
+      },
+      "new": {
+        "agent_wall_seconds": 26.924238681793213,
+        "api_requests": 2,
+        "output_tokens": 3377,
+        "thinking_tokens": 357,
+        "native_prefill_tok_s": 2792.0556848585716,
+        "native_decode_tok_s": 137.72254496319073,
+        "request_decode_tok_s": 136.18315379282592,
+        "agent_energy_wh": 0.45496983375687083,
+        "power_coverage_ratio": 1.0,
+        "gpu_in_use_peak_gib": 25.353530883789062
+      },
+      "new_acceptance": "部分",
+      "output_tokens_change_percent": -95.80694827286497,
+      "agent_time_change_percent": -96.79297478795104,
+      "energy_change_percent": -96.50881099217911,
+      "decode_change_percent": 12.019702992006764,
+      "baseline_thinking_percent": 71.30422905957437,
+      "new_thinking_percent": 10.571513177376369,
+      "source_refs": {
+        "summary": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/01-threejs-ocean/summary.json",
+        "requests": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/01-threejs-ocean/requests.jsonl",
+        "resources": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/01-threejs-ocean/resources.jsonl",
+        "native_isolation": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/01-threejs-ocean/native-isolation.json",
+        "workspace_isolation": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/01-threejs-ocean/workspace-isolation.json",
+        "prompt_audit": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/01-threejs-ocean/native-prompt-audit.json"
+      }
+    },
+    {
+      "project": "04-one-take-worlds",
+      "label": "一镜五世界",
+      "baseline_run": "qwen4-native-clean-frontends-20261209",
+      "new_run": "qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated",
+      "baseline": {
+        "agent_wall_seconds": 2110.4991092681885,
+        "api_requests": 66,
+        "output_tokens": 192071,
+        "thinking_tokens": 121155,
+        "native_prefill_tok_s": 1624.6633595302496,
+        "native_decode_tok_s": 130.38595087296105,
+        "agent_energy_wh": 35.7749989620596,
+        "acceptance_status": "完整"
+      },
+      "new": {
+        "agent_wall_seconds": 121.96127796173096,
+        "api_requests": 12,
+        "output_tokens": 16499,
+        "thinking_tokens": 2764,
+        "native_prefill_tok_s": 1482.9456760510166,
+        "native_decode_tok_s": 144.43427014238426,
+        "request_decode_tok_s": 142.68582936114515,
+        "agent_energy_wh": 2.123512407675476,
+        "power_coverage_ratio": 1.0,
+        "gpu_in_use_peak_gib": 27.0126953125
+      },
+      "new_acceptance": "完整（原型）",
+      "output_tokens_change_percent": -91.40994736321464,
+      "agent_time_change_percent": -94.22121158800105,
+      "energy_change_percent": -94.06425585105531,
+      "decode_change_percent": 10.774411794650263,
+      "baseline_thinking_percent": 63.07823669372264,
+      "new_thinking_percent": 16.752530456391295,
+      "source_refs": {
+        "summary": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/04-one-take-worlds/summary.json",
+        "requests": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/04-one-take-worlds/requests.jsonl",
+        "resources": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/04-one-take-worlds/resources.jsonl",
+        "native_isolation": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/04-one-take-worlds/native-isolation.json",
+        "workspace_isolation": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/04-one-take-worlds/workspace-isolation.json",
+        "prompt_audit": "runs/qwen4-native-unsloth-engram8-low-ocean-train-20261212-isolated/cases/04-one-take-worlds/native-prompt-audit.json"
+      }
+    }
+  ],
+  "user_acceptance_update": {
+    "date": "2026-12-12",
+    "project": "01-threejs-ocean",
+    "current_delivery_acceptance": "可用（独立HTML）",
+    "accepted_default_entry_gap": true,
+    "original_independent_rating_preserved": true
+  }
+}
