@@ -2,8 +2,8 @@
 """Read-only MLX Agent log collector; no model requests or runtime changes."""
 import argparse
 import csv
-import json
 import hashlib
+import json
 import re
 import time
 from datetime import datetime
@@ -11,7 +11,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = 'agent-log-v1'
+VERSION = 'agent-log-v2'
 
 
 def parse_log(lines):
@@ -119,13 +119,16 @@ def collect(control, output):
             if 'agent_run' in row:
                 raise ValueError('overlapping harness intervals')
             row['agent_run'] = str(folder.relative_to(ROOT))
-        done = [r for r in selected if r['status'] == 'terminal_success' and r.get('speed_eligible')]
-        duration = sum(r.get('decode_seconds', 0) for r in done)
+        # A terminal response proves completion even without usable decode timing.
+        done = [r for r in selected if r['status'] == 'terminal_success']
+        tokens = [r['output_tokens'] for r in done if 'output_tokens' in r]
+        timed = [r for r in done if r['speed_eligible']]
+        duration = sum(r['decode_seconds'] for r in timed)
         row = {'agent_run': str(folder.relative_to(ROOT)), 'harness_terminal': end is not None,
                'request_count': len(selected), 'completed_requests': len(done),
                'failed_requests': sum(r['status'] == 'terminal_failure' for r in selected),
-               'completed_output_tokens': sum(r.get('output_tokens', 0) for r in done),
-               'weighted_decode_tok_s': sum(r['decode_tok_s'] * r['decode_seconds'] for r in done) / duration if duration else None}
+               'completed_output_tokens': sum(tokens) if tokens or not done else None,
+               'weighted_decode_tok_s': sum(r['decode_tok_s'] * r['decode_seconds'] for r in timed) / duration if duration else None}
         score_path = folder / 'scorecard.json'
         if score_path.exists():
             score = json.loads(score_path.read_text())
@@ -207,7 +210,8 @@ def collect(control, output):
                           'TTFT是服务端等待，不是客户端首字等待。输出包含思考和工具内容，未拆分正文。',
                           'Decode按服务端报告的速率乘持续时间加权；与服务端一致排除首块时间。',
                           '进度日志rate是瞬时token速度；曲线窗口应由相邻累计tokens和elapsed之差计算。',
-                          '任务评分与运行速度分开，失败和未完成请求不进入完整速度均值。',
+                          '已完成请求数按成功终态计，输出 token 仅累加成功请求中有记录的数量。',
+                          '速度均值只计有正数输出和有效解码时长的成功请求，与任务评分分开。',
                           '内存为整机已用内存；功耗/能耗为mactop硬件总量口径，不是墙插功耗。',
                           '缺失指标留空；历史原始证据不改动。']}
     temp = output / (prefix + 'Agent速度口径.json.tmp')
