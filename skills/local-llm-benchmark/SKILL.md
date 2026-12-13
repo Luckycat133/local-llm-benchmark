@@ -7,22 +7,8 @@ description: Design and execute reproducible local LLM engineering benchmarks co
 
 Answer what a specific model build can actually do on a specific machine and runtime.
 
-## Capture enough evidence to resume and verify
-
-Record the exact model source/release, quantization, runtime/backend version, model digest, hardware, memory, operating system, context setting, prompt/output settings, cache state, and test time. Refuse to merge results from different model digests unless the comparison explicitly requires that change.
-
-Before any expensive run:
-
-- confirm no other model or Agent job is active;
-- run a small sanity request and capture runtime metrics;
-- snapshot free disk, RAM pressure, Swap, and loaded models;
-- create a unique run directory with an immutable config snapshot;
-- make the event log append-only and resume-safe.
-
-Keep this operational evidence in the run directory. Do not turn routine setup
-details into user-facing disclaimers.
-
-One request being accepted by an API is not evidence that it completed. Require observable milestones such as model loaded, prompt processed, first token, terminal response, and independent score.
+## Run evidence
+Record device, OS, memory, runtime, date, build, model revision/digest, quantization, context, prompt, output and cache state. Compare distinct digests only intentionally. Before expensive runs, check for competing jobs, exercise one small request, record disk, pressure, Swap and loaded models, and create a unique run directory with immutable config and append-only events. Track load, prompt processing, first token, terminal response and independent scoring. Keep routine diagnostics in the run.
 
 ## Model-specific preflight
 
@@ -30,18 +16,8 @@ Before a new model/runtime comparison, verify its current official configuration
 
 For an anomalous cached continuation, use `skills/mlx-cache-diagnostics/SKILL.md` from the project root. Diagnose the failing point before restarting a whole matrix. Keep retries bounded, retain failed attempts and reconcile unknown request outcomes before resubmitting. Do not restore user-cancelled dimensions during recovery.
 
-## Choose only the relevant test modules
-
-- Load behavior: cold process/model load and warm reload.
-- Performance sweep: Prefill, TTFT, Decode, RAM, Swap, and power across realistic context depths.
-- Real-input boundary: cold deterministic prompts, actual token counts, first-token proof, unlimited output, then bisection between known success and known failure.
-- Sustained generation: long output with speed decay, repetition, thermal behavior, and memory growth.
-- Retrieval/aggregation: multiple needles distributed through the context; do not rely on a single easy needle.
-- Agent engineering: isolated repositories, fixed prompts/tools, independent tests, and full tool/process logs.
-- Product tasks: finished artifacts, independent functional checks, desktop/mobile screenshots, and visual review.
-- Acceleration features: paired OFF/ON tests on the same prompt, output, backend, and residency plan.
-
-Do not run every module just because it exists. Match the matrix to the user's decision and available machine time.
+## Select tests
+Match scope to the decision and time budget. Test cold/warm loading, speed and power sweeps, real-input bisection, sustained output, multi-needle retrieval, isolated Agent tasks or finished product flows as applicable. Pair acceleration OFF/ON with identical prompt, output, backend and residency.
 
 ## Measurement rules
 
@@ -56,19 +32,12 @@ Do not run every module just because it exists. Match the matrix to the user's d
 
 ## Resources
 
+- For pinned local clients, event-driven handoff, resumed requests and private office evidence, start with the [Qwen4 reproduction guide](../../docs/qwen4-reproduction.md).
+
 - For speed sweeps, real-input bisection, sustained output, and speculative decoding, read [references/performance-and-boundary.md](references/performance-and-boundary.md).
 - For coding Agent and frontend/product tasks, read [references/agent-and-product-evals.md](references/agent-and-product-evals.md).
 - For run states, recovery, and failure classification, read [references/execution-state.md](references/execution-state.md).
 - Use [scripts/summarize_ollama_metrics.py](scripts/summarize_ollama_metrics.py) to extract canonical timing metrics from an Ollama JSON or streaming JSONL response.
 
 ## Handoff
-
-Report the strongest completed evidence first: device/runtime/model identity, completed points, actual prompt/output tokens, Prefill/Decode/TTFT, memory/Swap/power, independent pass rate, and unresolved runs. Keep diagnostics, interrupted attempts, and completed formal results visibly separate.
-
-Lead user-facing updates, reports, decks, and video material with results. Do not
-label a run "contaminated" or add comparability caveats merely because ordinary
-background applications, small environmental variation, or an accepted test
-condition existed. Preserve automatic telemetry internally. Mention an
-environmental condition only when it demonstrably caused a failure or anomalous
-result, the user asks about it, or it still blocks the next action. Once the user
-accepts a condition and asks to proceed, do not keep restating it.
+Lead with completed results. Report device/runtime/model, actual input and output tokens, Prefill, Decode, TTFT, RAM, Swap, power, independent pass rate and open runs. Separate diagnostics, interrupted attempts and formal results. Preserve telemetry internally. Explain environment differences only if requested, blocking, or demonstrably affecting outcomes. Do not repeat accepted conditions or label ordinary background activity as contamination.
