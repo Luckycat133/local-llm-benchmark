@@ -7,6 +7,10 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ## [Unreleased]
 
+## [0.4.14] - 2026-12-13
+
+- Export reviewed Qwen4 data and the interactive gallery into ordinary folders. Give all 21 standalone HTML submissions descriptive names while preserving their original bytes and the gallery switcher. Verify individual files with SHA-256.
+
 ## [0.4.13] - 2026-12-13
 
 - Added opt-in verified shard recovery, receipt-based serial handoff and process exit observation, pinned native client selection, paper comparisons, and offline office evidence checks.

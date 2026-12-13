@@ -1,4 +1,4 @@
-"""Verify a fully extracted public gallery in an offline browser."""
+"""Verify a public gallery in an offline browser."""
 
 import argparse
 import hashlib
@@ -13,7 +13,8 @@ def check(root):
         raise ValueError("Expected 21 submissions")
     for key, row in entries.items():
         if (
-            row["path"] != f"demos/{key}.html"
+            Path(row["path"]).name != row["path"]
+            or not row["path"].endswith(".html")
             or hashlib.sha256((root / row["path"]).read_bytes()).hexdigest()
             != row["sha256"]
         ):
@@ -37,13 +38,12 @@ def check(root):
             current[0] = "#" + key
             p.evaluate("id=>openWork(id)", key)
             p.wait_for_function(
-                "id=>document.querySelector('iframe')?.getAttribute('src')==='./demos/'+id+'.html'",
-                arg=key,
+                "name=>document.querySelector('iframe')?.getAttribute('src')==='./'+name",
+                arg=entries[key]["path"],
             )
             frame = p.frames[-1]
             frame.wait_for_load_state()
-            if not frame.url.endswith("/" + key + ".html"):
-                frame.wait_for_url("**/" + key + ".html")
+            frame.wait_for_url((root / entries[key]["path"]).as_uri())
             p.locator("#prompt").click()
             if not p.locator("#text").inner_text().strip():
                 raise ValueError("Missing prompt " + key)

@@ -4,9 +4,9 @@
 
 ## Qwen4 复现和排障（0.4.13）
 
-[复现指南](docs/qwen4-reproduction.md) · [公开数据包与 21 份可交互作品](https://drive.google.com/drive/folders/1vOUepTMmOVCYQiKkUcda58YMRNwg073-) · [逐请求数据](artifacts/Qwen4本机评测/数据与复现/量化与游戏逐请求.csv)
+[复现指南](docs/qwen4-reproduction.md) · [公开数据与 21 份可交互作品](https://drive.google.com/drive/folders/1vOUepTMmOVCYQiKkUcda58YMRNwg073-) · [逐请求数据](artifacts/Qwen4本机评测/数据与复现/量化与游戏逐请求.csv)
 
-建议先检查权重和原生客户端身份，再按同一计划串行执行。新工具覆盖分片续传、退出事件接力、四种量化和两份草稿对照、整卷四档、办公题复核及脱敏打包。报告从仓库内的脱敏记录重建，保留失败样例和缺失计数。
+建议先检查权重和原生客户端身份，再按同一计划串行执行。新工具覆盖分片续传、退出事件接力、四种量化和两份草稿对照、整卷四档、办公题复核及脱敏目录导出。报告从仓库内的脱敏记录重建，保留失败样例和缺失计数。
 
 0.4.11 的 Agent 流采集先确认原始证据可写，初始化或写盘失败会回收本次子进程；正常任务仍不设总时限。
 

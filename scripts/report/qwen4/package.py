@@ -1,4 +1,4 @@
-"""Make deterministic offline review archives. No uploads, model access or Git writes."""
+"""Prepare uncompressed folders for Drive. No uploads, model access or Git writes."""
 
 from __future__ import annotations
 import argparse
@@ -6,7 +6,6 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import zipfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -44,6 +43,29 @@ def checked(root, rel, digest=None):
     return b
 
 
+def demo_name(key):
+    titles = {
+        "01": "海洋风景",
+        "02": "耳机落地页",
+        "04": "一镜五世界火车",
+        "05": "机械生命博物馆",
+        "06": "数字生命实验室",
+        "07": "水滴未来城市",
+        "08": "梦境星球",
+        "09": "后室游戏·坠层",
+    }
+    variants = {
+        "": "首轮",
+        "r2": "续改",
+        "-unsloth": "Unsloth · RadixArk",
+        "-standard": "普通 4bit · RadixArk",
+        "-done": "Donedynamics · RadixArk",
+        "-oq4e": "oQ4e · RadixArk",
+        "-inco": "Unsloth · Inco",
+    }
+    return f"{key[:2]} {titles[key[:2]]} · {variants[key[2:]]}.html"
+
+
 def gallery(web):
     files = {
         n: checked(HERE / "studio", n)
@@ -56,17 +78,31 @@ def gallery(web):
     for key, row in demos.items():
         if not re.fullmatch(r"[a-z0-9-]+", key) or row["path"] != f"demos/{key}.html":
             raise ValueError(key)
-        files[row["path"]] = checked(web, row["path"], row["sha256"])
+        source = row["path"]
+        row["path"] = demo_name(key)
+        if not (web / source).is_file():
+            source = row["path"]
+        files[row["path"]] = checked(web, source, row["sha256"])
+    files["作品清单.json"] = (
+        json.dumps(demos, ensure_ascii=False, indent=2) + "\n"
+    ).encode()
+    names = json.dumps({k: v["path"] for k, v in demos.items()}, ensure_ascii=False)
+    old = b"frame.src='./demos/'+current.id+'.html';"
+    if files["studio.js"].count(old) != 1:
+        raise ValueError("Check viewer routing")
+    files["studio.js"] = files["studio.js"].replace(
+        old, ("frame.src='./'+(" + names + ")[current.id];").encode()
+    )
     for name, digest in json.loads((HERE / "studio/images.json").read_bytes()).items():
         if not re.fullmatch(r"assets/(shots/)?[A-Za-z0-9_-]+\.(png|jpg)", name):
             raise ValueError(name)
         files[name] = checked(web, name, digest)
     files[
         "打开说明.txt"
-    ] = """解压后用支持 WebGL 的桌面浏览器打开 index.html。原题、视口和版本都在作品顶部。
+    ] = """下载任意一份带编号的 HTML 即可单独体验。要切换版本，请保存整个「前端成品」目录，用支持 WebGL 的桌面浏览器打开 index.html。原题、视口和版本都在作品顶部。
 七题首轮、两份续改、四种量化各两题、Inco 两题和后室两版，共 21 份。部分外部字体改为离线回退，具体见作品清单。
 普通 4bit 火车停在 100% 是交付时的缺陷。后室建议用键鼠操作，Esc 释放鼠标。两个版本可能共享本地存档。
-本包含模型生成的网页脚本，建议在独立的浏览器配置中离线体验。无需登录、上传或授予系统权限。
+这些作品包含模型生成的网页脚本，建议在独立的浏览器配置中离线体验。无需登录、上传或授予系统权限。
 """.encode()
     return files
 
@@ -123,7 +159,15 @@ def reproduction():
             add(ROOT / "scripts/benchmark" / sub / (name + ".py"))
     for n in "native_campaign native_frontend_eval office_review serial_handoff verified_shards qwen4_release".split():
         add(ROOT / "tests" / f"test_{n}.py")
-    for name in ("package", "check_deck", "check_gallery", "check_game_route", "check_game_variants", "preview_pdf", "public_summary"):
+    for name in (
+        "package",
+        "check_deck",
+        "check_gallery",
+        "check_game_route",
+        "check_game_variants",
+        "preview_pdf",
+        "public_summary",
+    ):
         p = HERE / (name + ".py")
         add(p)
     for name in (
@@ -153,38 +197,50 @@ def reproduction():
     files[
         "从这里开始.txt"
     ] = """先看 artifacts/Qwen4本机评测/评测报告.html，再看 docs/qwen4-reproduction.md。
-原始任务提示词和起始工程位于 frontend-comparison。体验室另包下载。
+原始任务提示词和起始工程位于 frontend-comparison。互动作品在同级的「前端成品」文件夹中。
 """.encode()
     return files
 
 
-def archive(dest, files):
-    files["SHA256SUMS.txt"] = "".join(
-        f"{sha(b)}  {name}\n" for name, b in sorted(files.items())
-    ).encode()
-    with zipfile.ZipFile(dest, "x") as z:
-        for name, b in sorted(files.items()):
-            item = zipfile.ZipInfo(name)
-            item.external_attr = 0o100644 << 16
-            z.writestr(item, b, compress_type=zipfile.ZIP_DEFLATED, compresslevel=8)
-    with zipfile.ZipFile(dest) as z:
+def publish_tree(dest, files):
+    """Write only reviewed files into a new local directory."""
+    if dest.suffix.lower() == ".zip":
+        raise ValueError("Specify a directory")
+    for name in files:
+        path = Path(name)
         if (
-            z.testzip()
-            or sorted(z.namelist()) != sorted(files)
-            or any(z.read(n) != b for n, b in files.items())
+            path.is_absolute()
+            or name != path.as_posix()
+            or any(v.startswith(".") for v in path.parts)
         ):
-            raise ValueError("ZIP verification failed")
-    print(sha(dest.read_bytes()), dest.name, len(files))
+            raise ValueError(name)
+    dest.mkdir(parents=True, exist_ok=False)
+    for name, b in sorted(files.items()):
+        target = dest / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("xb") as out:
+            out.write(b)
+        if target.read_bytes() != b:
+            raise ValueError(name)
+    (dest / "SHA256SUMS.txt").write_text(
+        "".join(f"{sha(b)}  {name}\n" for name, b in sorted(files.items())),
+        encoding="utf-8",
+    )
+    print(dest, len(files) + 1)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("kind", choices=["gallery", "reproduction"])
     ap.add_argument("output", type=Path)
-    ap.add_argument("--web", type=Path, help="Directory containing demos/ and assets/")
+    ap.add_argument(
+        "--web",
+        type=Path,
+        help="Source slides or previously exported gallery directory",
+    )
     a = ap.parse_args()
     if a.kind == "gallery" and not a.web:
         ap.error("gallery requires --web")
-    archive(
+    publish_tree(
         a.output, gallery(a.web.resolve()) if a.kind == "gallery" else reproduction()
     )

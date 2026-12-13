@@ -6,7 +6,7 @@
 
 ## Qwen4 评测工具（0.4.13）
 
-[从这里开始](../docs/qwen4-reproduction.md)。运行前查 [verified_shards](../docs/verified-shards.md)，串行任务用 [serial_handoff](../docs/serial-handoff.md)。前端、整卷和逐请求计数见 [native_campaign](../docs/native-campaign.md)，实际工作见 [office_review](../docs/office-review.md)。离线报告由 `report/build_qwen4_report.py` 重建，课件、游戏验收与分包工具在 `report/qwen4/`。
+[从这里开始](../docs/qwen4-reproduction.md)。运行前查 [verified_shards](../docs/verified-shards.md)，串行任务用 [serial_handoff](../docs/serial-handoff.md)。前端、整卷和逐请求计数见 [native_campaign](../docs/native-campaign.md)，实际工作见 [office_review](../docs/office-review.md)。离线报告由 `report/build_qwen4_report.py` 重建，课件、游戏验收与目录导出工具在 `report/qwen4/`。
 
 ## Qwen3.8 交付复现
 

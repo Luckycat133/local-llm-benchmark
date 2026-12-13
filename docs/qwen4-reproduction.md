@@ -1,6 +1,6 @@
-# Qwen4 本机评测复现指南 · 0.4.13
+# Qwen4 本机评测复现指南 · 0.4.14
 
-先把[复现资料](https://drive.google.com/drive/folders/1vOUepTMmOVCYQiKkUcda58YMRNwg073-)中的两个 ZIP 分别解压。数据包内的 [HTML 报告](../artifacts/Qwen4本机评测/评测报告.html)可以直接打开。体验包用桌面浏览器打开 `index.html`，选择作品后可看原题、切换量化、调整视口或全屏。建议用独立浏览器配置离线体验模型生成的网页。
+在[公开资料夹](https://drive.google.com/drive/folders/1vOUepTMmOVCYQiKkUcda58YMRNwg073-)中按需下载。前端成品里的 21 个编号 HTML 都可以独立运行。要切换版本，保存整个前端成品目录，打开 `index.html`。用支持 WebGL 的独立浏览器配置离线体验。要从数据重建[报告](../artifacts/Qwen4本机评测/评测报告.html)，请保留复现代码目录结构。
 
 ## 复核哪批结果
 
@@ -15,7 +15,7 @@
 
 ## 下次怎么跑
 
-在仓库或数据包根目录执行。推荐 Python 3.12、macOS 和 Apple Silicon。仅离线重建报告需要 Matplotlib 与中文字体。浏览器复验使用 Playwright Chromium。带进程身份核验的队列需要 psutil。生成依赖本地原生 Claude Code、匹配的 MLX 推理服务、模型权重、macmon 和前端构建环境。各工具独立安装，保留虚拟环境的 Python 入口。下面的预览不启动模型。
+在仓库或「复现代码」根目录执行。推荐 Python 3.12、macOS 和 Apple Silicon。仅离线重建报告需要 Matplotlib 与中文字体。浏览器复验使用 Playwright Chromium。带进程身份核验的队列需要 psutil。生成依赖本地原生 Claude Code、匹配的 MLX 推理服务、模型权重、macmon 和前端构建环境。各工具独立安装，保留虚拟环境的 Python 入口。下面的预览不启动模型。
 
 ```sh
 python3 scripts/benchmark/native_frontend_eval.py --plan --run-id preview-01 \
@@ -29,7 +29,7 @@ python3 scripts/benchmark/serial_handoff.py --help
 1. [分片校验与续传](verified-shards.md)固定 revision、大小和摘要。检查已有模型、实际可执行文件、构建号、草稿、Engram 与图片支持。记录服务端返回的实例身份，不能只看进程名或自定义模型别名。
 2. [原生对照和整卷](native-campaign.md)给出预览与复核命令。用 `--claude-bin-dir` 明确原版客户端目录，避免 PATH 选中转发器。前端正式组显式加 `--full-context-output`，按剩余窗口生成。旧版请求的固定输出参数与实际截断要分开检查。没有整题时限。四档按后端实际设置记录，关闭独立思考也可能在正文长篇推导。
 3. [串行接力](serial-handoff.md)给出可执行的两阶段样例。为每步配置终态凭据与恢复命令。控制器只写本地终态事件，接入外部通知时只订阅一条来源。退出、交卷和人工验收分别记账。不要把一次失败直接转成全组重跑。
-4. [办公题复核](office-review.md)从任务发生时的真实快照准备隔离输入。私有环境另用 `python3 -m scripts.benchmark.office_review.metrics "$PRIVATE_RESULTS" "$NEW_JSON"` 核对归档、提示词摘要、客户端终态、原生计数和整机能量。输出也需人工检查后才能发布。保留文字、工具轨迹和产物供本机复查，公开包不含私人现场。
+4. [办公题复核](office-review.md)从任务发生时的真实快照准备隔离输入。私有环境另用 `python3 -m scripts.benchmark.office_review.metrics "$PRIVATE_RESULTS" "$NEW_JSON"` 核对归档、提示词摘要、客户端终态、原生计数和整机能量。输出也需人工检查后才能发布。保留文字、工具轨迹和产物供本机复查，公开目录不含私人现场。
 5. [完整测量口径](../artifacts/Qwen4本机评测/数据与复现/复现说明.md)含原始投机、缓存日志导出和长窗命令。可选合成探针 `python3 scripts/benchmark/warm_multineedle_probe.py --run-id example --target-tokens 262144 --plan` 只生成计划。该实验已取消，未报热缓存或检索分数。
 
 ## 现场问题与处理办法
@@ -53,13 +53,13 @@ python3 scripts/benchmark/serial_handoff.py --help
 python3 scripts/report/build_qwen4_report.py
 python3 scripts/report/qwen4/public_summary.py summary.pdf
 python3 -m unittest discover -s tests -p 'test_qwen4_release.py'
-python3 scripts/report/qwen4/check_gallery.py "$EXTRACTED_GALLERY"
-python3 scripts/report/qwen4/check_game_variants.py "$EXTRACTED_GALLERY/demos/09r2.html" "$NEW_VARIANTS"
-python3 scripts/report/qwen4/check_game_route.py "$EXTRACTED_GALLERY/demos/09r2.html" "$NEW_ROUTE"
-python3 scripts/report/qwen4/package.py gallery gallery.zip --web "$EXTRACTED_GALLERY"
-python3 scripts/report/qwen4/package.py reproduction evidence.zip
+python3 scripts/report/qwen4/check_gallery.py "$GALLERY"
+python3 scripts/report/qwen4/check_game_variants.py "$GALLERY/09 后室游戏·坠层 · 续改.html" "$NEW_VARIANTS"
+python3 scripts/report/qwen4/check_game_route.py "$GALLERY/09 后室游戏·坠层 · 续改.html" "$NEW_ROUTE"
+python3 scripts/report/qwen4/package.py gallery 前端成品 --web "$GALLERY"
+python3 scripts/report/qwen4/package.py reproduction 复现代码
 ```
 
-重建报告会更新派生 HTML、图表与清单。可先复制公开资料树，用 `--artifact-root` 指向副本。分享前先审查新增文件和图像，再按目录内 `SHA256SUMS.txt` 核对解压后的文件。脚本只生成本地文件。
+重建报告会更新派生 HTML、图表与清单。可先复制公开资料树，用 `--artifact-root` 指向副本。分享前先审查新增文件和图像，再按目录内 `SHA256SUMS.txt` 逐文件校验。导出命令写入新目录，不覆盖已有目录。
 
 制作端可对原版 32 页网页课件调用 `scripts/report/qwen4/check_deck.py WEB NEW_DIR`，用 `preview_pdf.py WEB NEW.pdf` 生成带详情的预览，另需 reportlab、pypdf、Poppler。提词、口播与私人审片文件和公开体验室分开存放。个人素材、会话、邮件、原始工作区和模型权重均不随包分发。

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-13T10:12:50.802870+00:00",
+  "generated_at_utc": "2026-12-13T10:21:28.869378+00:00",
   "hardware": "Mac mini M5 Pro, 20 GPU cores, 64 GiB unified memory",
   "model_source": {
     "repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
@@ -834,8 +834,8 @@
     },
     {
       "path": "数据与复现/复现说明.md",
-      "bytes": 16601,
-      "sha256": "5e3f425667b0c1abb9adae3e622f85db866340624ce562d2bdd27e5b1fd8879c"
+      "bytes": 16607,
+      "sha256": "c40f006a491a9619ebc1634bc5be68aa296756b8ed524ee15b9ea3ba6030c82d"
     },
     {
       "path": "数据与复现/导出真实请求缓存.py",

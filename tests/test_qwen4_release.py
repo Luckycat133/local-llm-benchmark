@@ -12,6 +12,22 @@ from scripts.report.qwen4 import package
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_uncompressed_drive_export(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / "drive"
+            files = {"sub/a.txt": b"a"}
+            package.publish_tree(d, files)
+            self.assertEqual((d / "sub/a.txt").read_bytes(), b"a")
+            self.assertIn(package.sha(b"a"), (d / "SHA256SUMS.txt").read_text())
+            with self.assertRaises(FileExistsError):
+                package.publish_tree(d, files)
+            with self.assertRaises(ValueError):
+                package.publish_tree(d / "escape", {"../wrong": b""})
+            names = {
+                package.demo_name(key) for key in json.loads(package.INDEX.read_bytes())
+            }
+            self.assertEqual(len(names), 21)
+
     def test_pinned_client_cannot_fall_back(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
