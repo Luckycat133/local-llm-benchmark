@@ -194,6 +194,67 @@ class NativeFrontendTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             CaptureProxy("https://example.com", Path("/tmp"))
 
+    def test_full_context_output_replaces_client_cap_and_requires_capability(self):
+        received = []
+        capability = {"max_context_tokens": 1048576}
+
+        class Upstream(BaseHTTPRequestHandler):
+            def log_message(self, *_):
+                pass
+
+            def do_GET(self):
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(json.dumps({"capabilities": capability}).encode())
+
+            def do_POST(self):
+                received.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.end_headers()
+                self.wfile.write(b'data: {"type":"message_stop"}\n\n')
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Upstream)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                proxy = CaptureProxy(f"http://127.0.0.1:{server.server_port}", root,
+                                     full_context_output=True)
+                base = proxy.start()
+                original = {"model": "local/test", "max_tokens": 32000,
+                            "messages": [{"role": "user", "content": "test"}]}
+
+                def request():
+                    return urllib.request.Request(base + "/v1/messages",
+                        data=json.dumps(original).encode(),
+                        headers={"Content-Type": "application/json"})
+
+                try:
+                    with urllib.request.urlopen(request(), timeout=5) as response:
+                        self.assertIn(b"message_stop", response.read())
+                    self.assertEqual(received, [{**original, "max_tokens": 1048576}])
+                    self.assertEqual(json.loads((root / "request-00001.client-request.json").read_text()), original)
+                    self.assertEqual(json.loads((root / "request-00001.request.json").read_text()), received[0])
+                    capability.clear()
+                    with self.assertRaises(urllib.error.HTTPError) as caught:
+                        urllib.request.urlopen(request(), timeout=5)
+                    self.assertEqual(caught.exception.code, 502)
+                    self.assertEqual(len(received), 1)
+                    resumed = CaptureProxy(base, root, full_context_output=True)
+                    try:
+                        self.assertEqual(resumed.counter, 2)
+                        self.assertEqual(json.loads((root / "request-00002.client-request.json").read_text()), original)
+                    finally:
+                        resumed.server.server_close()
+                finally:
+                    proxy.stop()
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join()
+
     def test_round2_seed_and_feedback_helpers(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

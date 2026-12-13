@@ -63,7 +63,7 @@ def clean_environment(config_dir, base_url, model):
 
 
 class CaptureProxy:
-    def __init__(self, upstream, root, required_tools=()):
+    def __init__(self, upstream, root, required_tools=(), full_context_output=False):
         parsed = urllib.parse.urlsplit(upstream)
         if (
             parsed.hostname not in ("127.0.0.1", "localhost", "::1")
@@ -72,15 +72,14 @@ class CaptureProxy:
             raise ValueError("Only a local HTTP model endpoint is permitted")
         self.parsed, self.root = parsed, root
         self.required_tools = set(required_tools)
+        self.full_context_output = full_context_output
         self.core_tools_verified = False
         self.lock = threading.Lock()
-        self.counter = max(
-            (
-                int(p.name.split(".")[0].split("-")[1])
-                for p in root.glob("request-*.request.json")
-            ),
-            default=0,
-        )
+        request_numbers = [
+            p.name.split(".", 1)[0].removeprefix("request-")
+            for p in root.glob("request-*.*")
+        ]
+        self.counter = max((int(n) for n in request_numbers if n.isdigit()), default=0)
         proxy = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -101,7 +100,8 @@ class CaptureProxy:
                 body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
                 # Store only this evaluation's request, never authorization headers.
                 if body:
-                    (proxy.root / f"{case}.request.json").write_bytes(body)
+                    suffix = "client-request" if proxy.full_context_output else "request"
+                    (proxy.root / f"{case}.{suffix}.json").write_bytes(body)
                 if self.path.split("?")[0] == "/v1/messages" and proxy.required_tools:
                     payload = json.loads(body)
                     names = {
@@ -148,6 +148,27 @@ class CaptureProxy:
                             ) as status,
                         ):
                             before = json.load(status)
+                    if proxy.full_context_output and self.path.split("?")[0] == "/v1/messages":
+                        context = (before or {}).get("capabilities", {}).get("max_context_tokens")
+                        if type(context) is not int or context <= 0:
+                            self.send_error(502, "Full-context output requires the local server's context capability")
+                            self.close_connection = True
+                            return
+                        payload = json.loads(body)
+                        original = payload.get("max_tokens")
+                        # Splash Messages requires a positive budget and clamps
+                        # it to context minus the tokenized prompt. Naming the
+                        # actual model window removes the client's smaller cap.
+                        payload["max_tokens"] = context
+                        body = json.dumps(payload, ensure_ascii=False).encode()
+                        (proxy.root / f"{case}.request.json").write_bytes(body)
+                        io.atomic_json(proxy.root / f"{case}.output-policy.json", {
+                            "policy": "full_remaining_model_context",
+                            "client_max_tokens": original,
+                            "forwarded_max_tokens": context,
+                            "source": "local /status capabilities.max_context_tokens",
+                            "backend_clamps_to_remaining_context": True,
+                        })
                     headers = {
                         k: v
                         for k, v in self.headers.items()
@@ -512,6 +533,7 @@ def _run_project(
     workspace_root,
     seed_root=None,
     feedback_root=None,
+    full_context_output=False,
 ):
     task = ROOT / "frontend-comparison" / project
     seed_dir = resolve_seed_dir(task, seed_root, project)
@@ -580,7 +602,8 @@ def _run_project(
         else str(uuid.uuid4())
     )
     proxy = CaptureProxy(
-        base, evidence, required_tools=("Bash", "Read", "Write", "Edit", "Glob", "Grep")
+        base, evidence, required_tools=("Bash", "Read", "Write", "Edit", "Glob", "Grep"),
+        full_context_output=full_context_output,
     )
     endpoint = proxy.start()
     env = clean_environment(config, endpoint, model)
@@ -808,6 +831,7 @@ def run_project(
     workspace_root,
     seed_root=None,
     feedback_root=None,
+    full_context_output=False,
 ):
     evidence = run / "cases" / project
     evidence.mkdir(parents=True, exist_ok=True)
@@ -827,6 +851,7 @@ def run_project(
             workspace_root,
             seed_root=seed_root,
             feedback_root=feedback_root,
+            full_context_output=full_context_output,
         )
     finally:
         pipeline_end = time.time()
@@ -881,10 +906,19 @@ def run_project(
     return result
 
 
+def client_path(directory=None):
+    # A pinned directory must never fall back to a different PATH entry.
+    path = shutil.which("claude", path=str(directory.absolute()) if directory else None)
+    if not path:
+        raise RuntimeError("Claude Code not installed in the selected location")
+    return path
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run-id", required=True)
     p.add_argument("--base-url", required=True)
+    p.add_argument("--claude-bin-dir", type=Path, help="Use only the native client in this directory")
     p.add_argument("--model", required=True)
     p.add_argument("--server-pid", type=int)
     p.add_argument(
@@ -895,11 +929,14 @@ def main():
     p.add_argument("--projects", nargs="+", default=PROJECTS)
     p.add_argument("--seed-root", type=Path)
     p.add_argument("--feedback-root", type=Path)
+    p.add_argument("--full-context-output", action="store_true",
+                   help="Replace the native Messages output cap with the local server's full remaining model context")
     p.add_argument("--resume", action="store_true")
     p.add_argument("--plan", action="store_true")
     args = p.parse_args()
     if (
-        Path(args.run_id).name != args.run_id
+        args.run_id in ("", ".", "..")
+        or Path(args.run_id).name != args.run_id
         or any(x not in PROJECTS for x in args.projects)
         or len(set(args.projects)) != len(args.projects)
     ):
@@ -916,6 +953,10 @@ def main():
         config["seed_root"] = str(args.seed_root.expanduser().resolve())
     if args.feedback_root is not None:
         config["feedback_root"] = str(args.feedback_root.expanduser().resolve())
+    if args.full_context_output:
+        config["output_policy"] = "full_remaining_model_context"
+    if args.claude_bin_dir:
+        config["claude_bin_dir"] = str(args.claude_bin_dir.expanduser().absolute())
     if args.plan:
         print(json.dumps(config, indent=2))
         return
@@ -930,6 +971,7 @@ def main():
             raise RuntimeError(
                 "Install the evaluation environment's Chromium before generation: python -m playwright install chromium"
             )
+    claude = client_path(args.claude_bin_dir.expanduser() if args.claude_bin_dir else None)
     run = ROOT / "runs" / args.run_id
     snapshot = run / "config.json"
     if snapshot.exists():
@@ -944,9 +986,6 @@ def main():
         io.read_jsonl(run / "results.jsonl") if (run / "results.jsonl").exists() else []
     )
     done = {r["project"] for r in previous if r.get("event") == "project_end"}
-    claude = shutil.which("claude")
-    if not claude:
-        raise RuntimeError("Claude Code not installed")
     for project in args.projects:
         if project in done:
             continue
@@ -965,6 +1004,7 @@ def main():
                 args.workspace_root.expanduser().resolve(),
                 seed_root=args.seed_root,
                 feedback_root=args.feedback_root,
+                full_context_output=args.full_context_output,
             )
             io.append_jsonl(run / "results.jsonl", result)
             print(json.dumps(result, ensure_ascii=False), flush=True)
