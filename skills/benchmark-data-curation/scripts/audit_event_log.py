@@ -81,7 +81,7 @@ def main() -> int:
         "missing_terminal_cases": missing_terminal,
         "duplicate_terminal_cases": duplicate_terminal,
         "cases": cases,
-        "ok": not malformed and not duplicate_terminal,
+        "ok": not malformed and not duplicate_terminal and not missing_terminal,
     }
     sys.stdout.write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     return 0 if report["ok"] else 2
