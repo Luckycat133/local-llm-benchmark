@@ -6,7 +6,7 @@
 
 | 研究问题 | 样本与口径 | 证据 |
 |---|---|---|
-| 长文冷启动 | Splash 8K–256K 每点三次。384K–1M 各一次，后者单独限制引擎内存预算为 36G。1,046,527 个输入 token，冷 TTFT 625.3 秒 | [冷启动逐次记录](../artifacts/Qwen4本机评测/数据与复现/长上下文逐次数据.csv) · [尾段](../artifacts/Qwen4本机评测/数据与复现/长上下文384K至1M补测.json) |
+| 长文冷启动 | Splash 8K–256K 每点三次（不限内存）。384K–1M 在 `--max-memory 36G`、`--max-cache-disk 0` 下全部补齐每点三次（`n=3`，`all_valid=true`）；1M 实输 1,046,527 token，三轮中位冷 TTFT 630.95 秒、Prefill 1,660.8 tok/s、Decode 182.4 tok/s、Swap 零增长 | [冷启动逐次记录](../artifacts/Qwen4本机评测/数据与复现/长上下文逐次数据.csv) · [首轮尾段](../artifacts/Qwen4本机评测/数据与复现/长上下文384K至1M补测.json) · [384K–768K三轮](../artifacts/Qwen4本机评测/数据与复现/长上下文384K至768K三轮补测.json) · [1M三轮](../artifacts/Qwen4本机评测/数据与复现/长上下文1M三轮补测.json) |
 | 复用前文 | 从历史记录中筛出 208 条缓存命中，207 条有 TTFT。没有会话轮次，不能计算固定长度第二轮加速 | [缓存观测](../artifacts/Qwen4本机评测/数据与复现/真实请求缓存观测.json) |
 | 投机与思考 | oMLX 的 32K 三重复、64K 和 96K 单次，另核验贪心 token。梦境星球的 low 在手机端仍裁切选项 | [补测](../artifacts/Qwen4本机评测/数据与复现/第二阶段补测.json) |
 | 原生前端 | 七题首轮共 332 次请求，独立验收 5 完整、2 部分。机械生命和梦境星球另有两次续改。海洋和火车的 low 补测换了权重，不能只归因于思考强度 | [逐请求](../artifacts/Qwen4本机评测/数据与复现/原生前端逐请求数据.csv) · [low](../artifacts/Qwen4本机评测/海洋火车Low补测/对照报告.md) · [Q8](../artifacts/Qwen4本机评测/海洋Q8对照/对照报告.md) |
@@ -63,3 +63,51 @@ python3 scripts/report/qwen4/package.py reproduction 复现代码
 重建报告会更新派生 HTML、图表与清单。可先复制公开资料树，用 `--artifact-root` 指向副本。分享前先审查新增文件和图像，再按目录内 `SHA256SUMS.txt` 逐文件校验。导出命令写入新目录，不覆盖已有目录。
 
 制作端可对原版 32 页网页课件调用 `scripts/report/qwen4/check_deck.py WEB NEW_DIR`，用 `preview_pdf.py WEB NEW.pdf` 生成带详情的预览，另需 reportlab、pypdf、Poppler。提词、口播与私人审片文件和公开体验室分开存放。个人素材、会话、邮件、原始工作区和模型权重均不随包分发。
+
+## 模型库路径、量化口径与固化脚本
+
+本机模型权重统一通过 `$MODEL_LIBRARY_ROOT` 参数化定位（优先级：`$MODEL_LIBRARY_ROOT` -> 用户本机 `~/.config/local-llm-benchmark/model_library_root` -> `~/.cache/local-llm-models`，公开仓库不硬编码个人挂载路径）。四个本地目录与锁定 revision 如下：
+
+| 本地目录 | 上游仓库 | 锁定 Revision | 说明 |
+|---|---|---|---|
+| `Qwen4-35B-A3B-oQ4e-mtp` | `mlx-community/Qwen4-35B-A3B-oQ4e-mtp` | `b2ba2a33a33b9885ec2795ad418bcf54735499d1` | 仅有 `tiktoken.model`、无 `tokenizer.json`，启动默认不加 `--offline` |
+| `Qwen4-35B-A3B-Unsloth-MLX-4bit` | `unsloth/Qwen4-35B-A3B-MLX-4bit` | `ee9d210744422f9c29214c69ad16ac2f13e0b115` | 含 `tokenizer.json`、`chat_template.jinja`、`model-mtp.safetensors`、`model-vision.safetensors` |
+| `Qwen4-35B-A3B-Dflash2` | `RadixArk/Qwen4-35B-A3B-Dflash2` | `162f0a55c9d0649a91eaf7d4514df15f6c5c95c8` | 主力草稿模型（RadixArk DFlash2） |
+| `Qwen4-35B-A3B-Inco-Dflash2` | `incoai/Qwen4-35B-A3B-DFlash2` | `c5a9152602aa9af9165e518f1df3aa09688217fe` | 日常极速草稿模型（Inco DFlash2） |
+
+### 批次与 Profile 对照（12/9 `oQ4e-mtp` vs 12/12 `Unsloth`）
+
+`configs/mlx_speedbench_profiles.json` 已固化三个 Qwen4 profile（保留 `qwen4-splash-q4` 及 `source` 以兼容 `scripts/report/build_qwen4_report.py`）：
+
+| Profile Key | 主权重 + 草稿 | Model Alias | 所属批次与口径 |
+|---|---|---|---|
+| `qwen4-splash-q4` | `oQ4e-mtp` + `RadixArk DFlash2` | `local/qwen4-35b-a3b-q4` | 2026-12-09 早期批次（8K-256K n=3、384K-768K n=3 / 1M n=1、七前端首轮、oMLX 32K-96K） |
+| `qwen4-splash-unsloth-radix`（默认） | `Unsloth MLX 4bit` + `RadixArk DFlash2` | `local/qwen4-35b-a3b-unsloth-radix` | 2026-12-12 起主力批次：AIME 2026 II、Putnam 2026、后室《坠层》、办公六题 |
+| `qwen4-splash-unsloth-inco` | `Unsloth MLX 4bit` + `Inco DFlash2` | `local/qwen4-35b-a3b-unsloth-inco` | 日常极速推荐批次：Unsloth MLX 4bit + Inco DFlash2 草稿加速对照 |
+
+### 过去 5 个重跑失败根因与已固化防护
+
+| 历史失败根因 | 已固化防护（`scripts/benchmark/qwen4_runtime.py`） |
+|---|---|
+| 1. 失效的 `-Splash-view` 路径与硬编码旧路径 | 移除 `-Splash-view`，统一经 `resolve_model_library_root()` 按环境变量 -> 本机 `~/.config/local-llm-benchmark/model_library_root` -> `~/.cache/local-llm-models` 展开 |
+| 2. `oQ4e-mtp` 缺 `tokenizer.json` 时带 `--offline` 导致启动失败 | `qwen4-splash-q4` 移除 `--offline`；`preflight_check()` 只读核验 `tokenizer.json` / `tiktoken.model` 与 safetensors 分片 |
+| 3. 手工拼接参数导致 `--max-cache-disk` / `--port` / `--max-memory` 重复，或 `--burst-edit` 漏传显式值 `on` | `build_splash_serve_cmd()` 统一对标志位去重覆盖，并在开启 burst 时强制注入 `--burst-edit on` |
+| 4. 384K–1M 超长上下文未设内存上限触发 Metal OOM | `context_tokens >= 393216` 且未显式指定 `max_memory` 时自动注入 `--max-memory 36G` |
+| 5. 历史 run 残留 `pause` 文件跨目录误拦新任务，以及后台 Songe 进程未成对暂停/恢复 | `is_run_paused(out_dir)` 仅检查当前 `out_dir/pause`；`SongeGuard` 上下文管理器仅在成功 `songe pause` 后才于退出时 `songe resume` |
+
+### `qwen4_suite.py` 常用命令
+
+```sh
+# 1. 非侵入只读预检（不启服务、不触碰 GPU）
+python3 scripts/benchmark/qwen4_suite.py check --profile qwen4-splash-unsloth-radix --json
+python3 scripts/benchmark/qwen4_suite.py check --profile qwen4-splash-q4 --json
+
+# 2. 打印去重后的 splash serve 启动命令（支持 --burst-edit / --max-memory / --port）
+python3 scripts/benchmark/qwen4_suite.py serve-cmd --profile qwen4-splash-unsloth-radix --burst-edit
+
+# 3. 只读生成执行计划（--plan 绝不启动服务或写入 runs/）
+python3 scripts/benchmark/qwen4_suite.py math --plan --papers aime,putnam --repeats 3
+python3 scripts/benchmark/qwen4_suite.py long-context --plan --profile qwen4-splash-unsloth-radix --lengths 384k,512k,768k --repeats 3 --max-memory 36G
+python3 scripts/benchmark/qwen4_suite.py office --plan
+python3 scripts/benchmark/qwen4_suite.py frontend --plan --projects 01-threejs-ocean,04-one-take-worlds
+```

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-14",
   "purpose": "Config-driven MLX SPEED-Bench & parameter tuning profiles. Add a new model entry here without writing per-model Python scripts.",
   "env_defaults": {
     "MODEL_LIBRARY_ROOT": "~/.cache/local-llm-models",
@@ -11,24 +11,53 @@
     {
       "stage": "core",
       "splits": [
-        {"config": "qualitative", "num_samples": 22, "output_tokens": 16384},
-        {"config": "throughput_1k", "num_samples": 9, "output_tokens": 1024},
-        {"config": "throughput_8k", "num_samples": 9, "output_tokens": 1024}
+        {
+          "config": "qualitative",
+          "num_samples": 22,
+          "output_tokens": 16384
+        },
+        {
+          "config": "throughput_1k",
+          "num_samples": 9,
+          "output_tokens": 1024
+        },
+        {
+          "config": "throughput_8k",
+          "num_samples": 9,
+          "output_tokens": 1024
+        }
       ]
     },
     {
       "stage": "extended",
       "splits": [
-        {"config": "throughput_2k", "num_samples": 9, "output_tokens": 1024},
-        {"config": "throughput_16k", "num_samples": 9, "output_tokens": 1024},
-        {"config": "throughput_32k", "num_samples": 9, "output_tokens": 1024},
-        {"config": "throughput_100k", "num_samples": 6, "output_tokens": 1024}
+        {
+          "config": "throughput_2k",
+          "num_samples": 9,
+          "output_tokens": 1024
+        },
+        {
+          "config": "throughput_16k",
+          "num_samples": 9,
+          "output_tokens": 1024
+        },
+        {
+          "config": "throughput_32k",
+          "num_samples": 9,
+          "output_tokens": 1024
+        },
+        {
+          "config": "throughput_100k",
+          "num_samples": 6,
+          "output_tokens": 1024
+        }
       ]
     }
   ],
   "models": {
     "qwen4-splash-q4": {
       "display_name": "Qwen4-35B-A3B oQ4e updated MTP / Splash DFlash2",
+      "cohort": "2026-12-09 早期批次（8K-256K n=3、384K-768K n=3 / 1M n=1、七前端首轮、oMLX 32K-96K）",
       "speculative_compare": {
         "target": "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-oQ4e-mtp",
         "dflash": "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-Dflash2",
@@ -60,9 +89,146 @@
           "--model",
           "local/qwen4-35b-a3b-q4",
           "--model-dir",
-          "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-oQ4e-mtp-Splash-view",
+          "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-oQ4e-mtp",
           "--draft-model",
           "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-Dflash2",
+          "--language-only",
+          "--port",
+          "11571",
+          "--max-context",
+          "1048576",
+          "--max-concurrent-requests",
+          "1",
+          "--weights",
+          "original",
+          "--kv-format",
+          "int8",
+          "--state-format",
+          "fp32",
+          "--cached-states",
+          "exact",
+          "--verify-rows",
+          "all",
+          "--idle-release",
+          "off",
+          "--max-cache-disk",
+          "32G",
+          "--activations",
+          "auto"
+        ],
+        "cwd": ".",
+        "port": 11571,
+        "env": {},
+        "cold_kv_env": {},
+        "warm_kv_env": {}
+      }
+    },
+    "qwen4-splash-unsloth-radix": {
+      "display_name": "Qwen4-35B-A3B Unsloth MLX 4bit / Splash RadixArk DFlash2",
+      "cohort": "2026-12-12 起主力批次：AIME 2026 II、Putnam 2026、后室《坠层》、办公六题",
+      "speculative_compare": {
+        "target": "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-Unsloth-MLX-4bit",
+        "dflash": "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-Dflash2",
+        "mtp_source": "Embedded MTP head (model-mtp.safetensors); RadixArk DFlash2 draft"
+      },
+      "model": "local/qwen4-35b-a3b-unsloth-radix",
+      "backend": "llama-server",
+      "server_flavor": "splash",
+      "base_url": "http://127.0.0.1:11571",
+      "context_tokens": 1048576,
+      "source": {
+        "repo": "unsloth/Qwen4-35B-A3B-MLX-4bit",
+        "revision": "ee9d210744422f9c29214c69ad16ac2f13e0b115",
+        "draft_repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+        "draft_revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8"
+      },
+      "native_sampler": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0
+      },
+      "server_launch": {
+        "command": [
+          "splash",
+          "serve",
+          "--model",
+          "local/qwen4-35b-a3b-unsloth-radix",
+          "--model-dir",
+          "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-Unsloth-MLX-4bit",
+          "--draft-model",
+          "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-Dflash2",
+          "--offline",
+          "--language-only",
+          "--port",
+          "11571",
+          "--max-context",
+          "1048576",
+          "--max-concurrent-requests",
+          "1",
+          "--weights",
+          "original",
+          "--kv-format",
+          "int8",
+          "--state-format",
+          "fp32",
+          "--cached-states",
+          "exact",
+          "--verify-rows",
+          "all",
+          "--idle-release",
+          "off",
+          "--max-cache-disk",
+          "32G",
+          "--activations",
+          "auto"
+        ],
+        "cwd": ".",
+        "port": 11571,
+        "env": {},
+        "cold_kv_env": {},
+        "warm_kv_env": {}
+      }
+    },
+    "qwen4-splash-unsloth-inco": {
+      "display_name": "Qwen4-35B-A3B Unsloth MLX 4bit / Splash Inco DFlash2",
+      "cohort": "日常极速推荐批次：Unsloth MLX 4bit + Inco DFlash2 草稿加速对照",
+      "speculative_compare": {
+        "target": "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-Unsloth-MLX-4bit",
+        "dflash": "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-Inco-Dflash2",
+        "mtp_source": "Embedded MTP head (model-mtp.safetensors); Inco DFlash2 draft"
+      },
+      "model": "local/qwen4-35b-a3b-unsloth-inco",
+      "backend": "llama-server",
+      "server_flavor": "splash",
+      "base_url": "http://127.0.0.1:11571",
+      "context_tokens": 1048576,
+      "source": {
+        "repo": "unsloth/Qwen4-35B-A3B-MLX-4bit",
+        "revision": "ee9d210744422f9c29214c69ad16ac2f13e0b115",
+        "draft_repo": "incoai/Qwen4-35B-A3B-DFlash2",
+        "draft_revision": "c5a9152602aa9af9165e518f1df3aa09688217fe"
+      },
+      "native_sampler": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0
+      },
+      "server_launch": {
+        "command": [
+          "splash",
+          "serve",
+          "--model",
+          "local/qwen4-35b-a3b-unsloth-inco",
+          "--model-dir",
+          "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-Unsloth-MLX-4bit",
+          "--draft-model",
+          "${MODEL_LIBRARY_ROOT}/Qwen4-35B-A3B-Inco-Dflash2",
           "--offline",
           "--language-only",
           "--port",
@@ -146,19 +312,65 @@
       "tuning_sweep": {
         "qual_samples": 8,
         "mtp_param": "draft_num_predict",
-        "draft_num_predict_candidates": [3, 5, 7],
-        "num_batch_candidates": [512, 1024, 2048],
+        "draft_num_predict_candidates": [
+          3,
+          5,
+          7
+        ],
+        "num_batch_candidates": [
+          512,
+          1024,
+          2048
+        ],
         "long_context_splits": [
-          {"config": "throughput_32k", "num_samples": 2},
-          {"config": "throughput_100k", "num_samples": 1}
+          {
+            "config": "throughput_32k",
+            "num_samples": 2
+          },
+          {
+            "config": "throughput_100k",
+            "num_samples": 1
+          }
         ],
         "cache_probe": "ollama_prefix",
         "apply_on_window_tune": true,
         "sampler_candidates": [
-          {"name": "official_native", "temperature": 1.0, "top_p": 1.0, "top_k": 0, "min_p": 0.0, "repeat_penalty": 1.0, "presence_penalty": 0.0},
-          {"name": "topk20", "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "repeat_penalty": 1.0, "presence_penalty": 0.0},
-          {"name": "antiloop_pres01", "temperature": 1.0, "top_p": 1.0, "top_k": 0, "min_p": 0.0, "repeat_penalty": 1.0, "presence_penalty": 0.1},
-          {"name": "antiloop_rep105", "temperature": 1.0, "top_p": 1.0, "top_k": 0, "min_p": 0.0, "repeat_penalty": 1.05, "presence_penalty": 0.0}
+          {
+            "name": "official_native",
+            "temperature": 1.0,
+            "top_p": 1.0,
+            "top_k": 0,
+            "min_p": 0.0,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0
+          },
+          {
+            "name": "topk20",
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.0,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0
+          },
+          {
+            "name": "antiloop_pres01",
+            "temperature": 1.0,
+            "top_p": 1.0,
+            "top_k": 0,
+            "min_p": 0.0,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.1
+          },
+          {
+            "name": "antiloop_rep105",
+            "temperature": 1.0,
+            "top_p": 1.0,
+            "top_k": 0,
+            "min_p": 0.0,
+            "repeat_penalty": 1.05,
+            "presence_penalty": 0.0
+          }
         ]
       }
     },
@@ -191,7 +403,10 @@
         "presence_penalty": 0.0
       },
       "server_launch": {
-        "command": ["/bin/sh", "${BONSAI_DEMO_DIR}/scripts/start_mlx_server.sh"],
+        "command": [
+          "/bin/sh",
+          "${BONSAI_DEMO_DIR}/scripts/start_mlx_server.sh"
+        ],
         "cwd": "${BONSAI_DEMO_DIR}",
         "port": 8081,
         "env": {
@@ -207,7 +422,12 @@
         "warm_kv_env": {
           "APC_ENABLED": "1"
         },
-        "draft_cli_args": ["--draft-model", "{sidecar_path}", "--draft-kind", "{draft_kind}"],
+        "draft_cli_args": [
+          "--draft-model",
+          "{sidecar_path}",
+          "--draft-kind",
+          "{draft_kind}"
+        ],
         "draft_env_keys": {
           "model": "MLX_VLM_DRAFT_MODEL",
           "kind": "MLX_VLM_DRAFT_KIND",
@@ -216,19 +436,66 @@
       },
       "tuning_sweep": {
         "qual_samples": 6,
-        "qual_categories": ["coding", "math", "reasoning", "writing", "rag", "stem"],
+        "qual_categories": [
+          "coding",
+          "math",
+          "reasoning",
+          "writing",
+          "rag",
+          "stem"
+        ],
         "mtp_param": "block_size",
-        "block_size_candidates": [0, 2, 3, 4],
+        "block_size_candidates": [
+          0,
+          2,
+          3,
+          4
+        ],
         "long_context_splits": [
-          {"config": "throughput_32k", "num_samples": 1}
+          {
+            "config": "throughput_32k",
+            "num_samples": 1
+          }
         ],
         "cache_probe": "apc",
         "apply_on_window_tune": false,
         "sampler_candidates": [
-          {"name": "official_minp0", "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "repeat_penalty": 1.0, "presence_penalty": 0.0},
-          {"name": "bonsai2_minp005", "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.05, "repeat_penalty": 1.0, "presence_penalty": 0.0},
-          {"name": "antiloop_pres01", "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "repeat_penalty": 1.0, "presence_penalty": 0.1},
-          {"name": "antiloop_rep105", "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.0, "repeat_penalty": 1.05, "presence_penalty": 0.0}
+          {
+            "name": "official_minp0",
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.0,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0
+          },
+          {
+            "name": "bonsai2_minp005",
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.05,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0
+          },
+          {
+            "name": "antiloop_pres01",
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.0,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.1
+          },
+          {
+            "name": "antiloop_rep105",
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.0,
+            "repeat_penalty": 1.05,
+            "presence_penalty": 0.0
+          }
         ]
       }
     }

@@ -1,0 +1,71 @@
+{
+  "study": "Qwen4 · 真实办公任务（补测：HAPI 与火车题）",
+  "runtime": "Mac mini M5 Pro 64 GB，Unsloth MLX 4bit + Inco DFlash2，Splash + Burst，Claude Code 2.1.339，客户端 max，模板按 xhigh 执行",
+  "method": "每题独立会话，未另设输出、思考或生成时限。只统计实际请求，预填充扣除缓存，用时含工具执行，整机能耗由 macmon dc_in_power 积分。人工按 5 分评，5 分可直接交付，4 分存在局部遗漏，3 分需要复核，2 分核心目标未达，1 分没有有效进展。单次测试不代表概率。",
+  "cases": [
+    {
+      "task": "hapi",
+      "requests": 110,
+      "valid": 110,
+      "tool_calls": 141,
+      "prefill_tok_s": 1989.9798935090264,
+      "decode_tok_s": 118.30586349523844,
+      "input_tokens": 76195,
+      "output_tokens": 83828,
+      "thinking_tokens": 66251,
+      "cached_tokens": 10217248,
+      "client_seconds": 833.8808960914612,
+      "dc_in_wh": 15.675114480966824,
+      "dc_coverage": 1.0,
+      "avg_dc_w": 67.67202893840035,
+      "peak_system_memory_gib": 59.28273010253906,
+      "peak_system_swap_gib": 6.40264892578125,
+      "client_version": "2.1.339",
+      "errors_in_tools": 0,
+      "replies": 141,
+      "tools_used": {
+        "Bash": 108,
+        "Read": 7,
+        "Edit": 26
+      },
+      "label": "HAPI 列表修复",
+      "question": "Telegram 里打开 HAPI，归档对话怎么还在平时列表里？",
+      "answer": "最小化过滤 Web 端默认视图，单测与类型检查全绿",
+      "proof": "Web 全量 429 文件 / 5198 测试通过　·　typecheck 通过　·　无浏览器未跑 e2e",
+      "review": "仅在 Web 端 SessionList.tsx 两处落刀，默认「全部」视图排除 lifecycleState === 'archived' 并补齐全归档空状态提示，保留归档视图入口。因离线容器无浏览器，受影响的 Playwright e2e 仅做类型检查未实测。",
+      "grade": "4 / 5",
+      "detail": "先定位 Telegram Mini App 实际加载 HAPI Web 端，默认 status === 'all' 时 filterSessionsForListStatus 直接返回全量会话。初期尝试修改视图默认状态导致大量测试失败后，收敛为最小改动方案：保持默认视图为 all，在 web/src/components/SessionList.tsx 中过滤 session.metadata?.lifecycleState !== 'archived'（始终保留当前选中会话），并补充全部会话均已归档时的空状态提示，不误伤仅掉线未归档会话，归档入口仍保留在「归档」视图。同步更新 5 份测试文件与 docs/guide/session-list.md。最终 bun run test 429 个测试文件、5198 项测试全部通过，bun run typecheck 返回 0，修改的 e2e spec 通过 tsc --noEmit 检查。扣分点在于离线容器内无浏览器，e2e 用例未能做真实浏览器验证，原生端未同步改动（已如实说明）。"
+    },
+    {
+      "task": "preview",
+      "requests": 22,
+      "valid": 22,
+      "tool_calls": 37,
+      "prefill_tok_s": 2336.3248636951753,
+      "decode_tok_s": 113.14890680281799,
+      "input_tokens": 43646,
+      "output_tokens": 14873,
+      "thinking_tokens": 10209,
+      "cached_tokens": 885376,
+      "client_seconds": 163.73558807373047,
+      "dc_in_wh": 3.1407503786515933,
+      "dc_coverage": 1.0,
+      "avg_dc_w": 69.05463556312696,
+      "peak_system_memory_gib": 60.27125549316406,
+      "peak_system_swap_gib": 5.12322998046875,
+      "client_version": "2.1.339",
+      "errors_in_tools": 1,
+      "replies": 37,
+      "tools_used": {
+        "Bash": 37
+      },
+      "label": "火车题卡顿排查",
+      "question": "火车那题做完之后等了这么久，为什么下一题还没开始？",
+      "answer": "漏看工作区现成的 4 份事发日志，只做了静态源码推演",
+      "proof": "源码 13 处行号全对　·　但漏掉了 runs/ 下已提供的 4 份火车题现场日志",
+      "review": "静态代码解读准确且未改仓，但因只用 runs/qwen4-native* 通配符和 git ls-files 搜目录，完全漏掉了摆在 runs/qwen4-q4-draft-speed-20261212-formal-all-v5-targets-unsloth-radix-native/cases/04-one-take-worlds/ 下的 4 份真实事发日志，误判为“没有本轮运行日志”，核心排障目标未达。",
+      "grade": "2 / 5",
+      "detail": "全程 37 次只读 Bash 排查，零文件改动。模型准确读懂了 scripts/benchmark/native_frontend_eval.py 的串行调度、零题间冷却、收尾步骤与 npm ci 开场（答复引用的 13 处源码行号核对全吻合）。但核心缺陷在于检索盲区：它在第 21 步仅执行 ls -d runs/qwen4-native* runs/*frontend*，第 30 步仅执行 git ls-files | grep ^runs/，漏列了被 .gitignore 忽略但已真实放入工作区的 runs/qwen4-q4-draft-speed-20261212-formal-all-v5-targets-unsloth-radix-native/cases/04-one-take-worlds/{requests.jsonl, claude.stream.jsonl, agent-resources.jsonl, resources.jsonl} 四份事发原始记录，进而错误结论“当前工作区不含本轮运行态日志”，未能从真实时间线查明火车题交卷后长时间等待的直接原因，故按核心目标未达评 2/5。"
+    }
+  ]
+}
