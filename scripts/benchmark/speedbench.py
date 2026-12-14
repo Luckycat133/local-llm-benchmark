@@ -106,6 +106,31 @@ def stream_llama_server_chat_turn(
     return speedbench_backends.stream_llama_server_chat_turn(base_url, model, messages, **kwargs)
 
 
+# Compare the experiment contract, not incidental provenance like the script
+# SHA or platform display string. Older snapshots lack the optional keys.
+_RESUME_FIELDS = (
+    "schema", "backend", "base_url", "model", "config", "dataset_path", "num_samples",
+    "quick", "categories", "max_turns", "sampling", "num_ctx", "num_batch", "cold_kv",
+)
+
+
+def _verify_resume_config(saved: dict[str, Any], current: dict[str, Any]) -> None:
+    fields = (*_RESUME_FIELDS, "keep_alive") if "keep_alive" in saved else _RESUME_FIELDS
+    mismatched = [field for field in fields if field not in saved or saved[field] != current[field]]
+    if mismatched:
+        raise ValueError(f"Resume configuration mismatch ({', '.join(mismatched)}) against existing configuration.json")
+
+
+def _selected_requests_sha256(requests: list[dict[str, Any]]) -> str:
+    """Fingerprint the ordered effective inputs, not the dataset path or formatting."""
+    digest = hashlib.sha256()
+    for row in requests:
+        used = [str(row["question_id"]), row["category"], row.get("sub_category", ""), row["turns"]]
+        digest.update(json.dumps(used, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+        digest.update(b"\n")
+    return digest.hexdigest()
+
+
 def run_speedbench_suite(
     *,
     run_id: str,
@@ -182,6 +207,7 @@ def run_speedbench_suite(
         "num_ctx": num_ctx,
         "num_batch": num_batch,
         "cold_kv": cold_kv,
+        "keep_alive": keep_alive,
         "platform": platform.platform(),
         "machine": platform.machine(),
         "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -195,6 +221,22 @@ def run_speedbench_suite(
             "network_requests": 0,
         }
 
+    run_dir = ROOT / "runs" / run_id
+    results_path = run_dir / "results.jsonl"
+    responses_path = run_dir / "specbench_responses.jsonl"
+    state_path = run_dir / "state.json"
+
+    saved_cfg = None
+    if run_dir.exists():
+        if not resume:
+            raise FileExistsError(f"Run directory already exists: {run_dir} (pass --resume to continue)")
+        saved_cfg = json.loads((run_dir / "configuration.json").read_text(encoding="utf-8"))
+        if not isinstance(saved_cfg, dict):
+            raise ValueError("Resume configuration mismatch: configuration.json is not an object")
+        _verify_resume_config(saved_cfg, config_snapshot)
+    elif resume:
+        raise FileNotFoundError(f"Cannot --resume missing run directory: {run_dir}")
+
     requests = load_speedbench_requests(
         dataset_path if dataset_path is not None else config_name,
         data_dir=data_dir,
@@ -202,32 +244,25 @@ def run_speedbench_suite(
         categories=categories,
         max_turns=max_turns,
     )
-    preflight = check_backend_ready(backend, base_url, model=model if backend == "ollama" else None, api_key=api_key)
-
-    run_dir = ROOT / "runs" / run_id
-    results_path = run_dir / "results.jsonl"
-    responses_path = run_dir / "specbench_responses.jsonl"
-    state_path = run_dir / "state.json"
+    config_snapshot["request_set_sha256"] = _selected_requests_sha256(requests)
+    if saved_cfg is not None and "request_set_sha256" in saved_cfg:
+        if saved_cfg["request_set_sha256"] != config_snapshot["request_set_sha256"]:
+            raise ValueError("Resume configuration mismatch (request_set_sha256) against existing configuration.json")
 
     completed_ids: set[str] = set()
     existing_rows: list[dict[str, Any]] = []
-    if run_dir.exists():
-        if not resume:
-            raise FileExistsError(f"Run directory already exists: {run_dir} (pass --resume to continue)")
-        saved_cfg = json.loads((run_dir / "configuration.json").read_text(encoding="utf-8"))
-        if saved_cfg.get("sampling") != config_snapshot["sampling"] or saved_cfg.get("config") != config_snapshot["config"]:
-            raise ValueError("Resume configuration mismatch against existing configuration.json")
-        if results_path.exists():
-            for line in results_path.read_text(encoding="utf-8").splitlines():
-                if not line.strip():
-                    continue
-                row = json.loads(line)
-                existing_rows.append(row)
-                if row.get("event") == "request_end" and row.get("status") == "ok":
-                    completed_ids.add(row["question_id"])
-    else:
-        if resume:
-            raise FileNotFoundError(f"Cannot --resume missing run directory: {run_dir}")
+    if saved_cfg is not None and results_path.exists():
+        for line in results_path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            existing_rows.append(row)
+            if row.get("event") == "request_end" and row.get("status") == "ok":
+                completed_ids.add(row["question_id"])
+
+    # Refuse drift before reaching even the read-only backend preflight.
+    preflight = check_backend_ready(backend, base_url, model=model if backend == "ollama" else None, api_key=api_key)
+    if saved_cfg is None:
         run_dir.mkdir(parents=True)
         (run_dir / "raw").mkdir()
         atomic_write_json(run_dir / "configuration.json", config_snapshot)

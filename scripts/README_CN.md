@@ -36,6 +36,11 @@ python3 scripts/report/update_qwen38_q8_manifest.py
 
 ## SPEED-Bench v1.1 统一测速套件
 
+用同一 run-id 续跑时，须保留原模型、后端地址、数据选样、采样和运行参数；改用不同
+配置请给新 run-id。新 run 还记录实际有序选题及其文本的 SHA-256，不接受同一路径下
+已换内容的语料。发现不一致会先拒绝，既不连接后端，也不改原记录。旧配置若没有
+选题 SHA-256 或 keep_alive 记录，只核对已记录字段，不会回写或补造原配置。
+
 已按 NVIDIA `SPEED-Bench` v1.1 协议重构核心测速脚本（`speedbench.py`、`prepare_speedbench.py`、`bonsai_speed.py`、`q4_optiq_speed.py`、`ollama_dflash_pair.py`、`quantization_speed_queue.py`），统一支持 **Ollama**（`/api/chat` + `server.log` speculative stats，覆盖 `qwen3.8*` 与 `inkling-2-mini:latest`）、**PrismML / llama.cpp `llama-server`** 以及 **`mlx_vlm.server`**（`/v1/chat/completions` SSE `timings`）：
 
 ```bash
