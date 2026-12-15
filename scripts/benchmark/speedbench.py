@@ -419,8 +419,14 @@ def run_speedbench_suite(
         data_dir=data_dir,
         num_samples=effective_samples,
         categories=categories,
-        max_turns=max_turns,
     )
+    # The shared loader's turn cap coerces strings and mappings into lists
+    # of characters or keys. Clip only selected arrays; the index rejects
+    # malformed containers and validates the effective prompts as before.
+    if max_turns is not None and max_turns > 0:
+        for row in requests:
+            if isinstance(row.get("turns"), list):
+                row["turns"] = row["turns"][:max_turns]
     selected, fingerprint = _index_selected_requests(requests)
     config_snapshot["request_set_sha256"] = fingerprint
     completed_ids: set[str] = set()

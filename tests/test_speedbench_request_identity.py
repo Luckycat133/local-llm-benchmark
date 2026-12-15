@@ -109,6 +109,27 @@ class SpeedBenchIdentityTests(unittest.TestCase):
         one = self.cli([a, dict(b, question_id="0")], "--num-samples", "1")
         self.assertEqual(one["specbench"]["completed_requests"], 1)
 
+    def test_turn_cap_cannot_convert_selected_strings_or_mapping_keys_to_prompts(self):
+        a, b = self.questions
+        for turns in ("一加一", {"一": "加一"}):
+            with self.subTest(turns=turns):
+                self.reject([a, dict(b, turns=turns)], "Invalid selected SPEED-Bench turns.*'b'", "--max-turns", "1")
+
+    def test_capped_resume_rejects_a_string_matching_the_recorded_first_turn(self):
+        a = self.questions[0]
+        self.cli([dict(a, turns=["一", "old"])], "--max-turns", "1")
+        self.reject([dict(a, turns="一加一")], "Invalid selected SPEED-Bench turns", "--resume", "--max-turns", "1")
+
+    def test_turn_cap_still_ignores_unselected_rows_and_unused_suffixes(self):
+        a, b = self.questions
+        flags = ("--max-turns", "1", "--num-samples", "1")
+        self.cli([dict(a, turns=["一加一", "old"]), dict(b, turns="ignored")], *flags)
+        recorded = json.loads((self.run / "specbench_responses.jsonl").read_bytes())
+        self.assertEqual(recorded["turns"], ["一加一"])
+        self.stream.reset_mock()
+        self.cli([dict(a, turns=["一加一", "new"]), b], *flags, "--resume")
+        self.stream.assert_not_called()
+
     def test_legacy_conflicts_never_change_the_run(self):
         self.interrupt(legacy=True)
         a, b = self.questions
