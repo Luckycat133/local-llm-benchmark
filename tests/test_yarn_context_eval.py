@@ -1,3 +1,4 @@
+import csv
 import json
 import sys
 import tempfile
@@ -88,6 +89,100 @@ class YarnContextEvalTests(unittest.TestCase):
             path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
             completed = yarn.terminal_case_ids(path)
         self.assertEqual(completed, {"native-8192"})
+
+    @staticmethod
+    def report_case(profile, target, actual, **changes):
+        return {
+            "event": "case_end",
+            "case_id": f"{profile}-case",
+            "profile": profile,
+            "target_prompt_tokens": target,
+            "actual_prompt_tokens": actual,
+            "status": "success",
+            "score": {"attention_score": 93, "overall_score": 94},
+            **changes,
+        }
+
+    def test_pairs_require_both_positive_lengths_to_match(self):
+        baseline = self.report_case("native", 8192, 8185)
+        candidate = self.report_case("yarn2", 8192, 8185)
+        pair, = yarn.paired_comparisons([candidate, baseline])
+        self.assertEqual((pair["target_prompt_tokens"], pair["actual_prompt_tokens"]), (8192, 8185))
+        for key in ("target_prompt_tokens", "actual_prompt_tokens"):
+            for bad in (None, 0, -1, True, "8192", 8192.0, 8192.7):
+                with self.subTest(key=key, bad=bad):
+                    rows = [{**row, key: bad} for row in (baseline, candidate)]
+                    self.assertEqual(yarn.paired_comparisons(rows), [])
+            missing = [row.copy() for row in (baseline, candidate)]
+            for row in missing:
+                del row[key]
+            self.assertEqual(yarn.paired_comparisons(missing), [])
+        for override in ({"actual_prompt_tokens": 8184}, {"target_prompt_tokens": 8320},
+                         {"target_prompt_tokens": 8192.5}, {"status": "failed"}):
+            with self.subTest(override=override):
+                self.assertEqual(yarn.paired_comparisons([baseline, {**candidate, **override}]), [])
+
+    def test_report_keeps_missing_and_zero_measurements_distinct(self):
+        cases = [
+            self.report_case("native", 8192, 0),
+            self.report_case("yarn2", 507904, None, status="failed", score={}),
+            self.report_case("yarn4", "unknown", 24),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            ledger = root / "results.jsonl"
+            original = "".join(json.dumps(row) + "\n" for row in cases)
+            ledger.write_text(original, encoding="utf-8")
+            yarn.write_report(root, {})
+            report = (root / "REPORT_CN.md").read_text(encoding="utf-8")
+            self.assertIn("| native | success | 8192 | 0 |", report)
+            self.assertIn("| yarn2 | failed | 507904 | — |", report)
+            self.assertIn("| yarn4 | success | — | 24 |", report)
+            self.assertEqual(json.loads((root / "scorecard.json").read_text())["comparisons"], [])
+            self.assertEqual(ledger.read_text(encoding="utf-8"), original)
+
+    def test_paired_table_headers_match_actual_values_after_score_revision(self):
+        rows = [
+            self.report_case("native", 8192, 8185, prefill_tok_s=200, ttft_seconds=4, decode_tok_s=30),
+            self.report_case("yarn2", 8192, 8185, prefill_tok_s=180, ttft_seconds=5, decode_tok_s=33),
+            {"event": "score_revision", "case_id": "yarn2-case",
+             "score": {"attention_score": 89, "overall_score": 91}},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+            yarn.write_report(root, {})
+            md = (root / "REPORT_CN.md").read_text(encoding="utf-8")
+            table = md.split("## 同长度配对损失", 1)[1].split("\n## ", 1)[0]
+            cells = [[col.strip() for col in line.strip("|").split("|")]
+                     for line in table.splitlines() if line.startswith("|")]
+            self.assertEqual([len(row) for row in cells], [8, 8, 8])
+            self.assertEqual(cells[0], ["基线 → 候选", "目标输入 token", "实测输入 token",
+                                        "注意力损失分", "总质量损失分", "Prefill 比", "TTFT 倍数", "Decode 比"])
+            self.assertEqual(cells[2], ["native → yarn2", "8192", "8185", "4.000",
+                                        "3.000", "0.900", "1.250", "1.100"])
+            with (root / "comparisons.csv").open(encoding="utf-8", newline="") as handle:
+                reader = csv.DictReader(handle)
+                self.assertEqual(reader.fieldnames[-1], "actual_prompt_tokens")
+                paired, = reader
+            self.assertEqual((paired["target_prompt_tokens"], paired["actual_prompt_tokens"]),
+                             ("8192", "8185"))
+
+    def test_energy_per_token_rejects_invalid_denominators_independently(self):
+        samples = [{"timestamp": "1970-01-01T00:00:01Z", "soc_metrics": {"total_power": 50.0}}]
+        for bad in (None, False, True, 0, -1, "50", 8.3):
+            with self.subTest(bad=bad):
+                rows = [self.report_case("native", 100, bad, output_tokens=25),
+                        self.report_case("yarn2", 100, 50, output_tokens=bad)]
+                for row in rows:
+                    row.update(started_epoch=0, ended_epoch=2)
+                yarn.enrich_power(rows, samples)
+                for row in rows:
+                    self.assertEqual(row["power"]["system_energy_estimate_j"], 100)
+                self.assertIsNone(rows[0]["power"]["joules_per_input_token"])
+                self.assertEqual(rows[0]["power"]["joules_per_output_token"], 4)
+                self.assertEqual(rows[1]["power"]["joules_per_input_token"], 2)
+                self.assertIsNone(rows[1]["power"]["joules_per_output_token"])
 
 
 if __name__ == "__main__":

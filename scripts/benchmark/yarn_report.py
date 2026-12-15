@@ -36,6 +36,16 @@ def case_rows(results_path: Path) -> list[dict[str, Any]]:
     return list(latest.values())
 
 
+def _token_count(row: dict[str, Any], field: str) -> int | None:
+    value = row.get(field)
+    return value if type(value) is int and value >= 0 else None
+
+
+def _token_label(row: dict[str, Any], field: str) -> str:
+    value = _token_count(row, field)
+    return str(value) if value is not None else "—"
+
+
 def enrich_power(rows: list[dict[str, Any]], samples: list[dict[str, Any]]) -> None:
     for row in rows:
         start = row.get("started_epoch")
@@ -43,16 +53,16 @@ def enrich_power(rows: list[dict[str, Any]], samples: list[dict[str, Any]]) -> N
         if isinstance(start, (int, float)) and isinstance(end, (int, float)):
             row["power"] = power_summary(samples, float(start), float(end))
             energy = row["power"].get("system_energy_estimate_j")
-            prompt_tokens = row.get("actual_prompt_tokens")
-            output_tokens = row.get("output_tokens")
+            prompt_tokens = _token_count(row, "actual_prompt_tokens")
+            output_tokens = _token_count(row, "output_tokens")
             row["power"]["joules_per_input_token"] = (
                 energy / prompt_tokens
-                if isinstance(energy, (int, float)) and isinstance(prompt_tokens, (int, float)) and prompt_tokens
+                if isinstance(energy, (int, float)) and prompt_tokens
                 else None
             )
             row["power"]["joules_per_output_token"] = (
                 energy / output_tokens
-                if isinstance(energy, (int, float)) and isinstance(output_tokens, (int, float)) and output_tokens
+                if isinstance(energy, (int, float)) and output_tokens
                 else None
             )
 
@@ -66,11 +76,11 @@ def ratio(numerator: Any, denominator: Any) -> float | None:
 
 
 def paired_comparisons(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    successful = {
-        (row.get("profile"), int(row.get("target_prompt_tokens", 0))): row
-        for row in rows
-        if row.get("status") == "success"
-    }
+    successful = {}
+    for row in rows:
+        target = _token_count(row, "target_prompt_tokens")
+        if row.get("status") == "success" and target:
+            successful[(row.get("profile"), target)] = row
     comparisons: list[dict[str, Any]] = []
     pairs = (("native", "yarn2"), ("native", "yarn4"), ("yarn2", "yarn4"))
     for baseline_name, candidate_name in pairs:
@@ -82,6 +92,9 @@ def paired_comparisons(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         for target in common:
             baseline = successful[(baseline_name, target)]
             candidate = successful[(candidate_name, target)]
+            actual = _token_count(baseline, "actual_prompt_tokens")
+            if not actual or actual != _token_count(candidate, "actual_prompt_tokens"):
+                continue
             baseline_score = baseline.get("score", {})
             candidate_score = candidate.get("score", {})
             baseline_power = baseline.get("power", {})
@@ -91,6 +104,7 @@ def paired_comparisons(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     "baseline": baseline_name,
                     "candidate": candidate_name,
                     "target_prompt_tokens": target,
+                    "actual_prompt_tokens": actual,
                     "attention_loss_points": (
                         baseline_score.get("attention_score", 0)
                         - candidate_score.get("attention_score", 0)
@@ -172,7 +186,7 @@ def write_report(run_dir: Path, config: dict[str, Any]) -> None:
     summaries = sorted(
         (flatten_summary(row) for row in rows),
         key=lambda row: (PROFILE_ORDER.index(row["profile"]) if row["profile"] in PROFILE_ORDER else 99,
-                         int(row.get("target_prompt_tokens") or 0)),
+                         _token_count(row, "target_prompt_tokens") or 0),
     )
     comparisons = paired_comparisons(rows)
     summary_fields = list(flatten_summary({}).keys())
@@ -188,6 +202,7 @@ def write_report(run_dir: Path, config: dict[str, Any]) -> None:
         "peak_rss_delta_gib",
         "average_power_delta_w",
         "energy_ratio",
+        "actual_prompt_tokens",
     ]
     write_csv(run_dir / "summary.csv", summaries, summary_fields)
     write_csv(run_dir / "comparisons.csv", comparisons, comparison_fields)
@@ -201,8 +216,10 @@ def write_report(run_dir: Path, config: dict[str, Any]) -> None:
         "",
         "## 各档结果",
         "",
-        "| 模式 | 输入 token | 总分 | 头/中/尾 | Prefill tok/s | TTFT s | Decode tok/s | 峰值 RSS GiB | Swap GiB | 平均功耗 W |",
-        "|---|---:|---:|---|---:|---:|---:|---:|---:|---:|",
+        "实测输入来自终态统计；缺失或无效的计数显示 —，实测为零显示 0，不以目标值代替。",
+        "",
+        "| 模式 | 状态 | 目标输入 token | 实测输入 token | 总分 | 头/中/尾 | Prefill tok/s | TTFT s | Decode tok/s | 峰值 RSS GiB | Swap GiB | 平均功耗 W |",
+        "|---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|",
     ]
     for row in summaries:
         def fmt(value: Any, digits: int = 2) -> str:
@@ -212,7 +229,8 @@ def write_report(run_dir: Path, config: dict[str, Any]) -> None:
             for key in ("beginning_accuracy", "middle_accuracy", "end_accuracy")
         )
         lines.append(
-            f"| {row.get('profile_label') or row.get('profile')} | {row.get('actual_prompt_tokens') or row.get('target_prompt_tokens')} "
+            f"| {row.get('profile_label') or row.get('profile')} | {row.get('status') or '—'} "
+            f"| {_token_label(row, 'target_prompt_tokens')} | {_token_label(row, 'actual_prompt_tokens')} "
             f"| {fmt(row.get('overall_score'))} | {positions} | {fmt(row.get('prefill_tok_s'))} "
             f"| {fmt(row.get('ttft_seconds'))} | {fmt(row.get('decode_tok_s'))} "
             f"| {fmt(row.get('server_rss_peak_gib'))} | {fmt(row.get('swap_peak_gib'))} "
@@ -223,17 +241,18 @@ def write_report(run_dir: Path, config: dict[str, Any]) -> None:
             "",
             "## 同长度配对损失",
             "",
+            "只比较两边都成功、目标输入相同且实测输入相同的用例；两项计数均须为正整数。"
             "正的损失分表示候选模式更差；速度比小于 1 表示候选更慢。",
             "",
-            "| 基线 → 候选 | 输入 token | 注意力损失分 | 总质量损失分 | Prefill 比 | TTFT 倍数 | Decode 比 |",
-            "|---|---:|---:|---:|---:|---:|---:|",
+            "| 基线 → 候选 | 目标输入 token | 实测输入 token | 注意力损失分 | 总质量损失分 | Prefill 比 | TTFT 倍数 | Decode 比 |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|",
         ]
     )
     for row in comparisons:
         def fmt2(value: Any) -> str:
             return f"{value:.3f}" if isinstance(value, (int, float)) else "—"
         lines.append(
-            f"| {row['baseline']} → {row['candidate']} | {row['target_prompt_tokens']} "
+            f"| {row['baseline']} → {row['candidate']} | {row['target_prompt_tokens']} | {row['actual_prompt_tokens']} "
             f"| {fmt2(row['attention_loss_points'])} | {fmt2(row['overall_quality_loss_points'])} "
             f"| {fmt2(row['prefill_speed_ratio'])} | {fmt2(row['ttft_multiplier'])} "
             f"| {fmt2(row['decode_speed_ratio'])} |"
