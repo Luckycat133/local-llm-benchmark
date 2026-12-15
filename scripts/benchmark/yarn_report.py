@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from sys import float_info
 from typing import Any
 
 try:
@@ -75,6 +76,19 @@ def ratio(numerator: Any, denominator: Any) -> float | None:
     return numerator / denominator
 
 
+def _resources(row: dict[str, Any]) -> dict[str, Any]:
+    resources = row.get("resources")
+    return resources if isinstance(resources, dict) else {}
+
+
+def _peak_rss_delta_gib(baseline: dict[str, Any], candidate: dict[str, Any]) -> float | None:
+    before = _resources(baseline).get("server_rss_peak_gib")
+    after = _resources(candidate).get("server_rss_peak_gib")
+    if not all(type(v) in (int, float) and 0 <= v <= float_info.max for v in (before, after)):
+        return None
+    return after - before
+
+
 def paired_comparisons(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     successful = {}
     for row in rows:
@@ -122,10 +136,7 @@ def paired_comparisons(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     "decode_speed_ratio": ratio(
                         candidate.get("decode_tok_s"), baseline.get("decode_tok_s")
                     ),
-                    "peak_rss_delta_gib": (
-                        candidate.get("resources", {}).get("server_rss_peak_gib", 0)
-                        - baseline.get("resources", {}).get("server_rss_peak_gib", 0)
-                    ),
+                    "peak_rss_delta_gib": _peak_rss_delta_gib(baseline, candidate),
                     "average_power_delta_w": (
                         candidate_power.get("average_total_power_w", 0)
                         - baseline_power.get("average_total_power_w", 0)
@@ -143,7 +154,7 @@ def paired_comparisons(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def flatten_summary(row: dict[str, Any]) -> dict[str, Any]:
     score = row.get("score", {})
     positions = score.get("position_accuracy", {})
-    resources = row.get("resources", {})
+    resources = _resources(row)
     power = row.get("power", {})
     return {
         "profile": row.get("profile"),

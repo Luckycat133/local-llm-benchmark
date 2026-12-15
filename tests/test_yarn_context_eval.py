@@ -168,6 +168,40 @@ class YarnContextEvalTests(unittest.TestCase):
             self.assertEqual((paired["target_prompt_tokens"], paired["actual_prompt_tokens"]),
                              ("8192", "8185"))
 
+    def test_peak_rss_difference_requires_two_measured_values(self):
+        native = self.report_case("native", 8192, 8185, resources={"server_rss_peak_gib": 46.1})
+        yarn2 = self.report_case("yarn2", 8192, 8185, resources={"server_rss_peak_gib": 63.0})
+        invalid = (None, False, -1, "46.1", float("nan"), float("inf"))
+        for resources in [None, {}, ["unavailable"]] + [{"server_rss_peak_gib": v} for v in invalid]:
+            with self.subTest(resources=resources):
+                for rows in ([{**native, "resources": resources}, yarn2],
+                             [native, {**yarn2, "resources": resources}]):
+                    pair, = yarn.paired_comparisons(rows)
+                    self.assertIsNone(pair["peak_rss_delta_gib"])
+        for peak in (0, 0.0, 46.1, 63):
+            with self.subTest(peak=peak):
+                candidate = {**yarn2, "resources": {"server_rss_peak_gib": peak}}
+                pair, = yarn.paired_comparisons([native, candidate])
+                self.assertEqual(pair["peak_rss_delta_gib"], peak - 46.1)
+
+    def test_unavailable_rss_keeps_pairs_and_blank_csv_cells(self):
+        rows = [
+            self.report_case("native", 8192, 8185, resources={"server_rss_peak_gib": 46.1}),
+            self.report_case("yarn2", 8192, 8185, resources={"server_rss_peak_gib": None}),
+            self.report_case("yarn4", 8192, 8185),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            ledger = root / "results.jsonl"
+            original = "".join(json.dumps(row) + "\n" for row in rows)
+            ledger.write_text(original, encoding="utf-8")
+            yarn.write_report(root, {})
+            pairs = json.loads((root / "scorecard.json").read_text(encoding="utf-8"))["comparisons"]
+            self.assertEqual([p["peak_rss_delta_gib"] for p in pairs], [None] * 3)
+            with (root / "comparisons.csv").open(encoding="utf-8", newline="") as handle:
+                self.assertEqual([p["peak_rss_delta_gib"] for p in csv.DictReader(handle)], [""] * 3)
+            self.assertEqual(ledger.read_text(encoding="utf-8"), original)
+
     def test_energy_per_token_rejects_invalid_denominators_independently(self):
         samples = [{"timestamp": "1970-01-01T00:00:01Z", "soc_metrics": {"total_power": 50.0}}]
         for bad in (None, False, True, 0, -1, "50", 8.3):
