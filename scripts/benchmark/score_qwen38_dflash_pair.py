@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 import statistics
 from pathlib import Path
@@ -20,13 +21,18 @@ def main() -> int:
     parser.add_argument("score_output")
     args = parser.parse_args()
     data = benchmark_io.read_json(Path(args.raw_results))
-    by_name = {arm["arm"]: arm for arm in data.get("arms", [])}
+    recorded_arms = data.get("arms", [])
+    by_name = {arm["arm"]: arm for arm in recorded_arms}
     required = ("ar_1", "ar_2", "dflash_1", "dflash_2")
+    counts = Counter(arm["arm"] for arm in recorded_arms)
+    duplicates = [name for name in required if counts[name] > 1]
     checks = {
         "run_terminal": data.get("terminal") is True,
         "all_arms_present": all(name in by_name for name in required),
     }
-    if checks["all_arms_present"]:
+    if duplicates:
+        checks["unique_required_arms"] = False
+    if checks["all_arms_present"] and not duplicates:
         arms = [by_name[name] for name in required]
         reference = by_name["ar_1"]["token_ids"]
         checks.update(
@@ -80,6 +86,8 @@ def main() -> int:
         metrics = {}
     passed = all(checks.values())
     score = {"passed": passed, "checks": checks, "metrics": metrics}
+    if duplicates:
+        score["duplicate_required_arms"] = duplicates
     benchmark_io.atomic_json(Path(args.score_output), score)
     print(json.dumps(score, ensure_ascii=False, indent=2))
     return 0 if passed else 1

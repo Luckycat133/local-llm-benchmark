@@ -12,13 +12,32 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from scripts.benchmark.benchmark_io import atomic_text, read_json, read_jsonl
+    from scripts.benchmark.benchmark_io import atomic_text, read_json
     from scripts.benchmark.report_charts import add_empty, generate_charts, save  # noqa: F401
 except ModuleNotFoundError:
-    from benchmark_io import atomic_text, read_json, read_jsonl  # type: ignore[no-redef]
+    from benchmark_io import atomic_text, read_json  # type: ignore[no-redef]
     from report_charts import add_empty, generate_charts, save  # noqa: F401  # type: ignore[no-redef]
 
-rows = read_jsonl
+def rows(path: Path) -> list[dict[str, Any]]:
+    """Read the local report's complete event ledger without dropping rows."""
+    result = []
+    try:
+        with path.open(encoding="utf-8") as source:
+            for line_number, line in enumerate(source, 1):
+                if not line.strip():
+                    continue
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError as error:
+                    raise SystemExit(f"{path}:{line_number}: invalid report event JSON") from error
+                if not isinstance(row, dict):
+                    raise SystemExit(f"{path}:{line_number}: report event must be an object")
+                result.append(row)
+    except (OSError, UnicodeError) as error:
+        raise SystemExit(f"{path}: unable to read the report event ledger") from error
+    return result
+
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 RUNS = ROOT / "runs"
 RUNS_DIR = RUNS

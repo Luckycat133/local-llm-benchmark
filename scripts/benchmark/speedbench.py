@@ -313,6 +313,9 @@ def run_speedbench_suite(
 
             # Aggregate multi-turn record for this request
             total_prompt = sum(t["prompt_tokens"] for t in turn_metrics)
+            total_processed_prompt = sum(
+                t.get("processed_prompt_tokens", t["prompt_tokens"]) for t in turn_metrics
+            )
             total_out = sum(t["output_tokens"] for t in turn_metrics)
             total_pre_s = sum(t["prefill_seconds"] for t in turn_metrics)
             total_dec_s = sum(t["decode_seconds"] for t in turn_metrics)
@@ -330,7 +333,7 @@ def run_speedbench_suite(
                 "cached_tokens": sum(t.get("cached_tokens", 0) for t in turn_metrics),
                 "prefill_seconds": total_pre_s,
                 "decode_seconds": total_dec_s,
-                "prefill_tok_s": (total_prompt / total_pre_s) if total_pre_s > 0 else None,
+                "prefill_tok_s": (total_processed_prompt / total_pre_s) if total_pre_s > 0 else None,
                 "decode_tok_s": (total_out / total_dec_s) if total_dec_s > 0 else None,
                 "ttft_seconds": turn_metrics[0]["ttft_seconds"],
                 "wall_seconds": total_wall_s,

@@ -53,8 +53,9 @@ DFLASH_COLORS = {
 }
 
 
-def read(path):
-    SOURCES[str(path.relative_to(ROOT))] = hashlib.sha256(path.read_bytes()).hexdigest()
+def read(path, sources=None):
+    ledger = SOURCES if sources is None else sources
+    ledger[str(path.relative_to(ROOT))] = hashlib.sha256(path.read_bytes()).hexdigest()
     return path.read_text()
 
 
@@ -531,10 +532,57 @@ def write_dflash_csv(cross_quant, q8_long):
         writer.writeheader(); writer.writerows(q8_long)
 
 
+def bonsai_repeat_checks(data, sources):
+    def read_repeat(path):
+        return read(path, sources)
+
+    def events_repeat(path):
+        return [json.loads(line) for line in read_repeat(path).splitlines()]
+
+    repeats=[]
+    repeat_id='bonsai-speed-16k-repeat-20261002-1538'
+    repeat_run=ROOT/'runs'/repeat_id
+    if (repeat_run/'state.json').exists():
+        state=json.loads(read_repeat(repeat_run/'state.json'))
+        if state.get('worker_finished'):
+            original=next(r for r in data if r['display_model']=='Bonsai' and r['target']==16384)
+            original_run=ROOT/'runs'/original['run_id']
+            config=json.loads(read_repeat(repeat_run/'config.snapshot.json'))
+            prior_config=json.loads(read_repeat(original_run/'config.snapshot.json'))
+            for field in ('model_path','sampler','seed','prefill_step_size','metal_submission','thinking_budget','mtp','cache_scope','script_sha256'):
+                assert config[field]==prior_config[field]
+            env=json.loads(read_repeat(repeat_run/'environment.json'))
+            prior_env=json.loads(read_repeat(original_run/'environment.json'))
+            assert env['weight_sha256']==prior_env['weight_sha256'] and env['versions']==prior_env['versions']
+            assert read_repeat(repeat_run/'raw/16384.prompt.txt')==read_repeat(original_run/'raw/16384.prompt.txt')
+            cases=[r for r in events_repeat(repeat_run/'results.jsonl') if r.get('event')=='case_end']
+            assert len(cases)==1
+            row=cases[0]
+            tokens=events_repeat(repeat_run/'raw/16384.tokens.jsonl')
+            assert row['finish_reason']=='stop' and len(tokens)==row['actual_output_tokens'] and tokens[-1]['done']
+            assert row['actual_prompt_tokens']==16384 and row['cached_tokens']==0
+            for speed,duration,count in [('prefill_tok_s','prefill_seconds','actual_prompt_tokens'),('decode_tok_s','decode_seconds','actual_output_tokens')]:
+                assert abs(row[speed]-row[count]/row[duration])<1e-6
+            response=read_repeat(repeat_run/'raw/16384.response.txt')
+            assert response==read_repeat(original_run/'raw/16384.response.txt')
+            body=response.split('</think>')[-1].strip()
+            assert body.splitlines()==[f'{i:03d} | RETAIN' for i in range(1,129)] and not row['output_integrity']
+            repeats.append({'model':'Bonsai','target':16384,'run_id':repeat_id,
+                'prefill_tok_s':row['prefill_tok_s'],'decode_tok_s':row['decode_tok_s'],
+                'prefill_change_percent':100*(row['prefill_tok_s']/original['prefill_tok_s']-1),
+                'decode_change_percent':100*(row['decode_tok_s']/original['decode_tok_s']-1),
+                'same_prompt_weights_config_and_response':True,'output_integrity':False,
+                'classification':'natural stop; all numbered lines present, ROW prefix absent',
+                'primary_curve_policy':'retain original single-run point; repeat is verification, not replacement'})
+    return repeats
+
+
 def main():
     style()
     data=normalize()
     diagnostics=diagnostic_rows()
+    repeat_sources = {}
+    repeats = bonsai_repeat_checks(data, repeat_sources)
     bars(data,'prefill_tok_s','输入处理速度','token / 秒 · 越高越好','输入处理速度.png')
     bars(data,'decode_tok_s','输出生成速度','token / 秒 · 越高越好','输出生成速度.png')
     bars(data,'ttft_seconds','首 Token 等待时间','秒 · 越低越好','首Token等待时间.png')
@@ -546,41 +594,8 @@ def main():
     dflash_q8_long_context(dflash_long)
     dflash_q8_table(dflash_long)
     write_dflash_csv(dflash_cross, dflash_long)
-    repeats=[]
-    repeat_id='bonsai-speed-16k-repeat-20261002-1538'
-    repeat_run=ROOT/'runs'/repeat_id
-    if (repeat_run/'state.json').exists():
-        state=json.loads(read(repeat_run/'state.json'))
-        if state.get('worker_finished'):
-            original=next(r for r in data if r['display_model']=='Bonsai' and r['target']==16384)
-            original_run=ROOT/'runs'/original['run_id']
-            config=json.loads(read(repeat_run/'config.snapshot.json'))
-            prior_config=json.loads(read(original_run/'config.snapshot.json'))
-            for field in ('model_path','sampler','seed','prefill_step_size','metal_submission','thinking_budget','mtp','cache_scope','script_sha256'):
-                assert config[field]==prior_config[field]
-            env=json.loads(read(repeat_run/'environment.json'))
-            prior_env=json.loads(read(original_run/'environment.json'))
-            assert env['weight_sha256']==prior_env['weight_sha256'] and env['versions']==prior_env['versions']
-            assert read(repeat_run/'raw/16384.prompt.txt')==read(original_run/'raw/16384.prompt.txt')
-            cases=[r for r in events(repeat_run/'results.jsonl') if r.get('event')=='case_end']
-            assert len(cases)==1
-            row=cases[0]
-            tokens=events(repeat_run/'raw/16384.tokens.jsonl')
-            assert row['finish_reason']=='stop' and len(tokens)==row['actual_output_tokens'] and tokens[-1]['done']
-            assert row['actual_prompt_tokens']==16384 and row['cached_tokens']==0
-            for speed,duration,count in [('prefill_tok_s','prefill_seconds','actual_prompt_tokens'),('decode_tok_s','decode_seconds','actual_output_tokens')]:
-                assert abs(row[speed]-row[count]/row[duration])<1e-6
-            response=read(repeat_run/'raw/16384.response.txt')
-            assert response==read(original_run/'raw/16384.response.txt')
-            body=response.split('</think>')[-1].strip()
-            assert body.splitlines()==[f'{i:03d} | RETAIN' for i in range(1,129)] and not row['output_integrity']
-            repeats.append({'model':'Bonsai','target':16384,'run_id':repeat_id,
-                'prefill_tok_s':row['prefill_tok_s'],'decode_tok_s':row['decode_tok_s'],
-                'prefill_change_percent':100*(row['prefill_tok_s']/original['prefill_tok_s']-1),
-                'decode_change_percent':100*(row['decode_tok_s']/original['decode_tok_s']-1),
-                'same_prompt_weights_config_and_response':True,'output_integrity':False,
-                'classification':'natural stop; all numbered lines present, ROW prefix absent',
-                'primary_curve_policy':'retain original single-run point; repeat is verification, not replacement'})
+    # Keep the provenance key order of established healthy reports.
+    SOURCES.update(repeat_sources)
     payload={'scope':'Default Metal MTP OFF terminal speed observations; pending points omitted; diagnostics separate',
              'speed':data,'repeat_checks':repeats,'diagnostics':diagnostics,'mtp':mtp,'source_sha256':SOURCES,
              'dflash_cross_quant_8k':dflash_cross,'dflash_q8_long_context':dflash_long,

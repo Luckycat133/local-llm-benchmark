@@ -182,8 +182,8 @@ def aggregate_speedbench_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
     total_wall = sum(r["wall_seconds"] for r in completed)
     e2e_times = [r["wall_seconds"] for r in completed]
     ttft_times = [r["ttft_seconds"] for r in completed]
-    prefill_rates = [r["prefill_tok_s"] for r in completed if r.get("prefill_tok_s")]
-    decode_rates = [r["decode_tok_s"] for r in completed if r.get("decode_tok_s")]
+    prefill_rates = [r["prefill_tok_s"] for r in completed if r.get("prefill_tok_s") is not None]
+    decode_rates = [r["decode_tok_s"] for r in completed if r.get("decode_tok_s") is not None]
     tpot_ms = [
         (r["decode_seconds"] * 1000.0 / r["output_tokens"])
         for r in completed
@@ -212,8 +212,8 @@ def aggregate_speedbench_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
     for cat, items in sorted(by_cat.items()):
         cat_al = statistics.mean(i["acceptance_length"] for i in items)
         cat_ar = statistics.mean(i["draft_acceptance_rate"] for i in items)
-        cat_dec = [i["decode_tok_s"] for i in items if i.get("decode_tok_s")]
-        cat_pre = [i["prefill_tok_s"] for i in items if i.get("prefill_tok_s")]
+        cat_dec = [i["decode_tok_s"] for i in items if i.get("decode_tok_s") is not None]
+        cat_pre = [i["prefill_tok_s"] for i in items if i.get("prefill_tok_s") is not None]
         category_al[cat] = round(cat_al, 4)
         category_ar[cat] = round(cat_ar, 4)
         category_summary[cat] = {
