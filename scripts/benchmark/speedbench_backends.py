@@ -307,6 +307,7 @@ def stream_llama_server_chat_turn(
     thinking_parts: list[str] = []
     token_times: list[float] = [started]
     finish_reason: str | None = None
+    saw_done = False
     timings: dict[str, Any] = {}
     usage: dict[str, Any] = {}
 
@@ -319,22 +320,34 @@ def stream_llama_server_chat_turn(
             if line.startswith("data:"):
                 line = line[5:].strip()
             if line == "[DONE]":
+                saw_done = True
                 break
             obj = json.loads(line)
             if "error" in obj:
                 raise RuntimeError(f"llama-server error: {obj['error']}")
             if isinstance(obj.get("timings"), dict):
+                count = obj["timings"].get("predicted_n")
+                if count is not None and (type(count) is not int or count < 0):
+                    raise RuntimeError("llama-server SSE returned an invalid predicted_n token count")
                 for key, value in obj["timings"].items():
                     if value is not None:
                         timings[key] = value
             if obj.get("usage"):
                 usage = obj["usage"]
+                count = usage.get("completion_tokens") if isinstance(usage, dict) else None
+                if not isinstance(usage, dict) or (count is not None and (type(count) is not int or count < 0)):
+                    raise RuntimeError("llama-server SSE returned an invalid completion_tokens token count")
             choices = obj.get("choices") or []
             if choices:
                 choice = choices[0]
-                if choice.get("finish_reason"):
-                    finish_reason = choice["finish_reason"]
+                reason = choice.get("finish_reason")
+                if reason is not None:
+                    if reason not in ("stop", "length"):
+                        raise RuntimeError(f"llama-server SSE returned an unsupported finish_reason: {reason!r}")
+                    finish_reason = reason
                 delta = choice.get("delta") or {}
+                if delta.get("tool_calls") or delta.get("function_call"):
+                    raise RuntimeError("llama-server SSE returned tool calls in a text benchmark")
                 piece = delta.get("content") or ""
                 think_piece = delta.get("reasoning_content") or delta.get("reasoning") or ""
                 now = clock()
@@ -348,12 +361,17 @@ def stream_llama_server_chat_turn(
                         thinking_parts.append(think_piece)
 
     ended = clock()
-    if finish_reason is None and not timings and not usage:
-        raise RuntimeError("llama-server SSE closed without terminal finish_reason or timings")
+    # Per-token timings and usage can arrive before a truncated EOF. Preserve
+    # compatibility with servers that send metrics and [DONE] but no reason.
+    if finish_reason is None and (not saw_done or not (timings or usage)):
+        raise RuntimeError("llama-server SSE closed without terminal finish_reason or [DONE] with metrics")
 
     prompt_n = int(timings.get("prompt_n") or usage.get("prompt_tokens") or 0)
     cache_n = int(timings.get("cache_n") or 0)
-    output_n = int(timings.get("predicted_n") or usage.get("completion_tokens") or 0)
+    output_n = timings.get("predicted_n") or usage.get("completion_tokens") or 0
+    # The next turn replays only the assistant's visible text.
+    if output_n <= 0 or not "".join(content_parts).strip():
+        raise RuntimeError("llama-server SSE completed without generated text with token evidence")
     prompt_ms = float(timings.get("prompt_ms") or 0.0)
     predicted_ms = float(timings.get("predicted_ms") or 0.0)
     prefill_s = prompt_ms / 1000.0
