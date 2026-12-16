@@ -366,8 +366,25 @@ def stream_llama_server_chat_turn(
     if finish_reason is None and (not saw_done or not (timings or usage)):
         raise RuntimeError("llama-server SSE closed without terminal finish_reason or [DONE] with metrics")
 
-    prompt_n = int(timings.get("prompt_n") or usage.get("prompt_tokens") or 0)
-    cache_n = int(timings.get("cache_n") or 0)
+    # Timing prompt_n counts processed input; usage.prompt_tokens is the total.
+    # An explicit zero processed tokens is evidence of a fully cached input.
+    prompt_n = timings.get("prompt_n")
+    cache_n = timings.get("cache_n")
+    usage_total = usage.get("prompt_tokens")
+    for name, count in (("prompt_n", prompt_n), ("cache_n", cache_n), ("prompt_tokens", usage_total)):
+        if count is not None and (type(count) is not int or count < 0):
+            raise RuntimeError(f"llama-server SSE returned an invalid {name} token count")
+    if prompt_n is None:
+        cache_n = 0 if cache_n is None else cache_n
+        if cache_n > (usage_total or 0):
+            raise RuntimeError("llama-server SSE cannot determine processed prompt tokens from usage and cache")
+        prompt_n = (usage_total or 0) - cache_n
+    elif cache_n is None:
+        cache_n = 0 if usage_total is None else usage_total - prompt_n
+        if cache_n < 0:
+            raise RuntimeError("llama-server SSE processed prompt tokens exceed usage total")
+    elif usage_total is not None and prompt_n + cache_n != usage_total:
+        raise RuntimeError("llama-server SSE prompt token counts contradict usage total")
     output_n = timings.get("predicted_n") or usage.get("completion_tokens") or 0
     # The next turn replays only the assistant's visible text.
     if output_n <= 0 or not "".join(content_parts).strip():
