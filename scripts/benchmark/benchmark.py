@@ -141,19 +141,57 @@ def doctor(config: dict[str, Any]) -> int:
     return ollama_client.doctor(config, root=ROOT)
 
 
-def terminal_case_ids(path: Path, retry_failed: bool = False) -> set[str]:
+def terminal_case_ids(
+    path: Path, retry_failed: bool = False, *, include_planned: bool = False
+) -> set[str]:
     terminal_statuses = {"success", "skipped", "safety_stop"}
     if not retry_failed:
         terminal_statuses.add("failed")
     latest_status: dict[str, str] = {}
     for row in iter_jsonl(path):
-        if row.get("event") == "case_end" and row.get("case_id"):
+        if (
+            row.get("event") == "case_end"
+            and row.get("case_id")
+            and (include_planned or row.get("dry_run") is not True)
+        ):
             latest_status[str(row["case_id"])] = str(row.get("status"))
     return {
         case_id
         for case_id, status in latest_status.items()
         if status in terminal_statuses
     }
+
+
+def _recorded_attempts_all_planned(path: Path) -> bool:
+    """Recognize only intact, explicitly marked dry-only attempt histories."""
+    pending: str | None = None
+    saw_plan = False
+    try:
+        with path.open(encoding="utf-8") as ledger:
+            for line in ledger:
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                if not isinstance(row, dict):
+                    return False
+                event = row.get("event")
+                if event not in ("case_start", "case_end"):
+                    continue
+                case_id = row.get("case_id")
+                if not isinstance(case_id, str) or not case_id:
+                    return False
+                if event == "case_start":
+                    if pending is not None:
+                        return False
+                    pending = case_id
+                else:
+                    if case_id != pending or row.get("dry_run") is not True:
+                        return False
+                    pending = None
+                    saw_plan = True
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return False
+    return saw_plan and not pending
 
 
 class BenchmarkRunner(BenchmarkScalingPhasesMixin, BenchmarkTaskPhasesMixin):
@@ -177,8 +215,18 @@ class BenchmarkRunner(BenchmarkScalingPhasesMixin, BenchmarkTaskPhasesMixin):
             int(config["request_timeout_seconds"]),
         )
         self.stop_requested = False
-        self.completed = terminal_case_ids(paths.results, retry_failed=retry_failed)
+        self.completed = terminal_case_ids(
+            paths.results, retry_failed=retry_failed, include_planned=dry_run
+        )
         self.state = read_json(paths.state) if paths.state.exists() else {}
+        # Older dry runs cached a 4.0 estimate. Discard it only if the old
+        # ledger proves every recorded attempt was planned, not from run_mode.
+        if (
+            not dry_run
+            and self.state.get("chars_per_token") == 4.0
+            and _recorded_attempts_all_planned(paths.results)
+        ):
+            self.state.pop("chars_per_token")
         signal.signal(signal.SIGINT, self._handle_signal)
         signal.signal(signal.SIGTERM, self._handle_signal)
 
@@ -410,6 +458,7 @@ class BenchmarkRunner(BenchmarkScalingPhasesMixin, BenchmarkTaskPhasesMixin):
                 "case_id": case_id,
                 "status": "skipped",
                 "reason": reason,
+                **({"dry_run": True} if self.dry_run else {}),
             },
         )
         self.completed.add(case_id)
