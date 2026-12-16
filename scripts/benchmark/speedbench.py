@@ -534,7 +534,13 @@ def run_speedbench_suite(
             )
             total_out = sum(t["output_tokens"] for t in turn_metrics)
             total_pre_s = sum(t["prefill_seconds"] for t in turn_metrics)
-            total_dec_s = sum(t["decode_seconds"] for t in turn_metrics)
+            # A zero time is the adapter's missing-decode sentinel. Do not divide
+            # all generated tokens by only the durations we happened to observe.
+            total_dec_s = (
+                sum(t["decode_seconds"] for t in turn_metrics)
+                if all(0 < t["decode_seconds"] < math.inf for t in turn_metrics if t["output_tokens"] > 0)
+                else 0.0
+            )
             total_wall_s = sum(t["wall_seconds"] for t in turn_metrics)
             row = {
                 "event": "request_end",
