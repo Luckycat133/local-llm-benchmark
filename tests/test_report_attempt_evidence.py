@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -9,6 +10,10 @@ import unittest
 from unittest.mock import patch
 
 from scripts.benchmark import benchmark, benchmark_io, report
+
+
+FIXTURE_DIGEST = "a123b456c789d0ef" * 4
+OTHER_DIGEST = "f765e432d109c8ba" * 4
 
 
 class OfflineMonitor:
@@ -33,7 +38,7 @@ class ReportAttemptEvidenceTest(unittest.TestCase):
         stack.enter_context(patch.object(benchmark, "ResourceMonitor", OfflineMonitor))
         stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
 
-    def runner(self, name, mode="full", digest="synthetic"):
+    def runner(self, name, mode="full", digest=FIXTURE_DIGEST):
         root = self.runs / name
         root.mkdir()
         benchmark_io.atomic_json(root / "environment.json", {"model_digest": digest})
@@ -66,10 +71,10 @@ class ReportAttemptEvidenceTest(unittest.TestCase):
     def report_cli(self, primary, *includes):
         argv = ["report.py", "--run-id", primary.name]
         for source in includes:
-            argv += ["--include-run", source.name]
+            argv += ["--include-run", source.name if isinstance(source, Path) else source]
         inputs = [
             root / name
-            for root in (primary, *includes)
+            for root in (primary, *(self.runs / source for source in includes))
             for name in ("environment.json", "state.json", "results.jsonl")
             if (root / name).exists()
         ]
@@ -84,6 +89,100 @@ class ReportAttemptEvidenceTest(unittest.TestCase):
             (primary / "VIDEO_NOTES.md").read_text(encoding="utf-8"),
             charts.call_args.args[1],
         )
+
+    def test_include_run_requires_recorded_digests_on_both_runs(self):
+        for index, (primary_digest, secondary_digest) in enumerate([
+            (None, OTHER_DIGEST),
+            (FIXTURE_DIGEST, None),
+            (None, None),
+            (" \t ", OTHER_DIGEST),
+            ("Unknown", "unknown"),
+            (17, 17),
+            ("sha256:" + "4" * 63, "sha256:" + "4" * 63),
+            ("sha256:" + "4" * 65, "sha256:" + "4" * 65),
+            ("sha256:" + "g" * 64, "sha256:" + "g" * 64),
+            ("sha512:" + FIXTURE_DIGEST, "sha512:" + FIXTURE_DIGEST),
+        ]):
+            with self.subTest(primary=primary_digest, included=secondary_digest):
+                primary, runner = self.runner(f"primary-{index}", digest=primary_digest)
+                self.case(runner, "a", lambda _: {"actual_output_tokens": 4096})
+                included, runner = self.runner(f"included-{index}", digest=secondary_digest)
+                self.case(runner, "b", lambda _: {"actual_output_tokens": 32768})
+                existing_report = primary / "REPORT.md"
+                existing_report.write_text("existing report\n", encoding="utf-8")
+                argv = ["report.py", "--run-id", primary.name, "--include-run", included.name]
+                with patch.object(sys, "argv", argv), patch.object(report, "generate_charts") as charts:
+                    with self.assertRaisesRegex(SystemExit, "缺少可核验的模型 digest"):
+                        report.main()
+                    charts.assert_not_called()
+                self.assertEqual(existing_report.read_text(encoding="utf-8"), "existing report\n")
+
+    def test_include_run_still_rejects_distinct_recorded_digests(self):
+        primary, _ = self.runner("model-a", digest=FIXTURE_DIGEST)
+        included, _ = self.runner("model-b", digest=f"sha256:{OTHER_DIGEST}")
+        with self.assertRaisesRegex(SystemExit, "不能合并不同模型 digest"):
+            report.combined_rows(primary, [included.name])
+
+    def test_real_cli_rejects_placeholder_digests_before_writing_any_report(self):
+        for index, digest in enumerate(("N/A", "sha256:", "sha256:3af9bec02c41")):
+            with self.subTest(digest=digest):
+                primary, runner = self.runner(f"cli-primary-{index}", digest=digest)
+                self.case(runner, "matching-primary", lambda _: {"actual_output_tokens": 4096})
+                included, runner = self.runner(f"cli-included-{index}", digest=digest)
+                self.case(runner, "unrelated-included", lambda _: {"actual_output_tokens": 32768})
+                for root, model in ((primary, "fixture-model-a"), (included, "fixture-model-b")):
+                    benchmark_io.atomic_json(
+                        root / "environment.json", {"model_digest": digest, "config": {"model": model}}
+                    )
+                previous = {primary / name: b"existing report\n" for name in ("REPORT.md", "VIDEO_NOTES.md")}
+                for path, content in previous.items():
+                    path.write_bytes(content)
+                result = subprocess.run(
+                    [sys.executable, "-X", "utf8", report.__file__, "--run-id", str(primary),
+                     "--include-run", str(included)],
+                    capture_output=True, text=True, encoding="utf-8", timeout=30, check=False,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("缺少可核验的模型 digest", result.stderr)
+                self.assertEqual({path: path.read_bytes() for path in previous}, previous)
+                self.assertFalse((primary / "charts").exists())
+
+    def test_include_run_accepts_same_sha256_despite_case_whitespace_and_prefix(self):
+        primary, runner = self.runner("bare", digest=FIXTURE_DIGEST)
+        self.case(runner, "primary", lambda _: {"actual_output_tokens": 4096})
+        included, runner = self.runner("prefixed", digest=f"  SHA256:{FIXTURE_DIGEST.upper()} \t")
+        self.case(runner, "included", lambda _: {"actual_output_tokens": 32768})
+        md, _, data = self.report_cli(primary, included)
+        self.assertIn("最大成功连续输出：**32.0K tokens**", md)
+        self.assertEqual([(row["source_run"], row["case_id"]) for row in data],
+                         [(primary.name, "primary"), (included.name, "included")])
+
+    def test_distinct_path_spellings_do_not_duplicate_one_legacy_run(self):
+        local, runner = self.runner("same-legacy-run", digest=None)
+        self.case(runner, "one-measurement", lambda _: {"actual_output_tokens": 4096})
+        (self.runs / "empty-sibling").mkdir()
+        md, _, data = self.report_cli(local, "empty-sibling/../same-legacy-run", local)
+        self.assertIn("最大成功连续输出：**4.0K tokens**", md)
+        self.assertEqual([(row["source_run"], row["case_id"]) for row in data],
+                         [(local.name, "one-measurement")])
+
+    def test_symlink_alias_of_included_run_does_not_duplicate_results(self):
+        primary, runner = self.runner("primary-run")
+        self.case(runner, "primary", lambda _: {"actual_output_tokens": 4096})
+        included, runner = self.runner("included-run")
+        self.case(runner, "included", lambda _: {"actual_output_tokens": 32768})
+        alias = self.runs / "other-name-for-included"
+        alias.symlink_to(included, target_is_directory=True)
+        _, _, data = self.report_cli(primary, included, alias)
+        self.assertEqual([(row["source_run"], row["case_id"]) for row in data],
+                         [(primary.name, "primary"), (included.name, "included")])
+
+    def test_same_run_duplicate_include_keeps_legacy_single_run_supported(self):
+        local, runner = self.runner("same-run", digest=None)
+        self.case(runner, "fixture-a", lambda _: {"actual_output_tokens": 4096})
+        md, _, data = self.report_cli(local, local)
+        self.assertIn("最大成功连续输出：**4.0K tokens**", md)
+        self.assertEqual([row["case_id"] for row in data], ["fixture-a"])
 
     def test_dry_writer_plan_never_becomes_measured_success(self):
         root, runner = self.runner("plan", "dry_run")

@@ -8,6 +8,7 @@ from collections import defaultdict
 import contextlib
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any
 
@@ -95,19 +96,35 @@ def terminal_rows(
     return selected
 
 
+def _recorded_digest(run: Path) -> str | None:
+    value = read_json(run / "environment.json").get("model_digest")
+    if not isinstance(value, str):
+        return None
+    # Ollama records a full SHA-256; the optional algorithm prefix does not change its identity.
+    match = re.fullmatch(r"(?:sha256:)?([0-9a-f]{64})", value.strip(), re.ASCII | re.IGNORECASE)
+    return match.group(1).lower() if match else None
+
+
 def combined_rows(primary: Path, include_ids: list[str]) -> list[dict[str, Any]]:
-    primary_environment = read_json(primary / "environment.json")
-    digest = primary_environment.get("model_digest")
+    digest = _recorded_digest(primary)
     selected = [primary]
+    resolved_runs = {primary.resolve()}
     for run_id in include_ids:
         candidate = choose_run(run_id)
-        environment = read_json(candidate / "environment.json")
-        if digest and environment.get("model_digest") != digest:
+        resolved = candidate.resolve()
+        if resolved in resolved_runs:
+            continue
+        candidate_digest = _recorded_digest(candidate)
+        if digest is None or candidate_digest is None:
+            raise SystemExit(
+                f"缺少可核验的模型 digest，不能合并：{primary.name} 与 {candidate.name}"
+            )
+        if candidate_digest != digest:
             raise SystemExit(
                 f"不能合并不同模型 digest：{primary.name} 与 {candidate.name}"
             )
-        if candidate not in selected:
-            selected.append(candidate)
+        selected.append(candidate)
+        resolved_runs.add(resolved)
     data: list[dict[str, Any]] = []
     for source in selected:
         for row in terminal_rows(source, include_unfinished=True):
@@ -424,7 +441,7 @@ def main() -> int:
         "--include-run",
         action="append",
         default=[],
-        help="merge evidence from another run with the same model digest",
+        help="merge evidence from another run with the same recorded SHA-256 model digest",
     )
     args = parser.parse_args()
     run = choose_run(args.run_id)
