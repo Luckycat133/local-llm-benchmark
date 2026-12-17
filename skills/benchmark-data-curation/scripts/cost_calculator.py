@@ -15,7 +15,10 @@ getcontext().prec = 28
 
 
 def dec(value: Any, default: str = "0") -> Decimal:
-    return Decimal(str(default if value is None else value))
+    number = Decimal(str(default if value is None else value))
+    if not number.is_finite():
+        raise SystemExit("cost calculator inputs must be finite decimals")
+    return number
 
 
 def text(value: Decimal) -> str:
