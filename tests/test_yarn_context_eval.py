@@ -141,6 +141,28 @@ class YarnContextEvalTests(unittest.TestCase):
             self.assertEqual(json.loads((root / "scorecard.json").read_text())["comparisons"], [])
             self.assertEqual(ledger.read_text(encoding="utf-8"), original)
 
+    def test_paired_report_keeps_unmeasured_scores_distinct_from_zero(self):
+        baseline = self.report_case("native", 8192, 8185, score={"attention_score": 80, "overall_score": 90})
+        for score in (None, {}, {"attention_score": True}, {"attention_score": float("inf")}):
+            candidate = self.report_case("yarn2", 8192, 8185, score=score)
+            with self.subTest(score=score):
+                pair, = yarn.paired_comparisons([baseline, candidate])
+                self.assertIsNone(pair["attention_loss_points"])
+                self.assertIsNone(pair["overall_quality_loss_points"])
+        candidate = self.report_case("yarn2", 8192, 8185, score={"attention_score": 0})
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            ledger = root / "results.jsonl"
+            original = "".join(json.dumps(row) + "\n" for row in [baseline, candidate])
+            ledger.write_text(original, encoding="utf-8")
+            yarn.write_report(root, {})
+            pair, = json.loads((root / "scorecard.json").read_text())["comparisons"]
+            self.assertEqual(pair["attention_loss_points"], 80)
+            self.assertIsNone(pair["overall_quality_loss_points"])
+            self.assertIn("| native → yarn2 | 8192 | 8185 | 80.000 | — |",
+                          (root / "REPORT_CN.md").read_text())
+            self.assertEqual(ledger.read_text(), original)
+
     def test_paired_table_headers_match_actual_values_after_score_revision(self):
         rows = [
             self.report_case("native", 8192, 8185, prefill_tok_s=200, ttft_seconds=4, decode_tok_s=30),

@@ -89,6 +89,18 @@ def _peak_rss_delta_gib(baseline: dict[str, Any], candidate: dict[str, Any]) -> 
     return after - before
 
 
+def _score(row: dict[str, Any]) -> dict[str, Any]:
+    score = row.get("score")
+    return score if isinstance(score, dict) else {}
+
+
+def _score_delta(baseline: dict[str, Any], candidate: dict[str, Any], field: str) -> float | None:
+    left, right = baseline.get(field), candidate.get(field)
+    if not all(type(value) in (int, float) and 0 <= value <= float_info.max for value in (left, right)):
+        return None
+    return left - right
+
+
 def paired_comparisons(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     successful = {}
     for row in rows:
@@ -109,8 +121,8 @@ def paired_comparisons(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
             actual = _token_count(baseline, "actual_prompt_tokens")
             if not actual or actual != _token_count(candidate, "actual_prompt_tokens"):
                 continue
-            baseline_score = baseline.get("score", {})
-            candidate_score = candidate.get("score", {})
+            baseline_score = _score(baseline)
+            candidate_score = _score(candidate)
             baseline_power = baseline.get("power", {})
             candidate_power = candidate.get("power", {})
             comparisons.append(
@@ -119,14 +131,8 @@ def paired_comparisons(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     "candidate": candidate_name,
                     "target_prompt_tokens": target,
                     "actual_prompt_tokens": actual,
-                    "attention_loss_points": (
-                        baseline_score.get("attention_score", 0)
-                        - candidate_score.get("attention_score", 0)
-                    ),
-                    "overall_quality_loss_points": (
-                        baseline_score.get("overall_score", 0)
-                        - candidate_score.get("overall_score", 0)
-                    ),
+                    "attention_loss_points": _score_delta(baseline_score, candidate_score, "attention_score"),
+                    "overall_quality_loss_points": _score_delta(baseline_score, candidate_score, "overall_score"),
                     "prefill_speed_ratio": ratio(
                         candidate.get("prefill_tok_s"), baseline.get("prefill_tok_s")
                     ),
@@ -152,7 +158,7 @@ def paired_comparisons(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def flatten_summary(row: dict[str, Any]) -> dict[str, Any]:
-    score = row.get("score", {})
+    score = _score(row)
     positions = score.get("position_accuracy", {})
     resources = _resources(row)
     power = row.get("power", {})
