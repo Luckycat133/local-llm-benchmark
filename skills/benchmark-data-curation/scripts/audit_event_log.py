@@ -28,19 +28,21 @@ def main() -> int:
 
     malformed = []
     rows = []
-    for line_no, line in enumerate(args.input.read_text(encoding="utf-8").splitlines(), 1):
-        if not line.strip():
-            continue
-        try:
-            value = json.loads(line)
-        except json.JSONDecodeError as exc:
-            malformed.append({"line": line_no, "error": str(exc)})
-            continue
-        if not isinstance(value, dict):
-            malformed.append({"line": line_no, "error": "record is not an object"})
-            continue
-        value["_line"] = line_no
-        rows.append(value)
+    # JSONL framing follows file newlines, not Unicode separators inside strings.
+    with args.input.open(encoding="utf-8") as source:
+        for line_no, line in enumerate(source, 1):
+            if not line.strip():
+                continue
+            try:
+                value = json.loads(line)
+            except json.JSONDecodeError as exc:
+                malformed.append({"line": line_no, "error": str(exc)})
+                continue
+            if not isinstance(value, dict):
+                malformed.append({"line": line_no, "error": "record is not an object"})
+                continue
+            value["_line"] = line_no
+            rows.append(value)
 
     by_case = defaultdict(list)
     for row in rows:
