@@ -102,11 +102,11 @@ def load_speedbench_requests(
     split_file = resolve_split_file(config_or_path, data_dir=data_dir)
     records: list[dict[str, Any]] = []
     if split_file.suffix == ".jsonl":
-        for _line_no, line in enumerate(split_file.read_text(encoding="utf-8").splitlines(), 1):
-            if not line.strip():
-                continue
-            row = json.loads(line)
-            records.append(row)
+        # JSONL splits at LF (including CRLF), not at Unicode separators inside prompts.
+        with split_file.open(encoding="utf-8", newline="\n") as handle:
+            for line in handle:
+                if line.strip():
+                    records.append(json.loads(line))
     elif split_file.suffix == ".parquet":
         try:
             import pyarrow.parquet as pq  # type: ignore

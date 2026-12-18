@@ -225,11 +225,15 @@ class SpeedBenchTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             ds = root / "qualitative.jsonl"
+            # The dataset exporter writes UTF-8 without escaping Unicode.
+            # U+2028, U+2029 and U+0085 are prompt data, not JSONL delimiters.
+            prompt = "首段\u2028换行\u2029新段\x85结束"
             rows = [
-                {"question_id": "q1", "category": "coding", "turns": ["t1"]},
+                {"question_id": "q1", "category": "coding", "turns": [prompt]},
                 {"question_id": "q2", "category": "math", "turns": ["t2a", "t2b"]},
             ]
-            ds.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+            dataset = ("\r\n\r\n".join(json.dumps(r, ensure_ascii=False) for r in rows)).encode("utf-8")
+            ds.write_bytes(dataset)
             run_id = "test-sb-unit"
             fake_root = root / "repo"
             (fake_root / "runs").mkdir(parents=True)
@@ -257,7 +261,7 @@ class SpeedBenchTests(unittest.TestCase):
             with (
                 patch.object(speedbench, "ROOT", fake_root),
                 patch.object(speedbench, "check_backend_ready", return_value={"ok": True}),
-                patch.object(speedbench, "stream_ollama_chat_turn", return_value=fake_turn),
+                patch.object(speedbench, "stream_ollama_chat_turn", return_value=fake_turn) as stream,
                 patch.object(speedbench, "resource_snapshot", return_value={"mock": True}),
             ):
                 out = speedbench.run_speedbench_suite(
@@ -268,6 +272,7 @@ class SpeedBenchTests(unittest.TestCase):
                     config_name="qualitative",
                     dataset_path=ds,
                 )
+                self.assertEqual(stream.call_args_list[0].args[2][0]["content"], f"[run={run_id} qid=q1] {prompt}")
                 self.assertEqual(out["state"]["status"], "complete")
                 self.assertEqual(out["specbench"]["completed_requests"], 2)
                 self.assertAlmostEqual(out["acceptance_rate"]["Average_AL"], 2.0)
@@ -294,6 +299,8 @@ class SpeedBenchTests(unittest.TestCase):
                     resume=True,
                 )
                 self.assertEqual(resumed["specbench"]["completed_requests"], 2)
+                self.assertEqual(stream.call_count, 3)
+                self.assertEqual(ds.read_bytes(), dataset)
 
     def test_refactored_clis_plan_are_offline(self):
         for script in (
