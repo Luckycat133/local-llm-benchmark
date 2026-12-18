@@ -235,6 +235,12 @@ def _resolve_single_config(config_name: str, output_dir: Path, limit: int | None
                 active_cats = next_active
             handle.flush()
             os.fsync(handle.fileno())
+        # Source lookup failures are skippable per row, not a successful empty refresh.
+        if not resolved_count:
+            raise RuntimeError(
+                f"No SPEED-Bench rows resolved for {config_name} "
+                f"({seen_source_rows} examined, {len(skipped_gated)} skipped); split files unchanged"
+            )
         os.replace(tmp_path, jsonl_path)
     meta = {
         "dataset": "nvidia/SPEED-Bench",
@@ -275,6 +281,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--plan", action="store_true", help="Print offline preparation plan without network")
     args = parser.parse_args(argv)
+    if args.num_samples is not None and args.num_samples <= 0:
+        parser.error("--num-samples must be positive")
 
     configs = list(SPEEDBENCH_CONFIGS) if args.config == "all" else [args.config]
     if args.plan:
