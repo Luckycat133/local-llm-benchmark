@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RUN = ROOT / 'runs/bonsai-2-27b-evening-20260930'
 sys.path.insert(0, str(ROOT / 'scripts/benchmark'))
+from benchmark_io import read_gzip
 import yarn_context_eval as quality
 
 
@@ -22,7 +23,8 @@ def main():
     if Path(args.run_id).name != args.run_id:
         raise ValueError('run id must be a directory name')
     RUN = ROOT / 'runs' / args.run_id
-    events = [json.loads(line) for line in (RUN / 'results.jsonl').read_text().splitlines()]
+    with (RUN / 'results.jsonl').open(encoding='utf-8') as log:
+        events = [json.loads(line) for line in log if line.strip()]
     cases = [e for e in events if e['event'] == 'case_end' and e['status'] == 'success']
     for revision in events:
         if revision['event'] == 'score_revision':
@@ -31,14 +33,15 @@ def main():
                     case['score'] = revision['score']
     start_events = {e['case_id']: e for e in events if e['event'] == 'case_start'}
     for row in cases:
-        text = quality.read_gzip(Path(row['response']['path']))
         if row['case_id'].startswith('quality'):
+            text = read_gzip(Path(row['response']['path']))
             target = start_events[row['case_id']]['target_prompt_tokens']
             expected = quality.read_json(RUN / f'raw/prompts/target-{target}.expected.json')
             revised = quality.score_composite(text, expected)
             if row['finish_reason'] == 'length' and '</think>' not in text:
                 revised['evaluation_note'] = 'Thinking consumed output budget; no delivered final answer. Do not infer retrieval failure from this score.'
         elif row['case_id'].startswith('output'):
+            text = read_gzip(Path(row['response']['path']))
             final_text = text.rsplit('</think>', 1)[-1]
             observed = re.findall(r'ROW (\d+) \| RETAIN', final_text)
             revised = row['score'] | {'observed_complete_row_strings': len(observed),
@@ -46,12 +49,8 @@ def main():
                                       'finish_reason': row['finish_reason']}
         else:
             continue
-        if revised != row['score']:
-            quality.append_jsonl(RUN / 'results.jsonl', {'event': 'score_revision',
-                'timestamp': quality.utc_now(), 'case_id': row['case_id'],
-                'reason': 'Respect prefilled thinking opener; retain partial output observations without marking JSON complete.',
-                'previous_score': row['score'], 'score': revised})
-            row['score'] = revised
+        # Keep recalculation in derived artifacts, never the captured event log.
+        row['score'] = revised
     quality.atomic_json(RUN / 'scorecard.json', {'cases': cases, 'scoring_version': 'thinking-boundary-v3'})
     power_samples = quality.read_mactop_samples(RUN / 'raw/mactop.json')
     starts = {e['case_id']: dt.datetime.fromisoformat(e['timestamp']).timestamp()
