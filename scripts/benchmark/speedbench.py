@@ -533,7 +533,16 @@ def run_speedbench_suite(
                 t.get("processed_prompt_tokens", t["prompt_tokens"]) for t in turn_metrics
             )
             total_out = sum(t["output_tokens"] for t in turn_metrics)
-            total_pre_s = sum(t["prefill_seconds"] for t in turn_metrics)
+            # Missing per-turn time is encoded as zero. A fully cached turn may
+            # legitimately contribute no work and no time; a processed turn may not.
+            valid_prefill = all(
+                math.isfinite(t["prefill_seconds"]) and
+                (t["prefill_seconds"] > 0 or (
+                    t["prefill_seconds"] == 0 and t.get("processed_prompt_tokens", t["prompt_tokens"]) == 0
+                ))
+                for t in turn_metrics
+            )
+            total_pre_s = sum(t["prefill_seconds"] for t in turn_metrics) if valid_prefill else 0.0
             # A zero time is the adapter's missing-decode sentinel. Do not divide
             # all generated tokens by only the durations we happened to observe.
             total_dec_s = (
