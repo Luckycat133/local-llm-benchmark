@@ -183,6 +183,8 @@ def stream_ollama_chat_turn(
             if "error" in chunk:
                 raise RuntimeError(f"Ollama error: {chunk['error']}")
             msg = chunk.get("message") or {}
+            if msg.get("tool_calls"):
+                raise RuntimeError("Ollama /api/chat returned tool calls in a text benchmark")
             piece = msg.get("content") or ""
             think_piece = msg.get("thinking") or ""
             now = clock()
@@ -201,9 +203,20 @@ def stream_ollama_chat_turn(
     if terminal is None:
         raise RuntimeError("Ollama /api/chat stream ended without done=true")
 
+    # Only visible text is replayed in subsequent turns. A completed load,
+    # tool call, or thinking-only generation is not a scored text answer.
+    reason = terminal.get("done_reason")
+    if reason is not None and reason not in ("stop", "length"):
+        raise RuntimeError(f"Ollama /api/chat returned unsupported done_reason: {reason!r}")
+    output_tokens = terminal.get("eval_count")
+    if type(output_tokens) is not int or output_tokens <= 0:
+        raise RuntimeError("Ollama /api/chat returned missing or invalid positive eval_count")
+    content = "".join(content_parts)
+    if not content.strip():
+        raise RuntimeError("Ollama /api/chat completed without visible generated text")
+
     prompt_tokens = int(terminal.get("prompt_eval_count") or 0)
     prompt_ns = int(terminal.get("prompt_eval_duration") or 0)
-    output_tokens = int(terminal.get("eval_count") or 0)
     eval_ns = int(terminal.get("eval_duration") or 0)
     load_ns = int(terminal.get("load_duration") or 0)
     prefill_s = prompt_ns / 1e9 if prompt_ns > 0 else 0.0
@@ -227,9 +240,9 @@ def stream_ollama_chat_turn(
     draft_acceptance = spec_stats["draft_acceptance_rate"] if spec_stats else 0.0
 
     return {
-        "content": "".join(content_parts),
+        "content": content,
         "thinking": "".join(thinking_parts),
-        "finish_reason": terminal.get("done_reason") or "stop",
+        "finish_reason": reason or "stop",
         "prompt_tokens": prompt_tokens,
         "output_tokens": output_tokens,
         "cached_tokens": 0,
