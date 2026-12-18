@@ -187,11 +187,11 @@ def _verify_result(row: dict[str, Any], request: dict[str, Any]) -> None:
         if field in ("prefill_tok_s", "decode_tok_s") and value is None:
             continue
         try:
-            valid = type(value) in (int, float) and math.isfinite(value)
+            valid = type(value) in (int, float) and value >= 0 and math.isfinite(value)
         except OverflowError:
             valid = False
         if field in ("output_tokens", "prompt_tokens") and valid:
-            valid = type(value) is int and value >= 0
+            valid = type(value) is int
         if not valid:
             raise ValueError(f"Cannot resume: invalid {field} for question_id={row['question_id']!r}")
 

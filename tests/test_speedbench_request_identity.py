@@ -398,3 +398,19 @@ class SpeedBenchIdentityTests(unittest.TestCase):
                                  b'"cached_tokens":5,"prefill_seconds":0.5,"prefill_tok_s":16.0}\n')
                 self.assertEqual(self.cli(self.questions, "--backend", "llama-server", "--resume")["state"]["completed_count"], 2)
                 self.llama.assert_not_called()
+
+
+    def test_resume_rejects_negative_metrics_before_retry_and_report_writes(self):
+        self.interrupt()
+        path = self.run / "results.jsonl"
+        original = path.read_bytes()
+        for field in ("wall_seconds", "ttft_seconds", "decode_seconds",
+                      "prefill_tok_s", "decode_tok_s", "acceptance_length",
+                      "draft_acceptance_rate"):
+            with self.subTest(field=field):
+                rows = [json.loads(line) for line in original.splitlines()]
+                next(row for row in rows if row.get("status") == "ok")[field] = -0.25
+                path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+                self.reject(self.questions, f"invalid {field}", "--resume")
+        path.write_bytes(original)
+        self.assertEqual(self.cli(self.questions, "--resume")["state"]["completed_count"], 2)
