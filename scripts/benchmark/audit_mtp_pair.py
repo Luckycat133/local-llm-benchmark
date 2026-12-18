@@ -16,6 +16,10 @@ except ModuleNotFoundError:
 
 ROOT = Path(__file__).resolve().parents[2]
 EXPECTED_ROWS = list(dflash_common.EXPECTED_RETAIN_ROWS)
+EXPECTED_MODELS = {
+    "q4": "mlx-community/Qwen3.8-27B-OptiQ-4bit",
+    "q8": "mlx-community/Qwen3.8-27B-8bit",
+}
 
 
 def require(condition: bool, message: str) -> None:
@@ -29,6 +33,10 @@ def audit(run: Path, model: str) -> dict[str, Any]:
     require(state.get("worker_finished") and state["status"] == "complete", "run did not complete")
     snapshot_path = run / "config.snapshot.json"
     snapshot = benchmark_io.read_json(snapshot_path)
+    require(
+        model in EXPECTED_MODELS and snapshot.get("model") == EXPECTED_MODELS[model],
+        f"snapshot model {snapshot.get('model')!r} does not match label {model!r}",
+    )
     require(snapshot["points"] == [[8192, 0], [8192, 1]], "unexpected benchmark points")
     require(snapshot["thinking_budget"] is None and snapshot["prefill_step_size"] == 256, "unexpected sampling parameters")
     require("duplicate engine trim removed" in snapshot["mtp_commit"], "expected engine trim fix was not recorded")

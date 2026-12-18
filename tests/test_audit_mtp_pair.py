@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class TestMtpAuditCli(unittest.TestCase):
-    def test_gate_rejects_incomplete_run_even_with_python_optimization(self):
+    def test_gate_requires_completed_run_and_matching_model_even_with_python_optimization(self):
         with tempfile.TemporaryDirectory() as tmp:
             run = Path(tmp) / "runs" / "fixture"
             raw = run / "raw"
@@ -36,19 +36,38 @@ class TestMtpAuditCli(unittest.TestCase):
             gate = run / "independent-pair-gate.json"
             entry = ("from pathlib import Path; from scripts.benchmark import audit_mtp_pair as a; "
                      "import sys; a.ROOT = Path(sys.argv.pop(1)); a.main()")
+            q4 = "mlx-community/Qwen3.8-27B-OptiQ-4bit"
+            q8 = "mlx-community/Qwen3.8-27B-8bit"
+            scenarios = (
+                (True, q4, "q4", True),
+                (True, q8, "q8", True),
+                (True, q4, "q8", False),
+                (True, q8, "q4", False),
+                (True, None, "q8", False),
+                (True, "other/Qwen3.8-27B-8bit", "q8", False),
+                (False, q8, "q8", False),
+            )
             for optimize in ([], ["-O"]):
-                for finished in (True, False):
-                    with self.subTest(optimize=optimize, finished=finished):
+                for finished, recorded, label, passes in scenarios:
+                    with self.subTest(optimize=optimize, finished=finished, recorded=recorded, label=label):
+                        if recorded is None:
+                            snapshot.pop("model", None)
+                        else:
+                            snapshot["model"] = recorded
+                        (run / "config.snapshot.json").write_text(json.dumps(snapshot), encoding="utf-8")
                         (run / "state.json").write_text(
                             json.dumps(dict(worker_finished=finished, status="complete" if finished else "running")),
                             encoding="utf-8")
                         gate.unlink(missing_ok=True)
                         result = subprocess.run(
-                            [sys.executable, *optimize, "-c", entry, tmp, "--run-id", "fixture", "--model", "q8"],
+                            [sys.executable, *optimize, "-c", entry, tmp, "--run-id", "fixture", "--model", label],
                             cwd=ROOT, text=True, capture_output=True, check=False)
-                        if finished:
+                        if passes:
                             self.assertEqual(result.returncode, 0, result.stderr)
-                            self.assertTrue(json.loads(gate.read_text(encoding="utf-8"))["passed"])
+                            evidence = json.loads(gate.read_text(encoding="utf-8"))
+                            self.assertTrue(evidence["passed"])
+                            self.assertEqual(evidence["model"], label)
                         else:
                             self.assertNotEqual(result.returncode, 0, result.stdout)
                             self.assertFalse(gate.exists())
+                            self.assertIn("does not match label" if finished else "run did not complete", result.stderr)
