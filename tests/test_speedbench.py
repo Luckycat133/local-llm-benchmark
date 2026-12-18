@@ -68,6 +68,28 @@ class SpeedBenchTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unresolved SPEED-Bench placeholder"):
                 speedbench.load_speedbench_requests(path)
 
+    def test_shared_loader_never_benchmarks_characters_or_object_keys(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "test.jsonl"
+            for turns in ("天气好吗", {"wrong": "not a turn"}, ["valid", 7]):
+                path.write_text(json.dumps({"question_id": "bad", "turns": turns}), encoding="utf-8")
+                for cap in (None, 2):
+                    with self.subTest(turns=turns, cap=cap), self.assertRaisesRegex(
+                        ValueError, "Invalid selected SPEED-Bench turns.*bad"
+                    ):
+                        speedbench.load_speedbench_requests(path, max_turns=cap)
+
+    def test_shared_loader_validates_only_selected_effective_turns(self):
+        rows = [
+            {"question_id": "a", "category": "sample", "turns": ["完整问题", 7]},
+            {"question_id": "b", "category": "sample", "turns": {"ignored": "key"}},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "test.jsonl"
+            path.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+            selected = speedbench.load_speedbench_requests(path, num_samples=1, max_turns=1)
+            self.assertEqual(selected, [dict(rows[0], turns=["完整问题"])])
+
     def test_parse_ollama_spec_stats(self):
         log_slice = (
             'time=2026-11-26T00:01:33+08:00 level=INFO source=speculate_stats.go:62 '
