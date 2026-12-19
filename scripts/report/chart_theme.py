@@ -81,8 +81,10 @@ def save_figure(fig: plt.Figure, destination_path: Path, *, facecolor: str = "wh
     kwargs: dict[str, Any] = {"facecolor": facecolor}
     if dpi is not None:
         kwargs["dpi"] = dpi
-    fig.savefig(destination_path, **kwargs)
-    plt.close(fig)
+    try:
+        fig.savefig(destination_path, **kwargs)
+    finally:
+        plt.close(fig)
 
 
 def clean_axis(ax: plt.Axes, grid_color: str, grid_axis: str = "y") -> None:

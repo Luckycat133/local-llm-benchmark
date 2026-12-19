@@ -163,8 +163,10 @@ def chart_prefill_comparison():
     ax.legend(frameon=True, facecolor='#f8f9fa', edgecolor='#cccccc', fontsize=11, loc='upper right')
 
     out_path = CHART_DIR / 'MacStudio_vs_MacMini_Prefill吞吐对比.png'
-    fig.savefig(out_path)
-    plt.close(fig)
+    try:
+        fig.savefig(out_path)
+    finally:
+        plt.close(fig)
     print(f"Generated: {out_path}")
 
 
@@ -210,8 +212,10 @@ def chart_decode_comparison():
     ax.legend(frameon=True, facecolor='#f8f9fa', edgecolor='#cccccc', fontsize=11, loc='upper right')
 
     out_path = CHART_DIR / 'MacStudio_vs_MacMini_Decode生成速度对比.png'
-    fig.savefig(out_path)
-    plt.close(fig)
+    try:
+        fig.savefig(out_path)
+    finally:
+        plt.close(fig)
     print(f"Generated: {out_path}")
 
 
@@ -267,8 +271,10 @@ def chart_mac_mini_ultra_long_and_kv_cache():
                      xytext=(0, 3), textcoords="offset points", ha='center', va='bottom', fontsize=9, fontweight='bold', color='#1b5e20')
 
     out_path = CHART_DIR / 'MacMini_M5Pro_超长上下文衰减与KVCache加速.png'
-    fig.savefig(out_path)
-    plt.close(fig)
+    try:
+        fig.savefig(out_path)
+    finally:
+        plt.close(fig)
     print(f"Generated: {out_path}")
 
 

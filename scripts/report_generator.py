@@ -77,8 +77,10 @@ def save_csv(name: str, rows: list[dict]) -> None:
 
 def finish(fig, name: str) -> None:
     fig.tight_layout()
-    fig.savefig(CHARTS / name, bbox_inches="tight", facecolor="white")
-    plt.close(fig)
+    try:
+        fig.savefig(CHARTS / name, bbox_inches="tight", facecolor="white")
+    finally:
+        plt.close(fig)
 
 
 def charts() -> None:
