@@ -18,27 +18,31 @@ def successful(data: list[dict[str, Any]], phase: str) -> list[dict[str, Any]]:
     return [row for row in data if row.get("phase") == phase and row.get("status") == "success"]
 
 
+def measured_pass_rate(
+    completed: list[dict[str, Any]], phase: str, field: str, key: str = "full_pass"
+) -> float | None:
+    """Count only boolean judgments from successful measured terminal rows."""
+    measured = [
+        row for row in successful(completed, phase)
+        if isinstance(row.get(field), dict) and isinstance(row[field].get(key), bool)
+    ]
+    return percent(measured, lambda row: row[field][key])
+
+
 def summary_measurements(data: list[dict[str, Any]]) -> list[float | None]:
     """A missing phase or unscored case is not a measured failure."""
     completed = [row for row in data if row.get("event") == "case_end" and not row.get("dry_run")]
-
-    def pass_rate(phase: str, field: str, key: str = "full_pass") -> float | None:
-        measured = [
-            row for row in successful(completed, phase)
-            if isinstance(row.get(field), dict) and isinstance(row[field].get(key), bool)
-        ]
-        return percent(measured, lambda row: row[field][key])
 
     agents = successful(completed, "agent_tasks")
     latest = agents[-1].get("agent_tasks") if agents else None
     rate = latest.get("success_rate") if isinstance(latest, dict) else None
     return [
-        pass_rate("reasoning", "quality_score", "correct"),
-        pass_rate("context", "retrieval"),
-        pass_rate("aggregation", "aggregation"),
-        pass_rate("repo", "repo_score"),
+        measured_pass_rate(completed, "reasoning", "quality_score", "correct"),
+        measured_pass_rate(completed, "context", "retrieval"),
+        measured_pass_rate(completed, "aggregation", "aggregation"),
+        measured_pass_rate(completed, "repo", "repo_score"),
         100 * rate if type(rate) in (int, float) and 0 <= rate <= 1 else None,
-        pass_rate("stability", "retrieval"),
+        measured_pass_rate(completed, "stability", "retrieval"),
     ]
 
 

@@ -14,10 +14,10 @@ from typing import Any
 
 try:
     from scripts.benchmark.benchmark_io import atomic_text, read_json
-    from scripts.benchmark.report_charts import add_empty, generate_charts, save  # noqa: F401
+    from scripts.benchmark.report_charts import add_empty, generate_charts, measured_pass_rate, save  # noqa: F401
 except ModuleNotFoundError:
     from benchmark_io import atomic_text, read_json  # type: ignore[no-redef]
-    from report_charts import add_empty, generate_charts, save  # noqa: F401  # type: ignore[no-redef]
+    from report_charts import add_empty, generate_charts, measured_pass_rate, save  # noqa: F401  # type: ignore[no-redef]
 
 def rows(path: Path) -> list[dict[str, Any]]:
     """Read the local report's complete event ledger without dropping rows."""
@@ -158,6 +158,10 @@ def f(value: Any, digits: int = 1) -> str:
     return f"{number:.{digits}f}"
 
 
+def format_rate(value: float | None) -> str:
+    return "N/A" if value is None else f"{value:.0f}%"
+
+
 def allocation_boundary(data: list[dict[str, Any]]) -> tuple[int | None, int | None]:
     phase = [row for row in data if row.get("phase") == "allocation"]
     success = [
@@ -254,14 +258,8 @@ def write_report(run: Path, data: list[dict[str, Any]], charts: list[Path]) -> N
     allocation_ok, allocation_fail = allocation_boundary(metrics_data)
     input_processed, input_reliable, input_fail = input_boundary(metrics_data)
     output_ok = output_boundary(metrics_data)
-    reasoning = successful(metrics_data, "reasoning")
-    stability = successful(metrics_data, "stability")
-    reasoning_percent = percent(
-        reasoning, lambda row: row.get("quality_score", {}).get("correct")
-    )
-    stability_percent = percent(
-        stability, lambda row: row.get("retrieval", {}).get("full_pass")
-    )
+    reasoning_percent = measured_pass_rate(metrics_data, "reasoning", "quality_score", "correct")
+    stability_percent = measured_pass_rate(metrics_data, "stability", "retrieval")
     all_counts: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     source_runs = sorted({str(row.get("source_run", run.name)) for row in data})
     for row in data:
@@ -308,8 +306,8 @@ def write_report(run: Path, data: list[dict[str, Any]], charts: list[Path]) -> N
 - 最大完整检索通过输入：**{k(input_reliable)} tokens**
 - 首个失败输入目标：**{k(input_fail)}**
 - 最大成功连续输出：**{k(output_ok)} tokens**
-- 推理题正确率：**{f(reasoning_percent, 0)}%**
-- 最高档稳定性通过率：**{f(stability_percent, 0)}%**
+- 推理题正确率：**{format_rate(reasoning_percent)}**
+- 最高档稳定性通过率：**{format_rate(stability_percent)}**
 
 以上数字只代表本次运行。只有成功复测三次的档位才能称为“稳定通过”；单次成功不会自动升级为稳定边界。
 

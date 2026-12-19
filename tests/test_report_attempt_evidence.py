@@ -90,6 +90,30 @@ class ReportAttemptEvidenceTest(unittest.TestCase):
             charts.call_args.args[1],
         )
 
+    def test_score_cards_and_chart_count_only_explicit_boolean_judgments(self):
+        root, runner = self.runner("typed-scores")
+        for phase, field, key in (("reasoning", "quality_score", "correct"),
+                                  ("stability", "retrieval", "full_pass")):
+            for n, result in enumerate((True, False, "false", "no", 1, {}, None)):
+                score = {} if result is None else {field: {key: result}}
+                self.case(runner, f"{phase}-{n}", lambda _, v=score: v, phase=phase)
+        md, _, events = self.report_cli(root)
+        from scripts.benchmark.report_charts import summary_measurements
+        chart = summary_measurements(events)
+        for label, measured in (("推理题正确率", chart[0]), ("最高档稳定性通过率", chart[-1])):
+            with self.subTest(label=label):
+                self.assertEqual(measured, 50)
+                self.assertIn(f"{label}：**50%**", md)
+
+    def test_unscored_quality_is_not_zero_percent_or_a_report_failure(self):
+        for n, record in enumerate(({}, {"quality_score": None, "retrieval": []})):
+            root, runner = self.runner(f"unscored-{n}")
+            for phase in ("reasoning", "stability"):
+                self.case(runner, f"{phase}-unscored", lambda _, v=record: v, phase=phase)
+            md, _, _ = self.report_cli(root)
+            for label in ("推理题正确率", "最高档稳定性通过率"):
+                self.assertIn(f"{label}：**N/A**", md)
+
     def test_include_run_requires_recorded_digests_on_both_runs(self):
         for index, (primary_digest, secondary_digest) in enumerate([
             (None, OTHER_DIGEST),
