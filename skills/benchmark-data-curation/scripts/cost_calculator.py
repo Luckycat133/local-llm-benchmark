@@ -39,7 +39,11 @@ def main() -> int:
 
     components: dict[str, Decimal] = {}
     for key in ("cached_input", "uncached_input", "output"):
-        components[key] = dec(tokens.get(key)) / unit * dec(prices.get(key))
+        count = dec(tokens.get(key))
+        price = prices.get(key)
+        if count and price is None:
+            raise SystemExit(f"prices.{key} is required for nonzero {key} tokens")
+        components[key] = count / unit * dec(price)
     api_total = sum(components.values(), Decimal(0))
 
     result: dict[str, Any] = {
