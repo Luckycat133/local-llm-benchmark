@@ -10,9 +10,11 @@ from unittest.mock import patch
 from scripts.benchmark import speedbench
 
 
-def stream(timing, total, *, prompt_ms=10):
+def stream(timing, total, *, prompt_ms=10, usage_details=None):
     timings = {"predicted_n": 3, "predicted_ms": 30, "prompt_ms": prompt_ms, **timing}
     usage = {"completion_tokens": 3}
+    if usage_details is not None:
+        usage["prompt_tokens_details"] = usage_details
     if total is not None:
         usage["prompt_tokens"] = total
     rows = [
@@ -50,6 +52,32 @@ class CachedPromptTests(unittest.TestCase):
                 self.assertEqual(tuple(result[field] for field in fields), expected)
         self.assertIsNone(self.turn({"prompt_n": 0, "cache_n": 8}, 8, prompt_ms=0)["prefill_tok_s"])
 
+    def test_usage_detail_cache_is_real_input_not_processed_work(self):
+        for timing in ({}, {"cache_n": 80}, {"prompt_n": 20}, {"prompt_n": 20, "cache_n": 80}):
+            with self.subTest(timing=timing):
+                row = self.turn(timing, 100, prompt_ms=500, usage_details={"cached_tokens": 80})
+                self.assertEqual((row["prompt_tokens"], row["processed_prompt_tokens"],
+                                  row["cached_tokens"], row["prefill_tok_s"]), (100, 20, 80, 40))
+        row = self.turn({}, 100, prompt_ms=0, usage_details={"cached_tokens": 100})
+        self.assertEqual((row["processed_prompt_tokens"], row["cached_tokens"], row["prefill_tok_s"]),
+                         (0, 100, None))
+        for details in ({}, {"audio_tokens": 0}, {"cached_tokens": None}, {"cached_tokens": 0}):
+            with self.subTest(details=details):
+                self.assertEqual(self.turn({}, 100, usage_details=details)["processed_prompt_tokens"], 100)
+
+    def test_usage_detail_cache_must_reconcile_with_native_counts(self):
+        cases = [({}, 100, v) for v in (True, "80", -1, 2.5, 101)]
+        cases += [({"cache_n": 2}, 100, 80), ({"prompt_n": 21}, 100, 80), ({}, None, 80)]
+        for timing, total, cached in cases:
+            with self.subTest(timing=timing, total=total, cached=cached), self.assertRaises(RuntimeError):
+                self.turn(timing, total, usage_details={"cached_tokens": cached})
+        for details in ("cached", [80], 0):
+            with self.subTest(details=details), self.assertRaisesRegex(RuntimeError, "prompt_tokens_details"):
+                self.turn({}, 100, usage_details=details)
+        # Details without a usage total can corroborate native processed count.
+        self.assertEqual(self.turn({"prompt_n": 20}, None, usage_details={"cached_tokens": 80})
+                         ["prompt_tokens"], 100)
+
     def test_unprovable_or_malformed_counts_are_not_guessed(self):
         for timing, total in [
             ({"cache_n": 3}, None), ({"cache_n": 8}, 7),
@@ -68,7 +96,7 @@ class CachedPromptTests(unittest.TestCase):
             data.write_text(json.dumps({"question_id": "pair", "category": "chat", "turns": ["A", "B"]}) + "\n")
             run = root / "runs" / "case"
             args = ["--run-id", "case", "--backend", "llama-server", "--dataset-path", str(data)]
-            wires = [stream({"prompt_n": 0}, 8), stream({"prompt_n": 3}, 8)]
+            wires = [stream({"prompt_n": 0}, 8), stream({}, 8, usage_details={"cached_tokens": 5})]
             with (
                 patch.object(speedbench, "ROOT", root),
                 patch.object(speedbench, "check_backend_ready", return_value={}),

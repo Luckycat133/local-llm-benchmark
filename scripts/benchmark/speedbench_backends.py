@@ -384,9 +384,20 @@ def stream_llama_server_chat_turn(
     prompt_n = timings.get("prompt_n")
     cache_n = timings.get("cache_n")
     usage_total = usage.get("prompt_tokens")
-    for name, count in (("prompt_n", prompt_n), ("cache_n", cache_n), ("prompt_tokens", usage_total)):
+    # OpenAI-compatible servers may report the cached subset only in usage.
+    # It describes the same input as native cache_n, not additional tokens.
+    details = usage.get("prompt_tokens_details")
+    if details is not None and not isinstance(details, dict):
+        raise RuntimeError("llama-server SSE returned invalid prompt_tokens_details")
+    usage_cache = details.get("cached_tokens") if details is not None else None
+    for name, count in (("prompt_n", prompt_n), ("cache_n", cache_n),
+                        ("prompt_tokens", usage_total), ("cached_tokens", usage_cache)):
         if count is not None and (type(count) is not int or count < 0):
             raise RuntimeError(f"llama-server SSE returned an invalid {name} token count")
+    if usage_cache is not None:
+        if cache_n is not None and cache_n != usage_cache:
+            raise RuntimeError("llama-server SSE cache_n contradicts usage cached_tokens")
+        cache_n = usage_cache
     if prompt_n is None:
         cache_n = 0 if cache_n is None else cache_n
         if cache_n > (usage_total or 0):
