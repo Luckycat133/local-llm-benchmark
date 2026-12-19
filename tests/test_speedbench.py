@@ -90,6 +90,31 @@ class SpeedBenchTests(unittest.TestCase):
             selected = speedbench.load_speedbench_requests(path, num_samples=1, max_turns=1)
             self.assertEqual(selected, [dict(rows[0], turns=["完整问题"])])
 
+    def test_filtered_and_capped_runs_ignore_only_unselected_turn_problems(self):
+        good = {"question_id": "good", "category": "math", "turns": ["visible"]}
+        placeholder = speedbench.TURNS_PLACEHOLDER + " payload"
+        cases = [
+            ([{"question_id": "other", "category": "code"}, good], {"categories": ["math"]}),
+            ([good, {"question_id": "other", "category": "math", "turns": [placeholder]}],
+             {"num_samples": 1}),
+            ([dict(good, turns=["visible", placeholder])], {"max_turns": 1}),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "test.jsonl"
+            for rows, options in cases:
+                with self.subTest(options=options):
+                    path.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+                    self.assertEqual(speedbench.load_speedbench_requests(path, **options), [good])
+                    bad_id = "good" if "max_turns" in options else "other"
+                    with self.assertRaisesRegex(ValueError, "question_id=" + bad_id):
+                        speedbench.load_speedbench_requests(path)
+
+            for raw, error in (("null", "record 2"), ("{", "Expecting")):
+                with self.subTest(raw=raw):
+                    path.write_text(json.dumps(good) + "\n" + raw, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, error):
+                        speedbench.load_speedbench_requests(path, num_samples=1)
+
     def test_parse_ollama_spec_stats(self):
         log_slice = (
             'time=2026-11-26T00:01:33+08:00 level=INFO source=speculate_stats.go:62 '

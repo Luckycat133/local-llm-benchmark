@@ -120,18 +120,9 @@ def load_speedbench_requests(
     else:
         raise ValueError(f"Unsupported SPEED-Bench split format: {split_file}")
 
-    for row in records:
-        turns = row.get("turns")
-        if not turns:
-            raise ValueError(f"Empty turns in question_id={row.get('question_id')}")
-        if not isinstance(turns, list):
-            continue  # Report malformed containers only if the row is selected.
-        for turn in turns:
-            if isinstance(turn, str) and turn.startswith(TURNS_PLACEHOLDER):
-                raise ValueError(
-                    f"Unresolved SPEED-Bench placeholder in question_id={row.get('question_id')}. "
-                    "Re-run prepare_speedbench.py first."
-                )
+    for ordinal, row in enumerate(records, start=1):
+        if not isinstance(row, dict):
+            raise ValueError(f"Invalid SPEED-Bench record {ordinal}: expected an object")
 
     if categories:
         allowed = set(categories)
@@ -139,12 +130,19 @@ def load_speedbench_requests(
 
     selected = stratified_select(records, num_samples)
     for row in selected:
-        turns = row["turns"]
+        turns = row.get("turns")
+        if not turns:
+            raise ValueError(f"Empty turns in question_id={row.get('question_id')}")
         if isinstance(turns, list) and max_turns is not None and max_turns > 0:
             turns = turns[:max_turns]
             row["turns"] = turns
         if not isinstance(turns, list) or not all(isinstance(turn, str) for turn in turns):
             raise ValueError(f"Invalid selected SPEED-Bench turns for question_id={row.get('question_id')!r}")
+        if any(turn.startswith(TURNS_PLACEHOLDER) for turn in turns):
+            raise ValueError(
+                f"Unresolved SPEED-Bench placeholder in question_id={row.get('question_id')}. "
+                "Re-run prepare_speedbench.py first."
+            )
     return selected
 
 
