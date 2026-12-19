@@ -7,12 +7,19 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ## [Unreleased]
 
+### Added
+
+- Added `ruff.toml` (`target-version = "py39"`, `line-length = 120`, lint rules `E9`, `F63`, `F7`, `F82`, `B018`, `B023`, `F402`, `F811`, `RUF034`, `F841`, `RUF012`, `SIM115`) and ignored `.ruff_cache/` in `.gitignore`.
+
 ### Changed
 
+- Hardened `.github/workflows/offline-tests.yml` with top-level `concurrency` (`cancel-in-progress: true`), `refactor/*` push branch trigger, pinned `pip install ruff==0.9.10`, and full `python -m ruff check scripts tests` + `compileall` linting.
 - Extracted shared benchmark runtime layers (`mlx_profile_runner.py`, `benchmark_telemetry.py`, `speedbench_backends.py`, `benchmark_prompts.py`), decomposed `benchmark.py` (`ollama_client.py`, `benchmark_phases_scaling.py`, `benchmark_phases_tasks.py`), `speedbench.py` (`speedbench_metrics.py`), `report.py` (`report_charts.py`), `yarn_context_eval.py` (`yarn_composite.py`, `yarn_llama_client.py`, `yarn_report.py`), DFlash evaluators/scorers (`dflash_common.py`), Matplotlib report builders (`scripts/report/chart_theme.py`), and the Qwen3.8 ECharts dashboard (`artifacts/qwen38-dashboard/chart-theme.js` + dynamic `app.js` bindings).
 - Unified mutable run state, CSV, and Markdown persistence onto `benchmark_io` staging-directory atomic writes (`os.fsync` + `os.replace`) across `speedbench.py`, `report.py`, `yarn_report.py`, `prepare_speedbench.py`, `quantization_speed_queue.py`, `quantization_agent_queue.py`, `input_memory_boundary.py`, `warm_prefix_boundary.py`, and DFlash harnesses.
 
 ### Fixed
+
+- Added portable `resolve_crouter_root()` discovery (`CROUTER_ROOT` env, git common-dir parent, sibling workspace, `~/.local/bin/crouter` symlink) with Python 3.9 compatibility and dual-generation `11436`/`11435` `crouter` contract tests, bounded `HTTPError` payload reads to 64 KiB in `ollama_client.py` and `yarn_llama_client.py`, added `proc.pid > 1` process-group termination guard in `mlx_profile_runner.py`, and wrapped `fig.savefig(...)` calls in `try/finally` `plt.close(fig)` across report generators.
 
 - Added missing `os` import in `q4_optiq_server.py` (`LONG_KV_VECTOR_ATTENTION` check), fixed `speedbench.resource_snapshot()` argument bug with integer PID validation in `benchmark_memory.raw_resource_snapshot()`, and eliminated `yarn_context_eval.py self-test` temporary artifact pollution under `tests/`.
 - Fixed Qwen3.8 dashboard `chart-q8-speed` context-length sorting (`[8K, 16K, 32K, 64K]`) and replaced hardcoded diagnostic/MTP/hardware series arrays with live `window.QWEN_DATA` bindings.

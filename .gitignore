@@ -8,6 +8,7 @@
 .playwright-cli/
 __pycache__/
 *.pyc
+.ruff_cache/
 node_modules/
 data/
 *.gguf
