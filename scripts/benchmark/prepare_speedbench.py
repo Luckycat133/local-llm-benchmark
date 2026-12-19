@@ -111,6 +111,14 @@ def _stratified_indices(categories: list[str], limit: int | None) -> list[int]:
     return selected
 
 
+def _require_turns(row: dict[str, Any]) -> list[str]:
+    """Do not coerce one string, or a mapping's keys, into a conversation."""
+    turns = row.get("turns")
+    if not isinstance(turns, list) or not turns or not all(isinstance(t, str) for t in turns):
+        raise ValueError(f"Invalid SPEED-Bench turns for question_id={row.get('question_id')!r}")
+    return turns
+
+
 def _resolve_single_config(config_name: str, output_dir: Path, limit: int | None) -> dict[str, Any]:
     """Download and resolve one SPEED-Bench v1.1 split into JSONL + meta.json."""
     from datasets import load_dataset
@@ -190,8 +198,8 @@ def _resolve_single_config(config_name: str, output_dir: Path, limit: int | None
                         cursors[cat] += 1
                         seen_source_rows += 1
                         row = dict(dataset[row_idx])
-                        turns = row.get("turns") or []
-                        needs_fetch = any(isinstance(t, str) and t.startswith(TURNS_PLACEHOLDER) for t in turns)
+                        turns = _require_turns(row)
+                        needs_fetch = any(t.startswith(TURNS_PLACEHOLDER) for t in turns)
                         if needs_fetch:
                             try:
                                 row = resolver._fetch_all_turns_data(row, config_name)
@@ -205,7 +213,8 @@ def _resolve_single_config(config_name: str, output_dir: Path, limit: int | None
                                     }
                                 )
                                 continue
-                        if any(isinstance(t, str) and t.startswith(TURNS_PLACEHOLDER) for t in (row.get("turns") or [])):
+                            turns = _require_turns(row)
+                        if any(t.startswith(TURNS_PLACEHOLDER) for t in turns):
                             skipped_gated.append(
                                 {
                                     "question_id": str(row.get("question_id", "")),
@@ -219,11 +228,11 @@ def _resolve_single_config(config_name: str, output_dir: Path, limit: int | None
                             "question_id": str(row["question_id"]),
                             "category": str(row["category"]),
                             "sub_category": str(row.get("sub_category") or ""),
-                            "turns": list(row["turns"]),
+                            "turns": turns,
                             "source": str(row.get("source") or ""),
                             "src_id": str(row.get("src_id") or ""),
                             "difficulty": str(row.get("difficulty") or ""),
-                            "multiturn": bool(row.get("multiturn", len(row["turns"]) > 1)),
+                            "multiturn": bool(row.get("multiturn", len(turns) > 1)),
                         }
                         handle.write(json.dumps(record, ensure_ascii=False) + "\n")
                         resolved_count += 1

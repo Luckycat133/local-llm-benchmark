@@ -44,9 +44,9 @@ class PrepareEmptyTests(unittest.TestCase):
         helper.mkdir(parents=True)
         (helper / "speed.py").touch()  # The upstream helper need not be downloaded.
 
-    def run_prepare(self, rows, *flags):
+    def run_prepare(self, rows, *flags, resolver_cls=UnavailableResolver):
         upstream = types.SimpleNamespace(load_dataset=lambda *args, **kw: Source(rows))
-        resolver = types.SimpleNamespace(SPEEDBench=UnavailableResolver)
+        resolver = types.SimpleNamespace(SPEEDBench=resolver_cls)
         with (patch.dict(sys.modules, {"datasets": upstream, "_specdec_helper.speed": resolver}),
               patch.object(sys, "path", sys.path.copy()), patch.dict(os.environ),
               patch.object(prepare, "_has_hf_deps", return_value=True),
@@ -86,3 +86,38 @@ class PrepareEmptyTests(unittest.TestCase):
                 deps.assert_not_called()
                 for path, content in self.old.items():
                     self.assertEqual(path.read_bytes(), content)
+
+    def test_malformed_selected_turns_never_publish_a_corrupt_split(self):
+        for turns in ("AB", {"A": "B"}, ["good", 9], [], None):
+            with self.subTest(turns=turns):
+                row = {**self.good, "question_id": "broken", "turns": turns}
+                with self.assertRaisesRegex(ValueError, "turns.*broken"):
+                    self.run_prepare([self.good, row])
+                self.assertEqual({p: p.read_bytes() for p in self.split.iterdir()}, self.old)
+
+    def test_malformed_resolver_result_cannot_turn_one_prompt_into_letters(self):
+        class ShapeChangingResolver:
+            def _fetch_all_turns_data(self, row, config_name):
+                return {**row, "turns": "AB"}
+
+        with self.assertRaisesRegex(ValueError, "turns.*remote"):
+            self.run_prepare([self.blocked], resolver_cls=ShapeChangingResolver)
+        self.assertEqual({p: p.read_bytes() for p in self.split.iterdir()}, self.old)
+
+    def test_malformed_unselected_row_does_not_poison_a_capped_refresh(self):
+        broken = {**self.good, "question_id": "broken", "turns": "AB"}
+        report = self.run_prepare([self.good, broken], "--num-samples", "1")["prepared"][0]
+        self.assertEqual(report["resolved_rows"], 1)
+        self.assertEqual(json.loads((self.split / "test.jsonl").read_bytes())["turns"], self.good["turns"])
+
+    def test_resolved_multi_turn_text_is_preserved_exactly(self):
+        turns = ["A", "后续完整句子\n第二行"]
+
+        class MultiTurnResolver:
+            def _fetch_all_turns_data(self, row, config_name):
+                return {**row, "turns": turns}
+
+        self.run_prepare([self.blocked], resolver_cls=MultiTurnResolver)
+        row = json.loads((self.split / "test.jsonl").read_bytes())
+        self.assertEqual(row["turns"], turns)
+        self.assertTrue(row["multiturn"])
