@@ -552,6 +552,43 @@ class SpeedBenchTests(unittest.TestCase):
             bonsai_speed.configure_metal_submission("default")
             self.assertTrue(hasattr(q4_speed, "prepare_prompt"))
 
+    def test_clients_bound_http_error_body_reads(self):
+        import http.client
+        from scripts.benchmark.ollama_client import OllamaClient
+        from scripts.benchmark.yarn_llama_client import LlamaClient
+
+        class _HugeErrorResp:
+            status = 502
+            def __init__(self):
+                self.reads = []
+            def read(self, amt=-1):
+                self.reads.append(amt)
+                return b"x" * (65536 if amt == 65536 else 1024)
+
+        class _FakeConn:
+            def __init__(self, resp):
+                self._resp = resp
+            def request(self, *args, **kwargs):
+                pass
+            def getresponse(self):
+                return self._resp
+            def close(self):
+                pass
+
+        ollama_resp = _HugeErrorResp()
+        with patch.object(http.client, "HTTPConnection", return_value=_FakeConn(ollama_resp)):
+            client = OllamaClient("127.0.0.1", 11434, 5)
+            with self.assertRaises(Exception):
+                client.get("/api/tags")
+        self.assertEqual(ollama_resp.reads, [65536])
+
+        llama_resp = _HugeErrorResp()
+        with patch.object(http.client, "HTTPConnection", return_value=_FakeConn(llama_resp)):
+            lclient = LlamaClient("127.0.0.1", 8081)
+            with self.assertRaises(Exception):
+                lclient.get("/props")
+        self.assertEqual(llama_resp.reads, [65536])
+
 
 if __name__ == "__main__":
     unittest.main()

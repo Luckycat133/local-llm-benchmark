@@ -27,9 +27,9 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from benchmark_io import append_jsonl, atomic_json, atomic_text, file_sha256  # noqa: E402
-from dflash_common import acquire_nonblocking_flock, summarize_llama_dflash_arms, summarize_speedbench_dflash_arms  # noqa: E402
-from speedbench import (  # noqa: E402
+from benchmark_io import append_jsonl, atomic_json, atomic_text, file_sha256
+from dflash_common import acquire_nonblocking_flock, summarize_llama_dflash_arms, summarize_speedbench_dflash_arms
+from speedbench import (
     DEFAULT_OLLAMA_LOG,
     QUICK_DEFAULTS,
     SPEEDBENCH_CONFIGS,

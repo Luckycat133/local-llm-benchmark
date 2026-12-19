@@ -115,7 +115,7 @@ class OllamaClient:
                 headers=headers,
             )
             response = connection.getresponse()
-            payload = response.read()
+            payload = response.read(65536) if response.status >= 400 else response.read()
             if response.status >= 400:
                 raise BenchmarkError(
                     f"Ollama HTTP {response.status}: {payload[:500].decode(errors='replace')}"

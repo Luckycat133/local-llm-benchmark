@@ -1,6 +1,7 @@
 """Exercise the prepare CLI's real staging and replacement using offline source rows."""
 
 import contextlib
+import copy
 import io
 import json
 import os
@@ -8,6 +9,7 @@ from pathlib import Path
 import sys
 import tempfile
 import types
+from typing import ClassVar
 import unittest
 from unittest.mock import patch
 
@@ -27,10 +29,12 @@ class UnavailableResolver:
 
 
 class PrepareEmptyTests(unittest.TestCase):
-    blocked = {"question_id": "remote", "category": "chat", "turns": [prepare.TURNS_PLACEHOLDER]}
-    good = {"question_id": "local", "category": "coding", "turns": ["What is two plus two?"]}
+    _blocked_template: ClassVar[dict] = {"question_id": "remote", "category": "chat", "turns": [prepare.TURNS_PLACEHOLDER]}
+    _good_template: ClassVar[dict] = {"question_id": "local", "category": "coding", "turns": ["What is two plus two?"]}
 
     def setUp(self):
+        self.blocked = copy.deepcopy(self._blocked_template)
+        self.good = copy.deepcopy(self._good_template)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)

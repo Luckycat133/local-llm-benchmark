@@ -24,8 +24,8 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from dflash_common import acquire_nonblocking_flock  # noqa: E402
-import ollama_dflash_pair as pair  # noqa: E402
+from dflash_common import acquire_nonblocking_flock
+import ollama_dflash_pair as pair
 
 
 def safe(value):

@@ -228,7 +228,7 @@ def stop_process_group(
     if proc is None or proc.poll() is not None:
         return
     try:
-        if hasattr(os, "killpg"):
+        if hasattr(os, "killpg") and proc.pid is not None and proc.pid > 1:
             os.killpg(proc.pid, signal.SIGTERM)
         else:
             proc.terminate()
