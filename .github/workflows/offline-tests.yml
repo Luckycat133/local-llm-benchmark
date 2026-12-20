@@ -58,6 +58,7 @@ jobs:
         run: |
           python -m compileall -q scripts tests
           python -m ruff check scripts tests
+          grep -q 'target-version = "py312"' ruff.toml
       - name: Run offline tests on CPU
         working-directory: benchmark
         env:

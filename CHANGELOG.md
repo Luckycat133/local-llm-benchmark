@@ -9,7 +9,7 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ### Added
 
-- Added `ruff.toml` (`target-version = "py39"`, `line-length = 120`, lint rules `E9`, `F63`, `F7`, `F82`, `B018`, `B023`, `F402`, `F811`, `RUF034`, `F841`, `RUF012`, `SIM115`) and ignored `.ruff_cache/` in `.gitignore`.
+- Added `ruff.toml` (`target-version = "py312"`, `line-length = 120`, lint rules `E9`, `F63`, `F7`, `F82`, `B018`, `B023`, `F402`, `F811`, `RUF034`, `F841`, `RUF012`, `SIM115`) and ignored `.ruff_cache/` in `.gitignore`.
 
 ### Changed
 

@@ -44,7 +44,7 @@ local-llm-benchmark/
 └── legacy/                   # 早期探索脚本与历史数据
 ```
 
-## 当前依赖环境（0.4.7）
+## 当前依赖环境（0.4.10 / 0.4.7 基线）
 
 完整 VLM/报表环境使用 Apple Silicon、macOS 26 与 Python 3.12+；当前已锁定的 NumPy 2.5.3、SciPy 1.18.1 已要求 Python 3.12。使用独立虚拟环境安装：
 

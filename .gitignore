@@ -19,6 +19,8 @@ data/
 *.wav
 *.mp3
 *.pid
+*.log
+*.jsonl
 .env
 .env.*
 !.env.example
