@@ -12,9 +12,9 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from scripts.benchmark.benchmark_io import utc_now
+    from scripts.benchmark.benchmark_io import append_jsonl, atomic_json, file_sha256, utc_now
 except ModuleNotFoundError:  # Direct script invocation.
-    from benchmark_io import utc_now
+    from benchmark_io import append_jsonl, atomic_json, file_sha256, utc_now
 
 
 ROOT = Path(__file__).resolve().parent.parent.parent
