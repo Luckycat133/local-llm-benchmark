@@ -85,11 +85,11 @@ ROOT_DIR="${CROUTER_ROOT:-$(cd .. && pwd)/crouter}"
 _main_model=qwen3.8-27b
 if [ -n "${MODEL_SETUP:-}" ]; then "$MODEL_SETUP" "$_main_model"; fi
 eval "$PRE_START"
-if grep -q 'crouter-ollama-heartbeat' "$ROOT_DIR/providers/ollama.sh"; then
-  expected_base_url='http://127.0.0.1:11435'
-else
-  expected_base_url='http://127.0.0.1:11436'
-fi
+# qwen3.8-27b routes to the MLX anthropic adapter it owns at 11436;
+# the ollama heartbeat (11435) is only for ollama-served models and does
+# not change qwen3.8-27b's binding, so grep for heartbeat text in
+# providers/ollama.sh is not a valid signal for this model's BASE_URL.
+expected_base_url='http://127.0.0.1:11436'
 [ "$BASE_URL" = "$expected_base_url" ]
 [ -z "$POST_STOP" ] || :
 [ -z "${_MLX_PROXY_PID:-}" ] && [ -z "${_OLLAMA_HEARTBEAT_PROXY_PID:-}" ] || die 'PRE_START attempted to spawn another adapter'
@@ -109,11 +109,9 @@ launch_claude qwen3.8-27b 0 -c 'printf "%s\n" "$ANTHROPIC_BASE_URL" "$ANTHROPIC_
         result = subprocess.run(['/bin/sh', '-c', script], env=env,
             text=True, capture_output=True, timeout=10)
         self.assertEqual(result.returncode, 0, result.stderr)
-        expected_url = (
-            'http://127.0.0.1:11435'
-            if 'crouter-ollama-heartbeat' in (crouter_root / 'providers/ollama.sh').read_text()
-            else 'http://127.0.0.1:11436'
-        )
+        # qwen3.8-27b binds to the MLX anthropic adapter it owns at 11436;
+        # the heartbeat text in providers/ollama.sh does not affect it.
+        expected_url = 'http://127.0.0.1:11436'
         self.assertEqual(result.stdout.splitlines(), [expected_url, 'qwen3.8-27b'])
 
     def test_resolve_crouter_root_precedence(self):
