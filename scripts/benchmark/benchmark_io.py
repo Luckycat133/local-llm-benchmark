@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import fcntl
 import gzip
 import hashlib
 import json
@@ -25,24 +26,28 @@ def read_json(path: Path) -> Any:
         return json.load(handle)
 
 
-def iter_json_lines(path: Path) -> Iterator[Any]:
+def iter_json_lines(path: Path, *, strict: bool = False) -> Iterator[Any]:
     if not path.exists():
         return
     with path.open(encoding="utf-8") as handle:
-        for line in handle:
+        for line_no, line in enumerate(handle, start=1):
             if line.strip():
-                with suppress(json.JSONDecodeError):
+                try:
                     yield json.loads(line)
+                except json.JSONDecodeError as exc:
+                    if strict:
+                        raise ValueError(f"Corrupt JSONL in {path}:{line_no}: {exc}") from exc
+                    continue
 
 
-def read_jsonl(path: Path) -> list[Any]:
-    return list(iter_json_lines(path))
+def read_jsonl(path: Path, *, strict: bool = False) -> list[Any]:
+    return list(iter_json_lines(path, strict=strict))
 
 
-def has_case_event(results: Path, case_id: str, event: str) -> bool:
+def has_case_event(results: Path, case_id: str, event: str, *, strict: bool = False) -> bool:
     return any(
         row.get("event") == event and row.get("case_id") == case_id
-        for row in iter_json_lines(results)
+        for row in iter_json_lines(results, strict=strict)
     )
 
 
@@ -64,6 +69,15 @@ def read_gzip(path: Path) -> str:
         return handle.read()
 
 
+def _fsync_dir(path: Path) -> None:
+    with suppress(OSError, AttributeError):
+        fd = os.open(path, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+
 @contextmanager
 def _atomic_text(path: Path) -> Iterator[TextIO]:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -74,6 +88,7 @@ def _atomic_text(path: Path) -> Iterator[TextIO]:
             handle.flush()
             os.fsync(handle.fileno())
         os.replace(temp, path)
+        _fsync_dir(path.parent)
 
 
 def atomic_text(path: Path, content: str) -> None:
@@ -113,21 +128,31 @@ def write_multimodal_json(path: Path, value: Any) -> None:
 atomic_write_json = write_multimodal_json
 
 
-def append_multimodal_event(path: Path, value: dict[str, Any]) -> None:
+@contextmanager
+def _locked_append(path: Path, *, use_flock: bool = True) -> Iterator[TextIO]:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as handle:
+        if use_flock:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        try:
+            yield handle
+            handle.flush()
+            os.fsync(handle.fileno())
+        finally:
+            if use_flock:
+                with suppress(OSError):
+                    fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+
+
+def append_multimodal_event(path: Path, value: dict[str, Any], *, use_flock: bool = True) -> None:
+    with _locked_append(path, use_flock=use_flock) as handle:
         handle.write(json.dumps(value, ensure_ascii=False) + "\n")
-        handle.flush()
-        os.fsync(handle.fileno())
 
 
-def append_jsonl(path: Path, value: dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
+def append_jsonl(path: Path, value: dict[str, Any], *, use_flock: bool = True) -> None:
     line = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
-    with path.open("a", encoding="utf-8") as handle:
+    with _locked_append(path, use_flock=use_flock) as handle:
         handle.write(line + "\n")
-        handle.flush()
-        os.fsync(handle.fileno())
 
 
 def run_command(command: list[str], timeout: float = 30) -> dict[str, Any]:

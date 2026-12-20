@@ -82,10 +82,16 @@ class OwnedServer:
         try:
             pair.atomic(directory / "process.json", {"pid": self.proc.pid, "mode": mode, "started_at": pair.now()})
             def logs():
+                stream = self.proc.stdout
+                if stream is None:
+                    return
                 with (directory / "server.log").open("x") as output:
-                    for line in self.proc.stdout:
-                        output.write(safe(line))
-                        output.flush()
+                    try:
+                        for line in stream:
+                            output.write(safe(line))
+                            output.flush()
+                    except (ValueError, OSError):
+                        pass
             def resources():
                 while not self.stop_sampling.is_set():
                     pair.append(directory / "resources.jsonl", pair.resource_snapshot(self.proc.pid))
@@ -131,11 +137,11 @@ class OwnedServer:
         self.stop_sampling.set()
         if self.resource_thread is not None and self.resource_thread.is_alive():
             self.resource_thread.join(timeout=10)
-        if self.log_thread is not None and self.log_thread.is_alive():
-            self.log_thread.join(timeout=10)
         if self.proc.stdout is not None:
             with contextlib.suppress(OSError, ValueError):
                 self.proc.stdout.close()
+        if self.log_thread is not None and self.log_thread.is_alive():
+            self.log_thread.join(timeout=10)
 
     def close(self):
         # Popen retains exact ownership; never look up and signal arbitrary PIDs.
@@ -182,7 +188,16 @@ def warmup(args, run_dir, server, identity, arm):
 
 def completed_arms(run_dir):
     result_path = run_dir / "pair" / "results.jsonl"
-    rows = [json.loads(line) for line in result_path.read_text().splitlines()] if result_path.exists() else []
+    rows = []
+    if result_path.exists():
+        for line in result_path.read_text().splitlines():
+            stripped = line.strip()
+            if not stripped:
+                continue
+            try:
+                rows.append(json.loads(stripped))
+            except json.JSONDecodeError:
+                continue
     completed = [r["arm"] for r in rows if r.get("event") == "independently_scored"]
     if completed != list(pair.ARMS[:len(completed)]):
         raise ValueError("Pair history is not the expected OFF ON ON OFF prefix")

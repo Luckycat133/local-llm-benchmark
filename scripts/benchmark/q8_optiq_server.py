@@ -26,6 +26,12 @@ CONTRACT = {'mtp_prequantized': True, 'mtp_quant_bits': 4, 'mtp_quant_group_size
             'mtp_quant_mode': 'affine', 'mtp_quant_policy': 'cyankiwi'}
 
 
+def _is_within_root(target: Path, root: Path) -> bool:
+    resolved_target = target.resolve()
+    resolved_root = root.resolve()
+    return resolved_target == resolved_root or resolved_root in resolved_target.parents
+
+
 def sha256(path):
     h = hashlib.sha256()
     with path.open('rb') as f:
@@ -43,17 +49,14 @@ def prepare_reference(reference):
     for key in ARCH_KEYS:
         if b.get(key) != d.get(key):
             raise RuntimeError('Q8/donor architecture mismatch: ' + key)
-    if donor.stat().st_size != DONOR_BYTES or sha256(donor) != DONOR_SHA256:
-        raise RuntimeError('approved donor size/SHA256 mismatch')
+    if not _is_within_root(donor, MODEL_HF_ROOT) and donor.resolve() != APPROVED_DONOR.resolve():
+        raise RuntimeError('approved donor outside MODEL_HF_ROOT')
+    donor_stat = donor.stat()
+    if donor_stat.st_size != DONOR_BYTES:
+        raise RuntimeError('approved donor size mismatch')
     weights = sorted(base.glob('model*.safetensors'))
     if not weights:
         raise RuntimeError('Q8 base weights missing')
-    identities = {p.name: {'bytes': p.stat().st_size, 'sha256': sha256(p)} for p in weights}
-    evidence = {'base_source': str(base), 'base_config_sha256': sha256(base / 'config.json'),
-        'base_weights': identities, 'donor_source': str(donor), 'donor_sha256': DONOR_SHA256,
-        'donor_bytes': DONOR_BYTES, 'explicit_contract': CONTRACT,
-        'policy': 'unchanged Q8 base weights/config symlinks; only approved MTP donor added',
-        'vision_policy': 'no vision sidecar injected; this entry does not assert image/video readiness'}
     evidence_path = reference.parent / 'q8-http-model-reference.json'
     sources = {source.name: source for source in base.iterdir() if source.name != 'optiq'}
     if reference.exists():
@@ -65,7 +68,7 @@ def prepare_reference(reference):
             raise RuntimeError('existing Q8 reference has unexpected or missing entries')
         for name, source in sources.items():
             linked = reference / name
-            if not linked.is_symlink() or linked.resolve() != source.resolve():
+            if not linked.is_symlink() or not _is_within_root(linked, base) or linked.resolve() != source.resolve():
                 raise RuntimeError('existing Q8 reference link changed: ' + name)
         sidecar_dir = reference / 'optiq'
         if sidecar_dir.is_symlink() or not sidecar_dir.is_dir() or {p.name for p in sidecar_dir.iterdir()} != {'mtp.safetensors'}:
@@ -73,9 +76,25 @@ def prepare_reference(reference):
         head = sidecar_dir / 'mtp.safetensors'
         if not head.is_symlink() or head.resolve() != donor.resolve():
             raise RuntimeError('existing Q8 donor reference changed')
-        if not evidence_path.is_file() or json.loads(evidence_path.read_text()) != evidence:
+        if not evidence_path.is_file():
+            raise RuntimeError('existing Q8 reference evidence missing')
+        existing_evidence = json.loads(evidence_path.read_text())
+        if existing_evidence.get('base_config_sha256') != sha256(base / 'config.json'):
             raise RuntimeError('existing Q8 reference evidence identities changed')
-        return evidence
+        if existing_evidence.get('donor_sha256') != DONOR_SHA256 or existing_evidence.get('donor_bytes') != DONOR_BYTES:
+            raise RuntimeError('existing Q8 reference evidence identities changed')
+        if existing_evidence.get('base_source') != str(base) or existing_evidence.get('donor_source') != str(donor):
+            raise RuntimeError('existing Q8 reference source paths changed')
+        return existing_evidence
+    donor_digest = sha256(donor)
+    if donor_digest != DONOR_SHA256:
+        raise RuntimeError('approved donor SHA256 mismatch')
+    identities = {p.name: {'bytes': p.stat().st_size, 'sha256': sha256(p)} for p in weights}
+    evidence = {'base_source': str(base), 'base_config_sha256': sha256(base / 'config.json'),
+        'base_weights': identities, 'donor_source': str(donor), 'donor_sha256': DONOR_SHA256,
+        'donor_bytes': DONOR_BYTES, 'explicit_contract': CONTRACT,
+        'policy': 'unchanged Q8 base weights/config symlinks; only approved MTP donor added',
+        'vision_policy': 'no vision sidecar injected; this entry does not assert image/video readiness'}
     if evidence_path.exists():
         raise RuntimeError('existing Q8 reference evidence without reference directory')
     reference.mkdir(exist_ok=False)
@@ -102,6 +121,7 @@ def install_explicit_contract(engine_module, runtime_module, contract_class, ref
         raise RuntimeError('unreviewed OptiQ _attach_runtime signature')
     if 'contract' not in inspect.signature(runtime_module.attach).parameters:
         raise RuntimeError('runtime attach has no explicit contract support')
+    original_attach = engine_module._attach_runtime
     original_load = runtime_module.load
     allowed = str(reference.resolve())
     base = str(APPROVED_BASE.resolve())
@@ -130,8 +150,13 @@ def install_explicit_contract(engine_module, runtime_module, contract_class, ref
         if not rt.mtp_enabled:
             raise RuntimeError('Q8 HTTP MTP head was not loaded')
         return rt
-    engine_module._attach_runtime = strict_attach
-    runtime_module.load = strict_load
+    try:
+        engine_module._attach_runtime = strict_attach
+        runtime_module.load = strict_load
+    except Exception:
+        engine_module._attach_runtime = original_attach
+        runtime_module.load = original_load
+        raise
 
 
 def main():

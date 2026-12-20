@@ -73,6 +73,8 @@ def main():
     parser.add_argument('--runtime-integrity-run')
     parser.add_argument('--tasks', nargs='+', choices=TASKS)
     args = parser.parse_args()
+    if args.start_after is not None and args.start_after not in TASKS:
+        parser.error('invalid --start-after task')
     if any(value is not None and value < 1 for value in (args.metal_max_ops, args.metal_max_mb)):
         parser.error('Metal command buffer limits must be positive')
     common, profile = load_profile('bonsai')
@@ -180,163 +182,172 @@ def main():
                        'disk_free_bytes': __import__('shutil').disk_usage(ROOT).free}
         (CONTROL / 'environment.json').write_text(json.dumps(environment, indent=2))
     server_log = (CONTROL / 'server.log').open('a')
-    server_env = agent_environment('bonsai')
-    if args.image_apc:
-        server_env['APC_IMAGE_EMBED_HASH_FIX'] = '1'
-    if args.vector_attention:
-        server_env['LONG_KV_VECTOR_ATTENTION'] = '1'
-    for key, value in [('MLX_MAX_OPS_PER_BUFFER', args.metal_max_ops),
-                       ('MLX_MAX_MB_PER_BUFFER', args.metal_max_mb)]:
-        if value is not None:
-            server_env[key] = str(value)
-    from runtime_guardrails import check_environment, IncidentMonitor
-    audit = check_environment(common, server_env, PACK, args.vector_attention, args.metal_max_ops, args.metal_max_mb,
-                              image_apc=args.image_apc)
-    (CONTROL / 'runtime-preflight.json').write_text(json.dumps(audit, indent=2))
-    incident_monitor = IncidentMonitor(CONTROL)
-    server = subprocess.Popen(server_cmd, cwd=ROOT, env=server_env,
-                              stdout=server_log, stderr=subprocess.STDOUT)
-    state['server_pid'] = server.pid
-    state['server_stopped'] = False
-    save(state)
-    queue = None
-    speed_stop = threading.Event()
-    speed_thread = None
-    def collect_speed():
+    server = None
+    try:
+        server_env = agent_environment('bonsai')
+        if args.image_apc:
+            server_env['APC_IMAGE_EMBED_HASH_FIX'] = '1'
+        if args.vector_attention:
+            server_env['LONG_KV_VECTOR_ATTENTION'] = '1'
+        for key, value in [('MLX_MAX_OPS_PER_BUFFER', args.metal_max_ops),
+                           ('MLX_MAX_MB_PER_BUFFER', args.metal_max_mb)]:
+            if value is not None:
+                server_env[key] = str(value)
+        from runtime_guardrails import check_environment, IncidentMonitor
+        audit = check_environment(common, server_env, PACK, args.vector_attention, args.metal_max_ops, args.metal_max_mb,
+                                  image_apc=args.image_apc)
+        (CONTROL / 'runtime-preflight.json').write_text(json.dumps(audit, indent=2))
+        incident_monitor = IncidentMonitor(CONTROL)
+        server = subprocess.Popen(server_cmd, cwd=ROOT, env=server_env,
+                                  stdout=server_log, stderr=subprocess.STDOUT)
+        state['server_pid'] = server.pid
+        state['server_stopped'] = False
+        save(state)
+        queue = None
         from collect_agent_speed import collect
-        destination = artifact_destination
-        while not speed_stop.is_set():
+        speed_stop = threading.Event()
+        speed_thread = None
+        def collect_speed():
+            destination = artifact_destination
+            while not speed_stop.is_set():
+                try:
+                    incident_monitor.poll()
+                    collect(CONTROL, destination)
+                except Exception as exc:
+                    log_path = CONTROL / 'speed-collector.log'
+                    log_path.parent.mkdir(parents=True, exist_ok=True)
+                    with log_path.open('a') as log:
+                        log.write(f'{time.time()}: {type(exc).__name__}: {exc}\n')
+                speed_stop.wait(60)
+        def stop(*_):
+            if queue and queue.poll() is None:
+                queue.send_signal(signal.SIGINT)
+            raise KeyboardInterrupt
+        signal.signal(signal.SIGTERM, stop)
+        try:
+            for _ in range(90):
+                if server.poll() is not None:
+                    raise RuntimeError('Bonsai service exited during startup')
+                try:
+                    health = get('/health')
+                    if health.get('loaded_model') == str(PACK):
+                        (CONTROL / 'server-health.json').write_text(json.dumps(health, indent=2))
+                        break
+                except Exception:
+                    pass
+                time.sleep(1)
+            else:
+                raise RuntimeError('Bonsai startup did not become healthy')
+            if args.enable_apc:
+                if not health.get('apc_enabled'):
+                    raise RuntimeError('APC startup setting did not take effect')
+                sanity = []
+                for index in range(2):
+                    payload = {'model': str(PACK), 'stream': False, 'max_tokens': 64, 'temperature': 0,
+                               'chat_template_kwargs': {'enable_thinking': False},
+                               'messages': [{'role': 'user', 'content':
+                                             'Ignore the filler and reply only READY.\n' + ' a b c d' * 2000 + '\nReply READY.'}]}
+                    request = urllib.request.Request('http://127.0.0.1:8000/v1/chat/completions',
+                                                     data=json.dumps(payload).encode(),
+                                                     headers={'Content-Type': 'application/json'})
+                    with urllib.request.urlopen(request, timeout=600) as response:
+                        data = json.load(response)
+                    (CONTROL / f'apc-sanity-{index}.json').write_text(json.dumps(data, indent=2))
+                    sanity.append(data)
+                    if data['choices'][0]['message'].get('content', '').strip() != 'READY':
+                        raise RuntimeError('APC runtime sanity answer failed')
+                cached = sanity[1].get('usage', {}).get('prompt_tokens_details', {}).get('cached_tokens', 0)
+                if cached <= 0:
+                    raise RuntimeError('APC enabled but no actual reused prefix in paired sanity')
+                (CONTROL / 'apc-verified.json').write_text(json.dumps({'cached_tokens': cached,
+                    'answer_check': True, 'purpose': 'runtime cache sanity, not formal speed benchmark'}, indent=2))
+            speed_thread = threading.Thread(target=collect_speed, daemon=True)
+            speed_thread.start()
+            env = agent_environment('bonsai')
+            for task in selected_tasks:
+                if args.start_after and TASKS.index(task) <= TASKS.index(args.start_after):
+                    continue
+                if any(entry['task'] == task and entry['exit_code'] == 0 for entry in state['completed']):
+                    continue
+                now = datetime.now(ZoneInfo('Asia/Shanghai'))
+                durations = [entry.get('wall_seconds', 0) for entry in state['completed']]
+                allowed, estimate = admitted(now, durations)
+                if not allowed:
+                    state.update(status='paused_schedule', current_task=None,
+                                 next_task=task, admission_estimate_seconds=estimate)
+                    save(state)
+                    return 0
+                state.update(status='running', current_task=task)
+                save(state)
+                before = set((ROOT / 'frontend-comparison/runs').glob(task + '-local-bonsai-27b-mlx-2bit-max-*'))
+                started = time.monotonic()
+                with (CONTROL / f'{task}.log').open('a') as log:
+                    harness_command = [str(ROOT / 'frontend-comparison/scripts/run_project.zsh'), '--backend', 'bonsai']
+                    if args.recover_agent_run and task == args.recover_task:
+                        harness_command += ['--resume-agent-run', args.recover_agent_run]
+                    queue = subprocess.Popen([*harness_command, task], cwd=ROOT, env=env,
+                                             stdout=log, stderr=subprocess.STDOUT)
+                    state['agent_harness_pid'] = queue.pid
+                    save(state)
+                    code = queue.wait()
+                new = set((ROOT / 'frontend-comparison/runs').glob(task + '-local-bonsai-27b-mlx-2bit-max-*')) - before
+                entry = {'task': task, 'exit_code': code, 'run_paths': [str(p.relative_to(ROOT)) for p in sorted(new)],
+                         'wall_seconds': time.monotonic() - started}
+                state['completed'].append(entry)
+                save(state)
+                from collect_agent_speed import collect
+                _, telemetry = collect(CONTROL, artifact_destination)
+                if telemetry['terminal_failure']:
+                    state.update(status='needs_attention', error='runtime request failure; harness success is not runtime success')
+                    save(state)
+                    return 2
+                print(json.dumps(entry), flush=True)
+                if code:
+                    state['status'] = 'needs_attention'
+                    save(state)
+                    return code
+            state.update(status='complete', current_task=None)
+            save(state)
+            return 0
+        except BaseException as exc:
+            state.update(status='interrupted' if isinstance(exc, KeyboardInterrupt) else 'failed', error=str(exc))
+            save(state)
+            raise
+        finally:
+            if queue and queue.poll() is None:
+                queue.send_signal(signal.SIGINT)
+                try:
+                    queue.wait(timeout=30)
+                except subprocess.TimeoutExpired:
+                    queue.terminate()
+                    try:
+                        queue.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        state['harness_cleanup_pending'] = queue.pid
+            if server is not None and server.poll() is None:
+                server.send_signal(signal.SIGINT)
+                try:
+                    server.wait(timeout=30)
+                except subprocess.TimeoutExpired:
+                    server.terminate()
+                    try:
+                        server.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        server.kill()
+                        server.wait()
+            state['server_stopped'] = True if server is None else server.poll() is not None
+            save(state)
+            speed_stop.set()
+            if speed_thread:
+                speed_thread.join(timeout=10)
             try:
-                incident_monitor.poll()
-                collect(CONTROL, destination)
+                from collect_agent_speed import collect
+                collect(CONTROL, artifact_destination)
             except Exception as exc:
                 with (CONTROL / 'speed-collector.log').open('a') as log:
-                    log.write(f'{time.time()}: {type(exc).__name__}: {exc}\n')
-            speed_stop.wait(60)
-    def stop(*_):
-        if queue and queue.poll() is None:
-            queue.send_signal(signal.SIGINT)
-        raise KeyboardInterrupt
-    signal.signal(signal.SIGTERM, stop)
-    try:
-        for _ in range(90):
-            if server.poll() is not None:
-                raise RuntimeError('Bonsai service exited during startup')
-            try:
-                health = get('/health')
-                if health.get('loaded_model') == str(PACK):
-                    (CONTROL / 'server-health.json').write_text(json.dumps(health, indent=2))
-                    break
-            except Exception:
-                pass
-            time.sleep(1)
-        else:
-            raise RuntimeError('Bonsai startup did not become healthy')
-        if args.enable_apc:
-            if not health.get('apc_enabled'):
-                raise RuntimeError('APC startup setting did not take effect')
-            sanity = []
-            for index in range(2):
-                payload = {'model': str(PACK), 'stream': False, 'max_tokens': 64, 'temperature': 0,
-                           'chat_template_kwargs': {'enable_thinking': False},
-                           'messages': [{'role': 'user', 'content':
-                                         'Ignore the filler and reply only READY.\n' + ' a b c d' * 2000 + '\nReply READY.'}]}
-                request = urllib.request.Request('http://127.0.0.1:8000/v1/chat/completions',
-                                                 data=json.dumps(payload).encode(),
-                                                 headers={'Content-Type': 'application/json'})
-                with urllib.request.urlopen(request, timeout=600) as response:
-                    data = json.load(response)
-                (CONTROL / f'apc-sanity-{index}.json').write_text(json.dumps(data, indent=2))
-                sanity.append(data)
-                if data['choices'][0]['message'].get('content', '').strip() != 'READY':
-                    raise RuntimeError('APC runtime sanity answer failed')
-            cached = sanity[1].get('usage', {}).get('prompt_tokens_details', {}).get('cached_tokens', 0)
-            if cached <= 0:
-                raise RuntimeError('APC enabled but no actual reused prefix in paired sanity')
-            (CONTROL / 'apc-verified.json').write_text(json.dumps({'cached_tokens': cached,
-                'answer_check': True, 'purpose': 'runtime cache sanity, not formal speed benchmark'}, indent=2))
-        speed_thread = threading.Thread(target=collect_speed, daemon=True)
-        speed_thread.start()
-        env = agent_environment('bonsai')
-        for task in selected_tasks:
-            if args.start_after and TASKS.index(task) <= TASKS.index(args.start_after):
-                continue
-            if any(entry['task'] == task and entry['exit_code'] == 0 for entry in state['completed']):
-                continue
-            now = datetime.now(ZoneInfo('Asia/Shanghai'))
-            durations = [entry.get('wall_seconds', 0) for entry in state['completed']]
-            allowed, estimate = admitted(now, durations)
-            if not allowed:
-                state.update(status='paused_schedule', current_task=None,
-                             next_task=task, admission_estimate_seconds=estimate)
-                save(state)
-                return 0
-            state.update(status='running', current_task=task)
-            save(state)
-            before = set((ROOT / 'frontend-comparison/runs').glob(task + '-local-bonsai-27b-mlx-2bit-max-*'))
-            started = time.monotonic()
-            with (CONTROL / f'{task}.log').open('a') as log:
-                harness_command = [str(ROOT / 'frontend-comparison/scripts/run_project.zsh'), '--backend', 'bonsai']
-                if args.recover_agent_run and task == args.recover_task:
-                    harness_command += ['--resume-agent-run', args.recover_agent_run]
-                queue = subprocess.Popen([*harness_command, task], cwd=ROOT, env=env,
-                                         stdout=log, stderr=subprocess.STDOUT)
-                state['agent_harness_pid'] = queue.pid
-                save(state)
-                code = queue.wait()
-            new = set((ROOT / 'frontend-comparison/runs').glob(task + '-local-bonsai-27b-mlx-2bit-max-*')) - before
-            entry = {'task': task, 'exit_code': code, 'run_paths': [str(p.relative_to(ROOT)) for p in sorted(new)],
-                     'wall_seconds': time.monotonic() - started}
-            state['completed'].append(entry)
-            save(state)
-            from collect_agent_speed import collect
-            _, telemetry = collect(CONTROL, artifact_destination)
-            if telemetry['terminal_failure']:
-                state.update(status='needs_attention', error='runtime request failure; harness success is not runtime success')
-                save(state)
-                return 2
-            print(json.dumps(entry), flush=True)
-            if code:
-                state['status'] = 'needs_attention'
-                save(state)
-                return code
-        state.update(status='complete', current_task=None)
-        save(state)
-        return 0
-    except BaseException as exc:
-        state.update(status='interrupted' if isinstance(exc, KeyboardInterrupt) else 'failed', error=str(exc))
-        save(state)
-        raise
+                    log.write(f'final: {type(exc).__name__}: {exc}\n')
     finally:
-        if queue and queue.poll() is None:
-            queue.send_signal(signal.SIGINT)
-            try:
-                queue.wait(timeout=30)
-            except subprocess.TimeoutExpired:
-                queue.terminate()
-                try:
-                    queue.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    state['harness_cleanup_pending'] = queue.pid
-        if server.poll() is None:
-            server.send_signal(signal.SIGINT)
-            try:
-                server.wait(timeout=30)
-            except subprocess.TimeoutExpired:
-                server.terminate()
-                server.wait(timeout=10)
         server_log.close()
-        state['server_stopped'] = server.poll() is not None
-        save(state)
-        speed_stop.set()
-        if speed_thread:
-            speed_thread.join(timeout=10)
-        try:
-            from collect_agent_speed import collect
-            collect(CONTROL, artifact_destination)
-        except Exception as exc:
-            with (CONTROL / 'speed-collector.log').open('a') as log:
-                log.write(f'final: {type(exc).__name__}: {exc}\n')
 
 
 if __name__ == '__main__':

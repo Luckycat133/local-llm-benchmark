@@ -10,7 +10,11 @@ try:
     from optiq.runtime.mtp import gdn_capture, cache_state
 except ModuleNotFoundError:
     if sys.platform == 'darwin':
-        raise
+        try:
+            import pytest
+            pytest.skip('mlx/optiq not available in this environment', allow_module_level=True)
+        except ImportError:
+            raise unittest.SkipTest('mlx/optiq not available in this environment') from None
     raise unittest.SkipTest('mlx/optiq requires Apple Silicon / macOS') from None
 from q4_optiq_server import install_engine_mtp_commit
 

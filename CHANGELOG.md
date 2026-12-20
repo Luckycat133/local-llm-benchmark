@@ -24,6 +24,7 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 - Added missing `os` import in `q4_optiq_server.py` (`LONG_KV_VECTOR_ATTENTION` check), fixed `speedbench.resource_snapshot()` argument bug with integer PID validation in `benchmark_memory.raw_resource_snapshot()`, and eliminated `yarn_context_eval.py self-test` temporary artifact pollution under `tests/`.
 - Fixed Qwen3.8 dashboard `chart-q8-speed` context-length sorting (`[8K, 16K, 32K, 64K]`) and replaced hardcoded diagnostic/MTP/hardware series arrays with live `window.QWEN_DATA` bindings.
 - Hardened `frontend_lock.py` (`EPERM` live-PID detection, empty/prefix session-ID boundary matching, `.locks/` and `runs/_queue/` session path resolution, inode verification), `ollama_dflash_pair_driver.OwnedServer` (`stdout` FD closure and blank `ps` argv tolerance), `quantization_speed_queue.py` (child process-group reaping on interrupt), Modelfile whitespace path quoting, and `ProcessLookupError` signal races in `boundary_guard.py` / `stop_after_case.py`.
+- Removed unreferenced scripts `scripts/benchmark/detach_runtime_repair.py`, `scripts/benchmark/reconcile_orphaned_bonsai.py`, and `scripts/report/build_all_qwen_charts.py`, and updated `scripts/README_CN.md` to replace the stale `report_generator.py` reference with `scripts/benchmark/report.py`, `scripts/benchmark/report_charts.py`, and `scripts/report/*.py` (keeping `scripts/report/update_qwen38_q8_manifest.py` as it is referenced by delivery reproduction docs).
 
 ## [0.4.10] - 2026-12-02
 

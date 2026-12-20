@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import signal
 import subprocess
 import sys
@@ -57,10 +58,17 @@ def read_memory() -> dict:
     return {"time": time.time(), "swap_used_mb": read_swap_mb(), "memory_pressure": pressure}
 
 
-def monitor_memory(stop: threading.Event, rows: list[dict]) -> None:
+def monitor_memory(
+    stop: threading.Event, rows: list[dict], lock: threading.Lock | None = None
+) -> None:
     while not stop.wait(2):
         try:
-            rows.append(read_memory())
+            row = read_memory()
+            if lock is not None:
+                with lock:
+                    rows.append(row)
+            else:
+                rows.append(row)
         except (OSError, subprocess.SubprocessError, ValueError):
             pass
 
@@ -101,10 +109,13 @@ def run_mode(args: argparse.Namespace, mode: str, run_dir: Path, port: int) -> d
     )
     log_handle = (mode_dir / "llama-server.log").open("w", encoding="utf-8")
     started = time.time()
-    process = subprocess.Popen(command, stdout=log_handle, stderr=subprocess.STDOUT, text=True)
+    process = subprocess.Popen(command, stdout=log_handle, stderr=subprocess.STDOUT, text=True, start_new_session=True)
     memory_rows: list[dict] = []
+    memory_lock = threading.Lock()
     stop_monitor = threading.Event()
-    monitor = threading.Thread(target=monitor_memory, args=(stop_monitor, memory_rows), daemon=True)
+    monitor = threading.Thread(
+        target=monitor_memory, args=(stop_monitor, memory_rows, memory_lock), daemon=True
+    )
     monitor.start()
     try:
         while not is_ready(port):
@@ -128,6 +139,8 @@ def run_mode(args: argparse.Namespace, mode: str, run_dir: Path, port: int) -> d
             json.dumps(response, ensure_ascii=False, indent=2), encoding="utf-8"
         )
         timings = response.get("timings", {})
+        with memory_lock:
+            memory_snapshot = list(memory_rows)
         result = {
             "mode": mode,
             "command": command,
@@ -139,9 +152,9 @@ def run_mode(args: argparse.Namespace, mode: str, run_dir: Path, port: int) -> d
             "decode_tok_s": timings.get("predicted_per_second"),
             "stop_reason": response.get("stop_type"),
             "content_chars": len(response.get("content", "")),
-            "swap_start_mb": memory_rows[0]["swap_used_mb"] if memory_rows else None,
-            "swap_peak_mb": max((row["swap_used_mb"] for row in memory_rows), default=None),
-            "memory_samples": len(memory_rows),
+            "swap_start_mb": memory_snapshot[0]["swap_used_mb"] if memory_snapshot else None,
+            "swap_peak_mb": max((row["swap_used_mb"] for row in memory_snapshot), default=None),
+            "memory_samples": len(memory_snapshot),
         }
         (mode_dir / "summary.json").write_text(
             json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -150,17 +163,46 @@ def run_mode(args: argparse.Namespace, mode: str, run_dir: Path, port: int) -> d
     finally:
         stop_monitor.set()
         monitor.join(timeout=5)
+        with memory_lock:
+            memory_snapshot = list(memory_rows)
         (mode_dir / "memory.jsonl").write_text(
-            "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in memory_rows),
+            "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in memory_snapshot),
             encoding="utf-8",
         )
         if process.poll() is None:
-            process.send_signal(signal.SIGINT)
+            pid = process.pid
+            try:
+                pgid = os.getpgid(pid) if pid > 1 else None
+            except ProcessLookupError:
+                pgid = None
+            if pgid is not None and pgid > 1:
+                try:
+                    os.killpg(pgid, signal.SIGINT)
+                except ProcessLookupError:
+                    pass
+            else:
+                process.send_signal(signal.SIGINT)
             try:
                 process.wait(timeout=30)
             except subprocess.TimeoutExpired:
-                process.terminate()
-                process.wait()
+                if pgid is not None and pgid > 1:
+                    try:
+                        os.killpg(pgid, signal.SIGTERM)
+                    except ProcessLookupError:
+                        pass
+                else:
+                    process.terminate()
+                try:
+                    process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    if pgid is not None and pgid > 1:
+                        try:
+                            os.killpg(pgid, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+                    else:
+                        process.kill()
+                    process.wait()
         log_handle.close()
 
 
