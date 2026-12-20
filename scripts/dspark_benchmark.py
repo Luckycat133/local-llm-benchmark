@@ -26,29 +26,42 @@ DEFAULT_DRAFTER = ROOT / "models/dspark/dspark-DeepSeek-V4-Flash-0731-Q8_0.gguf"
 PROMPT = """You are testing sustained coding generation. Explain B-tree insertion in detail, then implement a complete Python B-tree with search, split_child, insert_non_full, insert, traversal, and a short deterministic demonstration. Discuss invariants and edge cases. Do not use markdown tables. Continue until the implementation and explanation are complete."""
 
 
-def post_json(url: str, payload: dict) -> dict:
+def post_json(url: str, payload: dict, timeout: float = 300.0) -> dict:
     request = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(request) as response:
+    with urllib.request.urlopen(request, timeout=timeout) as response:
         return json.load(response)
 
 
-def is_ready(port: int) -> bool:
+def is_ready(port: int, timeout: float = 5.0) -> bool:
     try:
-        with urllib.request.urlopen(f"http://127.0.0.1:{port}/health") as response:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=timeout) as response:
             return response.status == 200
-    except (urllib.error.URLError, ConnectionError):
+    except (urllib.error.URLError, ConnectionError, TimeoutError):
         return False
 
 
 def read_swap_mb() -> float:
     output = subprocess.check_output(["sysctl", "-n", "vm.swapusage"], text=True)
-    used = output.split("used =", 1)[1].split("M", 1)[0].strip()
-    return float(used)
+    if "used =" not in output:
+        raise ValueError(f"Unexpected vm.swapusage output: {output!r}")
+    tail = output.split("used =", 1)[1].lstrip()
+    idx = 0
+    while idx < len(tail) and (tail[idx].isdigit() or tail[idx] == "."):
+        idx += 1
+    if idx == 0 or idx >= len(tail):
+        raise ValueError(f"Unable to parse vm.swapusage value: {output!r}")
+    value = float(tail[:idx])
+    unit = tail[idx]
+    if unit == "G":
+        return value * 1024.0
+    if unit == "M":
+        return value
+    raise ValueError(f"Unsupported vm.swapusage unit {unit!r} in {output!r}")
 
 
 def read_memory() -> dict:
@@ -261,8 +274,11 @@ def main() -> int:
         (run_dir / "results.json").write_text(
             json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8"
         )
-    if len(results) == 2 and results[0].get("decode_tok_s") and results[1].get("decode_tok_s"):
-        speedup = results[1]["decode_tok_s"] / results[0]["decode_tok_s"]
+    by_mode = {row.get("mode"): row for row in results if row.get("mode")}
+    off_res = by_mode.get("off")
+    on_res = by_mode.get("on")
+    if off_res and on_res and off_res.get("decode_tok_s") and on_res.get("decode_tok_s"):
+        speedup = on_res["decode_tok_s"] / off_res["decode_tok_s"]
         comparison = {"speedup_on_vs_off": speedup, "results": results}
         (run_dir / "comparison.json").write_text(
             json.dumps(comparison, ensure_ascii=False, indent=2), encoding="utf-8"
