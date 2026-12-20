@@ -108,7 +108,12 @@ class Round2ScoringAndDashboardTests(unittest.TestCase):
                 {"event": "case_end", "phase": "context", "case_id": "ctx-4k", "status": "success", "actual_prompt_tokens": 4096, "prefill_tokens_per_second": 200.0, "retrieval": {"retrieval_accuracy": 1.0, "full_pass": True}},
                 {"event": "case_end", "phase": "reasoning", "case_id": "r1", "status": "success", "quality_score": {"correct": True}},
             ]
-            charts = report.generate_charts(run_dir, sample_rows)
+            try:
+                charts = report.generate_charts(run_dir, sample_rows)
+            except SystemExit as exc:
+                if 'matplotlib' in str(exc):
+                    self.skipTest(str(exc))
+                raise
             self.assertEqual(len(charts), 8)
             report.write_report(run_dir, sample_rows, charts)
             self.assertTrue((run_dir / "REPORT.md").exists())
