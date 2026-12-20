@@ -120,103 +120,120 @@ def run_mode(args: argparse.Namespace, mode: str, run_dir: Path, port: int) -> d
     (mode_dir / "command.json").write_text(
         json.dumps(command, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    log_handle = (mode_dir / "llama-server.log").open("w", encoding="utf-8")
-    started = time.time()
-    process = subprocess.Popen(command, stdout=log_handle, stderr=subprocess.STDOUT, text=True, start_new_session=True)
-    memory_rows: list[dict] = []
-    memory_lock = threading.Lock()
-    stop_monitor = threading.Event()
-    monitor = threading.Thread(
-        target=monitor_memory, args=(stop_monitor, memory_rows, memory_lock), daemon=True
-    )
-    monitor.start()
-    try:
-        while not is_ready(port):
-            return_code = process.poll()
-            if return_code is not None:
-                raise RuntimeError(f"llama-server exited during load with code {return_code}")
-            time.sleep(2)
-        ready_at = time.time()
-        payload = {
-            "prompt": PROMPT,
-            "n_predict": args.output_tokens,
-            "temperature": 0,
-            "seed": 20260825,
-            "stream": False,
-            "cache_prompt": False,
-        }
-        response_started = time.time()
-        response = post_json(f"http://127.0.0.1:{port}/completion", payload)
-        response_finished = time.time()
-        (mode_dir / "response.json").write_text(
-            json.dumps(response, ensure_ascii=False, indent=2), encoding="utf-8"
+    with (mode_dir / "llama-server.log").open("w", encoding="utf-8") as log_handle:
+        started = time.time()
+        process = subprocess.Popen(command, stdout=log_handle, stderr=subprocess.STDOUT, text=True, start_new_session=True)
+        memory_rows: list[dict] = []
+        memory_lock = threading.Lock()
+        stop_monitor = threading.Event()
+        monitor = threading.Thread(
+            target=monitor_memory, args=(stop_monitor, memory_rows, memory_lock), daemon=True
         )
-        timings = response.get("timings", {})
-        with memory_lock:
-            memory_snapshot = list(memory_rows)
-        result = {
-            "mode": mode,
-            "command": command,
-            "load_seconds": ready_at - started,
-            "request_seconds": response_finished - response_started,
-            "prompt_tokens": timings.get("prompt_n"),
-            "predicted_tokens": timings.get("predicted_n"),
-            "prefill_tok_s": timings.get("prompt_per_second"),
-            "decode_tok_s": timings.get("predicted_per_second"),
-            "stop_reason": response.get("stop_type"),
-            "content_chars": len(response.get("content", "")),
-            "swap_start_mb": memory_snapshot[0]["swap_used_mb"] if memory_snapshot else None,
-            "swap_peak_mb": max((row["swap_used_mb"] for row in memory_snapshot), default=None),
-            "memory_samples": len(memory_snapshot),
-        }
-        (mode_dir / "summary.json").write_text(
-            json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
-        return result
-    finally:
-        stop_monitor.set()
-        monitor.join(timeout=5)
-        with memory_lock:
-            memory_snapshot = list(memory_rows)
-        (mode_dir / "memory.jsonl").write_text(
-            "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in memory_snapshot),
-            encoding="utf-8",
-        )
-        if process.poll() is None:
-            pid = process.pid
-            try:
-                pgid = os.getpgid(pid) if pid > 1 else None
-            except ProcessLookupError:
-                pgid = None
-            if pgid is not None and pgid > 1:
+        monitor.start()
+        try:
+            while not is_ready(port):
+                return_code = process.poll()
+                if return_code is not None:
+                    raise RuntimeError(f"llama-server exited during load with code {return_code}")
+                time.sleep(2)
+            ready_at = time.time()
+            payload = {
+                "prompt": PROMPT,
+                "n_predict": args.output_tokens,
+                "temperature": 0,
+                "seed": 20260825,
+                "stream": False,
+                "cache_prompt": False,
+            }
+            response_started = time.time()
+            response = post_json(f"http://127.0.0.1:{port}/completion", payload)
+            response_finished = time.time()
+            (mode_dir / "response.json").write_text(
+                json.dumps(response, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            timings = response.get("timings", {})
+            with memory_lock:
+                memory_snapshot = list(memory_rows)
+            result = {
+                "mode": mode,
+                "status": "ok",
+                "command": command,
+                "load_seconds": ready_at - started,
+                "request_seconds": response_finished - response_started,
+                "prompt_tokens": timings.get("prompt_n"),
+                "predicted_tokens": timings.get("predicted_n"),
+                "prefill_tok_s": timings.get("prompt_per_second"),
+                "decode_tok_s": timings.get("predicted_per_second"),
+                "stop_reason": response.get("stop_type"),
+                "content_chars": len(response.get("content", "")),
+                "swap_start_mb": memory_snapshot[0]["swap_used_mb"] if memory_snapshot else None,
+                "swap_peak_mb": max((row["swap_used_mb"] for row in memory_snapshot), default=None),
+                "memory_samples": len(memory_snapshot),
+            }
+            (mode_dir / "summary.json").write_text(
+                json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            return result
+        except Exception as exc:
+            with memory_lock:
+                memory_snapshot = list(memory_rows)
+            failure_summary = {
+                "mode": mode,
+                "status": "failed",
+                "error": str(exc),
+                "command": command,
+                "elapsed_seconds": time.time() - started,
+                "swap_start_mb": memory_snapshot[0]["swap_used_mb"] if memory_snapshot else None,
+                "swap_peak_mb": max((row["swap_used_mb"] for row in memory_snapshot), default=None),
+                "memory_samples": len(memory_snapshot),
+            }
+            (mode_dir / "summary.json").write_text(
+                json.dumps(failure_summary, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            raise
+        finally:
+            stop_monitor.set()
+            monitor.join(timeout=5)
+            with memory_lock:
+                memory_snapshot = list(memory_rows)
+            (mode_dir / "memory.jsonl").write_text(
+                "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in memory_snapshot),
+                encoding="utf-8",
+            )
+            if process.poll() is None:
+                pid = process.pid
                 try:
-                    os.killpg(pgid, signal.SIGINT)
+                    pgid = os.getpgid(pid) if pid > 1 else None
                 except ProcessLookupError:
-                    pass
-            else:
-                process.send_signal(signal.SIGINT)
-            try:
-                process.wait(timeout=30)
-            except subprocess.TimeoutExpired:
+                    pgid = None
                 if pgid is not None and pgid > 1:
                     try:
-                        os.killpg(pgid, signal.SIGTERM)
+                        os.killpg(pgid, signal.SIGINT)
                     except ProcessLookupError:
                         pass
                 else:
-                    process.terminate()
+                    process.send_signal(signal.SIGINT)
                 try:
-                    process.wait(timeout=10)
+                    process.wait(timeout=30)
                 except subprocess.TimeoutExpired:
                     if pgid is not None and pgid > 1:
                         try:
-                            os.killpg(pgid, signal.SIGKILL)
+                            os.killpg(pgid, signal.SIGTERM)
                         except ProcessLookupError:
                             pass
                     else:
-                        process.kill()
-                    process.wait()
-        log_handle.close()
+                        process.terminate()
+                    try:
+                        process.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        if pgid is not None and pgid > 1:
+                            try:
+                                os.killpg(pgid, signal.SIGKILL)
+                            except ProcessLookupError:
+                                pass
+                        else:
+                            process.kill()
+                        process.wait()
 
 
 def parse_args() -> argparse.Namespace:
@@ -244,7 +261,10 @@ def main() -> int:
         if not path.is_file():
             raise SystemExit(f"missing model file: {path}")
     run_dir = ROOT / "runs" / args.run_id
-    run_dir.mkdir(parents=True, exist_ok=False)
+    try:
+        run_dir.mkdir(parents=True, exist_ok=False)
+    except FileExistsError as exc:
+        raise SystemExit(f"run directory already exists: {run_dir}") from exc
     metadata = {
         "created_at": datetime.now().astimezone().isoformat(),
         "model": str(args.model),

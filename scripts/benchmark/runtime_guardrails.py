@@ -131,6 +131,8 @@ class IncidentMonitor:
         self.seen = set()
         self.events = self.run / 'runtime-alerts.jsonl'
         self._line_offset = 0
+        self._byte_offset = 0
+        self._tail_lines = []
         if self.events.exists():
             for line in self.events.read_text().splitlines():
                 if not line.strip():
@@ -147,18 +149,33 @@ class IncidentMonitor:
         log = self.run / 'server.log'
         if not log.exists():
             return []
+        size = log.stat().st_size
+        if size < self._byte_offset:
+            self._byte_offset = 0
+            self._line_offset = 0
+            self._tail_lines = []
+        if size == self._byte_offset:
+            return []
+        with log.open('rb') as handle:
+            handle.seek(self._byte_offset)
+            chunk = handle.read()
+            self._byte_offset = handle.tell()
+        new_lines = chunk.decode('utf-8', errors='replace').splitlines()
+        if not new_lines:
+            return []
+        window = self._tail_lines + new_lines
+        base_line_number = self._line_offset + 1
         found = []
-        lines = log.read_text(errors='replace').splitlines()
-        start_idx = min(self._line_offset, len(lines))
-        for number in range(start_idx + 1, len(lines) + 1):
-            line = lines[number - 1]
+        for idx, line in enumerate(new_lines):
+            number = base_line_number + idx
             is_traceback = line.startswith('Traceback (most recent call last):')
             is_worker_exception = line.startswith('Exception in thread ')
             if not ('Request failed:' in line or is_traceback or is_worker_exception) or number in self.seen:
                 continue
             # GPU worker exceptions may never reach the Request failed logger.
             # Use the traceback window for classification without changing raw logs.
-            detail = '\n'.join(lines[number - 1:number + 30]) if is_traceback or is_worker_exception else line
+            win_start = len(self._tail_lines) + idx
+            detail = '\n'.join(window[win_start:win_start + 31]) if is_traceback or is_worker_exception else line
             event = {'detected_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                      'source_log': 'server.log', 'source_line': number, **failure_policy(detail),
                      'scope': 'runtime incident, not model quality result'}
@@ -173,5 +190,6 @@ class IncidentMonitor:
                 event['local_notification_command_ok'] = result.returncode == 0
             except (OSError, subprocess.TimeoutExpired):
                 pass
-        self._line_offset = len(lines)
+        self._line_offset += len(new_lines)
+        self._tail_lines = window[-31:]
         return found
