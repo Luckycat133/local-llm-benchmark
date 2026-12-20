@@ -5,7 +5,10 @@ import subprocess
 import time
 from pathlib import Path
 
-from benchmark_io import append_jsonl
+try:
+    from benchmark_io import append_jsonl
+except ImportError:
+    from scripts.benchmark.benchmark_io import append_jsonl
 
 BUDGET_KEYS = ('MLX_VLM_THINKING_BUDGET', 'MLX_THINKING_BUDGET',
                'BONSAI_THINKING_BUDGET', 'THINKING_BUDGET')
