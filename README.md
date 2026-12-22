@@ -41,6 +41,7 @@ local-llm-benchmark/
 ├── docs/                     # 设计说明、Agent 模型配置与故障/多模态接入检查
 ├── tests/                    # 不加载模型的自动测试
 ├── CHANGELOG.md              # 版本变更日志
+├── AGENTS.md                 # 项目级 Agent 规则单一真源
 ├── PROJECT_MAP_CN.md         # 项目地图
 ├── DATA_INDEX_CN.md          # 数据总入口
 ├── llms.txt                  # Agent 导航索引
