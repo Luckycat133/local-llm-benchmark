@@ -85,7 +85,7 @@ class OptiqServerSpeedbenchAndMultimodalTests(unittest.TestCase):
             resolve_template_str=lambda s, _d: s,
             runtime_env=lambda: {"HF_HUB_OFFLINE": "1"},
             start_managed_server=mock.MagicMock(),
-            stop_process_group=mock.MagicMock(),
+            stop_process_group=lambda proc: __import__("os").killpg(proc.pid, __import__("signal").SIGTERM),
         )
         with mock.patch.dict(sys.modules, {"mlx_profile_runner": fake_profile_runner}):
             mod = _load_module("run_mlx_speedbench_window", BENCHMARK_DIR / "run_mlx_speedbench_window.py")
@@ -98,6 +98,7 @@ class OptiqServerSpeedbenchAndMultimodalTests(unittest.TestCase):
             deadline = dt.datetime.now(mod.TZ) - dt.timedelta(seconds=1)
             fake_proc = mock.MagicMock()
             fake_proc.poll.return_value = None
+            fake_proc.returncode = None
             fake_proc.pid = 424242
             with mock.patch("subprocess.Popen", return_value=fake_proc), \
                  mock.patch("os.killpg") as killpg, \
@@ -108,7 +109,8 @@ class OptiqServerSpeedbenchAndMultimodalTests(unittest.TestCase):
                 killpg.assert_called()  # SIGTERM then SIGKILL on deadline
 
     def test_multimodal_eval_run_id_and_prepare_guards(self):
-        mod = _load_module("quantization_multimodal_eval", BENCHMARK_DIR / "quantization_multimodal_eval.py")
+        with mock.patch.object(sys, "path", [str(BENCHMARK_DIR), *sys.path]):
+            mod = _load_module("quantization_multimodal_eval", BENCHMARK_DIR / "quantization_multimodal_eval.py")
         with mock.patch("sys.argv", ["quantization_multimodal_eval.py", "--run-id", "../bad", "--model", "q4", "--prepare-only"]), \
              self.assertRaises(SystemExit):
             mod.main()

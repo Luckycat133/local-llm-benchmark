@@ -104,7 +104,7 @@ class BonsaiQueueAndCacheTests(unittest.TestCase):
                 return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
 
             def fake_check_output(cmd, **_kwargs):
-                return "bonsai-agent-web-prefill256-20261001 bonsai_frontend_queue.py"
+                return f"bonsai-agent-web-prefill256-20261001 {source.name} bonsai_frontend_queue.py"
 
             def fake_status(pid):
                 return "Z" if pid == 222 else "S"
@@ -120,7 +120,9 @@ class BonsaiQueueAndCacheTests(unittest.TestCase):
                  mock.patch("time.sleep", return_value=None):
                 with self.assertRaises(RuntimeError):
                     mod.main()
-                record = json.loads((source / "cache-handover.json").read_text(encoding="utf-8"))
+                handover_path = source / "cache-handover.json"
+                self.assertTrue(handover_path.exists())
+                record = json.loads(handover_path.read_text(encoding="utf-8"))
                 self.assertEqual(record["status"], "needs_attention")
                 self.assertIn((100, signal.SIGCONT), signals)
 
