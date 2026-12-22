@@ -16,8 +16,10 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 try:
     from agent_profile_check import load_profile, agent_environment, PROFILES
+    from benchmark_io import atomic_write_json
 except ModuleNotFoundError:  # Module import by tests, rather than script execution.
     from scripts.benchmark.agent_profile_check import load_profile, agent_environment, PROFILES
+    from scripts.benchmark.benchmark_io import atomic_write_json
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTROL = ROOT / 'runs/bonsai-agent-web-20261001'

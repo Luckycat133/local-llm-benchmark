@@ -2,6 +2,7 @@
 import json
 import hashlib
 import subprocess
+import threading
 import time
 from pathlib import Path
 
@@ -182,14 +183,24 @@ class IncidentMonitor:
             append_jsonl(self.events, event)
             self.seen.add(number)
             found.append(event)
-            try:
-                result = subprocess.run(['osascript', '-e',
-                    'on run argv\n display notification (item 1 of argv) with title "本地模型运行故障"\nend run',
-                    event['kind'] + '：证据已保存，自动检查将处理。'],
-                    capture_output=True, timeout=5)
-                event['local_notification_command_ok'] = result.returncode == 0
-            except (OSError, subprocess.TimeoutExpired):
-                pass
+            now_mono = time.monotonic()
+            last_notify = getattr(self, '_last_notify_mono', 0.0)
+            if now_mono - last_notify >= 30.0:
+                self._last_notify_mono = now_mono
+                def _send_notification(msg: str, target_event: dict = event) -> None:
+                    try:
+                        result = subprocess.run(['osascript', '-e',
+                            'on run argv\n display notification (item 1 of argv) with title "本地模型运行故障"\nend run',
+                            msg],
+                            capture_output=True, timeout=5)
+                        target_event['local_notification_command_ok'] = result.returncode == 0
+                    except (OSError, subprocess.TimeoutExpired):
+                        pass
+                threading.Thread(
+                    target=_send_notification,
+                    args=(event['kind'] + '：证据已保存，自动检查将处理。',),
+                    daemon=True,
+                ).start()
         self._line_offset += len(new_lines)
         self._tail_lines = window[-31:]
         return found

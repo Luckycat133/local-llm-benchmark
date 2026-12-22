@@ -128,10 +128,13 @@ def write_multimodal_json(path: Path, value: Any) -> None:
 atomic_write_json = write_multimodal_json
 
 
+_LOCKED_APPEND_MAX_RETRIES = 64
+
+
 @contextmanager
 def _locked_append(path: Path, *, use_flock: bool = True) -> Iterator[TextIO]:
     path.parent.mkdir(parents=True, exist_ok=True)
-    while True:
+    for attempt in range(_LOCKED_APPEND_MAX_RETRIES):
         with path.open("a", encoding="utf-8") as handle:
             if use_flock:
                 fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
@@ -157,6 +160,9 @@ def _locked_append(path: Path, *, use_flock: bool = True) -> Iterator[TextIO]:
                 if use_flock:
                     with suppress(OSError):
                         fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+    raise RuntimeError(
+        f"Exceeded {_LOCKED_APPEND_MAX_RETRIES} retries acquiring stable inode lock for {path}"
+    )
 
 
 def append_multimodal_event(path: Path, value: dict[str, Any], *, use_flock: bool = True) -> None:
