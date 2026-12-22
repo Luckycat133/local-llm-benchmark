@@ -309,7 +309,7 @@ def main():
             state.update(status='complete', current_task=None)
             save(state)
             return 0
-        except BaseException as exc:
+        except (KeyboardInterrupt, SystemExit) as exc:
             state.update(status='interrupted' if isinstance(exc, KeyboardInterrupt) else 'failed', error=str(exc))
             save(state)
             raise
