@@ -46,7 +46,8 @@ local-llm-benchmark/
 ├── DATA_INDEX_CN.md          # 数据总入口
 ├── llms.txt                  # Agent 导航索引
 ├── requirements-security.txt # 共用安全依赖约束
-└── ruff.toml                 # 代码检查配置
+├── ruff.toml                 # 代码检查配置
+└── legacy/                   # 早期探索性脚本与数据（部分已清理）
 ```
 
 ## 当前依赖环境（0.4.10 / 0.4.7 基线）
