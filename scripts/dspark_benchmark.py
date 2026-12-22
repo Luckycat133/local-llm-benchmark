@@ -18,6 +18,11 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+BENCHMARK_DIR = ROOT / "scripts" / "benchmark"
+if str(BENCHMARK_DIR) not in sys.path:
+    sys.path.insert(0, str(BENCHMARK_DIR))
+
+from benchmark_memory import raw_resource_snapshot, swap_gib, utc_now
 DEFAULT_MODEL = (
     Path.home()
     / ".ollama/models/blobs/sha256-8c606b61b527df9f6a47c67cae40392c9a19c0ad42407d0a1aa625dd9b06d7f3"
@@ -46,29 +51,29 @@ def is_ready(port: int, timeout: float = 5.0) -> bool:
 
 
 def read_swap_mb() -> float:
-    output = subprocess.check_output(["sysctl", "-n", "vm.swapusage"], text=True)
-    if "used =" not in output:
-        raise ValueError(f"Unexpected vm.swapusage output: {output!r}")
-    tail = output.split("used =", 1)[1].lstrip()
-    idx = 0
-    while idx < len(tail) and (tail[idx].isdigit() or tail[idx] == "."):
-        idx += 1
-    if idx == 0 or idx >= len(tail):
+    gib = swap_gib(
+        lambda cmd: {
+            "stdout": subprocess.check_output(cmd, text=True),
+        }
+    )
+    if gib is None:
+        output = subprocess.check_output(["sysctl", "-n", "vm.swapusage"], text=True)
         raise ValueError(f"Unable to parse vm.swapusage value: {output!r}")
-    value = float(tail[:idx])
-    unit = tail[idx]
-    if unit == "G":
-        return value * 1024.0
-    if unit == "M":
-        return value
-    raise ValueError(f"Unsupported vm.swapusage unit {unit!r} in {output!r}")
+    return gib * 1024.0
 
 
 def read_memory() -> dict:
+    snap = raw_resource_snapshot(timestamp=utc_now())
     pressure = subprocess.run(
         ["memory_pressure", "-Q"], capture_output=True, text=True, check=False
     ).stdout.strip()
-    return {"time": time.time(), "swap_used_mb": read_swap_mb(), "memory_pressure": pressure}
+    return {
+        "time": time.time(),
+        "swap_used_mb": read_swap_mb(),
+        "memory_pressure": pressure,
+        "vm_stat": snap.get("vm_stat"),
+        "pressure_level": snap.get("pressure"),
+    }
 
 
 def monitor_memory(
@@ -174,7 +179,7 @@ def run_mode(args: argparse.Namespace, mode: str, run_dir: Path, port: int) -> d
                 json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
             )
             return result
-        except Exception as exc:
+        except (OSError, RuntimeError, ValueError, TimeoutError) as exc:
             with memory_lock:
                 memory_snapshot = list(memory_rows)
             failure_summary = {

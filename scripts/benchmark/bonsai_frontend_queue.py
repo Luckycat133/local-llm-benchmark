@@ -213,7 +213,7 @@ def main():
                 try:
                     incident_monitor.poll()
                     collect(CONTROL, destination)
-                except Exception as exc:
+                except (OSError, RuntimeError, ValueError) as exc:
                     log_path = CONTROL / 'speed-collector.log'
                     log_path.parent.mkdir(parents=True, exist_ok=True)
                     with log_path.open('a') as log:
@@ -233,7 +233,7 @@ def main():
                     if health.get('loaded_model') == str(PACK):
                         (CONTROL / 'server-health.json').write_text(json.dumps(health, indent=2))
                         break
-                except Exception:
+                except (OSError, TimeoutError, ValueError, KeyError, json.JSONDecodeError):
                     pass
                 time.sleep(1)
             else:
@@ -343,7 +343,7 @@ def main():
             try:
                 from collect_agent_speed import collect
                 collect(CONTROL, artifact_destination)
-            except Exception as exc:
+            except (OSError, RuntimeError, ValueError) as exc:
                 with (CONTROL / 'speed-collector.log').open('a') as log:
                     log.write(f'final: {type(exc).__name__}: {exc}\n')
     finally:
