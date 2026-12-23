@@ -85,10 +85,10 @@ ROOT_DIR="${CROUTER_ROOT:-$(cd .. && pwd)/crouter}"
 _main_model=qwen3.8-27b
 if [ -n "${MODEL_SETUP:-}" ]; then "$MODEL_SETUP" "$_main_model"; fi
 eval "$PRE_START"
-if grep -q 'crouter-ollama-heartbeat' "$ROOT_DIR/providers/ollama.sh"; then
-  expected_base_url='http://127.0.0.1:11435'
-else
+if [ "$MODEL_SERVICE" = mlx-anthropic-adapter ]; then
   expected_base_url='http://127.0.0.1:11436'
+else
+  expected_base_url='http://127.0.0.1:11435'
 fi
 [ "$BASE_URL" = "$expected_base_url" ]
 [ -z "$POST_STOP" ] || :
@@ -109,10 +109,18 @@ launch_claude qwen3.8-27b 0 -c 'printf "%s\n" "$ANTHROPIC_BASE_URL" "$ANTHROPIC_
         result = subprocess.run(['/bin/sh', '-c', script], env=env,
             text=True, capture_output=True, timeout=10)
         self.assertEqual(result.returncode, 0, result.stderr)
+        # Mirror crouter's contract in providers/ollama.sh: the selected model's
+        # MODEL_SERVICE decides the owned adapter port
+        # (mlx-anthropic-adapter -> 11436, ollama-heartbeat -> 11435). Derive it
+        # from crouter itself rather than grepping its source.
+        model_service = subprocess.run(
+            ['/bin/sh', '-c',
+             '. "{}/providers/ollama.sh" && ollama_model_plan qwen3.8-27b && printf "%s" "$MODEL_SERVICE"'.format(crouter_root)],
+            capture_output=True, text=True).stdout.strip()
         expected_url = (
-            'http://127.0.0.1:11435'
-            if 'crouter-ollama-heartbeat' in (crouter_root / 'providers/ollama.sh').read_text()
-            else 'http://127.0.0.1:11436'
+            'http://127.0.0.1:11436'
+            if model_service == 'mlx-anthropic-adapter'
+            else 'http://127.0.0.1:11435'
         )
         self.assertEqual(result.stdout.splitlines(), [expected_url, 'qwen3.8-27b'])
 
