@@ -1,4 +1,5 @@
 """Shared, standard-library-only evidence I/O for benchmark runners."""
+
 from __future__ import annotations
 
 import csv
@@ -7,6 +8,7 @@ import fcntl
 import gzip
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -15,6 +17,14 @@ from collections.abc import Iterable, Iterator
 from contextlib import contextmanager, suppress
 from pathlib import Path
 from typing import Any, TextIO
+
+_SWAP_USED_RE = re.compile(r"used\s*=\s*(\d+(?:\.\d+)?)\s*([KMGT])")
+_SWAP_GIB_SCALE = {
+    "K": 1.0 / (1024.0 * 1024.0),
+    "M": 1.0 / 1024.0,
+    "G": 1.0,
+    "T": 1024.0,
+}
 
 
 def utc_now() -> str:
@@ -46,27 +56,9 @@ def read_jsonl(path: Path, *, strict: bool = False) -> list[Any]:
 
 def has_case_event(results: Path, case_id: str, event: str, *, strict: bool = False) -> bool:
     return any(
-        row.get("event") == event and row.get("case_id") == case_id
+        isinstance(row, dict) and row.get("event") == event and row.get("case_id") == case_id
         for row in iter_json_lines(results, strict=strict)
     )
-
-
-def write_gzip(path: Path, text: str) -> dict[str, Any]:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    payload = text.encode("utf-8")
-    with gzip.open(path, "wb", compresslevel=6) as handle:
-        handle.write(payload)
-    return {
-        "path": str(path),
-        "sha256": hashlib.sha256(payload).hexdigest(),
-        "bytes": len(payload),
-        "compressed_bytes": path.stat().st_size,
-    }
-
-
-def read_gzip(path: Path) -> str:
-    with gzip.open(path, "rt", encoding="utf-8") as handle:
-        return handle.read()
 
 
 def _fsync_dir(path: Path) -> None:
@@ -76,6 +68,32 @@ def _fsync_dir(path: Path) -> None:
             os.fsync(fd)
         finally:
             os.close(fd)
+
+
+def write_gzip(path: Path, text: str) -> dict[str, Any]:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = text.encode("utf-8")
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".benchmark-") as staging:
+        temp = Path(staging) / path.name
+        with temp.open("wb") as raw_handle:
+            with gzip.GzipFile(filename="", mode="wb", fileobj=raw_handle, compresslevel=6) as gz_handle:
+                gz_handle.write(payload)
+            raw_handle.flush()
+            os.fsync(raw_handle.fileno())
+        compressed_bytes = temp.stat().st_size
+        os.replace(temp, path)
+        _fsync_dir(path.parent)
+    return {
+        "path": str(path),
+        "sha256": hashlib.sha256(payload).hexdigest(),
+        "bytes": len(payload),
+        "compressed_bytes": compressed_bytes,
+    }
+
+
+def read_gzip(path: Path) -> str:
+    with gzip.open(path, "rt", encoding="utf-8") as handle:
+        return handle.read()
 
 
 @contextmanager
@@ -156,36 +174,53 @@ def append_jsonl(path: Path, value: dict[str, Any], *, use_flock: bool = True) -
 
 
 def run_command(command: list[str], timeout: float = 30) -> dict[str, Any]:
+    if not isinstance(command, (list, tuple)) or not command or any(not isinstance(arg, str) for arg in command):
+        return {
+            "command": command,
+            "error": "ValueError: command must be a non-empty list of strings",
+        }
+    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or timeout <= 0:
+        return {
+            "command": list(command),
+            "error": "ValueError: timeout must be a finite positive number",
+        }
     try:
         completed = subprocess.run(
-            command,
+            list(command),
             text=True,
             capture_output=True,
             timeout=timeout,
             check=False,
         )
         return {
-            "command": command,
+            "command": list(command),
             "returncode": completed.returncode,
             "stdout": completed.stdout.strip(),
             "stderr": completed.stderr.strip(),
         }
     except Exception as exc:  # diagnostic helper must not crash the run
-        return {"command": command, "error": f"{type(exc).__name__}: {exc}"}
+        return {"command": list(command), "error": f"{type(exc).__name__}: {exc}"}
 
 
 def swap_used_gib(stdout: str) -> float | None:
-    match = re.search(r"used\s*=\s*([0-9.]+)([MG])", stdout)
+    if not isinstance(stdout, str):
+        return None
+    match = _SWAP_USED_RE.search(stdout)
     if not match:
         return None
     value = float(match.group(1))
-    return value if match.group(2) == "G" else value / 1024
+    if not math.isfinite(value) or value < 0.0:
+        return None
+    return value * _SWAP_GIB_SCALE[match.group(2)]
 
 
 def file_sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+        while True:
+            chunk = stream.read(1024 * 1024)
+            if not chunk:
+                break
             digest.update(chunk)
     return digest.hexdigest()
 
@@ -196,7 +231,8 @@ def stable_hash(value: Any) -> str:
 
 
 def safe_name(value: str) -> str:
-    return re.sub(r"[^A-Za-z0-9_.-]+", "_", value)
+    cleaned = re.sub(r"[^A-Za-z0-9_.-]+", "_", value)
+    return "_" if cleaned in {"", ".", ".."} else cleaned
 
 
 def sha256_text(value: str) -> str:
