@@ -153,7 +153,7 @@ def install_explicit_contract(engine_module, runtime_module, contract_class, ref
     try:
         engine_module._attach_runtime = strict_attach
         runtime_module.load = strict_load
-    except Exception:
+    except (AttributeError, TypeError, ValueError):
         engine_module._attach_runtime = original_attach
         runtime_module.load = original_load
         raise

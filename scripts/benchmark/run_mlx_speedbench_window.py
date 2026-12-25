@@ -562,17 +562,17 @@ def main(argv: list[str] | None = None) -> int:
         for om in ollama_models:
             try:
                 _unload_ollama(om)
-            except Exception:
+            except (OSError, RuntimeError, ValueError):
                 pass
         if args.resume_darkbloom_on_exit and was_darkbloom_loaded:
             try:
                 resume_darkbloom(events_path)
-            except Exception as exc:
+            except (OSError, RuntimeError, ValueError) as exc:
                 _append_event(events_path, {"event": "darkbloom_resume_error", "error": f"{type(exc).__name__}: {exc}", "time": _now().isoformat()})
         if args.cleanup_plist:
             try:
                 _cleanup_self_plist()
-            except Exception:
+            except (OSError, RuntimeError, ValueError):
                 pass
     return 0
 

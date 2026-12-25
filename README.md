@@ -41,10 +41,16 @@ local-llm-benchmark/
 ├── docs/                     # 设计说明、Agent 模型配置与故障/多模态接入检查
 ├── tests/                    # 不加载模型的自动测试
 ├── CHANGELOG.md              # 版本变更日志
-└── legacy/                   # 早期探索脚本与历史数据
+├── AGENTS.md                 # 项目级 Agent 规则单一真源
+├── PROJECT_MAP_CN.md         # 项目地图
+├── DATA_INDEX_CN.md          # 数据总入口
+├── llms.txt                  # Agent 导航索引
+├── requirements-security.txt # 共用安全依赖约束
+├── ruff.toml                 # 代码检查配置
+└── legacy/                   # 早期探索性脚本与数据（部分已清理）
 ```
 
-## 当前依赖环境（0.4.7）
+## 当前依赖环境（0.4.10 / 0.4.7 基线）
 
 完整 VLM/报表环境使用 Apple Silicon、macOS 26 与 Python 3.12+；当前已锁定的 NumPy 2.5.3、SciPy 1.18.1 已要求 Python 3.12。使用独立虚拟环境安装：
 

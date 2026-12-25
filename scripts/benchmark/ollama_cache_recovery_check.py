@@ -21,6 +21,7 @@ from ollama_dflash_pair import append, atomic, command, http, now, resource_snap
 MARKER = "CROUTER_QWEN_SYSTEM_ORDER_V1"
 ROOT = "ROOT_A_7f31c9"
 STEPS = ("a_initial", "a_append", "b_switch", "a_restore")
+DEFAULT_STREAM_TIMEOUT = 600.0
 
 
 def local_url(value):
@@ -136,8 +137,17 @@ def one_request(args, run_dir, pid, name, system, messages, expected):
     try:
         req = urllib.request.Request(args.base_url + "/v1/messages", data=json.dumps(body).encode(),
               headers={"Content-Type": "application/json", "anthropic-version": "2023-06-01"})
-        with urllib.request.urlopen(req, timeout=None) as response, (run_dir / "raw" / (name + ".sse")).open("xb") as raw:
+        response = None
+        raw = None
+        try:
+            response = urllib.request.urlopen(req, timeout=DEFAULT_STREAM_TIMEOUT)
+            raw = (run_dir / "raw" / (name + ".sse")).open("xb")
             terminal = read_anthropic_stream(response, raw, started)
+        finally:
+            if raw is not None:
+                raw.close()
+            if response is not None:
+                response.close()
         atomic(run_dir / "raw" / (name + ".terminal.json"), terminal)
         # Read only; if a queued user job is now active, stop before any next request.
         slots_after = http(args.runner_url, "/slots")

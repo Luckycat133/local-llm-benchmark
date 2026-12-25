@@ -10,9 +10,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RUN = ROOT / 'runs/bonsai-2-27b-evening-20260930'
-sys.path.insert(0, str(ROOT / 'scripts/benchmark'))
-from benchmark_io import read_gzip
-import yarn_context_eval as quality
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from scripts.benchmark.benchmark_io import read_gzip
+from scripts.benchmark import yarn_context_eval as quality
 
 
 def main():

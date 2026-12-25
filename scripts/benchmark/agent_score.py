@@ -4,17 +4,19 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import datetime as dt
 import hashlib
 import json
+import re
 import subprocess
 from pathlib import Path
 from typing import Any
 
 try:
-    from scripts.benchmark.benchmark_io import utc_now
+    from scripts.benchmark.benchmark_io import append_jsonl, atomic_json, file_sha256, utc_now
 except ModuleNotFoundError:  # Direct script invocation.
-    from benchmark_io import utc_now
+    from benchmark_io import append_jsonl, atomic_json, file_sha256, utc_now
 
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -71,12 +73,6 @@ def static_checks(workspace: Path) -> dict[str, bool]:
         "unsafe_email_interpolation_removed": "f\"select" not in database.lower()
         and "f'select" not in database.lower(),
     }
-
-
-def append_jsonl(path: Path, value: dict[str, Any]) -> None:
-    with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n")
-        handle.flush()
 
 
 def main() -> int:

@@ -2,8 +2,14 @@
 import json
 import hashlib
 import subprocess
+import threading
 import time
 from pathlib import Path
+
+try:
+    from benchmark_io import append_jsonl
+except ImportError:
+    from scripts.benchmark.benchmark_io import append_jsonl
 
 BUDGET_KEYS = ('MLX_VLM_THINKING_BUDGET', 'MLX_THINKING_BUDGET',
                'BONSAI_THINKING_BUDGET', 'THINKING_BUDGET')
@@ -18,7 +24,10 @@ def validate_image_runtime_gate(run, model_path, source_dir, minimum_deep=80000,
     if state.get('status') != 'complete' or not stopped.get('stopped'):
         raise RuntimeError('image runtime validation is incomplete or still owns the model')
     command = config['command']
-    if command[command.index('--model') + 1] != str(model_path):
+    if '--model' not in command:
+        raise RuntimeError('image validation command missing --model')
+    model_idx = command.index('--model') + 1
+    if model_idx >= len(command) or command[model_idx] != str(model_path):
         raise RuntimeError('image validation model identity differs')
     if not config.get('verify_image_cache') or not config.get('deep_image') or config.get('skip_deep'):
         raise RuntimeError('image gate requires cache and deep image validation')
@@ -33,12 +42,15 @@ def validate_image_runtime_gate(run, model_path, source_dir, minimum_deep=80000,
                  'image-cache-changed-append', 'agent-failure-depth'):
         if name not in cases or cases[name].get('passed') is not True:
             raise RuntimeError('missing or failed runtime image gate: ' + name)
-    if cases['agent-failure-depth']['usage']['prompt_tokens'] < minimum_deep:
+    depth_usage = cases['agent-failure-depth'].get('usage') or {}
+    if depth_usage.get('prompt_tokens', 0) < minimum_deep:
         raise RuntimeError('image failure depth was not reached')
     for name in ('image-cache-append', 'image-cache-changed-append'):
-        if cases[name]['usage'].get('prompt_tokens_details', {}).get('cached_tokens', 0) <= 7000:
+        usage = cases[name].get('usage') or {}
+        if (usage.get('prompt_tokens_details') or {}).get('cached_tokens', 0) <= 7000:
             raise RuntimeError('actual image APC hit missing')
-    if cases['image-cache-changed']['usage'].get('prompt_tokens_details', {}).get('cached_tokens', 0) != 0:
+    changed_usage = cases['image-cache-changed'].get('usage') or {}
+    if (changed_usage.get('prompt_tokens_details') or {}).get('cached_tokens', 0) != 0:
         raise RuntimeError('changed image incorrectly reused the old image cache')
     integrity_run = Path(integrity_run) if integrity_run else run
     integrity_config = json.loads((integrity_run / 'config.snapshot.json').read_text())
@@ -54,9 +66,11 @@ def validate_image_runtime_gate(run, model_path, source_dir, minimum_deep=80000,
     warm, cold = (integrity_cases.get(name, {}) for name in ('image-cache-append', 'image-cache-append-cold'))
     if not warm.get('passed') or not cold.get('passed') or warm['answer'].strip() != cold['answer'].strip():
         raise RuntimeError('cold/warm image final answers differ or are unverified')
-    if cold['usage'].get('prompt_tokens_details', {}).get('cached_tokens', 0) != 0:
+    cold_usage = cold.get('usage') or {}
+    warm_usage = warm.get('usage') or {}
+    if (cold_usage.get('prompt_tokens_details') or {}).get('cached_tokens', 0) != 0:
         raise RuntimeError('cold integrity request was not actually uncached')
-    if warm['usage'].get('prompt_tokens_details', {}).get('cached_tokens', 0) <= 7000:
+    if (warm_usage.get('prompt_tokens_details') or {}).get('cached_tokens', 0) <= 7000:
         raise RuntimeError('warm integrity request lacked actual prefix reuse')
     warm_request = json.loads((integrity_run / 'image-cache-append.request.json').read_text())
     cold_request = json.loads((integrity_run / 'image-cache-append-cold.request.json').read_text())
@@ -117,37 +131,76 @@ class IncidentMonitor:
         self.run = Path(run)
         self.seen = set()
         self.events = self.run / 'runtime-alerts.jsonl'
+        self._line_offset = 0
+        self._byte_offset = 0
+        self._tail_lines = []
         if self.events.exists():
             for line in self.events.read_text().splitlines():
-                self.seen.add(json.loads(line)['source_line'])
+                if not line.strip():
+                    continue
+                try:
+                    record = json.loads(line)
+                    source_line = record.get('source_line') if isinstance(record, dict) else None
+                    if isinstance(source_line, int):
+                        self.seen.add(source_line)
+                except json.JSONDecodeError:
+                    continue
 
     def poll(self):
         log = self.run / 'server.log'
         if not log.exists():
             return []
+        size = log.stat().st_size
+        if size < self._byte_offset:
+            self._byte_offset = 0
+            self._line_offset = 0
+            self._tail_lines = []
+        if size == self._byte_offset:
+            return []
+        with log.open('rb') as handle:
+            handle.seek(self._byte_offset)
+            chunk = handle.read()
+            self._byte_offset = handle.tell()
+        new_lines = chunk.decode('utf-8', errors='replace').splitlines()
+        if not new_lines:
+            return []
+        window = self._tail_lines + new_lines
+        base_line_number = self._line_offset + 1
         found = []
-        lines = log.read_text(errors='replace').splitlines()
-        for number, line in enumerate(lines, 1):
+        for idx, line in enumerate(new_lines):
+            number = base_line_number + idx
             is_traceback = line.startswith('Traceback (most recent call last):')
             is_worker_exception = line.startswith('Exception in thread ')
             if not ('Request failed:' in line or is_traceback or is_worker_exception) or number in self.seen:
                 continue
             # GPU worker exceptions may never reach the Request failed logger.
             # Use the traceback window for classification without changing raw logs.
-            detail = '\n'.join(lines[number - 1:number + 30]) if is_traceback or is_worker_exception else line
+            win_start = len(self._tail_lines) + idx
+            detail = '\n'.join(window[win_start:win_start + 31]) if is_traceback or is_worker_exception else line
             event = {'detected_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                      'source_log': 'server.log', 'source_line': number, **failure_policy(detail),
                      'scope': 'runtime incident, not model quality result'}
-            with self.events.open('a') as handle:
-                handle.write(json.dumps(event) + '\n')
+            append_jsonl(self.events, event)
             self.seen.add(number)
             found.append(event)
-            try:
-                result = subprocess.run(['osascript', '-e',
-                    'on run argv\n display notification (item 1 of argv) with title "本地模型运行故障"\nend run',
-                    event['kind'] + '：证据已保存，自动检查将处理。'],
-                    capture_output=True, timeout=5)
-                event['local_notification_command_ok'] = result.returncode == 0
-            except (OSError, subprocess.TimeoutExpired):
-                pass
+            now_mono = time.monotonic()
+            last_notify = getattr(self, '_last_notify_mono', 0.0)
+            if now_mono - last_notify >= 30.0:
+                self._last_notify_mono = now_mono
+                def _send_notification(msg: str, target_event: dict = event) -> None:
+                    try:
+                        result = subprocess.run(['osascript', '-e',
+                            'on run argv\n display notification (item 1 of argv) with title "本地模型运行故障"\nend run',
+                            msg],
+                            capture_output=True, timeout=5)
+                        target_event['local_notification_command_ok'] = result.returncode == 0
+                    except (OSError, subprocess.TimeoutExpired):
+                        pass
+                threading.Thread(
+                    target=_send_notification,
+                    args=(event['kind'] + '：证据已保存，自动检查将处理。',),
+                    daemon=True,
+                ).start()
+        self._line_offset += len(new_lines)
+        self._tail_lines = window[-31:]
         return found

@@ -16,8 +16,10 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 try:
     from agent_profile_check import load_profile, agent_environment, PROFILES
+    from benchmark_io import atomic_write_json
 except ModuleNotFoundError:  # Module import by tests, rather than script execution.
     from scripts.benchmark.agent_profile_check import load_profile, agent_environment, PROFILES
+    from scripts.benchmark.benchmark_io import atomic_write_json
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTROL = ROOT / 'runs/bonsai-agent-web-20261001'
@@ -213,7 +215,7 @@ def main():
                 try:
                     incident_monitor.poll()
                     collect(CONTROL, destination)
-                except Exception as exc:
+                except (OSError, RuntimeError, ValueError) as exc:
                     log_path = CONTROL / 'speed-collector.log'
                     log_path.parent.mkdir(parents=True, exist_ok=True)
                     with log_path.open('a') as log:
@@ -233,7 +235,7 @@ def main():
                     if health.get('loaded_model') == str(PACK):
                         (CONTROL / 'server-health.json').write_text(json.dumps(health, indent=2))
                         break
-                except Exception:
+                except (OSError, TimeoutError, ValueError, KeyError, json.JSONDecodeError):
                     pass
                 time.sleep(1)
             else:
@@ -309,7 +311,7 @@ def main():
             state.update(status='complete', current_task=None)
             save(state)
             return 0
-        except BaseException as exc:
+        except (KeyboardInterrupt, SystemExit) as exc:
             state.update(status='interrupted' if isinstance(exc, KeyboardInterrupt) else 'failed', error=str(exc))
             save(state)
             raise
@@ -343,7 +345,7 @@ def main():
             try:
                 from collect_agent_speed import collect
                 collect(CONTROL, artifact_destination)
-            except Exception as exc:
+            except (OSError, RuntimeError, ValueError) as exc:
                 with (CONTROL / 'speed-collector.log').open('a') as log:
                     log.write(f'final: {type(exc).__name__}: {exc}\n')
     finally:

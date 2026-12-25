@@ -146,20 +146,41 @@ def write_multimodal_json(path: Path, value: Any) -> None:
 atomic_write_json = write_multimodal_json
 
 
+_LOCKED_APPEND_MAX_RETRIES = 64
+
+
 @contextmanager
 def _locked_append(path: Path, *, use_flock: bool = True) -> Iterator[TextIO]:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as handle:
-        if use_flock:
-            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
-        try:
-            yield handle
-            handle.flush()
-            os.fsync(handle.fileno())
-        finally:
+    for attempt in range(_LOCKED_APPEND_MAX_RETRIES):
+        with path.open("a", encoding="utf-8") as handle:
             if use_flock:
-                with suppress(OSError):
-                    fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+            try:
+                # Re-verify the opened inode still matches the current directory entry
+                # in case another process rotated or unlinked the file while waiting.
+                if use_flock:
+                    try:
+                        current_stat = os.stat(path)
+                        handle_stat = os.fstat(handle.fileno())
+                        if (current_stat.st_dev, current_stat.st_ino) != (
+                            handle_stat.st_dev,
+                            handle_stat.st_ino,
+                        ):
+                            continue
+                    except FileNotFoundError:
+                        continue
+                yield handle
+                handle.flush()
+                os.fsync(handle.fileno())
+                return
+            finally:
+                if use_flock:
+                    with suppress(OSError):
+                        fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+    raise RuntimeError(
+        f"Exceeded {_LOCKED_APPEND_MAX_RETRIES} retries acquiring stable inode lock for {path}"
+    )
 
 
 def append_multimodal_event(path: Path, value: dict[str, Any], *, use_flock: bool = True) -> None:

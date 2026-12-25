@@ -9,6 +9,8 @@ A precision benchmarking harness evaluating local large language models (Qwen3.8
 - **Target Hardware**: Apple Silicon Mac (M1/M2/M3/M4/M5 Max/Ultra/Pro)
 - **Models Covered**: Qwen3.8-27B (Q8, Q4 OptiQ, Q2, Bonsai 2-bit), DeepSeek-V4-Flash
 - **Runtimes Evaluated**: MLX, OptiQ, Ollama / llama.cpp (Metal)
+- **Offline Tests**: `tests/test_bonsai_queue_cache_contracts.py`, `tests/test_optiq_speedbench_multimodal_contracts.py` (`HF_HUB_OFFLINE=1`)
+
 
 ## Key Features
 - Automated throughput, TTFT latency, and memory footprint runners.

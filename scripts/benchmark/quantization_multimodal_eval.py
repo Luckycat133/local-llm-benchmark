@@ -20,6 +20,7 @@ from agent_profile_check import ROOT, request_settings, load_profile
 
 MANIFEST = ROOT / 'runs/qwen38-multimodal-assets-hard-v2-20260912/manifest.json'
 CASES = ('hard_image_chart_rule_binding', 'hard_video_crossing_occlusion')
+DEFAULT_STREAM_TIMEOUT = 600.0
 PROMPTS = {
     CASES[0]: '按图中完整规则判断哪些产线达标，并给出每条达标产线用于判断的有效产量和返工率。只返回JSON，格式为{"qualified":[{"line":...,"effective_output":...,"rework_rate":...}]}。不得遗漏脚注条件。',
     CASES[1]: '下列图片按视频时间顺序排列，每张图前标有时间戳。跟踪红色圆和蓝色方块，即使中途被灰色闸门遮挡。只返回JSON，格式为{"red":{"start":...,"end":...,"direction":...},"blue":{"start":...,"end":...,"direction":...}}。',
@@ -180,33 +181,40 @@ def main():
             sampler.start()
             power = MactopRecorder(run / (name + '-power'))
             power.start()
+            response = None
+            stream = None
             try:
                 req = urllib.request.Request(args.base_url.rstrip('/') + '/v1/chat/completions',
                     data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'})
-                with urllib.request.urlopen(req, timeout=None) as response, (raw / (name + '.sse.jsonl')).open('x') as stream:
-                    for line in response:
-                        line = line.decode().strip()
-                        if not line.startswith('data: '):
-                            continue
-                        if line[6:] == '[DONE]':
-                            break
-                        chunk = json.loads(line[6:])
-                        stream.write(json.dumps(chunk) + '\n')
-                        stream.flush()
-                        usage = chunk.get('usage') or usage
-                        for choice in chunk.get('choices', []):
-                            delta = choice.get('delta', {})
-                            text = delta.get('content') or ''
-                            thought = delta.get('reasoning_content') or delta.get('reasoning') or ''
-                            if first is None and (text or thought):
-                                first = time.monotonic() - start
-                                event(event='first_token', case=name, ttft=first)
-                            answer += text
-                            reasoning += thought
-                            terminal = choice.get('finish_reason') or terminal
-                        if sampler.safety_event.is_set():
-                            raise RuntimeError('resource_safety_stop: ' + str(sampler.reason))
+                response = urllib.request.urlopen(req, timeout=DEFAULT_STREAM_TIMEOUT)
+                stream = (raw / (name + '.sse.jsonl')).open('x')
+                for line in response:
+                    line = line.decode().strip()
+                    if not line.startswith('data: '):
+                        continue
+                    if line[6:] == '[DONE]':
+                        break
+                    chunk = json.loads(line[6:])
+                    stream.write(json.dumps(chunk) + '\n')
+                    stream.flush()
+                    usage = chunk.get('usage') or usage
+                    for choice in chunk.get('choices', []):
+                        delta = choice.get('delta', {})
+                        text = delta.get('content') or ''
+                        thought = delta.get('reasoning_content') or delta.get('reasoning') or ''
+                        if first is None and (text or thought):
+                            first = time.monotonic() - start
+                            event(event='first_token', case=name, ttft=first)
+                        answer += text
+                        reasoning += thought
+                        terminal = choice.get('finish_reason') or terminal
+                    if sampler.safety_event.is_set():
+                        raise RuntimeError('resource_safety_stop: ' + str(sampler.reason))
             finally:
+                if stream is not None:
+                    stream.close()
+                if response is not None:
+                    response.close()
                 resources = sampler.stop()
                 power.stop()
             if not terminal or not usage.get('prompt_tokens') or not usage.get('completion_tokens'):

@@ -9,7 +9,7 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 
 ### Added
 
-- Added `ruff.toml` (`target-version = "py39"`, `line-length = 120`, lint rules `E9`, `F63`, `F7`, `F82`, `B018`, `B023`, `F402`, `F811`, `RUF034`, `F841`, `RUF012`, `SIM115`) and ignored `.ruff_cache/` in `.gitignore`.
+- Added `ruff.toml` (`target-version = "py312"`, `line-length = 120`, lint rules `E9`, `F63`, `F7`, `F82`, `B018`, `B023`, `F402`, `F811`, `RUF034`, `F841`, `RUF012`, `SIM115`) and ignored `.ruff_cache/` in `.gitignore`.
 
 ### Changed
 
@@ -25,6 +25,7 @@ and this project uses pre-1.0 [Semantic Versioning](https://semver.org/) (`0.x.y
 - Fixed Qwen3.8 dashboard `chart-q8-speed` context-length sorting (`[8K, 16K, 32K, 64K]`) and replaced hardcoded diagnostic/MTP/hardware series arrays with live `window.QWEN_DATA` bindings.
 - Hardened `frontend_lock.py` (`EPERM` live-PID detection, empty/prefix session-ID boundary matching, `.locks/` and `runs/_queue/` session path resolution, inode verification), `ollama_dflash_pair_driver.OwnedServer` (`stdout` FD closure and blank `ps` argv tolerance), `quantization_speed_queue.py` (child process-group reaping on interrupt), Modelfile whitespace path quoting, and `ProcessLookupError` signal races in `boundary_guard.py` / `stop_after_case.py`.
 - Removed unreferenced scripts `scripts/benchmark/detach_runtime_repair.py`, `scripts/benchmark/reconcile_orphaned_bonsai.py`, and `scripts/report/build_all_qwen_charts.py`, and updated `scripts/README_CN.md` to replace the stale `report_generator.py` reference with `scripts/benchmark/report.py`, `scripts/benchmark/report_charts.py`, and `scripts/report/*.py` (keeping `scripts/report/update_qwen38_q8_manifest.py` as it is referenced by delivery reproduction docs).
+- Hardened `dspark` timeouts, swap parsing, guardrail checks (`scripts/benchmark/runtime_guardrails.py`, `scripts/dspark_benchmark.py`, commit `7d25d65`), environment-gated long-KV/matplotlib test skips (`tests/test_agent_model_profiles.py`, `tests/test_round2_scoring_and_dashboard.py`, commit `0843b59`), and added `tests/test_dspark_benchmark.py` (commit `e3056a8`).
 
 ## [0.4.10] - 2026-12-02
 

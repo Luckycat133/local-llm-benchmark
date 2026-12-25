@@ -15,6 +15,8 @@ import urllib.request
 from PIL import Image
 from agent_profile_check import ROOT, server_plan, agent_environment
 
+DEFAULT_STREAM_TIMEOUT = 600.0
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -72,7 +74,11 @@ def main():
               data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'})
         chunks, first, text, reasoning, usage, finish, tool_calls = [], None, '', '', {}, None, {}
         started = time.monotonic()
-        with urllib.request.urlopen(req, timeout=None) as response, (run / (case + '.sse.jsonl')).open('x') as raw:
+        response = None
+        raw = None
+        try:
+            response = urllib.request.urlopen(req, timeout=DEFAULT_STREAM_TIMEOUT)
+            raw = (run / (case + '.sse.jsonl')).open('x')
             for line in response:
                 line = line.decode().strip()
                 if not line.startswith('data: '):
@@ -100,6 +106,11 @@ def main():
                         dest['arguments'] += fn.get('arguments') or ''
                     if choice.get('finish_reason'):
                         finish = choice['finish_reason']
+        finally:
+            if raw is not None:
+                raw.close()
+            if response is not None:
+                response.close()
         record = {'case': case, 'finish_reason': finish, 'usage': usage, 'ttft_s': first,
                   'wall_s': time.monotonic() - started, 'content': text, 'reasoning': reasoning,
                   'tool_calls': list(tool_calls.values())}

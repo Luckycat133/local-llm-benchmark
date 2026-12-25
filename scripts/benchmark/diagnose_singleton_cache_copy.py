@@ -1,10 +1,20 @@
 #!/usr/bin/env python3
 """Cache-only diagnostic; no model loading or formal generation."""
 import json
+import sys
 import time
 from pathlib import Path
 import mlx.core as mx
 from mlx_vlm.models.cache import KVCache, BatchKVCache
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+try:
+    from scripts.benchmark.benchmark_io import atomic_write_json
+except ImportError:
+    from benchmark_io import atomic_write_json
 
 
 def measure(length, batched, steps=16):
@@ -54,5 +64,5 @@ if __name__ == '__main__':
     results = [measure(length, batch) for length in (8192, 76000) for batch in (False, True)]
     report = dict(kind='cache_only_diagnostic_not_model_speed', model_weights_loaded=False,
                   dtype='bfloat16', shape_heads=4, head_dim=256, results=results)
-    (out/'results.json').write_text(json.dumps(report, indent=2)+'\n')
+    atomic_write_json(out / 'results.json', report)
     print(json.dumps(report, indent=2))
