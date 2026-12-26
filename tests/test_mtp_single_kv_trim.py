@@ -1,4 +1,5 @@
 """Real OptiQ loop with fake logits/cache: no model load or inference."""
+import os
 import sys
 from pathlib import Path
 import unittest
@@ -54,13 +55,17 @@ class CommitTests(unittest.TestCase):
             bad=self.run_rejection(original)
             self.assertEqual(bad.offset,100)
             self.assertEqual(bad.trims,[1,1])
-            install_engine_mtp_commit(engine.OptiqEngine)
-            good=self.run_rejection(engine.OptiqEngine._mtp_loop_iter)
-            self.assertEqual(good.offset,101)
-            self.assertEqual(good.trims,[1])
-            install_engine_mtp_commit(engine.OptiqEngine)
-            again=self.run_rejection(engine.OptiqEngine._mtp_loop_iter)
-            self.assertEqual(again.offset,101)
+            with patch.dict(os.environ, {'OPTIQ_ALLOW_UNSAFE_MTP_EXEC': '0'}):
+                install_engine_mtp_commit(engine.OptiqEngine)
+                self.assertIs(engine.OptiqEngine._mtp_loop_iter, original)
+            with patch.dict(os.environ, {'OPTIQ_ALLOW_UNSAFE_MTP_EXEC': '1'}):
+                install_engine_mtp_commit(engine.OptiqEngine)
+                good=self.run_rejection(engine.OptiqEngine._mtp_loop_iter)
+                self.assertEqual(good.offset,101)
+                self.assertEqual(good.trims,[1])
+                install_engine_mtp_commit(engine.OptiqEngine)
+                again=self.run_rejection(engine.OptiqEngine._mtp_loop_iter)
+                self.assertEqual(again.offset,101)
         finally:
             engine.OptiqEngine._mtp_loop_iter=original
 
