@@ -873,7 +873,7 @@ class BenchmarkRunner:
             for repeat in range(repeats):
                 case_id = f"baseline-{cap}-r{repeat + 1}"
 
-                def action(monitor: ResourceMonitor, cap: int = cap, case_id: str = case_id) -> dict[str, Any]:
+                def action(monitor: ResourceMonitor, cap: int = cap, case_id: str = case_id, repeat: int = repeat) -> dict[str, Any]:
                     if repeat == 0:
                         self.unload()
                     result = self.generate(
@@ -1175,6 +1175,9 @@ class BenchmarkRunner:
                     mode: str = mode,
                     case_id: str = case_id,
                     suffix: str = suffix,
+                    prefix: str = prefix,
+                    num_ctx: int = num_ctx,
+                    expected: str = expected,
                 ) -> dict[str, Any]:
                     if mode == "cold":
                         self.unload()
