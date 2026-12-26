@@ -8,17 +8,37 @@ from collections import defaultdict
 import contextlib
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any
 
 try:
-    from scripts.benchmark.benchmark_io import atomic_text, read_json, read_jsonl
-    from scripts.benchmark.report_charts import add_empty, generate_charts, save  # noqa: F401
+    from scripts.benchmark.benchmark_io import atomic_text, read_json
+    from scripts.benchmark.report_charts import add_empty, generate_charts, measured_pass_rate, save  # noqa: F401
 except ModuleNotFoundError:
-    from benchmark_io import atomic_text, read_json, read_jsonl  # type: ignore[no-redef]
-    from report_charts import add_empty, generate_charts, save  # noqa: F401  # type: ignore[no-redef]
+    from benchmark_io import atomic_text, read_json  # type: ignore[no-redef]
+    from report_charts import add_empty, generate_charts, measured_pass_rate, save  # noqa: F401  # type: ignore[no-redef]
 
-rows = read_jsonl
+def rows(path: Path) -> list[dict[str, Any]]:
+    """Read the local report's complete event ledger without dropping rows."""
+    result = []
+    try:
+        with path.open(encoding="utf-8") as source:
+            for line_number, line in enumerate(source, 1):
+                if not line.strip():
+                    continue
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError as error:
+                    raise SystemExit(f"{path}:{line_number}: invalid report event JSON") from error
+                if not isinstance(row, dict):
+                    raise SystemExit(f"{path}:{line_number}: report event must be an object")
+                result.append(row)
+    except (OSError, UnicodeError) as error:
+        raise SystemExit(f"{path}: unable to read the report event ledger") from error
+    return result
+
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 RUNS = ROOT / "runs"
 RUNS_DIR = RUNS
@@ -39,43 +59,81 @@ def choose_run(run_id: str | None) -> Path:
     return candidates[0]
 
 
-def terminal_rows(run: Path) -> list[dict[str, Any]]:
-    terminal = [
-        row
-        for row in rows(run / "results.jsonl")
-        if row.get("event") in {"case_end", "case_annotation", "power_sample"}
-    ]
-    latest_case_index = {
-        str(row.get("case_id")): index
-        for index, row in enumerate(terminal)
-        if row.get("event") == "case_end" and row.get("case_id")
-    }
-    return [
-        row
-        for index, row in enumerate(terminal)
-        if row.get("event") != "case_end"
-        or latest_case_index.get(str(row.get("case_id"))) == index
-    ]
+def terminal_rows(
+    run: Path, *, include_unfinished: bool = False
+) -> list[dict[str, Any]]:
+    events = rows(run / "results.jsonl")
+    attempts = {"case_start", "case_end"} if include_unfinished else {"case_end"}
+    latest_case_index = {}
+    latest_observed_index = {}
+    for index, row in enumerate(events):
+        event = row.get("event")
+        if event not in attempts or not row.get("case_id"):
+            continue
+        case = str(row["case_id"])
+        latest_case_index[case] = index
+        if (
+            include_unfinished
+            and event == "case_end"
+            and not row.get("dry_run")
+            and row.get("status") not in {"skipped", "deferred"}
+        ):
+            latest_observed_index[case] = index
+    # A dry retry or a mode-unknown unfinished start is not a new measurement.
+    latest_indices = set(latest_case_index.values()) | set(latest_observed_index.values())
+    selected = []
+    for index, row in enumerate(events):
+        event = row.get("event")
+        if event in attempts:
+            if index not in latest_indices:
+                continue
+            if event == "case_start":
+                # Report-only status: a start has no terminal event or writer mode.
+                row = {**row, "event": "case_unfinished", "status": "unfinished"}
+        elif event not in {"case_annotation", "power_sample"}:
+            continue
+        selected.append(row)
+    return selected
+
+
+def _recorded_digest(run: Path) -> str | None:
+    value = read_json(run / "environment.json").get("model_digest")
+    if not isinstance(value, str):
+        return None
+    # Ollama records a full SHA-256; the optional algorithm prefix does not change its identity.
+    match = re.fullmatch(r"(?:sha256:)?([0-9a-f]{64})", value.strip(), re.ASCII | re.IGNORECASE)
+    return match.group(1).lower() if match else None
 
 
 def combined_rows(primary: Path, include_ids: list[str]) -> list[dict[str, Any]]:
-    primary_environment = read_json(primary / "environment.json")
-    digest = primary_environment.get("model_digest")
+    digest = _recorded_digest(primary)
     selected = [primary]
+    resolved_runs = {primary.resolve()}
     for run_id in include_ids:
         candidate = choose_run(run_id)
-        environment = read_json(candidate / "environment.json")
-        if digest and environment.get("model_digest") != digest:
+        resolved = candidate.resolve()
+        if resolved in resolved_runs:
+            continue
+        candidate_digest = _recorded_digest(candidate)
+        if digest is None or candidate_digest is None:
+            raise SystemExit(
+                f"缺少可核验的模型 digest，不能合并：{primary.name} 与 {candidate.name}"
+            )
+        if candidate_digest != digest:
             raise SystemExit(
                 f"不能合并不同模型 digest：{primary.name} 与 {candidate.name}"
             )
-        if candidate not in selected:
-            selected.append(candidate)
+        selected.append(candidate)
+        resolved_runs.add(resolved)
     data: list[dict[str, Any]] = []
     for source in selected:
-        for row in terminal_rows(source):
+        for row in terminal_rows(source, include_unfinished=True):
             data.append({"source_run": source.name, **row})
     return data
+
+
+def observed_rows(data: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [row for row in data if not row.get("dry_run")]
 
 
 def successful(data: list[dict[str, Any]], phase: str) -> list[dict[str, Any]]:
@@ -98,6 +156,10 @@ def f(value: Any, digits: int = 1) -> str:
     if not math.isfinite(number):
         return "N/A"
     return f"{number:.{digits}f}"
+
+
+def format_rate(value: float | None) -> str:
+    return "N/A" if value is None else f"{value:.0f}%"
 
 
 def allocation_boundary(data: list[dict[str, Any]]) -> tuple[int | None, int | None]:
@@ -186,54 +248,57 @@ def write_report(run: Path, data: list[dict[str, Any]], charts: list[Path]) -> N
     environment = read_json(run / "environment.json")
     state = read_json(run / "state.json") if (run / "state.json").exists() else {}
     model = model_summary(environment)
-    is_dry_run = state.get("run_mode") == "dry_run" or any(
+    # A resumed run can change mode. State describes its latest invocation only;
+    # the writer's per-event dry_run flag is the historical evidence.
+    has_dry_run = state.get("run_mode") == "dry_run" or any(
         row.get("dry_run") for row in data
     )
     is_smoke = state.get("run_mode") == "smoke"
-    metrics_data = [] if is_dry_run else data
+    metrics_data = [row for row in observed_rows(data) if row.get("event") == "case_end"]
     allocation_ok, allocation_fail = allocation_boundary(metrics_data)
     input_processed, input_reliable, input_fail = input_boundary(metrics_data)
     output_ok = output_boundary(metrics_data)
-    reasoning = successful(metrics_data, "reasoning")
-    stability = successful(metrics_data, "stability")
-    reasoning_percent = percent(
-        reasoning, lambda row: row.get("quality_score", {}).get("correct")
-    )
-    stability_percent = percent(
-        stability, lambda row: row.get("retrieval", {}).get("full_pass")
-    )
+    reasoning_percent = measured_pass_rate(metrics_data, "reasoning", "quality_score", "correct")
+    stability_percent = measured_pass_rate(metrics_data, "stability", "retrieval")
     all_counts: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     source_runs = sorted({str(row.get("source_run", run.name)) for row in data})
     for row in data:
-        if row.get("event") != "case_end":
+        if row.get("event") not in {"case_end", "case_unfinished"}:
             continue
-        all_counts[str(row.get("phase"))][str(row.get("status"))] += 1
+        status = row.get("status")
+        if status == "success" and row.get("dry_run"):
+            status = "planned"
+        all_counts[str(row.get("phase"))][str(status)] += 1
 
     phase_lines = []
     for phase in sorted(all_counts):
         counts = all_counts[phase]
         phase_lines.append(
             f"| {phase} | {counts.get('success', 0)} | {counts.get('failed', 0)} | "
-            f"{counts.get('safety_stop', 0)} | {counts.get('skipped', 0)} | "
-            f"{counts.get('deferred', 0)} |"
+            f"{counts.get('safety_stop', 0)} | {counts.get('interrupted', 0)} | "
+            f"{counts.get('unfinished', 0)} | {counts.get('skipped', 0)} | "
+            f"{counts.get('deferred', 0)} | {counts.get('planned', 0)} |"
         )
 
-    dry_notice = (
-        "> **DRY-RUN：本报告只验证流程，所有档位均未实际调用模型，不能作为性能数据。**\n\n"
-        if is_dry_run
-        else (
-            "> **SMOKE TEST：本报告只验证真实 API 流程，档位被主动缩小，不能作为能力边界。**\n\n"
-            if is_smoke
-            else ""
+    notice = ""
+    if has_dry_run:
+        notice = (
+            "> **含 DRY-RUN：演练没有发送模型请求，仅计为计划；性能指标只采纳非演练证据。**\n\n"
+            if any(row.get("status") == "success" for row in metrics_data)
+            else "> **DRY-RUN：演练未发送模型请求，本报告没有成功测量。**\n\n"
         )
-    )
+    if is_smoke:
+        notice += "> **SMOKE TEST：档位被主动缩小，不能作为能力边界。**\n\n"
+    run_status = state.get("run_status") or "未记录"
     report = f"""# {model['model']} 本地能力边界报告
 
 运行编号：`{run.name}`
 
+账本流程状态：`{run_status}`
+
 合并证据来源：{', '.join(f'`{name}`' for name in source_runs)}
 
-{dry_notice}## 结论卡片
+{notice}## 结论卡片
 
 - 最大成功 KV 分配：**{k(allocation_ok)}**
 - 最小失败 KV 分配：**{k(allocation_fail)}**
@@ -241,8 +306,8 @@ def write_report(run: Path, data: list[dict[str, Any]], charts: list[Path]) -> N
 - 最大完整检索通过输入：**{k(input_reliable)} tokens**
 - 首个失败输入目标：**{k(input_fail)}**
 - 最大成功连续输出：**{k(output_ok)} tokens**
-- 推理题正确率：**{f(reasoning_percent, 0)}%**
-- 最高档稳定性通过率：**{f(stability_percent, 0)}%**
+- 推理题正确率：**{format_rate(reasoning_percent)}**
+- 最高档稳定性通过率：**{format_rate(stability_percent)}**
 
 以上数字只代表本次运行。只有成功复测三次的档位才能称为“稳定通过”；单次成功不会自动升级为稳定边界。
 
@@ -261,9 +326,12 @@ def write_report(run: Path, data: list[dict[str, Any]], charts: list[Path]) -> N
 
 ## 各阶段状态
 
-| 阶段 | 成功 | 失败 | 安全停止 | 跳过 | 延后 |
-|---|---:|---:|---:|---:|---:|
+| 阶段 | 成功 | 失败 | 安全停止 | 中断 | 未结束 | 跳过 | 延后 | 计划（未请求） |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
 {chr(10).join(phase_lines)}
+
+同一档位可同时保留最近一次真实终态和后来未请求的计划、跳过/延后或未结束的记录。
+没有终态的起点不推断演练或正式模式；未结束不算新测量。
 
 ## 指标解释
 
@@ -295,16 +363,22 @@ def write_report(run: Path, data: list[dict[str, Any]], charts: list[Path]) -> N
     notable = [
         row
         for row in data
-        if row.get("status") in {"failed", "safety_stop"}
-        or row.get("case_id", "").startswith("stability-")
+        if row.get("status") in {"failed", "safety_stop", "interrupted", "unfinished"}
+        or (not row.get("dry_run") and row.get("case_id", "").startswith("stability-"))
     ]
+    if not any(row.get("status") == "success" for row in metrics_data):
+        opening = "未记录成功测量；仅介绍计划或中断等已知状态，不作为模型性能。"
+    elif any(row.get("status") in {"interrupted", "unfinished"} for row in notable):
+        opening = "仅介绍已有终态证据，未完成的档位不按成功呈现。"
+    else:
+        opening = "这次不只测一个保守的 128K 或 256K 档位，而是把 KV 分配、真实长输入、连续长输出和输入输出组合分别推到这台 Mac 的实际安全边界。"
     notes = f"""# 视频拍摄与剪辑笔记
 
 运行编号：`{run.name}`
 
 ## 推荐开场
 
-这次不只测一个保守的 128K 或 256K 档位，而是把 KV 分配、真实长输入、连续长输出和输入输出组合分别推到这台 Mac 的实际安全边界。
+{opening}
 
 ## 建议章节
 
@@ -365,12 +439,12 @@ def main() -> int:
         "--include-run",
         action="append",
         default=[],
-        help="merge evidence from another run with the same model digest",
+        help="merge evidence from another run with the same recorded SHA-256 model digest",
     )
     args = parser.parse_args()
     run = choose_run(args.run_id)
     data = combined_rows(run, args.include_run)
-    charts = generate_charts(run, data)
+    charts = generate_charts(run, observed_rows(data))
     write_report(run, data, charts)
     print(f"报告：{run / 'REPORT.md'}")
     print(f"视频笔记：{run / 'VIDEO_NOTES.md'}")

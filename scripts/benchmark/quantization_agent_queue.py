@@ -4,6 +4,8 @@
 The queue owns its server, recording relay and explicit-model Anthropic adapter.
 Build success is a milestone, not independent interaction or visual acceptance.
 """
+from __future__ import annotations
+
 import argparse
 import contextlib
 import hashlib
@@ -34,7 +36,53 @@ from benchmark_io import append_multimodal_event, atomic_write_json  # noqa: E40
 TASKS = ['05-mechanical-life-museum', '07-droplet-city', '08-dreaming-planet']
 FRONTEND = ROOT / 'frontend-comparison'
 TOOLS = FRONTEND / 'scripts/tools'
-ADAPTER = Path(os.environ.get('CROUTER_ADAPTER_PATH', str(ROOT.parent / 'crouter/lib/anthropic-openai-proxy.mjs')))
+def resolve_crouter_root(repo_root: Path) -> Path | None:
+    """Resolve a crouter checkout portably across main checkouts and git worktrees."""
+    for env_key in ('CROUTER_ROOT', 'CROUTER_DIR'):
+        raw = os.environ.get(env_key, '').strip()
+        if raw:
+            candidate = Path(raw).expanduser()
+            if (candidate / 'providers/ollama.sh').is_file():
+                return candidate.resolve()
+
+    sibling = repo_root.parent / 'crouter'
+    if (sibling / 'providers/ollama.sh').is_file():
+        return sibling.resolve()
+
+    try:
+        common_dir_raw = subprocess.check_output(
+            ['git', '-C', str(repo_root), 'rev-parse', '--path-format=absolute', '--git-common-dir'],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except (OSError, subprocess.SubprocessError):
+        common_dir_raw = ''
+    if common_dir_raw:
+        common_dir = Path(common_dir_raw)
+        main_sibling = common_dir.parent.parent / 'crouter'
+        if (main_sibling / 'providers/ollama.sh').is_file():
+            return main_sibling.resolve()
+
+    which_crouter = shutil.which('crouter')
+    if which_crouter:
+        resolved = Path(which_crouter).resolve()
+        for parent in resolved.parents:
+            if (parent / 'providers/ollama.sh').is_file():
+                return parent
+    return None
+
+
+def resolve_crouter_adapter(repo_root: Path) -> Path:
+    env_adapter = os.environ.get('CROUTER_ADAPTER_PATH', '').strip()
+    if env_adapter:
+        return Path(env_adapter).expanduser()
+    crouter_root = resolve_crouter_root(repo_root)
+    if crouter_root is not None:
+        return crouter_root / 'lib/anthropic-openai-proxy.mjs'
+    return repo_root.parent / 'crouter/lib/anthropic-openai-proxy.mjs'
+
+
+ADAPTER = resolve_crouter_adapter(ROOT)
 
 
 def sha(path):

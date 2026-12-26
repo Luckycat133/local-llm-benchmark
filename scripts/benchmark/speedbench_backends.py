@@ -183,6 +183,8 @@ def stream_ollama_chat_turn(
             if "error" in chunk:
                 raise RuntimeError(f"Ollama error: {chunk['error']}")
             msg = chunk.get("message") or {}
+            if msg.get("tool_calls"):
+                raise RuntimeError("Ollama /api/chat returned tool calls in a text benchmark")
             piece = msg.get("content") or ""
             think_piece = msg.get("thinking") or ""
             now = clock()
@@ -201,9 +203,20 @@ def stream_ollama_chat_turn(
     if terminal is None:
         raise RuntimeError("Ollama /api/chat stream ended without done=true")
 
+    # Only visible text is replayed in subsequent turns. A completed load,
+    # tool call, or thinking-only generation is not a scored text answer.
+    reason = terminal.get("done_reason")
+    if reason is not None and reason not in ("stop", "length"):
+        raise RuntimeError(f"Ollama /api/chat returned unsupported done_reason: {reason!r}")
+    output_tokens = terminal.get("eval_count")
+    if type(output_tokens) is not int or output_tokens <= 0:
+        raise RuntimeError("Ollama /api/chat returned missing or invalid positive eval_count")
+    content = "".join(content_parts)
+    if not content.strip():
+        raise RuntimeError("Ollama /api/chat completed without visible generated text")
+
     prompt_tokens = int(terminal.get("prompt_eval_count") or 0)
     prompt_ns = int(terminal.get("prompt_eval_duration") or 0)
-    output_tokens = int(terminal.get("eval_count") or 0)
     eval_ns = int(terminal.get("eval_duration") or 0)
     load_ns = int(terminal.get("load_duration") or 0)
     prefill_s = prompt_ns / 1e9 if prompt_ns > 0 else 0.0
@@ -227,9 +240,9 @@ def stream_ollama_chat_turn(
     draft_acceptance = spec_stats["draft_acceptance_rate"] if spec_stats else 0.0
 
     return {
-        "content": "".join(content_parts),
+        "content": content,
         "thinking": "".join(thinking_parts),
-        "finish_reason": terminal.get("done_reason") or "stop",
+        "finish_reason": reason or "stop",
         "prompt_tokens": prompt_tokens,
         "output_tokens": output_tokens,
         "cached_tokens": 0,
@@ -307,6 +320,7 @@ def stream_llama_server_chat_turn(
     thinking_parts: list[str] = []
     token_times: list[float] = [started]
     finish_reason: str | None = None
+    saw_done = False
     timings: dict[str, Any] = {}
     usage: dict[str, Any] = {}
 
@@ -319,22 +333,34 @@ def stream_llama_server_chat_turn(
             if line.startswith("data:"):
                 line = line[5:].strip()
             if line == "[DONE]":
+                saw_done = True
                 break
             obj = json.loads(line)
             if "error" in obj:
                 raise RuntimeError(f"llama-server error: {obj['error']}")
             if isinstance(obj.get("timings"), dict):
+                count = obj["timings"].get("predicted_n")
+                if count is not None and (type(count) is not int or count < 0):
+                    raise RuntimeError("llama-server SSE returned an invalid predicted_n token count")
                 for key, value in obj["timings"].items():
                     if value is not None:
                         timings[key] = value
             if obj.get("usage"):
                 usage = obj["usage"]
+                count = usage.get("completion_tokens") if isinstance(usage, dict) else None
+                if not isinstance(usage, dict) or (count is not None and (type(count) is not int or count < 0)):
+                    raise RuntimeError("llama-server SSE returned an invalid completion_tokens token count")
             choices = obj.get("choices") or []
             if choices:
                 choice = choices[0]
-                if choice.get("finish_reason"):
-                    finish_reason = choice["finish_reason"]
+                reason = choice.get("finish_reason")
+                if reason is not None:
+                    if reason not in ("stop", "length"):
+                        raise RuntimeError(f"llama-server SSE returned an unsupported finish_reason: {reason!r}")
+                    finish_reason = reason
                 delta = choice.get("delta") or {}
+                if delta.get("tool_calls") or delta.get("function_call"):
+                    raise RuntimeError("llama-server SSE returned tool calls in a text benchmark")
                 piece = delta.get("content") or ""
                 think_piece = delta.get("reasoning_content") or delta.get("reasoning") or ""
                 now = clock()
@@ -348,12 +374,45 @@ def stream_llama_server_chat_turn(
                         thinking_parts.append(think_piece)
 
     ended = clock()
-    if finish_reason is None and not timings and not usage:
-        raise RuntimeError("llama-server SSE closed without terminal finish_reason or timings")
+    # Per-token timings and usage can arrive before a truncated EOF. Preserve
+    # compatibility with servers that send metrics and [DONE] but no reason.
+    if finish_reason is None and (not saw_done or not (timings or usage)):
+        raise RuntimeError("llama-server SSE closed without terminal finish_reason or [DONE] with metrics")
 
-    prompt_n = int(timings.get("prompt_n") or usage.get("prompt_tokens") or 0)
-    cache_n = int(timings.get("cache_n") or 0)
-    output_n = int(timings.get("predicted_n") or usage.get("completion_tokens") or 0)
+    # Timing prompt_n counts processed input; usage.prompt_tokens is the total.
+    # An explicit zero processed tokens is evidence of a fully cached input.
+    prompt_n = timings.get("prompt_n")
+    cache_n = timings.get("cache_n")
+    usage_total = usage.get("prompt_tokens")
+    # OpenAI-compatible servers may report the cached subset only in usage.
+    # It describes the same input as native cache_n, not additional tokens.
+    details = usage.get("prompt_tokens_details")
+    if details is not None and not isinstance(details, dict):
+        raise RuntimeError("llama-server SSE returned invalid prompt_tokens_details")
+    usage_cache = details.get("cached_tokens") if details is not None else None
+    for name, count in (("prompt_n", prompt_n), ("cache_n", cache_n),
+                        ("prompt_tokens", usage_total), ("cached_tokens", usage_cache)):
+        if count is not None and (type(count) is not int or count < 0):
+            raise RuntimeError(f"llama-server SSE returned an invalid {name} token count")
+    if usage_cache is not None:
+        if cache_n is not None and cache_n != usage_cache:
+            raise RuntimeError("llama-server SSE cache_n contradicts usage cached_tokens")
+        cache_n = usage_cache
+    if prompt_n is None:
+        cache_n = 0 if cache_n is None else cache_n
+        if cache_n > (usage_total or 0):
+            raise RuntimeError("llama-server SSE cannot determine processed prompt tokens from usage and cache")
+        prompt_n = (usage_total or 0) - cache_n
+    elif cache_n is None:
+        cache_n = 0 if usage_total is None else usage_total - prompt_n
+        if cache_n < 0:
+            raise RuntimeError("llama-server SSE processed prompt tokens exceed usage total")
+    elif usage_total is not None and prompt_n + cache_n != usage_total:
+        raise RuntimeError("llama-server SSE prompt token counts contradict usage total")
+    output_n = timings.get("predicted_n") or usage.get("completion_tokens") or 0
+    # The next turn replays only the assistant's visible text.
+    if output_n <= 0 or not "".join(content_parts).strip():
+        raise RuntimeError("llama-server SSE completed without generated text with token evidence")
     prompt_ms = float(timings.get("prompt_ms") or 0.0)
     predicted_ms = float(timings.get("predicted_ms") or 0.0)
     prefill_s = prompt_ms / 1000.0

@@ -110,8 +110,10 @@ def main():
     footer(fig, "每个长度各一组配对；本次样本未观察到质量损失。8K 与约245K 来自不同运行时版本。")
     fig.text(0.09, 0.095, "8K 后端为 llama.cpp Q8 MTP；512K 综合补测与 1M 已取消。", color=MUTED, fontsize=9)
     chart_path = CHARTS / "YaRN上下文质量.png"
-    fig.savefig(chart_path, facecolor=BG)
-    plt.close(fig)
+    try:
+        fig.savefig(chart_path, facecolor=BG)
+    finally:
+        plt.close(fig)
     INTERNAL.mkdir(parents=True, exist_ok=True)
     manifest = {"derivation_version": "paired-quality-v1", "rows": rows,
                 "files": [{"path": str(path.relative_to(ROOT)),

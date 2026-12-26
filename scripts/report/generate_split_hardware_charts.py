@@ -4,6 +4,8 @@ Generate split-hardware benchmark charts:
 - Dataset 1: Mac Studio (Apple M2 Ultra 192GB, Batch 256)
 - Dataset 2: Mac mini (Apple M5 Pro 64GB, Batch 512)
 """
+import json
+import math
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
@@ -12,7 +14,7 @@ import numpy as np
 
 # Styling configuration
 plt.rcParams.update({
-    'font.family': ['PingFang SC', 'Arial Unicode MS', 'Heiti TC', 'sans-serif'],
+    'font.family': ['PingFang SC', 'Arial Unicode MS', 'Heiti TC', 'Noto Sans CJK SC', 'Noto Sans CJK JP', 'sans-serif'],
     'axes.unicode_minus': False,
     'font.size': 14,
     'text.color': '#1f2421',
@@ -24,24 +26,93 @@ plt.rcParams.update({
 
 ROOT = Path(__file__).resolve().parents[2]
 CHART_DIR = ROOT / 'artifacts/Qwen3.8量化对比/图表'
-CHART_DIR.mkdir(parents=True, exist_ok=True)
 
 # Hardware Datasets Definition
 # 1. Mac Studio M2 Ultra (192GB, Batch 256)
 mac_studio_ctx = [8192, 16384, 32768, 65536]
-mac_studio_ctx_labels = ['8K', '16K', '32K', '64K']
-mac_studio_q4_prefill = [215.80, 206.18, 224.43, 168.71]
-mac_studio_q4_decode = [12.89, 15.35, 21.78, 15.24]
+
+
+def studio_q4_rates(dataset):
+    # The source is in run order (8, 32, 64, 16K), not chart order.
+    rates = {}
+    for row in dataset['speed']:
+        if row.get('model') != 'Q4 OptiQ' or row.get('target') not in mac_studio_ctx:
+            continue
+        target = row['target']
+        if (type(target) is not int or target in rates or row.get('event') != 'case_end'
+                or row.get('mtp_depth') != 0 or row.get('cached_tokens') != 0
+                or row.get('actual_prompt_tokens') != target
+                or row.get('terminal_event') is not True
+                or row.get('output_integrity') is not True
+                or row.get('independently_valid_output') is not True):
+            raise ValueError(f'Invalid or duplicate Q4 OptiQ result at {target}')
+        pair = row['prefill_tok_s'], row['decode_tok_s']
+        if not all(type(v) in (int, float) and math.isfinite(v) and v > 0 for v in pair):
+            raise ValueError(f'Invalid Q4 OptiQ rate at {target}')
+        rates[target] = pair
+    if rates.keys() != set(mac_studio_ctx):
+        raise ValueError('Incomplete Q4 OptiQ results')
+    return tuple(zip(*(rates[t] for t in mac_studio_ctx)))
+
+
+studio_file = CHART_DIR.parent / '数据与复现/数据/mac_studio_m2ultra_benchmark.json'
+mac_studio_q4_prefill, mac_studio_q4_decode = studio_q4_rates(
+    json.loads(studio_file.read_text(encoding='utf-8'))
+)
 mac_studio_q8_dflash_prefill = [252.14, 244.16, 217.82, 186.85]
 mac_studio_q8_dflash_decode = [41.36, 38.23, 33.78, 26.70]
 
-# 2. Mac mini M5 Pro (64GB, Batch 512)
-mac_mini_ctx = [2048, 8192, 32768, 65536, 98304, 131072, 163840, 196608, 213000]
-mac_mini_ctx_k = [x / 1024 for x in mac_mini_ctx]
-mac_mini_prefill = [488.1, 363.4, 287.3, 231.2, 197.0, 171.7, 151.1, 133.8, 126.8]
+# 2. Mini production: target tiers are not the accumulated-token decay series.
+def mini_samples(data):
+    tiers = {}
+    for row in data['cross_validation_overlapping_tiers']:
+        target = row['target_tokens']
+        if type(target) is not int or target in tiers or target not in (8192, 32768, 65536):
+            raise ValueError(f'Unexpected or duplicate comparison tier: {target}')
+        rates = row['production_measured_q4_dflash']
+        tiers[target] = {**rates, 'warm': rates['ttft_seconds_warm_cache']}
+    for row in data['supplementary_ultra_long_context_tiers']:
+        target = row['target_tokens']
+        if (type(target) is not int or target in tiers or target not in (131072, 196608, 262144)
+                or row.get('status') != 'supplemented_verified'):
+            raise ValueError(f'Unexpected, duplicate or unverified extended tier: {target}')
+        tiers[target] = {**row, 'warm': row['ttft_seconds_warm_cache_mean']}
+    if len(tiers) != 6:
+        raise ValueError('Missing Mini comparison tier')
+    for target, row in tiers.items():
+        values = [row[k] for k in ('prefill_tok_s', 'decode_tok_s', 'ttft_seconds_cold', 'warm')]
+        if not all(type(v) in (int, float) and math.isfinite(v) and v > 0 for v in values):
+            raise ValueError(f'Invalid Mini measurement at {target}')
 
-mac_mini_decode_tiers = [8192, 32768, 65536, 131072, 196608, 213000]
-mac_mini_decode_speeds = [30.87, 19.13, 16.11, 12.49, 10.16, 8.12]
+    limit = tiers[262144]
+    if (not isinstance(limit.get('actual_context_range'), str)
+            or not limit['actual_context_range'].strip()):
+        raise ValueError('Missing measured context range for the 256K tier')
+    acceptance = limit.get('speculative_draft_acc_rate')
+    if type(acceptance) not in (int, float) or not 0 <= acceptance <= 1:
+        raise ValueError('Missing or invalid acceptance at the 256K tier')
+
+    decay = {}
+    for row in data['prefill_decay_curve_series']:
+        x, y = row['accumulated_context'], row['prefill_tok_s']
+        if (type(x) is not int or x <= 0 or x in decay
+                or type(y) not in (float, int) or not math.isfinite(y) or y <= 0):
+            raise ValueError('Bad or duplicate Mini decay measurement')
+        decay[x] = y
+    if len(decay) != 9:
+        raise ValueError('Incomplete Mini decay series')
+    return dict(sorted(tiers.items())), dict(sorted(decay.items()))
+
+
+mini_file = studio_file.with_name('mac_mini_m5pro_production.json')
+tiers, decay = mini_samples(json.loads(mini_file.read_text(encoding='utf-8')))
+mac_mini_ctx = list(tiers)
+mac_mini_ctx_k = [x / 1024 for x in tiers]
+mac_mini_prefill = [row['prefill_tok_s'] for row in tiers.values()]
+mac_mini_decode_speeds = [row['decode_tok_s'] for row in tiers.values()]
+limit_range = tiers[262144]['actual_context_range']
+limit_acceptance = tiers[262144]['speculative_draft_acc_rate']
+CHART_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def chart_prefill_comparison():
@@ -50,7 +121,7 @@ def chart_prefill_comparison():
     # Plot Mac Studio lines (M2 Ultra 192GB)
     ax.plot([x/1024 for x in mac_studio_ctx], mac_studio_q8_dflash_prefill, 
             color='#5c3d99', marker='s', markersize=9, linewidth=2.6, 
-            linestyle='--', label='Mac Studio (M2 Ultra 192GB) - Q8 MLX (Batch 256)')
+            linestyle='--', label='Mac Studio (M2 Ultra 192GB) - Q8 MLX + DFlash (Batch 256)')
     ax.plot([x/1024 for x in mac_studio_ctx], mac_studio_q4_prefill, 
             color='#9370db', marker='^', markersize=9, linewidth=2.4, 
             linestyle=':', label='Mac Studio (M2 Ultra 192GB) - Q4 OptiQ (Batch 256)')
@@ -58,43 +129,51 @@ def chart_prefill_comparison():
     # Plot Mac mini M5 Pro line (64GB)
     ax.plot(mac_mini_ctx_k, mac_mini_prefill, 
             color='#008080', marker='o', markersize=10, linewidth=3.2, 
-            label='Mac mini (M5 Pro 64GB) - Q4_K_M (Batch 512, 实测延伸至256K)')
+            label='Mac mini (M5 Pro 64GB) - Q4_K_M (Batch 512)')
 
-    # Add speedup annotations
-    ax.annotate('+68.4% 吞吐提升\n(363.4 vs 215.8)', 
-                xy=(8, 363.4), xytext=(12, 420),
+    # These ratios compare two different systems, not a controlled A/B test.
+    def prefill_comparison(target):
+        studio = mac_studio_q4_prefill[mac_studio_ctx.index(target)]
+        mini = mac_mini_prefill[mac_mini_ctx.index(target)]
+        return f'跨平台吞吐差 {mini / studio - 1:+.1%}\n({mini:.1f} vs {studio:.1f})'
+
+    ax.annotate(prefill_comparison(8192),
+                xy=(8, mac_mini_prefill[0]), xytext=(16, 400),
                 arrowprops=dict(facecolor='#008080', shrink=0.08, width=1.5, headwidth=7),
                 fontsize=11, fontweight='bold', color='#006666')
 
-    ax.annotate('+37.0% 吞吐提升\n(231.2 vs 168.7)', 
-                xy=(64, 231.2), xytext=(72, 290),
+    ax.annotate(prefill_comparison(65536),
+                xy=(64, mac_mini_prefill[2]), xytext=(72, 290),
                 arrowprops=dict(facecolor='#008080', shrink=0.08, width=1.5, headwidth=7),
                 fontsize=11, fontweight='bold', color='#006666')
 
     # Draw vertical separator for historical boundary (64K)
     ax.axvline(x=64, color='#ba3c3c', linestyle='-.', alpha=0.6, linewidth=1.8)
-    ax.text(66, 450, '← 历史 Mac Studio 基准边界 (64K)\n→ Mac mini M5 Pro 补充超长区间 (128K-256K)', 
+    ax.text(66, 405, '← 历史 Mac Studio 基准边界 (64K)\n→ Mac mini 补充档位 (128K-256K)',
             fontsize=11, color='#ba3c3c', fontweight='semibold')
 
     ax.set_title('Qwen 3.8 27B 硬件分立评测：Prefill 处理速度对比\n[分立数据集：Mac Studio M2 Ultra vs Mac mini M5 Pro]', 
                  fontsize=16, fontweight='bold', pad=15)
-    ax.set_xlabel('上下文长度 (Context Length, K tokens)', fontsize=13, labelpad=10)
+    ax.set_xlabel('目标上下文档位 (1K = 1,024 tokens)', fontsize=13, labelpad=10)
     ax.set_ylabel('Prefill 速度 (Tokens / Second)', fontsize=13, labelpad=10)
-    ax.set_xlim(0, 230)
-    ax.set_ylim(80, 520)
+    ax.set_xticks([8, 16, 32, 64, 128, 192, 256])
+    ax.set_xlim(0, 270)
+    ax.set_ylim(80, 480)
     ax.grid(True, linestyle=':', alpha=0.6)
     ax.legend(frameon=True, facecolor='#f8f9fa', edgecolor='#cccccc', fontsize=11, loc='upper right')
 
     out_path = CHART_DIR / 'MacStudio_vs_MacMini_Prefill吞吐对比.png'
-    fig.savefig(out_path)
-    plt.close(fig)
+    try:
+        fig.savefig(out_path)
+    finally:
+        plt.close(fig)
     print(f"Generated: {out_path}")
 
 
 def chart_decode_comparison():
     fig, ax = plt.subplots(figsize=(13, 7.5), dpi=300)
 
-    # Mac Studio AR vs DFlash
+    # Separate configurations, not paired AR/DFlash trials
     ax.plot([x/1024 for x in mac_studio_ctx], mac_studio_q8_dflash_decode, 
             color='#5c3d99', marker='s', markersize=9, linewidth=2.6, 
             linestyle='--', label='Mac Studio (M2 Ultra 192GB) - Q8 + DFlash 草稿')
@@ -103,79 +182,88 @@ def chart_decode_comparison():
             linestyle=':', label='Mac Studio (M2 Ultra 192GB) - Q4 OptiQ 原生 AR')
 
     # Mac mini M5 Pro
-    ax.plot([x/1024 for x in mac_mini_decode_tiers], mac_mini_decode_speeds, 
+    ax.plot(mac_mini_ctx_k, mac_mini_decode_speeds,
             color='#008080', marker='o', markersize=10, linewidth=3.2, 
-            label='Mac mini (M5 Pro 64GB) - Q4_K_M + DFlash (实测延伸至256K)')
+            label='Mac mini (M5 Pro 64GB) - Q4_K_M + DFlash')
 
     ax.axvline(x=64, color='#ba3c3c', linestyle='-.', alpha=0.6, linewidth=1.8)
-    ax.text(66, 38, '← Mac Studio 历史测点\n→ Mac mini M5 Pro 补充超长区间 (128K-256K)', 
+    ax.text(66, 37, '← Mac Studio 历史测点\n→ Mac mini 补充档位 (128K-256K)',
             fontsize=11, color='#ba3c3c', fontweight='semibold')
 
-    ax.annotate('8K 投机加速 2.39x\n(30.87 vs 12.89)', 
-                xy=(8, 30.87), xytext=(15, 33),
+    mini, studio = mac_mini_decode_speeds[0], mac_studio_q4_decode[0]
+    ax.annotate(f'8K 跨平台 {mini / studio:.2f}×\n{mini:.2f} / {studio:.2f}',
+                xy=(8, mini), xytext=(19.5, 26.2),
                 arrowprops=dict(facecolor='#008080', shrink=0.08, width=1.5, headwidth=7),
                 fontsize=11, fontweight='bold', color='#006666')
 
-    ax.annotate('213K+ 极限上下文仍维持 8.12 tok/s\n(草稿接受率 42.1%)', 
-                xy=(208, 8.12), xytext=(125, 4),
+    ax.annotate(f'256K 档 {mac_mini_decode_speeds[-1]:.2f} tok/s，草稿接受率 {limit_acceptance:.1%}\n实测区间 {limit_range}',
+                xy=(256, mac_mini_decode_speeds[-1]), xytext=(138, 3),
                 arrowprops=dict(facecolor='#008080', shrink=0.08, width=1.5, headwidth=7),
                 fontsize=11, fontweight='bold', color='#006666')
 
     ax.set_title('Qwen 3.8 27B 硬件分立评测：Decode 生成速度对比\n[分立数据集：Mac Studio M2 Ultra vs Mac mini M5 Pro]', 
                  fontsize=16, fontweight='bold', pad=15)
-    ax.set_xlabel('上下文长度 (Context Length, K tokens)', fontsize=13, labelpad=10)
+    ax.set_xlabel('目标上下文档位 (1K = 1,024 tokens)', fontsize=13, labelpad=10)
     ax.set_ylabel('Decode 生成速度 (Tokens / Second)', fontsize=13, labelpad=10)
-    ax.set_xlim(0, 230)
+    ax.set_xticks([8, 16, 32, 64, 128, 192, 256])
+    ax.set_xlim(0, 270)
     ax.set_ylim(0, 48)
     ax.grid(True, linestyle=':', alpha=0.6)
     ax.legend(frameon=True, facecolor='#f8f9fa', edgecolor='#cccccc', fontsize=11, loc='upper right')
 
     out_path = CHART_DIR / 'MacStudio_vs_MacMini_Decode生成速度对比.png'
-    fig.savefig(out_path)
-    plt.close(fig)
+    try:
+        fig.savefig(out_path)
+    finally:
+        plt.close(fig)
     print(f"Generated: {out_path}")
 
 
 def chart_mac_mini_ultra_long_and_kv_cache():
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 7), dpi=300)
+    fig = plt.figure(figsize=(16, 7), dpi=300)
+    grid = fig.add_gridspec(2, 2)
+    ax1 = fig.add_subplot(grid[0, 0])
+    ax_decode = fig.add_subplot(grid[1, 0])
+    ax2 = fig.add_subplot(grid[:, 1])
 
-    # Panel 1: Prefill & Decode decay across ultra-long context
-    ax1_twin = ax1.twinx()
-    p1 = ax1.plot(mac_mini_ctx_k, mac_mini_prefill, color='#008080', marker='o', linewidth=2.8, label='Prefill 吞吐 (tok/s)')
-    p2 = ax1_twin.plot([x/1024 for x in mac_mini_decode_tiers], mac_mini_decode_speeds, color='#d95f02', marker='s', linewidth=2.6, linestyle='--', label='Decode 速度 (tok/s)')
-    
-    ax1.set_xlabel('上下文长度 (K tokens)', fontsize=12)
-    ax1.set_ylabel('Prefill 吞吐 (tok/s)', color='#008080', fontsize=12)
-    ax1_twin.set_ylabel('Decode 速度 (tok/s)', color='#d95f02', fontsize=12)
-    ax1.set_title('Mac mini (M5 Pro 64GB) 全程上下文衰减曲线\n(2K → 251.6K tokens)', fontsize=14, fontweight='bold')
+    # The 8K target is not the 10,240-token point in the decay series.
+    ax1.plot(list(decay), list(decay.values()), color='#008080', marker='o', linewidth=2.8)
+    ax1.set_xlabel('累计上下文 (tokens)', fontsize=12)
+    ax1.set_ylabel('Prefill (tok/s)', color='#008080', fontsize=12)
+    ax1.set_title('Mac mini M5 Pro：累计上下文与预填充速度', fontsize=14, fontweight='bold')
     ax1.grid(True, linestyle=':', alpha=0.5)
 
-    lines = p1 + p2
-    labels = [l.get_label() for l in lines]
-    ax1.legend(lines, labels, loc='center right', frameon=True, facecolor='#ffffff')
+    ax_decode.plot(mac_mini_ctx_k, mac_mini_decode_speeds, color='#d95f02', marker='s', linewidth=2.6)
+    ax_decode.set_xticks(mac_mini_ctx_k)
+    ax_decode.set_xlabel('目标档位 (1K = 1,024 tokens)', fontsize=12)
+    ax_decode.set_ylabel('Decode (tok/s)', color='#d95f02', fontsize=12)
+    ax_decode.set_title(f'256K 档实测区间：{limit_range}', fontsize=13, fontweight='bold')
+    ax_decode.grid(True, linestyle=':', alpha=0.5)
 
-    # Panel 2: Cold start TTFT vs Warm Cache TTFT (Log scale)
-    categories = ['64K 档位', '128K 档位', '192K 档位', '256K 极限档 (215K)']
-    cold_ttft = [283.46, 763.38, 1469.42, 1698.0]
-    warm_ttft = [9.99, 11.81, 17.10, 20.97]
+    # The companion report explicitly labels 128K and 192K cold TTFT as estimates.
+    ttft_targets = [65536, 131072, 196608, 262144]
+    categories = ['64K', '128K', '192K', '256K']
+    cold_ttft = [tiers[t]['ttft_seconds_cold'] for t in ttft_targets]
+    warm_ttft = [tiers[t]['warm'] for t in ttft_targets]
     x = np.arange(len(categories))
     width = 0.35
 
     rects1 = ax2.bar(x - width/2, cold_ttft, width, label='冷启动 TTFT (无缓存)', color='#e74c3c', alpha=0.85)
-    rects2 = ax2.bar(x + width/2, warm_ttft, width, label='多轮前缀缓存 TTFT (命中率>98.7%)', color='#27ae60', alpha=0.85)
+    rects2 = ax2.bar(x + width/2, warm_ttft, width, label='多轮前缀缓存 TTFT', color='#27ae60', alpha=0.85)
 
     ax2.set_ylabel('首 Token 延迟 TTFT (秒, 对数刻度)', fontsize=12)
     ax2.set_yscale('log')
-    ax2.set_title('KV Cache 常驻对首字延迟的压制收益\n(累计复用 664 万 tokens，省时 12.3 小时)', fontsize=14, fontweight='bold')
+    ax2.set_title('冷启动与前缀缓存的首字延迟\n128K、192K 冷启动为估算值', fontsize=14, fontweight='bold')
     ax2.set_xticks(x)
     ax2.set_xticklabels(categories, fontsize=11)
-    ax2.legend(frameon=True, facecolor='#ffffff', loc='upper left')
+    ax2.set_ylim(top=max(cold_ttft) * 5)
+    ax2.legend(frameon=True, facecolor='#ffffff', loc='upper left', fontsize=10)
     ax2.grid(True, axis='y', linestyle=':', alpha=0.5)
 
     # Value tags on top of bars
     for rect in rects1:
         h = rect.get_height()
-        ax2.annotate(f'{int(h)}s\n(~{h/60:.1f}m)', xy=(rect.get_x() + rect.get_width()/2, h),
+        ax2.annotate(f'{h:.0f}s\n(~{h/60:.1f}m)', xy=(rect.get_x() + rect.get_width()/2, h),
                      xytext=(0, 3), textcoords="offset points", ha='center', va='bottom', fontsize=9, fontweight='bold')
     for rect in rects2:
         h = rect.get_height()
@@ -183,8 +271,10 @@ def chart_mac_mini_ultra_long_and_kv_cache():
                      xytext=(0, 3), textcoords="offset points", ha='center', va='bottom', fontsize=9, fontweight='bold', color='#1b5e20')
 
     out_path = CHART_DIR / 'MacMini_M5Pro_超长上下文衰减与KVCache加速.png'
-    fig.savefig(out_path)
-    plt.close(fig)
+    try:
+        fig.savefig(out_path)
+    finally:
+        plt.close(fig)
     print(f"Generated: {out_path}")
 
 

@@ -239,7 +239,8 @@ class BenchmarkUnitTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "artifact.txt.gz"
             metadata = benchmark.write_gzip(path, "hello")
-            self.assertEqual(gzip.open(path, "rt").read(), "hello")
+            with gzip.open(path, "rt") as handle:
+                self.assertEqual(handle.read(), "hello")
             self.assertEqual(metadata["bytes"], 5)
 
     def test_output_integrity_detects_duplicate_numbers(self):

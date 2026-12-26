@@ -156,13 +156,29 @@ def install_engine_sampling(engine_module):
     engine_module.OptiqEngine.generate_stream = stream
 
 
-def install_engine_mtp_commit(engine_class):
-    """OptiQ 0.5.19: commit_captured_prefix already trims KV once."""
+def install_engine_mtp_commit(engine_class, *, allow_unsafe_exec: bool = False):
+    """OptiQ 0.5.19: commit_captured_prefix already trims KV once.
+
+    Opt-in only: exec-based AST/source rewriting of third-party engine internals
+    is disabled by default unless ``allow_unsafe_exec=True`` or
+    ``OPTIQ_ALLOW_UNSAFE_MTP_EXEC=1`` is explicitly set.
+    """
+    env_opt_in = os.environ.get('OPTIQ_ALLOW_UNSAFE_MTP_EXEC') == '1'
+    if not (allow_unsafe_exec or env_opt_in):
+        print(
+            '[benchmark] skipping unsafe MTP commit exec patch '
+            '(set OPTIQ_ALLOW_UNSAFE_MTP_EXEC=1 to opt in)',
+            flush=True,
+        )
+        return
+    import ast
     import importlib.metadata
     import textwrap
     if importlib.metadata.version('mlx-optiq') != '0.5.19':
         raise RuntimeError('Re-audit speculative commit for this OptiQ version')
-    original = engine_class._mtp_loop_iter
+    original = getattr(engine_class, '_mtp_loop_iter', None)
+    if not callable(original):
+        raise RuntimeError('OptiqEngine._mtp_loop_iter is missing or not callable')
     if getattr(original, '_benchmark_single_kv_trim', False):
         return
     source = textwrap.dedent(inspect.getsource(original))
@@ -171,9 +187,13 @@ def install_engine_mtp_commit(engine_class):
                  '                        c.trim(n_drop)\n')
     if source.count(duplicate) != 1:
         raise RuntimeError('Unreviewed MTP commit implementation; refusing patch')
-    source = source.replace(duplicate, '                # Prefix commit already trims trimmable KV caches.\n')
+    patched = source.replace(duplicate, '                # Prefix commit already trims trimmable KV caches.\n')
+    tree = ast.parse(patched, filename='<benchmark-single-mtp-kv-trim>')
+    func_defs = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == original.__name__]
+    if len(func_defs) != 1:
+        raise RuntimeError('Patched MTP commit contract validation failed')
     namespace = dict(original.__globals__)
-    exec(compile(source, '<benchmark-single-mtp-kv-trim>', 'exec'), namespace)
+    exec(compile(tree, '<benchmark-single-mtp-kv-trim>', 'exec'), namespace)
     from types import FunctionType
     compiled = namespace[original.__name__]
     # Keep the live module globals: the sampling adapter is installed later.

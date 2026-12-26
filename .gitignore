@@ -8,6 +8,8 @@
 .playwright-cli/
 __pycache__/
 *.pyc
+.ruff_cache/
+.pytest_cache/
 node_modules/
 data/
 *.gguf
@@ -18,6 +20,8 @@ data/
 *.wav
 *.mp3
 *.pid
+*.log
+*.jsonl
 .env
 .env.*
 !.env.example

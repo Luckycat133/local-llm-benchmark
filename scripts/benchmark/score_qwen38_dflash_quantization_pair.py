@@ -20,6 +20,8 @@ def main() -> int:
     args = parser.parse_args()
     run_dir = Path(args.run_dir)
     raw = benchmark_io.read_json(run_dir / "raw-results.json")
+    if not isinstance(raw, dict) or raw.get("terminal") is not True:
+        parser.exit(1, "Scoring rejected: raw-results.json does not confirm a completed run.\n")
     rows = {row["arm"]: row for row in raw.get("cases", [])}
     present, pair_checks, metrics = dflash_common.score_ar_dflash_target_pair(
         run_dir,

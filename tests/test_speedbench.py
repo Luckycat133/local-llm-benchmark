@@ -68,6 +68,53 @@ class SpeedBenchTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unresolved SPEED-Bench placeholder"):
                 speedbench.load_speedbench_requests(path)
 
+    def test_shared_loader_never_benchmarks_characters_or_object_keys(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "test.jsonl"
+            for turns in ("天气好吗", {"wrong": "not a turn"}, ["valid", 7]):
+                path.write_text(json.dumps({"question_id": "bad", "turns": turns}), encoding="utf-8")
+                for cap in (None, 2):
+                    with self.subTest(turns=turns, cap=cap), self.assertRaisesRegex(
+                        ValueError, "Invalid selected SPEED-Bench turns.*bad"
+                    ):
+                        speedbench.load_speedbench_requests(path, max_turns=cap)
+
+    def test_shared_loader_validates_only_selected_effective_turns(self):
+        rows = [
+            {"question_id": "a", "category": "sample", "turns": ["完整问题", 7]},
+            {"question_id": "b", "category": "sample", "turns": {"ignored": "key"}},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "test.jsonl"
+            path.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+            selected = speedbench.load_speedbench_requests(path, num_samples=1, max_turns=1)
+            self.assertEqual(selected, [dict(rows[0], turns=["完整问题"])])
+
+    def test_filtered_and_capped_runs_ignore_only_unselected_turn_problems(self):
+        good = {"question_id": "good", "category": "math", "turns": ["visible"]}
+        placeholder = speedbench.TURNS_PLACEHOLDER + " payload"
+        cases = [
+            ([{"question_id": "other", "category": "code"}, good], {"categories": ["math"]}),
+            ([good, {"question_id": "other", "category": "math", "turns": [placeholder]}],
+             {"num_samples": 1}),
+            ([dict(good, turns=["visible", placeholder])], {"max_turns": 1}),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "test.jsonl"
+            for rows, options in cases:
+                with self.subTest(options=options):
+                    path.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+                    self.assertEqual(speedbench.load_speedbench_requests(path, **options), [good])
+                    bad_id = "good" if "max_turns" in options else "other"
+                    with self.assertRaisesRegex(ValueError, "question_id=" + bad_id):
+                        speedbench.load_speedbench_requests(path)
+
+            for raw, error in (("null", "record 2"), ("{", "Expecting")):
+                with self.subTest(raw=raw):
+                    path.write_text(json.dumps(good) + "\n" + raw, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, error):
+                        speedbench.load_speedbench_requests(path, num_samples=1)
+
     def test_parse_ollama_spec_stats(self):
         log_slice = (
             'time=2026-11-26T00:01:33+08:00 level=INFO source=speculate_stats.go:62 '
@@ -225,11 +272,15 @@ class SpeedBenchTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             ds = root / "qualitative.jsonl"
+            # The dataset exporter writes UTF-8 without escaping Unicode.
+            # U+2028, U+2029 and U+0085 are prompt data, not JSONL delimiters.
+            prompt = "首段\u2028换行\u2029新段\x85结束"
             rows = [
-                {"question_id": "q1", "category": "coding", "turns": ["t1"]},
+                {"question_id": "q1", "category": "coding", "turns": [prompt]},
                 {"question_id": "q2", "category": "math", "turns": ["t2a", "t2b"]},
             ]
-            ds.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+            dataset = ("\r\n\r\n".join(json.dumps(r, ensure_ascii=False) for r in rows)).encode("utf-8")
+            ds.write_bytes(dataset)
             run_id = "test-sb-unit"
             fake_root = root / "repo"
             (fake_root / "runs").mkdir(parents=True)
@@ -257,7 +308,7 @@ class SpeedBenchTests(unittest.TestCase):
             with (
                 patch.object(speedbench, "ROOT", fake_root),
                 patch.object(speedbench, "check_backend_ready", return_value={"ok": True}),
-                patch.object(speedbench, "stream_ollama_chat_turn", return_value=fake_turn),
+                patch.object(speedbench, "stream_ollama_chat_turn", return_value=fake_turn) as stream,
                 patch.object(speedbench, "resource_snapshot", return_value={"mock": True}),
             ):
                 out = speedbench.run_speedbench_suite(
@@ -268,6 +319,7 @@ class SpeedBenchTests(unittest.TestCase):
                     config_name="qualitative",
                     dataset_path=ds,
                 )
+                self.assertEqual(stream.call_args_list[0].args[2][0]["content"], f"[run={run_id} qid=q1] {prompt}")
                 self.assertEqual(out["state"]["status"], "complete")
                 self.assertEqual(out["specbench"]["completed_requests"], 2)
                 self.assertAlmostEqual(out["acceptance_rate"]["Average_AL"], 2.0)
@@ -294,6 +346,8 @@ class SpeedBenchTests(unittest.TestCase):
                     resume=True,
                 )
                 self.assertEqual(resumed["specbench"]["completed_requests"], 2)
+                self.assertEqual(stream.call_count, 3)
+                self.assertEqual(ds.read_bytes(), dataset)
 
     def test_refactored_clis_plan_are_offline(self):
         for script in (
@@ -497,6 +551,43 @@ class SpeedBenchTests(unittest.TestCase):
             bonsai_speed.configure_metal_submission("repair")
             bonsai_speed.configure_metal_submission("default")
             self.assertTrue(hasattr(q4_speed, "prepare_prompt"))
+
+    def test_clients_bound_http_error_body_reads(self):
+        import http.client
+        from scripts.benchmark.ollama_client import OllamaClient
+        from scripts.benchmark.yarn_llama_client import LlamaClient
+
+        class _HugeErrorResp:
+            status = 502
+            def __init__(self):
+                self.reads = []
+            def read(self, amt=-1):
+                self.reads.append(amt)
+                return b"x" * (65536 if amt == 65536 else 1024)
+
+        class _FakeConn:
+            def __init__(self, resp):
+                self._resp = resp
+            def request(self, *args, **kwargs):
+                pass
+            def getresponse(self):
+                return self._resp
+            def close(self):
+                pass
+
+        ollama_resp = _HugeErrorResp()
+        with patch.object(http.client, "HTTPConnection", return_value=_FakeConn(ollama_resp)):
+            client = OllamaClient("127.0.0.1", 11434, 5)
+            with self.assertRaises(Exception):
+                client.get("/api/tags")
+        self.assertEqual(ollama_resp.reads, [65536])
+
+        llama_resp = _HugeErrorResp()
+        with patch.object(http.client, "HTTPConnection", return_value=_FakeConn(llama_resp)):
+            lclient = LlamaClient("127.0.0.1", 8081)
+            with self.assertRaises(Exception):
+                lclient.get("/props")
+        self.assertEqual(llama_resp.reads, [65536])
 
 
 if __name__ == "__main__":

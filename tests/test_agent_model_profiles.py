@@ -99,6 +99,11 @@ class ProfileTests(unittest.TestCase):
         original = qwen3_next.scaled_dot_product_attention
         try:
             module.install_text()
+        except RuntimeError as exc:
+            if 'reviewed MLX/LM versions' in str(exc):
+                self.skipTest(str(exc))
+            raise
+        try:
             self.assertIsNot(qwen3_next.scaled_dot_product_attention, original)
             self.assertIs(qwen3_5.Attention.__call__.__globals__['scaled_dot_product_attention'], qwen3_next.scaled_dot_product_attention)
         finally:

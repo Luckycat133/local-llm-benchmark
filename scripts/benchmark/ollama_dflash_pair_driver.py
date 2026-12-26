@@ -8,6 +8,7 @@ Never pauses/resumes/unloads user processes or registers any model.
 from __future__ import annotations
 import argparse
 import contextlib
+import hashlib
 import json
 from pathlib import Path
 import shlex
@@ -24,8 +25,10 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from dflash_common import acquire_nonblocking_flock  # noqa: E402
-import ollama_dflash_pair as pair  # noqa: E402
+from dflash_common import acquire_nonblocking_flock
+import ollama_dflash_pair as pair
+
+DEFAULT_STREAM_TIMEOUT = 600.0
 
 
 def safe(value):
@@ -82,10 +85,16 @@ class OwnedServer:
         try:
             pair.atomic(directory / "process.json", {"pid": self.proc.pid, "mode": mode, "started_at": pair.now()})
             def logs():
+                stream = self.proc.stdout
+                if stream is None:
+                    return
                 with (directory / "server.log").open("x") as output:
-                    for line in self.proc.stdout:
-                        output.write(safe(line))
-                        output.flush()
+                    try:
+                        for line in stream:
+                            output.write(safe(line))
+                            output.flush()
+                    except (ValueError, OSError):
+                        pass
             def resources():
                 while not self.stop_sampling.is_set():
                     pair.append(directory / "resources.jsonl", pair.resource_snapshot(self.proc.pid))
@@ -131,11 +140,11 @@ class OwnedServer:
         self.stop_sampling.set()
         if self.resource_thread is not None and self.resource_thread.is_alive():
             self.resource_thread.join(timeout=10)
-        if self.log_thread is not None and self.log_thread.is_alive():
-            self.log_thread.join(timeout=10)
         if self.proc.stdout is not None:
             with contextlib.suppress(OSError, ValueError):
                 self.proc.stdout.close()
+        if self.log_thread is not None and self.log_thread.is_alive():
+            self.log_thread.join(timeout=10)
 
     def close(self):
         # Popen retains exact ownership; never look up and signal arbitrary PIDs.
@@ -166,8 +175,17 @@ def warmup(args, run_dir, server, identity, arm):
     pair.append(run_dir / "events.jsonl", {"event": "warmup_started", "mode": mode, "server_pid": server.proc.pid, "launch": server.directory.name, "time": pair.now()})
     started = time.monotonic()
     req = urllib.request.Request(hargs.base_url + "/completion", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=None) as response, prefix.with_suffix(".sse").open("xb") as raw:
+    response = None
+    raw = None
+    try:
+        response = urllib.request.urlopen(req, timeout=DEFAULT_STREAM_TIMEOUT)
+        raw = prefix.with_suffix(".sse").open("xb")
         content, tokens, terminal, ttft = pair.parse_stream(pair.record_stream(response, raw), started)
+    finally:
+        if raw is not None:
+            raw.close()
+        if response is not None:
+            response.close()
     measured = pair.metrics(terminal)
     passed = content.strip() == "WARMUP_READY" and terminal.get("stop_type") in ("eos", "word") and measured["cached_tokens"] == 0
     result = {"scope": "64-token-cap startup sanity only, excluded from paired results", "passed": passed,
@@ -182,7 +200,16 @@ def warmup(args, run_dir, server, identity, arm):
 
 def completed_arms(run_dir):
     result_path = run_dir / "pair" / "results.jsonl"
-    rows = [json.loads(line) for line in result_path.read_text().splitlines()] if result_path.exists() else []
+    rows = []
+    if result_path.exists():
+        for line in result_path.read_text().splitlines():
+            stripped = line.strip()
+            if not stripped:
+                continue
+            try:
+                rows.append(json.loads(stripped))
+            except json.JSONDecodeError:
+                continue
     completed = [r["arm"] for r in rows if r.get("event") == "independently_scored"]
     if completed != list(pair.ARMS[:len(completed)]):
         raise ValueError("Pair history is not the expected OFF ON ON OFF prefix")
@@ -284,7 +311,8 @@ def main():
     def interrupted(signum, frame):
         raise KeyboardInterrupt("Driver interrupted; only its owned server will be stopped")
     signal.signal(signal.SIGTERM, interrupted)
-    lock_path = Path(tempfile.gettempdir()) / "ollama-dflash-pair-harness.lock"
+    worktree_hash = hashlib.sha256(str(SCRIPT_DIR.parents[1].resolve()).encode("utf-8")).hexdigest()[:12]
+    lock_path = Path(tempfile.gettempdir()) / f"ollama-dflash-pair-harness-{worktree_hash}.lock"
     with lock_path.open("a") as lock:
         acquire_nonblocking_flock(lock)
         run(args)

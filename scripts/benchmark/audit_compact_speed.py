@@ -15,6 +15,13 @@ except ModuleNotFoundError:
 
 ROOT = Path(__file__).resolve().parents[2]
 EXPECTED_ROWS = list(dflash_common.EXPECTED_RETAIN_ROWS)
+# The persisted classification must agree with the CLI's independent audit gate.
+REQUIRED_EVIDENCE_CHECKS = (
+    "declared_integrity_matches_raw",
+    "token_count_matches",
+    "prefill_formula_matches",
+    "decode_formula_matches",
+)
 
 
 def audit(run_id: str) -> dict[str, Any]:
@@ -55,7 +62,8 @@ def audit(run_id: str) -> dict[str, Any]:
                 "source": str(response.relative_to(ROOT)),
                 "classification": (
                     "valid_fixed_output_speed"
-                    if checks["row128_exact"] and checks["natural_stop"]
+                    if (checks["row128_exact"] and checks["natural_stop"]
+                        and all(checks[key] for key in REQUIRED_EVIDENCE_CHECKS))
                     else "terminal_output_invalid_speed_observation"
                 ),
                 "metrics": {
@@ -103,12 +111,7 @@ def main() -> None:
         row["checks"][key]
         for item in payload["runs"]
         for row in item["cases"]
-        for key in (
-            "declared_integrity_matches_raw",
-            "token_count_matches",
-            "prefill_formula_matches",
-            "decode_formula_matches",
-        )
+        for key in REQUIRED_EVIDENCE_CHECKS
     )
 
 

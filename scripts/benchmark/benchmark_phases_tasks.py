@@ -64,7 +64,7 @@ class BenchmarkTaskPhasesMixin:
             self.config.get("aggregation_output_tokens", 1024)
         )
         allocation_max = int(
-            allocation_summary(self.paths.results).get("max_success") or 0
+            allocation_summary(self.paths.results, include_planned=self.dry_run).get("max_success") or 0
         )
         if not allocation_max and not self.dry_run:
             raise BenchmarkError("allocation phase has no successful context size")
@@ -121,7 +121,7 @@ class BenchmarkTaskPhasesMixin:
             )
 
     def phase_output(self) -> None:
-        allocation_max = int(allocation_summary(self.paths.results).get("max_success") or 0)
+        allocation_max = int(allocation_summary(self.paths.results, include_planned=self.dry_run).get("max_success") or 0)
         caps = [64, 128] if self.smoke else list(self.config["output_caps"])
         if not allocation_max and not self.dry_run:
             raise BenchmarkError("allocation phase has no successful context size")
@@ -161,7 +161,7 @@ class BenchmarkTaskPhasesMixin:
                 "output", case_id, {"output_cap": cap, "num_ctx": num_ctx}, action
             )
             if row is None:
-                row = find_case(self.paths.results, case_id)
+                row = find_case(self.paths.results, case_id, include_planned=self.dry_run)
             if row and row.get("status") != "success":
                 self.recover_if_needed()
                 break
@@ -200,8 +200,8 @@ class BenchmarkTaskPhasesMixin:
             )
 
     def phase_combined(self) -> None:
-        allocation_max = int(allocation_summary(self.paths.results).get("max_success") or 0)
-        stable = int(context_summary(self.paths.results).get("max_success_actual") or 0)
+        allocation_max = int(allocation_summary(self.paths.results, include_planned=self.dry_run).get("max_success") or 0)
+        stable = int(context_summary(self.paths.results, include_planned=self.dry_run).get("max_success_actual") or 0)
         chars_per_token = self._chars_per_token()
         pairs = [[2048, 64]] if self.smoke else [list(pair) for pair in self.config["combined_fixed"]]
         if stable and not self.smoke:
@@ -263,8 +263,8 @@ class BenchmarkTaskPhasesMixin:
 
     def phase_reasoning(self) -> None:
         cases = read_json(CASES_PATH)["cases"]
-        stable = int(context_summary(self.paths.results).get("max_success_actual") or 0)
-        allocation_max = int(allocation_summary(self.paths.results).get("max_success") or 32768)
+        stable = int(context_summary(self.paths.results, include_planned=self.dry_run).get("max_success_actual") or 0)
+        allocation_max = int(allocation_summary(self.paths.results, include_planned=self.dry_run).get("max_success") or 32768)
         chars_per_token = self._chars_per_token()
         levels = [2048] if self.smoke else [32768, 131072, int(stable * 0.5), int(stable * 0.9)]
         levels = sorted({round_down(level, 1024) for level in levels if level > 0 and level <= stable})
@@ -325,7 +325,7 @@ class BenchmarkTaskPhasesMixin:
         packed = pack_files(files)
         case_id = "repo-pure-model"
         allocation_max = int(
-            allocation_summary(self.paths.results).get("max_success") or 65536
+            allocation_summary(self.paths.results, include_planned=self.dry_run).get("max_success") or 65536
         )
         repo_num_ctx = min(65536, allocation_max)
 
@@ -367,15 +367,15 @@ class BenchmarkTaskPhasesMixin:
         )
 
     def phase_stability(self) -> None:
-        stable_target = int(context_summary(self.paths.results).get("max_success_target") or 0)
-        stable_actual = int(context_summary(self.paths.results).get("max_success_actual") or 0)
+        stable_target = int(context_summary(self.paths.results, include_planned=self.dry_run).get("max_success_target") or 0)
+        stable_actual = int(context_summary(self.paths.results, include_planned=self.dry_run).get("max_success_actual") or 0)
         if self.smoke:
             stable_target = 2048
             stable_actual = 2048
         if not stable_target and not self.dry_run:
             raise BenchmarkError("context phase has no stable target")
         chars_per_token = self._chars_per_token()
-        allocation_max = int(allocation_summary(self.paths.results).get("max_success") or 32768)
+        allocation_max = int(allocation_summary(self.paths.results, include_planned=self.dry_run).get("max_success") or 32768)
         reserve = max(16384, int(allocation_max * 0.05))
         num_ctx = min(allocation_max, round_up(stable_target + reserve, 8192))
         for index, mode in enumerate(("cold", "cold", "warm"), 1):

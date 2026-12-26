@@ -34,3 +34,8 @@
   - [x] Mac Studio (M2 Ultra 192GB, Batch 256) 历史基准归档为 `mac_studio_m2ultra_benchmark.json`。
   - [x] Mac mini (M5 Pro 64GB, Batch 512) 生产实测归档为 `mac_mini_m5pro_production.json`，补齐 128K、192K 及 256K 极限档。
   - [x] 生成硬件分立对比图表，验证了 KV 前缀缓存（>98.7% 命中率）带来的 140x~400x 首字延迟优化。
+
+## 三、离线契约与故障注入测试（2026-12-23）
+
+- [x] 新增 `tests/test_bonsai_queue_cache_contracts.py` 与 `tests/test_optiq_speedbench_multimodal_contracts.py`，覆盖原子写入、PID/会话边界与超时/错误恢复。
+

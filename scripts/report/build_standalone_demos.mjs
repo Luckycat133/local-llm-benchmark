@@ -15,6 +15,8 @@ const demos = [
 
 const escapeClosingTag = (value, tag) => value.replace(new RegExp(`</${tag}`, 'gi'), `<\\/${tag}`);
 
+// Read and render every demo before replacing any existing output.
+const prepared = [];
 for (const demo of demos) {
   const demoDir = join(demosDir, demo);
   let html = await readFile(join(demoDir, 'index.html'), 'utf8');
@@ -33,6 +35,10 @@ for (const demo of demos) {
     .replace(/\s+crossorigin(?:=["'][^"']*["'])?/gi, '')
     .replace(/href=["']\/favicon\.svg["']/gi, 'href="favicon.svg"');
 
+  prepared.push({ demo, demoDir, html });
+}
+
+for (const { demo, demoDir, html } of prepared) {
   await writeFile(join(demoDir, 'standalone.html'), html);
   process.stdout.write(`built ${demo}/standalone.html\n`);
 }

@@ -13,6 +13,8 @@ API cost =
 + output_tokens         / 1,000,000 × output_price
 ```
 
+Each token class with nonzero usage needs its own price. Use an explicit zero for a free class; omitting its price (or setting it to null) does not mean free.
+
 If prices vary by time window, calculate each call with the price active at its timestamp before summing. Preserve currency and tax treatment.
 
 An account bill rounded to cents can differ slightly from a high-precision calculation. Report the calculated total and actual charged total separately, explain normal rounding, and investigate larger gaps.

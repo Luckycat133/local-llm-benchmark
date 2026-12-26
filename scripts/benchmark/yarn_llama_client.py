@@ -103,7 +103,7 @@ class LlamaClient:
         try:
             connection.request("GET", path)
             response = connection.getresponse()
-            body = response.read()
+            body = response.read(65536) if response.status >= 400 else response.read()
             if response.status >= 400:
                 raise SuiteError(f"GET {path} failed: HTTP {response.status}: {body[:500]!r}")
             return json.loads(body)
@@ -126,7 +126,7 @@ class LlamaClient:
                 headers={"Content-Type": "application/json"},
             )
             response = connection.getresponse()
-            raw = response.read()
+            raw = response.read(65536) if response.status >= 400 else response.read()
             if response.status >= 400:
                 raise SuiteError(f"POST {path} failed: HTTP {response.status}: {raw[:1000]!r}")
             return json.loads(raw)

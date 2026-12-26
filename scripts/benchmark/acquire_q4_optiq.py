@@ -5,8 +5,20 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import sys
 import time
 from huggingface_hub import HfApi, snapshot_download
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+try:
+    from scripts.benchmark.benchmark_io import append_jsonl, atomic_write_json
+except ImportError:
+    from benchmark_io import append_jsonl, atomic_write_json
+
+DEFAULT_IO_TIMEOUT = 600.0
 
 REPO = 'mlx-community/Qwen3.8-27B-OptiQ-4bit'
 REVISION = 'a97e1450285cb818b0572a3515f0fc59b8cd7228'
@@ -25,12 +37,9 @@ def main():
     run.mkdir(exist_ok=True)
     def save(value):
         value['pid'] = os.getpid()
-        temp = run / 'state.tmp.json'
-        temp.write_text(json.dumps(value, indent=2))
-        temp.replace(run / 'state.json')
+        atomic_write_json(run / 'state.json', value)
     def event(value):
-        with (run / 'results.jsonl').open('a') as handle:
-            handle.write(json.dumps(value) + '\n')
+        append_jsonl(run / 'results.jsonl', value)
     try:
         info = HfApi().model_info(REPO, revision=REVISION, files_metadata=True)
         if info.sha != REVISION:
@@ -44,7 +53,7 @@ def main():
         if config.exists() and json.loads(config.read_text()) != snapshot:
             raise RuntimeError('immutable source manifest changed')
         if not config.exists():
-            config.write_text(json.dumps(snapshot, indent=2))
+            atomic_write_json(config, snapshot)
         for attempt in range(1, 4):
             event({'event': 'download_attempt', 'attempt': attempt,
                    'transport': 'HTTP' if os.environ.get('HF_HUB_DISABLE_XET') == '1' else 'Xet'})

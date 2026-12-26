@@ -205,7 +205,10 @@ class Round3AdversarialEdgeCaseTests(unittest.TestCase):
             stop_after_case.stop_benchmark(55555, "r1")
 
     def test_executable_modes_zsh_syntax_and_data_integrity_redlines(self):
-        ls_files = subprocess.check_output(["git", "ls-files", "-s"], cwd=ROOT, text=True).splitlines()
+        git_bin = shutil.which("git")
+        if not git_bin:
+            self.skipTest("git binary not available")
+        ls_files = subprocess.check_output([git_bin, "ls-files", "-s"], cwd=ROOT, text=True).splitlines()
         modes = {line.split("\t", 1)[1]: line.split()[0] for line in ls_files}
         # Every executable shell/.command launcher from baseline must preserve 100755
         expected_100755_launchers = [

@@ -54,11 +54,15 @@ def round_down(value: int, step: int) -> int:
     return (int(value) // step) * step
 
 
-def phase_rows(path: Path, phase: str) -> list[dict[str, Any]]:
+def phase_rows(
+    path: Path, phase: str, *, include_planned: bool = True
+) -> list[dict[str, Any]]:
     return [
         row
         for row in benchmark_io.read_jsonl(path)
-        if row.get("event") == "case_end" and row.get("phase") == phase
+        if row.get("event") == "case_end"
+        and row.get("phase") == phase
+        and (include_planned or row.get("dry_run") is not True)
     ]
 
 
@@ -67,21 +71,29 @@ def last_success(path: Path, phase: str) -> dict[str, Any] | None:
     return rows[-1] if rows else None
 
 
-def find_case(path: Path, case_id: str) -> dict[str, Any] | None:
+def find_case(
+    path: Path, case_id: str, *, include_planned: bool = True
+) -> dict[str, Any] | None:
     rows = [
         row
         for row in benchmark_io.read_jsonl(path)
-        if row.get("event") == "case_end" and row.get("case_id") == case_id
+        if row.get("event") == "case_end"
+        and row.get("case_id") == case_id
+        and (include_planned or row.get("dry_run") is not True)
     ]
     return rows[-1] if rows else None
 
 
-def allocation_summary(path: Path) -> dict[str, Any]:
-    return benchmark_scoring.summarize_allocation_rows(phase_rows(path, "allocation"))
+def allocation_summary(path: Path, *, include_planned: bool = True) -> dict[str, Any]:
+    return benchmark_scoring.summarize_allocation_rows(
+        phase_rows(path, "allocation", include_planned=include_planned)
+    )
 
 
-def context_summary(path: Path) -> dict[str, Any]:
-    return benchmark_scoring.summarize_context_rows(phase_rows(path, "context"))
+def context_summary(path: Path, *, include_planned: bool = True) -> dict[str, Any]:
+    return benchmark_scoring.summarize_context_rows(
+        phase_rows(path, "context", include_planned=include_planned)
+    )
 
 
 class BenchmarkScalingPhasesMixin:
@@ -141,12 +153,12 @@ class BenchmarkScalingPhasesMixin:
                     else:
                         high = value
                     self.recover_if_needed()
-        summary = allocation_summary(self.paths.results)
+        summary = allocation_summary(self.paths.results, include_planned=self.dry_run)
         self.state["allocation"] = summary
         self._save_state()
 
     def phase_context(self) -> None:
-        allocation = allocation_summary(self.paths.results)
+        allocation = allocation_summary(self.paths.results, include_planned=self.dry_run)
         allocation_max = allocation.get("max_success")
         if self.smoke:
             allocation_max = 32768
@@ -202,7 +214,7 @@ class BenchmarkScalingPhasesMixin:
                 action,
             )
             if row is None:
-                row = find_case(self.paths.results, case_id)
+                row = find_case(self.paths.results, case_id, include_planned=self.dry_run)
             if row and row.get("status") == "success":
                 successes.append(target)
                 if not row.get("retrieval", {}).get("full_pass"):
@@ -248,7 +260,7 @@ class BenchmarkScalingPhasesMixin:
                         action,
                     )
                     if row is None:
-                        row = find_case(self.paths.results, case_id)
+                        row = find_case(self.paths.results, case_id, include_planned=self.dry_run)
                     if row and row.get("status") == "success":
                         low = target
                         successes.append(target)
@@ -299,14 +311,16 @@ class BenchmarkScalingPhasesMixin:
                         action,
                     )
 
-        self.state["context"] = context_summary(self.paths.results)
+        self.state["context"] = context_summary(
+            self.paths.results, include_planned=self.dry_run
+        )
         self._save_state()
 
     def phase_cache(self) -> None:
-        context = context_summary(self.paths.results)
+        context = context_summary(self.paths.results, include_planned=self.dry_run)
         stable_target = int(context.get("max_success_target") or 0)
         allocation_max = int(
-            allocation_summary(self.paths.results).get("max_success") or 0
+            allocation_summary(self.paths.results, include_planned=self.dry_run).get("max_success") or 0
         )
         if self.smoke:
             targets = [2048]
@@ -378,7 +392,7 @@ class BenchmarkScalingPhasesMixin:
             self.config.get("depth_decode_output_tokens", 2048)
         )
         allocation_max = int(
-            allocation_summary(self.paths.results).get("max_success") or 0
+            allocation_summary(self.paths.results, include_planned=self.dry_run).get("max_success") or 0
         )
         if not allocation_max and not self.dry_run:
             raise BenchmarkError("allocation phase has no successful context size")
@@ -442,17 +456,24 @@ class BenchmarkScalingPhasesMixin:
             return result
 
         row = self._case("allocation", case_id, {"requested_num_ctx": value, **parameters}, action)
-        return find_case(self.paths.results, case_id) if row is None else row
+        if row is None:
+            return find_case(self.paths.results, case_id, include_planned=self.dry_run)
+        return row
 
     def _chars_per_token(self) -> float:
         stored = self.state.get("chars_per_token")
-        if stored:
-            return float(stored)
         if self.dry_run:
-            self.state["chars_per_token"] = 4.0
-            self._save_state()
-            return 4.0
+            return float(stored) if stored else 4.0
         case_id = "context-calibration"
+        if stored:
+            if stored == 4.0:
+                row = find_case(self.paths.results, case_id, include_planned=False)
+                if row and row.get("status") == "success" and row.get("chars_per_token"):
+                    measured = float(row["chars_per_token"])
+                    if measured != stored:
+                        self._save_state(chars_per_token=measured)
+                    return measured
+            return float(stored)
         text = generate_filler(32768, int(self.config["filler_seed"]))
 
         def action(monitor: ResourceMonitor) -> dict[str, Any]:
@@ -463,7 +484,7 @@ class BenchmarkScalingPhasesMixin:
 
         row = self._case("context", case_id, {"calibration_chars": len(text)}, action)
         if row is None:
-            row = find_case(self.paths.results, case_id)
+            row = find_case(self.paths.results, case_id, include_planned=False)
         value = float((row or {}).get("chars_per_token", 4.0))
         self.state["chars_per_token"] = value
         self._save_state()

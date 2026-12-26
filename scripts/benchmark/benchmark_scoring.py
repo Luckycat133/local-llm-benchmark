@@ -38,6 +38,8 @@ def parse_json_object(text: str) -> dict[str, Any] | None:
 def score_aggregation(text: str, expected: dict[str, Any]) -> dict[str, Any]:
     parsed = parse_json_object(text)
     parsed_values = parsed.get("values", {}) if parsed else {}
+    if not isinstance(parsed_values, dict):
+        parsed_values = {}
     value_exact = {
         key: str(parsed_values.get(key, "")).strip() == str(value)
         for key, value in expected["values"].items()
@@ -49,6 +51,8 @@ def score_aggregation(text: str, expected: dict[str, Any]) -> dict[str, Any]:
         expected["missing"]
     ).upper()
     evidence = parsed.get("evidence", {}) if parsed else {}
+    if not isinstance(evidence, dict):
+        evidence = {}
     evidence_present = {
         key: bool(str(evidence.get(key, "")).strip()) for key in expected["values"]
     }
@@ -79,6 +83,8 @@ def score_retrieval(text: str, expected: dict[str, Any]) -> dict[str, Any]:
     lower_text = text.lower()
     found_by_text = {key: value.lower() in lower_text for key, value in anchors.items()}
     parsed_anchors = parsed.get("anchors", {}) if parsed else {}
+    if not isinstance(parsed_anchors, dict):
+        parsed_anchors = {}
     exact = {
         key: str(parsed_anchors.get(key, "")).strip().lower() == value.lower()
         for key, value in anchors.items()

@@ -102,11 +102,11 @@ def load_speedbench_requests(
     split_file = resolve_split_file(config_or_path, data_dir=data_dir)
     records: list[dict[str, Any]] = []
     if split_file.suffix == ".jsonl":
-        for _line_no, line in enumerate(split_file.read_text(encoding="utf-8").splitlines(), 1):
-            if not line.strip():
-                continue
-            row = json.loads(line)
-            records.append(row)
+        # JSONL splits at LF (including CRLF), not at Unicode separators inside prompts.
+        with split_file.open(encoding="utf-8", newline="\n") as handle:
+            for line in handle:
+                if line.strip():
+                    records.append(json.loads(line))
     elif split_file.suffix == ".parquet":
         try:
             import pyarrow.parquet as pq  # type: ignore
@@ -120,24 +120,30 @@ def load_speedbench_requests(
     else:
         raise ValueError(f"Unsupported SPEED-Bench split format: {split_file}")
 
-    for row in records:
-        turns = list(row.get("turns") or [])
-        if not turns:
-            raise ValueError(f"Empty turns in question_id={row.get('question_id')}")
-        for turn in turns:
-            if isinstance(turn, str) and turn.startswith(TURNS_PLACEHOLDER):
-                raise ValueError(
-                    f"Unresolved SPEED-Bench placeholder in question_id={row.get('question_id')}. "
-                    "Re-run prepare_speedbench.py first."
-                )
-        if max_turns is not None and max_turns > 0:
-            row["turns"] = turns[:max_turns]
+    for ordinal, row in enumerate(records, start=1):
+        if not isinstance(row, dict):
+            raise ValueError(f"Invalid SPEED-Bench record {ordinal}: expected an object")
 
     if categories:
         allowed = set(categories)
         records = [r for r in records if r.get("category") in allowed]
 
-    return stratified_select(records, num_samples)
+    selected = stratified_select(records, num_samples)
+    for row in selected:
+        turns = row.get("turns")
+        if not turns:
+            raise ValueError(f"Empty turns in question_id={row.get('question_id')}")
+        if isinstance(turns, list) and max_turns is not None and max_turns > 0:
+            turns = turns[:max_turns]
+            row["turns"] = turns
+        if not isinstance(turns, list) or not all(isinstance(turn, str) for turn in turns):
+            raise ValueError(f"Invalid selected SPEED-Bench turns for question_id={row.get('question_id')!r}")
+        if any(turn.startswith(TURNS_PLACEHOLDER) for turn in turns):
+            raise ValueError(
+                f"Unresolved SPEED-Bench placeholder in question_id={row.get('question_id')}. "
+                "Re-run prepare_speedbench.py first."
+            )
+    return selected
 
 
 def _compute_stats(values: list[float]) -> dict[str, Any]:
@@ -182,8 +188,8 @@ def aggregate_speedbench_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
     total_wall = sum(r["wall_seconds"] for r in completed)
     e2e_times = [r["wall_seconds"] for r in completed]
     ttft_times = [r["ttft_seconds"] for r in completed]
-    prefill_rates = [r["prefill_tok_s"] for r in completed if r.get("prefill_tok_s")]
-    decode_rates = [r["decode_tok_s"] for r in completed if r.get("decode_tok_s")]
+    prefill_rates = [r["prefill_tok_s"] for r in completed if r.get("prefill_tok_s") is not None]
+    decode_rates = [r["decode_tok_s"] for r in completed if r.get("decode_tok_s") is not None]
     tpot_ms = [
         (r["decode_seconds"] * 1000.0 / r["output_tokens"])
         for r in completed
@@ -212,8 +218,8 @@ def aggregate_speedbench_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
     for cat, items in sorted(by_cat.items()):
         cat_al = statistics.mean(i["acceptance_length"] for i in items)
         cat_ar = statistics.mean(i["draft_acceptance_rate"] for i in items)
-        cat_dec = [i["decode_tok_s"] for i in items if i.get("decode_tok_s")]
-        cat_pre = [i["prefill_tok_s"] for i in items if i.get("prefill_tok_s")]
+        cat_dec = [i["decode_tok_s"] for i in items if i.get("decode_tok_s") is not None]
+        cat_pre = [i["prefill_tok_s"] for i in items if i.get("prefill_tok_s") is not None]
         category_al[cat] = round(cat_al, 4)
         category_ar[cat] = round(cat_ar, 4)
         category_summary[cat] = {

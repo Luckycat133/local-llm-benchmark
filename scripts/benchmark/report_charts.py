@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+import math
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +18,34 @@ def successful(data: list[dict[str, Any]], phase: str) -> list[dict[str, Any]]:
     return [row for row in data if row.get("phase") == phase and row.get("status") == "success"]
 
 
+def measured_pass_rate(
+    completed: list[dict[str, Any]], phase: str, field: str, key: str = "full_pass"
+) -> float | None:
+    """Count only boolean judgments from successful measured terminal rows."""
+    measured = [
+        row for row in successful(completed, phase)
+        if isinstance(row.get(field), dict) and isinstance(row[field].get(key), bool)
+    ]
+    return percent(measured, lambda row: row[field][key])
+
+
+def summary_measurements(data: list[dict[str, Any]]) -> list[float | None]:
+    """A missing phase or unscored case is not a measured failure."""
+    completed = [row for row in data if row.get("event") == "case_end" and not row.get("dry_run")]
+
+    agents = successful(completed, "agent_tasks")
+    latest = agents[-1].get("agent_tasks") if agents else None
+    rate = latest.get("success_rate") if isinstance(latest, dict) else None
+    return [
+        measured_pass_rate(completed, "reasoning", "quality_score", "correct"),
+        measured_pass_rate(completed, "context", "retrieval"),
+        measured_pass_rate(completed, "aggregation", "aggregation"),
+        measured_pass_rate(completed, "repo", "repo_score"),
+        100 * rate if type(rate) in (int, float) and 0 <= rate <= 1 else None,
+        measured_pass_rate(completed, "stability", "retrieval"),
+    ]
+
+
 def k(value: Any) -> str:
     if value is None:
         return "未测得"
@@ -28,6 +57,43 @@ def add_empty(ax: Any, title: str) -> None:
     ax.text(0.5, 0.5, "No completed data", ha="center", va="center", transform=ax.transAxes)
     ax.set_xticks([])
     ax.set_yticks([])
+
+
+def cache_measurements(
+    data: list[dict[str, Any]],
+) -> dict[tuple[int, str], dict[str, float]]:
+    """Keep measured arms separate by run; annotations follow the attempt they qualify."""
+    invalid = {
+        (str(row.get("source_run", "")), row["case_id"]): i
+        for i, row in enumerate(data)
+        if row.get("event") == "case_annotation"
+        and isinstance(row.get("case_id"), str) and row["case_id"]
+        and (row.get("classification") == "recovery_reprefill_second_cold"
+             or row.get("valid_warm_cache") is False)
+    }
+    groups: dict[tuple[int, str], dict[str, float]] = defaultdict(dict)
+    for i, row in enumerate(data):
+        if (row.get("event") != "case_end" or row.get("phase") != "cache"
+                or row.get("status") != "success" or row.get("dry_run")):
+            continue
+        params = row.get("parameters")
+        if not isinstance(params, dict):
+            continue
+        target = params.get("target_prompt_tokens")
+        mode = params.get("mode")
+        ttft = row.get("time_to_first_chunk_seconds")
+        if (type(target) is not int or target <= 0 or mode not in ("cold", "warm")
+                or type(ttft) not in (int, float) or not math.isfinite(ttft) or ttft < 0):
+            continue
+        source = str(row.get("source_run", ""))
+        if mode == "warm" and (
+            row.get("valid_warm_cache") is False
+            or row.get("classification") == "recovery_reprefill_second_cold"
+            or invalid.get((source, str(row.get("case_id", ""))), -1) > i
+        ):
+            continue
+        groups[target, source][mode] = float(ttft)
+    return groups
 
 
 def generate_charts(run: Path, data: list[dict[str, Any]]) -> list[Path]:
@@ -113,19 +179,27 @@ def generate_charts(run: Path, data: list[dict[str, Any]]) -> list[Path]:
     created.append(save(fig, chart_dir / "03-decode.png", plt))
 
     fig, ax = plt.subplots(figsize=(10, 5.6))
-    cache = successful(data, "cache")
-    grouped: dict[int, dict[str, float]] = defaultdict(dict)
-    for row in cache:
-        target = int(row.get("parameters", {}).get("target_prompt_tokens", 0))
-        mode = str(row.get("parameters", {}).get("mode"))
-        grouped[target][mode] = float(row.get("time_to_first_chunk_seconds", 0))
+    grouped = cache_measurements(data)
     if grouped:
         targets = sorted(grouped)
         x = list(range(len(targets)))
         width = 0.38
-        ax.bar([v - width / 2 for v in x], [grouped[t].get("cold", 0) for t in targets], width, label="Cold")
-        ax.bar([v + width / 2 for v in x], [grouped[t].get("warm", 0) for t in targets], width, label="Warm")
-        ax.set_xticks(x, [f"{target / 1024:.0f}K" for target in targets])
+        for mode, offset in (("cold", -width / 2), ("warm", width / 2)):
+            heights = [grouped[t].get(mode) for t in targets]
+            positions = [i + offset for i in x if heights[i] is not None]
+            ax.bar(positions, [v for v in heights if v is not None], width, label=mode.title())
+            for i, value in enumerate(heights):
+                if value is None:
+                    ax.annotate("N/A", (i + offset, 0), xytext=(0, 4),
+                                textcoords="offset points", ha="center")
+        labels = [f"{target / 1024:g}K" for target, _ in targets]
+        if len({source for _, source in targets}) > 1:
+            labels = [f"{label} · {key[1]}" for label, key in zip(labels, targets)]
+            ax.set_xticks(x, labels, rotation=25, ha="right", fontsize=8)
+        else:
+            ax.set_xticks(x, labels)
+        if any(len(pair) < 2 for pair in grouped.values()):
+            ax.set_xlim(-0.5, len(targets) - 0.5)
         ax.set_ylabel("Time to first output chunk (seconds)")
         ax.set_title("Cold versus warm TTFT")
         ax.legend()
@@ -181,40 +255,18 @@ def generate_charts(run: Path, data: list[dict[str, Any]]) -> list[Path]:
     created.append(save(fig, chart_dir / "06-memory-swap.png", plt))
 
     fig, ax = plt.subplots(figsize=(10, 5.6))
-    reasoning = successful(data, "reasoning")
-    stability = successful(data, "stability")
-    _reasoning_percent = percent(
-        reasoning, lambda row: row.get("quality_score", {}).get("correct")
-    )
-    _stability_percent = percent(
-        stability, lambda row: row.get("retrieval", {}).get("full_pass")
-    )
-    repo = successful(data, "repo")
-    aggregation_percent = percent(
-        aggregation, lambda row: row.get("aggregation", {}).get("full_pass")
-    )
-    agent_events = successful(data, "agent_tasks")
-    agent_percent = None
-    if agent_events:
-        agent_percent = 100 * float(
-            agent_events[-1].get("agent_tasks", {}).get("success_rate") or 0
-        )
-    values = [
-        percent(reasoning, lambda row: row.get("quality_score", {}).get("correct")),
-        percent(context, lambda row: row.get("retrieval", {}).get("full_pass")),
-        aggregation_percent,
-        percent(repo, lambda row: row.get("repo_score", {}).get("full_pass")),
-        agent_percent,
-    ]
-    labels = ["Reasoning", "Context", "Aggregation", "Repo patch", "Agent tasks"]
-    if any(value is not None for value in values):
-        plotted_values = [value or 0 for value in values]
-        bars = ax.bar(
-            labels,
-            plotted_values,
-            color=["#81b29a", "#f2cc8f", "#e07a5f", "#3d405b", "#6d597a"],
-        )
+    values = summary_measurements(data)
+    labels = ["Reasoning", "Context", "Aggregation", "Repo patch", "Agent tasks", "Stability"]
+    colors = ["#81b29a", "#f2cc8f", "#e07a5f", "#3d405b", "#6d597a", "#2a9d8f"]
+    measured = [i for i, value in enumerate(values) if value is not None]
+    if measured:
+        bars = ax.bar(measured, [values[i] for i in measured], color=[colors[i] for i in measured])
         ax.bar_label(bars, fmt="%.0f%%")
+        ax.set_xticks(range(len(labels)), labels)
+        ax.set_xlim(-0.5, len(labels) - 0.5)
+        for i, value in enumerate(values):
+            if value is None:
+                ax.text(i, 0, "N/A", va="bottom", ha="center")
         ax.set_ylim(0, 110)
         ax.set_ylabel("Pass rate (%)")
         ax.set_title("Quality and stability summary")

@@ -1,8 +1,8 @@
 # 脚本
 
-- `report_generator.py`：从已确认的评测数据生成报告、图表、CSV 和离线 HTML。
-- `report/build_standalone_demos.mjs`：把九个 Vite 前端成品的 CSS/JS 内联为可直接双击打开的 `standalone.html`。
-- `report/validate_presentation.mjs`：用 1920×1080 浏览器逐个验证九个 Demo 和 23 页视频演示，输出截图与结构检查报告。
+- `scripts/benchmark/report.py` / `scripts/benchmark/report_charts.py` / `scripts/report/*.py`：从已确认的评测数据生成报告、图表、CSV 和离线 HTML（原已移除的 `report_generator.py` 已由上述模块拆分替代）。
+- `scripts/report/build_standalone_demos.mjs`：把九个 Vite 前端成品的 CSS/JS 内联为可直接双击打开的 `standalone.html`。
+- `scripts/report/validate_presentation.mjs`：用 1920×1080 浏览器逐个验证九个 Demo 和 23 页视频演示，输出截图与结构检查报告。
 
 ## Qwen3.8 交付复现
 

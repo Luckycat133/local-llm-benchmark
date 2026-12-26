@@ -1,9 +1,13 @@
 name: Offline benchmark contracts
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   pull_request:
   push:
-    branches: [main, 'chore/refactor-redundancy-*']
+    branches: [main, 'chore/refactor-redundancy-*', 'refactor/*']
   workflow_dispatch:
 
 permissions:
@@ -43,12 +47,18 @@ jobs:
           RUNTIME: ${{ matrix.runtime }}
         run: |
           if [ "$RUNTIME" = 'mlx-vlm==0.6.8' ]; then
-            python -m pip install -r benchmark/requirements.txt 'pytest==9.2.0'
+            python -m pip install -r benchmark/requirements.txt 'pytest==9.2.0' 'ruff==0.9.10'
           else
             python -m pip install -c benchmark/requirements-security.txt \
-              'pytest==9.2.0' 'mlx==0.32.2' 'mlx-lm==0.31.3' "$RUNTIME"
+              'pytest==9.2.0' 'ruff==0.9.10' 'mlx==0.32.2' 'mlx-lm==0.31.3' "$RUNTIME"
           fi
           python -m pip check
+      - name: Lint and syntax check
+        working-directory: benchmark
+        run: |
+          python -m compileall -q scripts tests
+          python -m ruff check scripts tests
+          grep -q 'target-version = "py312"' ruff.toml
       - name: Run offline tests on CPU
         working-directory: benchmark
         env:
