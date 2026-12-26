@@ -320,13 +320,6 @@ def generate_charts(run: Path, data: list[dict[str, Any]]) -> list[Path]:
 
     fig, ax = plt.subplots(figsize=(10, 5.6))
     reasoning = successful(data, "reasoning")
-    stability = successful(data, "stability")
-    reasoning_percent = percent(
-        reasoning, lambda row: row.get("quality_score", {}).get("correct")
-    )
-    stability_percent = percent(
-        stability, lambda row: row.get("retrieval", {}).get("full_pass")
-    )
     repo = successful(data, "repo")
     aggregation_percent = percent(
         aggregation, lambda row: row.get("aggregation", {}).get("full_pass")

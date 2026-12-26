@@ -77,7 +77,7 @@ def main(argv=None):
             raise RuntimeError('queue holder still alive; refuse duplicate')
         if state['status'] != 'paused_schedule':
             raise RuntimeError('only schedule pause can resume automatically; failures need diagnosis')
-        state.update(status='running',pid=os.getpid())
+        state.update(status='running', pid=os.getpid())
     else:
         root.mkdir(exist_ok=False)
         state = {'status':'running', 'pid':os.getpid(), 'completed':[], 'failures':[],
