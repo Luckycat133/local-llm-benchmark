@@ -8,6 +8,7 @@ import http.client
 import json
 import platform
 import sys
+import tempfile
 import threading
 import time
 from collections.abc import Callable
@@ -274,8 +275,16 @@ class ResourceMonitor:
             self._thread.join(timeout=10)
         final_sample = system_snapshot(self.client, root=self.root)
         self.samples.append(final_sample)
+        raw_dir = (
+            getattr(self.paths, "raw", None)
+            or getattr(self.paths, "run_dir", None)
+            or Path(tempfile.gettempdir()) / "local-llm-benchmark-raw"
+        )
+        raw_path = Path(raw_dir)
+        if raw_path.name != "raw" and getattr(self.paths, "raw", None) is None:
+            raw_path = raw_path / "raw"
         benchmark_io.append_jsonl(
-            self.paths.raw / f"{benchmark_io.safe_name(self.case_id)}.resources.jsonl",
+            raw_path / f"{benchmark_io.safe_name(self.case_id)}.resources.jsonl",
             final_sample,
         )
         return self.samples
@@ -288,9 +297,14 @@ class ResourceMonitor:
         self.client.abort_current()
 
     def _run(self) -> None:
-        interval = max(5, int(self.config["resource_sample_seconds"]))
-        grace = int(self.config["critical_memory_grace_seconds"])
-        sample_path = self.paths.raw / f"{benchmark_io.safe_name(self.case_id)}.resources.jsonl"
+        interval = max(5, int(self.config.get("resource_sample_seconds", 5)))
+        grace = int(self.config.get("critical_memory_grace_seconds", 30))
+        raw_dir = (
+            getattr(self.paths, "raw", None)
+            or getattr(self.paths, "run_dir", None)
+            or Path(tempfile.gettempdir()) / "local-llm-benchmark-raw"
+        )
+        sample_path = Path(raw_dir) / f"{benchmark_io.safe_name(self.case_id)}.resources.jsonl"
         while not self.stop_event.is_set():
             started = time.monotonic()
             sample = system_snapshot(self.client, root=self.root)
@@ -308,8 +322,8 @@ class ResourceMonitor:
 
             disk = sample["disk"]
             min_free = max(
-                float(self.config["minimum_free_disk_gib"]),
-                disk["total_gib"] * float(self.config["minimum_free_disk_fraction"]),
+                float(self.config.get("minimum_free_disk_gib", 10)),
+                disk["total_gib"] * float(self.config.get("minimum_free_disk_fraction", 0.05)),
             )
             if disk["free_gib"] < min_free:
                 self._request_stop(
@@ -318,7 +332,7 @@ class ResourceMonitor:
 
             now = time.monotonic()
             if self.capture_screen and now - self._last_capture >= int(
-                self.config["capture_interval_seconds"]
+                self.config.get("capture_interval_seconds", 60)
             ):
                 self._capture_screen()
                 self._last_capture = now
