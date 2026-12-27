@@ -42,20 +42,20 @@ DEFAULT_CONFIG = ROOT / "configs" / "qwen38_mlx_8bit_four_point.json"
 RUNS_DIR = ROOT / "runs"
 CONTROL_DIR = RUNS_DIR / "_qwen38-mlx-four-point"
 
-class SuiteError(RuntimeError): pass
-class Interrupted(SuiteError): pass
-
-def parse_swap_gib(): return benchmark_memory.swap_gib(command)
-def memory_free_percent(): return benchmark_memory.free_percent(command)
-def pressure_level(): return benchmark_memory.pressure_level(command)
-def rss_gib(pid): return benchmark_memory.process_rss_gib(command, pid)
-def system_sample(server_pid): return benchmark_telemetry.system_sample(server_pid, command_fn=command, root=ROOT)
-
-
 try:
-    from .mlx_four_point_client import MLXClient
-except ImportError:
-    from mlx_four_point_client import MLXClient
+    from scripts.benchmark.mlx_four_point_client import (
+        Interrupted as Interrupted,
+        MLXClient,
+        SuiteError as SuiteError,
+    )
+except ModuleNotFoundError:
+    from mlx_four_point_client import (
+        Interrupted as Interrupted,
+        MLXClient,
+        SuiteError as SuiteError,
+    )
+
+def system_sample(server_pid): return benchmark_telemetry.system_sample(server_pid, command_fn=command, root=ROOT)
 
 def model_manifest(config: dict[str, Any]) -> dict[str, Any]:
     return {"model": config.get("model", ""), "path": config.get("model_path", "")}

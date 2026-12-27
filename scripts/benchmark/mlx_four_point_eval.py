@@ -52,49 +52,18 @@ RUNS_DIR = ROOT / "runs"
 CONTROL_DIR = RUNS_DIR / "_qwen38-mlx-four-point"
 
 
-class SuiteError(RuntimeError):
-    pass
-
-
-class Interrupted(SuiteError):
-    pass
-
-
-def parse_swap_gib() -> float | None:
-    return benchmark_memory.swap_gib(command)
-
-
-def memory_free_percent() -> float | None:
-    return benchmark_memory.free_percent(command)
-
-
-def pressure_level() -> int | None:
-    return benchmark_memory.pressure_level(command)
-
-
-def rss_gib(pid: int) -> float | None:
-    return benchmark_memory.process_rss_gib(command, pid)
-
-
-def system_sample(server_pid: int) -> dict[str, Any]:
-    return benchmark_telemetry.system_process_sample(server_pid, command_fn=command)
-
-
 try:
-    from .mlx_four_point_client import MLXClient
-except ImportError:
-    try:
-        from scripts.benchmark.mlx_four_point_client import MLXClient
-    except ModuleNotFoundError:
-        import importlib.util
-
-        _client_spec = importlib.util.spec_from_file_location(
-            "mlx_four_point_client", Path(__file__).with_name("mlx_four_point_client.py")
-        )
-        assert _client_spec is not None and _client_spec.loader is not None
-        _client_mod = importlib.util.module_from_spec(_client_spec)
-        _client_spec.loader.exec_module(_client_mod)
-        MLXClient = _client_mod.MLXClient
+    from scripts.benchmark.mlx_four_point_client import (
+        Interrupted as Interrupted,
+        MLXClient,
+        SuiteError as SuiteError,
+    )
+except ModuleNotFoundError:
+    from mlx_four_point_client import (
+        Interrupted as Interrupted,
+        MLXClient,
+        SuiteError as SuiteError,
+    )
 
 
 
@@ -181,6 +150,9 @@ def expanded_cases(config: dict[str, Any]) -> list[dict[str, Any]]:
 try:
     from .mlx_four_point_runner import Runner
 except ImportError:
+    _script_dir = str(Path(__file__).resolve().parent)
+    if _script_dir not in sys.path:
+        sys.path.insert(0, _script_dir)
     from mlx_four_point_runner import Runner
 
 

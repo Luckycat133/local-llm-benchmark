@@ -38,14 +38,7 @@ MactopRecorder = benchmark_telemetry.MactopRecorder
 rolling_windows = benchmark_telemetry.rolling_windows
 
 class SuiteError(RuntimeError): pass
-
-
-def _resolve_suite_error():
-    for mod in sys.modules.values():
-        mod_file = getattr(mod, "__file__", None) or ""
-        if mod_file.endswith("mlx_four_point_eval.py") and hasattr(mod, "SuiteError"):
-            return mod.SuiteError
-    return SuiteError
+class Interrupted(SuiteError): pass
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "configs" / "qwen38_mlx_8bit_four_point.json"
@@ -159,19 +152,18 @@ class MLXClient:
 
             watchdog_thread = threading.Thread(target=watch_prefill, daemon=True)
             watchdog_thread.start()
-            suite_error = _resolve_suite_error()
             while True:
                 if sampler.safety_event.is_set():
-                    raise suite_error(sampler.reason or "resource safety stop")
+                    raise SuiteError(sampler.reason or "resource safety stop")
                 try:
                     line = response.readline()
                 except (OSError, TimeoutError, AttributeError, http.client.HTTPException) as exc:
                     if watchdog_reason:
-                        raise suite_error(watchdog_reason[0]) from exc
+                        raise SuiteError(watchdog_reason[0]) from exc
                     raise
                 if not line:
                     if watchdog_reason:
-                        raise suite_error(watchdog_reason[0])
+                        raise SuiteError(watchdog_reason[0])
                     break
                 stripped = line.decode(errors="replace").strip()
                 if stripped.startswith(": keepalive"):
@@ -188,7 +180,7 @@ class MLXClient:
                                 "elapsed_seconds": now - started,
                             })
                         elif first_token_elapsed is None and now - last_progress_at >= stall_timeout_seconds:
-                            raise suite_error(
+                            raise SuiteError(
                                 f"prefill progress stalled at {current}/{total} for "
                                 f"{now - last_progress_at:.0f}s"
                             )
@@ -215,7 +207,7 @@ class MLXClient:
                     if choice.get("finish_reason"):
                         finish_reason = choice["finish_reason"]
             if not usage:
-                raise suite_error("stream ended without terminal usage")
+                raise SuiteError("stream ended without terminal usage")
             ended = time.monotonic()
             output_tokens = int(usage.get("completion_tokens", 0))
             decode_seconds = (ended - started - first_token_elapsed) if first_token_elapsed else None
